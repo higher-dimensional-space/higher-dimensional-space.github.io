@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html data-page-node-id="KFbNyqbfays8JUySz6Ak4H" lang="zh-Hans">
+<head data-page-node-id="2Q3zJYmCno2Qt3vxHumzM9">
+<meta data-page-node-id="ipcyKKzN4XJAdoFVAIe2Jl" charset="UTF-8">
+<meta data-page-node-id="Gl2NBBjuajmHLuEki9UKvY" content="width=device-width, initial-scale=1.0" name="viewport">
+<title>大维空间 · 香港科技大学 HKUST 2027 本科入学指南</title>
+<style data-page-node-id="hoc0aOrCcbqqP9vt4a0sxl" data-pnid-children="egS6SbUubOEVJiUfMikSrH">
+  :root{
+    --gold:#c8a45c; --gold-d:#a8843f; --gold-l:#e6cd97;
+    --ink:#1a1a2e; --ink2:#27314f;
+    --bg:#f6f4ef; --card:#ffffff; --line:#e3ddcf;
+    --astar:#c0392b; --good:#1e7a46; --warn:#b8860b;
+    --muted:#6b6b6b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;}
+  .astar{color:var(--astar);font-weight:900;font-size:1.08em;padding:0 1px;}
+  header{background:linear-gradient(120deg,#16213e 0%,#27314f 55%,#3a3050 100%);color:#fff;padding:30px 22px 26px;border-bottom:4px solid var(--gold);}
+  header h1{margin:0;font-size:26px;letter-spacing:.5px;}
+  header .sub{color:var(--gold-l);margin-top:6px;font-size:14px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px;}
+  /* controls */
+  .controls{position:sticky;top:0;z-index:30;background:rgba(246,244,239,.96);backdrop-filter:blur(6px);padding:14px 0 10px;border-bottom:1px solid var(--line);}
+  #search{width:100%;padding:12px 16px;font-size:15px;border:1px solid var(--line);border-radius:10px;outline:none;background:#fff;}
+  #search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,92,.18);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .chip{padding:6px 13px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;font-size:13px;color:var(--ink2);transition:.15s;user-select:none;}
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:#1a1a2e;font-weight:700;}
+  .stat{font-size:12px;color:var(--muted);margin-top:8px;}
+  /* hero A* banner */
+  .abanner{background:linear-gradient(120deg,#27314f,#16213e);color:#fff;border-radius:14px;padding:18px 20px;margin:22px 0 10px;border:1px solid var(--gold-d);}
+  .abanner h2{margin:0 0 6px;font-size:18px;color:var(--gold-l);}
+  .abanner p{margin:4px 0;font-size:13.5px;color:#e9e6df;}
+  .abanner b{color:#fff;}
+  .astardemo{display:inline-block;background:rgba(200,164,92,.15);border:1px solid var(--gold);border-radius:6px;padding:1px 7px;font-weight:800;color:var(--gold-l);}
+  /* tables */
+  section{margin-top:30px;}
+  h2.sec{font-size:20px;border-left:5px solid var(--gold);padding-left:12px;margin:0 0 14px;color:var(--ink2);}
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;}
+  .tbl th{background:var(--ink2);color:#fff;text-align:left;padding:10px 12px;font-weight:600;}
+  .tbl td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top;}
+  .tbl tr:nth-child(even) td{background:#faf8f3;}
+  .tbl .q{white-space:nowrap;color:var(--ink2);font-weight:700;}
+  .note{font-size:12px;color:var(--muted);margin-top:8px;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;margin:1px 3px 1px 0;font-weight:700;}
+  .tag.iv{background:#fceae9;color:var(--astar);border:1px solid #f3c0bb;}
+  .tag.ok{background:#e7f4ec;color:var(--good);border:1px solid #bfe3cd;}
+  .tag.est{background:#fff5e0;color:var(--warn);border:1px solid #f0dca8;}
+  /* faculty groups */
+  .facgroup{margin-top:26px;}
+  .facgroup h3{font-size:17px;color:var(--ink2);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+  .facgroup h3 .en{font-size:12px;color:var(--muted);font-weight:400;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:.15s;}
+  .card:hover{box-shadow:0 4px 14px rgba(0,0,0,.09);border-color:var(--gold);}
+  .card .nm{font-size:15.5px;font-weight:700;color:var(--ink);}
+  .card .en{font-size:12px;color:var(--muted);margin:2px 0 8px;}
+  .card .row{font-size:12.5px;margin:5px 0;display:flex;gap:7px;}
+  .card .row .k{color:var(--ink2);font-weight:700;min-width:64px;flex-shrink:0;}
+  .card .subj{color:var(--ink);}
+  .card .range{color:var(--astar);font-weight:700;}
+  .card .note2{font-size:11.5px;color:var(--muted);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px;}
+  .empty{text-align:center;color:var(--muted);padding:40px;font-size:14px;display:none;}
+  footer{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;}
+  footer b{color:var(--ink2);}
+  .pill{display:inline-block;background:var(--gold);color:#1a1a2e;font-weight:700;border-radius:6px;padding:1px 8px;font-size:12px;}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}.tbl{font-size:12px;}}
+
+/* ===== 大维空间 · 勾选与方案导出 ===== */
+.dw-pick{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;cursor:pointer;z-index:20;line-height:1}
+.dw-pick input{width:15px;height:15px;margin:0;accent-color:#a98a4b;cursor:pointer;display:block}
+.dw-picked-host{position:relative!important;padding-left:30px!important}
+.dw-picked-row{box-shadow:inset 3px 0 0 #a98a4b;background-color:rgba(169,138,75,.09)}
+.dw-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dw-bar .dw-btn,.dw-float .dw-btn{cursor:pointer;border:1px solid #a98a4b;background:#fffdf8;color:#8a6d3a;
+  border-radius:8px;padding:5px 9px;font:12px/1.35 "Microsoft YaHei","微软雅黑",sans-serif;white-space:nowrap}
+.dw-bar .dw-btn.dw-primary,.dw-float .dw-btn.dw-primary{background:#a98a4b;color:#fff;border-color:#a98a4b}
+.dw-bar .dw-btn:hover,.dw-float .dw-btn:hover{filter:brightness(.96)}
+.dw-float{position:fixed;right:14px;top:14px;z-index:99999;max-width:min(380px,calc(100vw - 28px));
+  background:rgba(250,247,240,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid #d8c9a8;border-radius:14px;box-shadow:0 8px 28px rgba(60,45,20,.14);
+  padding:9px 11px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:#5a4626}
+.dw-float .dw-brand{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:#8a6d3a;letter-spacing:.4px}
+.dw-float .dw-brand b{font-size:12px;letter-spacing:1.5px;font-weight:700}
+.dw-float .dw-brand i{font-style:normal;font-size:9px;opacity:.75;letter-spacing:.6px}
+.dw-float .dw-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dw-float .dw-toggle{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#8a6d3a;
+  cursor:pointer;font:14px "Microsoft YaHei","微软雅黑",sans-serif;padding:2px 4px}
+.dw-float.collapsed .dw-btns,.dw-float.collapsed .dw-brand{display:none}
+body.dw-has-float{padding-bottom:30px}
+@media(max-width:640px){
+  .dw-float{left:0;right:0;top:auto;bottom:0;max-width:none;border-radius:14px 14px 0 0;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}
+  .dw-pick{left:6px;top:7px}
+  .dw-picked-host{padding-left:26px!important}
+  body.dw-has-float{padding-bottom:96px}
+}
+</style>
+</head>
+<body data-page-node-id="CQiaYcPgjBz6aLYYrfpApH">
+<div style="background:#2F5496;color:#fff;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">
+  <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 18px;">
+    <a href="ug_hk.html" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:8px;background:#7B1E2B;color:#fff;font-weight:800;font-size:15px;">H</span>
+      <span style="font-weight:800;font-size:15px;letter-spacing:.5px;">大维空间</span>
+      <span style="font-size:11.5px;color:#c9d2e0;font-weight:600;margin-left:1px;">Higher-Dimensional Space</span>
+      <span style="font-size:11px;color:#9aa4b2;border-left:1px solid #3a4250;padding-left:9px;margin-left:2px;">香港高校 2027 入学指南</span>
+    </a>
+    <nav style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;">
+      <a href="ug_hk.html" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;">总览</a>
+      <a href="ug_hk_hku.html" title="香港大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;white-space:nowrap;">港大</a><a href="ug_hk_cuhk.html" title="香港中文大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;white-space:nowrap;">中大</a><a href="ug_hk_hkust.html" title="香港科技大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:#c8102e;border:1px solid transparent;white-space:nowrap;">科大</a><a href="ug_hk_polyu.html" title="香港理工大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;white-space:nowrap;">理大</a><a href="ug_hk_cityu.html" title="香港城市大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;white-space:nowrap;">城大</a><a href="ug_hk_hkbu.html" title="香港浸会大学" style="color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:transparent;border:1px solid #3a4250;white-space:nowrap;">浸会</a>
+    </nav>
+  </div>
+</div>
+
+<header data-page-node-id="fbK2iDMCyKk06PIlbgKr5i">
+  <h1 data-page-node-id="PpZc6LUiQLwp7jSmHjZk1R"><!--pnid:EakGAjVXCTbWjCSjt8V5A3-->香港科技大学 · HKUST 2027 本科入学指南</h1>
+  <div data-page-node-id="QhkJH8265demv06rFWHfL0" class="sub"><!--pnid:uiDkBS4M2Hi61SgdHmrB0O-->按学院检索 ｜ 国际资格 / Non-JUPAS 申请 ｜ A-Level · IB · SAT/AP · 雅思 ｜ 含真实中間 50% 收分区间（A* 已标清）</div>
+</header>
+
+<div data-page-node-id="gvlliSbtmwWY30cf2vgBYd" class="wrap">
+
+  <!--pnid:f7hpqTPU6MQL7jenTTGc98--><!-- 控制区 -->
+  <div data-page-node-id="lqp1J4IMIMRN0nc16zN6BH" class="controls">
+    <input data-page-node-id="r030OuifyaU94KW8smqUwt" autocomplete="off" id="search" placeholder="搜索专业 / 课程代码 / 学院 / 科目（如 CS、AI、Finance、数学、面试、A*…）" type="text">
+    <div data-page-node-id="nujp6dCT2FpZHjOgd3kMHE" class="chips" id="chips"></div>
+    <div data-page-node-id="Nehq2NLcxdCkhrEU86w9wu" class="stat" id="stat"></div>
+  </div>
+
+  <!--pnid:OOmU8HAa9H9rvgB1oiwp7O--><!-- A* 重点提示 -->
+  <div data-page-node-id="xVJpJvSawECmfuyBZujls3" class="abanner">
+    <h2 data-page-node-id="eieCK3HSK339nvbcOqAPIj"><!--pnid:qIshygP37N9UPMl3h72iYz-->★ A-Level 与 A* — 重点说明（已逐处标清）</h2>
+    <p data-page-node-id="KCTPRuCOH2zAnpNSFg9Ekc"><!--pnid:5PS570ShlxcNbHvr3jdHIL-->香港科技大学采用 <b data-page-node-id="Em6QYpfV9LxDZrvPW2QjJn"><!--pnid:GfvBu0VKzePp4nFfvP7Dyx-->GCE A-Level / International A-Level</b><!--pnid:RTfnHGyVwsVCwC139RKJij--> 评级：<span data-page-node-id="S3IiuxrbxvK1xxMokYOsyd" class="astardemo"><!--pnid:gUH4T7eQZGGxjcXxNaoPik-->A*</span><!--pnid:qboWkMqTHywGUQr7nSn5AT--> 为最高等级（UCAS 56 分），<span data-page-node-id="n7mjxaUrsheesSzp8cRsZM" class="astardemo"><!--pnid:oVeN0sqrgAg4EDd6CfCzjJ-->A</span><!--pnid:Txk2ZbpM2tLvoKCO4RQZ9y-->=48、<span data-page-node-id="4vvSPML70aihz1PqKJaWXO" class="astardemo"><!--pnid:W245uWhXzzp2DVlypXmjzG-->B</span><!--pnid:m5ZBwEiHGSYX17Gq9w2mPR-->=40、<span data-page-node-id="nQyiqmWmtyxgD0cJOCbqSg" class="astardemo"><!--pnid:5LWapqrBDnZKjKHxaz8yZc-->C</span><!--pnid:USpPVhaMkOHkb5TPRODtES-->=32。</p>
+    <p data-page-node-id="3oPerqmFtC8615HilUfI3c"><!--pnid:YJUjCwZ2qgtflVC9UZZuFC-->港科大是香港少数<b data-page-node-id="O5n2Xiz480C2PG8R12HOU0"><!--pnid:5srx3syW3vExKTgx0dphRE-->公布真实中間 50%（mid-50%）收分</b><!--pnid:fzfxidUd6hB2lFnTKq48fh-->的院校：2025 入学 A-Level 中間 50% 区间为 <b data-page-node-id="u5LufdbaDmRl9NyhSNewn8"><span data-page-node-id="Nq2RqsR2KSAMdO1SFFvhfA" class="astar"><!--pnid:0a8pnI4LWuXZAPHpuQ7CYJ-->A</span><span data-page-node-id="mE6EHRDM4D7DD9Cnfj8n76" class="astar"><!--pnid:3hQqs2kbl3Hp4rGfIDn9UV-->A</span><span data-page-node-id="Ww7zyaPgtb14xPIN6j6fdu" class="astar"><!--pnid:ACuROgSyahLaFRKqRgaj1q-->A</span><!--pnid:Nl7dioNq29mfLJh32bwMDK-->（144 分）至 3<span data-page-node-id="0iv0svXH3P67z1e3LrGwcg" class="astardemo"><!--pnid:COYbumECHW8vYli4RON1yR-->A*</span><!--pnid:0AGv23liIfrLo3cumXt5UN-->（168 分）</b><!--pnid:jbMBteB8u8AN39BiYAse83-->；热门专业（环球商业 GBUS）要求 <b data-page-node-id="baTUTZY5dKq3OPIIB5L5M4"><!--pnid:5UzN3FR3djfyoC7O0DGt4q-->3<span data-page-node-id="sL2e8vlptvpl39OlovaejM" class="astardemo"><!--pnid:TTcF2JnbK7QpEpzFPHDONw-->A*</span><!--pnid:JElEsv2rngiJmxS1VbhKiF--> 或以上</b><!--pnid:zBz8AvTI4tAwveudtnN4HS-->。</p>
+    <p data-page-node-id="Qa6cuCYwjMBABSTiHVbVmk"><!--pnid:peuyH1iEu0ABwPZWNKQScl-->本页所有「<span data-page-node-id="NIFj7CkO3tvXOntzyHSSAA" class="astar"><!--pnid:L9dEPcffHbaGHatAoaMqEb-->A*</span><!--pnid:BnqPHa2XtbHGI7IKpk21XM-->」均以红色加粗标出，便于一眼识别对 A* 有要求的专业。</p>
+  </div>
+
+  <!--pnid:YROAqUvFdjXQhZbjAxWsoU--><!-- 收分参考表 -->
+  <section data-page-node-id="LCA0VXxtzmpJ3FdMG5A6YR">
+    <h2 data-page-node-id="dYEaoYgC14Togah69jkPAc" class="sec"><!--pnid:TkxBiqDtVSx7q9Kyzs8ya0-->2027 收分参考（竞争力区间）</h2>
+    <table data-page-node-id="tPH39c0NDhUKQtzLpGEZSX" class="tbl">
+      <thead data-page-node-id="l3QhHKpgV8LwYGb74l7isa"><tr data-page-node-id="whGoy5HVqUO29uAHg0nbVF"><th data-page-node-id="ZHtpdNHR3g2iRdwm54cLRC"><!--pnid:uoAePOhezovOP7sKFAwA8b-->类别</th><th data-page-node-id="E8cHvOONH17JG4maMiYqYo"><!--pnid:uiW2s1sHsn4lLBrpqVzDxm-->A-Level（<span data-page-node-id="xsWUwf4qjMrNYLlt3j0tTl" class="astar"><!--pnid:0msAKgpic5O1M34pPw5fhp-->A*</span><!--pnid:U5bhy195FMxZqTq5mRDnSW--> 已标清）</th><th data-page-node-id="CrzkAqZBMhwoUVwYFblhyw"><!--pnid:tdDFCzv5z745dRNqDMxVKx-->IB 文凭</th><th data-page-node-id="EvmgPCeGhYNa5sbFXhfDp6"><!--pnid:j7BIi1Kq30xUzIrhOGOqEs-->SAT + AP</th><th data-page-node-id="2I9yFwtVN6G3ZpEZxvMBM5"><!--pnid:tQDv7zYu9dvtVRYuxbJ0Jj-->备注</th></tr></thead>
+      <tbody data-page-node-id="tiQyth6cKK3r52vymuxXo7">
+        <tr data-page-node-id="JCkb7SgxL7qnfca6eo1xSg"><td data-page-node-id="JhRCD0X3g85jJOR1oVS0j8" class="q"><!--pnid:xbO7IRFhhX4dD5rzBzMl4z-->整体中間 50%<br data-page-node-id="x74cOS5MTtGLS4iW3m8uEd"><span data-page-node-id="RdKjhcOmqjAnGnP2omxe5H" class="tag ok"><!--pnid:ABhtFEQgP5US1RrSBWIPCZ-->官方公布</span></td><td data-page-node-id="zoR5dPPwZpgWRNDB7SCsfA"><b data-page-node-id="REwvSGkWaOPjeK93WjvILJ"><span data-page-node-id="U24oy1t2Zaw02D2wxTT4Pv" class="astar"><!--pnid:pAJ1MrrQfP1mT4H86jvtzu-->A</span><span data-page-node-id="y5IfFEYjV49O6m5E2h7K83" class="astar"><!--pnid:ADrmMT5R3uI0f8pp4IdAnU-->A</span><span data-page-node-id="XQQCKhuT7Z7P2zecmpJdzQ" class="astar"><!--pnid:zIPTvdblVr4CFqE35iJJPM-->A</span><!--pnid:MojMU67cDvKSKbqrMud9Uz--> – 3<span data-page-node-id="GAGmrO90AISZn6Y5onVQQK" class="astardemo"><!--pnid:6ikNI1ZHvp6XpllhL3kKYv-->A*</span></b><!--pnid:9WkwLxknqCxFLtpuRGrYLd-->（144–168 分）</td><td data-page-node-id="3f6oKQGXqbwIXbuLcpjIOG"><!--pnid:iKrSnsFDjPJZgaiZ2DcFhO-->35–40 <span data-page-node-id="Yd0WRVu8xBfpmortD04XQr" class="tag est"><!--pnid:WMCkWG3sRje1SZM0Rg8wva-->参考</span></td><td data-page-node-id="mnYOiwkm77COROvBpFlZtM"><!--pnid:W3sNIW4RkxEZKFLoQEOXPR-->SAT <b data-page-node-id="HjXZiGCyh1S1jyZpsX4Cp4"><!--pnid:6ihXnHsECvrwm4Rb69EIIN-->1480–1540</b></td><td data-page-node-id="W18CMtsd9kUbtKG2mmhhIL"><!--pnid:Jtc4pRUBvNiH45avMlOnXI-->2025 入学官方数据；A-Level 与 SAT 为真实中間 50%，IB 为第三方整理</td></tr>
+        <tr data-page-node-id="6tnjQlGYjSoybl7Yenq6rn"><td data-page-node-id="tvpjgjlMuL5SRwgzmpJAYW" class="q"><!--pnid:j7mmpfzgRT03G4o508AOqV-->商学院（学院内招生）</td><td data-page-node-id="7udiLicdeO8C1iAkywuRY7"><!--pnid:HhUKMg5Vsal8gg2UbtuUpS-->≥ <span data-page-node-id="PoMsjDeoEBrf7tnio2El2m" class="astar"><!--pnid:XuQj35Hzkr8FLgpidCddlE-->A</span><span data-page-node-id="FS08yN6gMl1dJ6fXqeel0P" class="astar"><!--pnid:N2XzAVBoJlqEpMquaH5pUI-->A</span><!--pnid:qWrUo2BGgcLFIrIL83hKgR-->B</td><td data-page-node-id="KjN5rOpcGdAYuQSk8xlRKA"><!--pnid:flami8mpUiXwAdYChLv0Oj-->≥ 34</td><td data-page-node-id="2dMhXXW4hDTq5FVvnLerGJ"><!--pnid:7wmbL1KASdxzuSkAomD9rN-->SAT ≥1320 + 2 AP(4)</td><td data-page-node-id="9PFCp3XOiAsNOO8nS7SupI"><!--pnid:yEbEGQrbZnx6TXwjv8IsN6-->Business & Management 路线，入学后再选主修</td></tr>
+        <tr data-page-node-id="X4R2yAyh6XOCh8WTtFnFaR"><td data-page-node-id="Zg5l3Ey2GOtQ7tnkR0j3nt" class="q"><!--pnid:k9aZNbpTbpKal84gvrw5hU-->商学院（按专业）<br data-page-node-id="V01PcqDwiGyGAlM2wcI1tw"><!--pnid:Bc6qi82dOwos4bek6eWzH2-->如 Finance / QFin</td><td data-page-node-id="KvQzAuk0ErUDrOEaKRoOwy"><b data-page-node-id="KBN4Zm1ugL7F8RHtL3o2r2"><span data-page-node-id="bPkeyEiMzF4HGn7AFHtQFE" class="astar"><!--pnid:NcF9e5XeWouxu2uCdjrmcN-->A</span><span data-page-node-id="O6b9a2j8SIxM56UMsDsCIp" class="astar"><!--pnid:zZ2YoiXM5kvj0pJlci4Dkf-->A</span><span data-page-node-id="uixfmLI8fyRJ6XwMfGdc7I" class="astar"><!--pnid:mgR4UksPjlpD114y1Y76GL-->A</span><!--pnid:CVHtziQqQLvjP3mLnhrpGs--> – <span data-page-node-id="J8Xz0WrziGvdQfkLBDSGaq" class="astar"><!--pnid:xvv2YhmMvmkjuvuex6bjBQ-->A</span><!--pnid:JVl7gop3GY7obtMS9XNLNc-->*<span data-page-node-id="22ROUVXU9yU0kxW2lKh7Ue" class="astar"><!--pnid:3OuHMkZBn4D5QcO8wifENE-->A</span><!--pnid:C58gKt00rkRRZmE578YHpF-->*<span data-page-node-id="RXvHXTAOBsFnoiG92uTGff" class="astar"><!--pnid:XvLYjDKQoTTzgAlp0VVRRD-->A</span></b></td><td data-page-node-id="V7Vp9ZZ2vdDJUzgrqN1qJM"><!--pnid:UBHc2AFPU2uw8N2nd5APx4-->≥ 36–42</td><td data-page-node-id="GL3BAIT5dzBjx2YDpcp2wF"><!--pnid:uRBDLl0swcewltiO2pM1E8-->SAT ≥1350–1510 + 2 AP(5)</td><td data-page-node-id="ahvWSaGAydBlvVu2q2cWXB"><!--pnid:5abW9SPp0KqHTonNQxmpqc-->量化专业通常需数学/进阶数学</td></tr>
+        <tr data-page-node-id="MOF35zFg99wqHQe2WVU1eX"><td data-page-node-id="hcZciFMyy2OxlqkGuXg6Bz" class="q"><!--pnid:MhlOcW65mL12suWt5ysNKh-->环球商业 GBUS</td><td data-page-node-id="BSCo4qR71OeHV6NisNB3K6"><b data-page-node-id="NvLzUDnIEfTEkxEYkYB5rP"><!--pnid:q0cTjCe4N8terHwfvOdANK-->3<span data-page-node-id="mmoQUF5eVEJnPDI1QBptJY" class="astardemo"><!--pnid:mizkRIhS0NS5T1v3061DkA-->A*</span><!--pnid:E6hH0zixtWvOKBqOlochTu--> 或以上</b></td><td data-page-node-id="mKvGaI28icvTW131vb5iy8"><!--pnid:vc5hVDqn1oCB8oVoFuxyNd-->中位 <b data-page-node-id="Qa4qDchKps0vdyVk0H8yd5"><!--pnid:pH0UiJ4KMgXAQz9nfctmiM-->43</b><!--pnid:lcIIdUgHA3Po2soTY1hz72-->（最高45/下四分43）</td><td data-page-node-id="VxmYwePjnUimvd40iP4p2u"><!--pnid:GjRkrY22VWIJv5UH5uUAm4-->SAT+AP ≥ <b data-page-node-id="mrLAIrojfaGVakVvvWoFDv"><!--pnid:oKsvahClnYk1Vg2YxTxbi3-->1470</b></td><td data-page-node-id="Rp6kbMXceLahmcKINqGv6C"><!--pnid:XSDj79UYu6GUaPl81YRxC1-->最高竞争专业，必须面试</td></tr>
+        <tr data-page-node-id="u2rSP1A6qBzCGAaJrnF7c8"><td data-page-node-id="VTekI44OqtyANY8SoRhOAP" class="q"><!--pnid:7iUPP2wvKQOWccSxYN901w-->工程 / 理学（热门）<br data-page-node-id="LWBCjtfGp2uQFDhXuw6iLh"><!--pnid:gcFwmhuOv3VpFWuWSNmp3v-->CS、AI、物理</td><td data-page-node-id="JhFWGBUTqrq3Q0bSSDD4fw"><b data-page-node-id="Lq2auAbYapdTJNiYNFQOdV"><span data-page-node-id="NKn70fYSQVawEKxweo3T0E" class="astar"><!--pnid:YQEBxXQA280cRYAxboZmq8-->A*</span><span data-page-node-id="Pfx2goyxTkcBWWiSsDExvP" class="astar"><!--pnid:gV0EOz4RKRwJ23j3qZ0tza-->A</span><span data-page-node-id="WywOqLpcbdM71kZm52He08" class="astar"><!--pnid:I9ekgz9voDD6vD0ojFfyrJ-->A</span><!--pnid:KEinogiAaybBD64NjjLNzr--> – 3<span data-page-node-id="E3bAfDvU38lqjdOFHw1ong" class="astardemo"><!--pnid:Gvml5FsGoP6O8RxMHInquf-->A*</span></b><!--pnid:OPeJNPaBZEeLi0kPhcHXLq--> 常见</td><td data-page-node-id="UvlhzPoJxNj2MDyCSM32v7"><!--pnid:HgK7xShZQUWo2sCUo2nh13-->38+</td><td data-page-node-id="KUh2r4OaUUDAAwy0Y0UAjR"><!--pnid:6f7gerMpZRXuUBEydtYxAn-->1450+</td><td data-page-node-id="TCL5tJKxwY0g29RiLydIGv"><!--pnid:RhRyMsr9QkoD7B3LNVYKDy-->需数学 + 物理/化学/生物/计算机之一</td></tr>
+        <tr data-page-node-id="NajF3s2OX6kyQsrOYMY6gW"><td data-page-node-id="p7p0qsk3l7EGAv6mBpOzjR" class="q"><!--pnid:ljZiuXVUi8gjWhS8H9oFO7-->人文社会科学</td><td data-page-node-id="H3qAsNST03PKIiUNpVC9Gv"><span data-page-node-id="9WTlsj8JrGRjt7ZKqriKz0" class="astar"><!--pnid:GWKAJ6RhrFnxKoWoLByd3N-->A</span><span data-page-node-id="NQLJluDNxeyii4rndx4Iyt" class="astar"><!--pnid:CmTrYUCoDNoxD7yfKrDHwE-->A</span><span data-page-node-id="7GCQaXOlzE1nha9tg9Q0mW" class="astar"><!--pnid:klxYfb4SLaoDKRJKNADiiE-->A</span><!--pnid:34bCIgfR6KKPaT3gW8QxbA--> 起</td><td data-page-node-id="8IGV3TuFf0CR5uBIFCvNQa"><!--pnid:sMDrsdP9fG62vjffDBpPfE-->34+</td><td data-page-node-id="vcHVt6sYm1YXanHrOqW5Br"><!--pnid:ITsv0OtKoN9c9Ehc4TdUzd-->1350+</td><td data-page-node-id="RLe0lIfyAro2ElCiMFTWLa"><!--pnid:dlxIvAwZFicerdwHmKt2Od-->多数无指定科目要求</td></tr>
+      </tbody>
+    </table>
+    <div data-page-node-id="TMUxgj7oPzdVsWT5s2mRyv" class="note"><!--pnid:xAkhjCJ6bkUY3yd34UnKXf-->说明：港科大<b data-page-node-id="7nsBKNAToLaE7jo6d3TjQG"><!--pnid:1AncbXJMoTrSDhMI1ry1No-->真实公布</b><!--pnid:frcz8LsaKjOvOS0FthkPtu-->的中間 50% 仅 A-Level（144–168）与 SAT（1480–1540）两项；其余为各专业官方「边界分数 / boundary score」及近年录取参考，非官方百分位线。所有 <span data-page-node-id="2Iv5sAHxzw8IPscCW0ZBcf" class="astar"><!--pnid:e0FTDUOHKRWxcCCjVrvHOY-->A*</span><!--pnid:jZHWcLfV77l9V8MTwxj4RK--> 已标清。</div>
+  </section>
+
+  <!--pnid:6Q8pslgeqCivKWn2Y88cgL--><!-- 通用要求 -->
+  <section data-page-node-id="xZEuW84ZXVHxNU88Xlu5DU">
+    <h2 data-page-node-id="qjWzNVdYOdY52lnlIc7fv5" class="sec"><!--pnid:IRYm0IsSpoUDREqULoqBMN-->通用入学要求（国际资格）</h2>
+    <table data-page-node-id="BTl7rDPzyjOF0r1w6uYn2U" class="tbl">
+      <thead data-page-node-id="co9asSq29lrPJRzp1mdhjo"><tr data-page-node-id="dy88MpL53TzyYoF3YV8uDE"><th data-page-node-id="JWaQX9dATRlLtfEVo9UWlq"><!--pnid:hOzqxnnOXhJXbJYYIwSPV1-->资格</th><th data-page-node-id="PrstI8F2bO6RAlUJIOHjyN"><!--pnid:9ZG5nFBvD2tPzG2tckmlEh-->最低要求</th><th data-page-node-id="qtrPAqwZKndCsZkUbyTCiB"><!--pnid:6sOy6Zu6obq4tNgHBIHNrL-->竞争力参考</th></tr></thead>
+      <tbody data-page-node-id="hROOfY1RIeDWemRC04fTMN">
+        <tr data-page-node-id="Hixk5pFVxSwlVsgStkEZSs"><td data-page-node-id="fZGLBRcJtuRJQhiyn5U37X" class="q"><!--pnid:GWFIOM1TEgAHZdUZbJfEsa-->GCE A-Level / IAL</td><td data-page-node-id="invIa9IvxDrEIYrPsfr7YA"><!--pnid:jCQQhTtnHl6C45EhMHHbd0-->至少 3 门 AL 科目合格（pass）</td><td data-page-node-id="7wfZdkz1cf6eUBBjrYLi5t"><!--pnid:KBNDciHPJKZaKC0TUEed9j-->中間 50%：<b data-page-node-id="8UHHoTyGdCK7fyO5EAdFhP"><span data-page-node-id="fpEmfBo1bzqrwJWmgRQEkE" class="astar"><!--pnid:YaAJKmLcyWEleZZHoY6cZc-->A</span><span data-page-node-id="LnVeqjKIUcmLBbcWtXSPKG" class="astar"><!--pnid:woPdubQmuo68ACRGEinO6x-->A</span><span data-page-node-id="JklwNOgbrftdyBPh1Wv0T2" class="astar"><!--pnid:woCzV9KabuWmBJ58MifAyM-->A</span><!--pnid:KnCE9DcoFWzWKuzmhIg6VR--> – 3<span data-page-node-id="JT153bUz3t8IzI3xxDyXiQ" class="astardemo"><!--pnid:iHrGdJDplsuNczARfQp3wr-->A*</span></b><!--pnid:DkhwQGjJ0umOw1Q2xUshVM-->（144–168）</td></tr>
+        <tr data-page-node-id="canZEAI4j9iVIQ4hwX3dgy"><td data-page-node-id="pXjqbnjTKJmLgvZiUJbZFJ" class="q"><!--pnid:KJXnVpLldjrHfPb9iXCvKt-->IB 文凭</td><td data-page-node-id="aFy4TVvh8TCoM2LQsyqaZn"><!--pnid:c8tDFg879JyCFBtnWmv8Ao-->完成 IB Diploma（英语 B SL 需 5 级）</td><td data-page-node-id="9gaUJ7toZcDyr1RcMZcPxY"><!--pnid:mvyzwPiX7XAP1QGnMfKepA-->中間 50% 约 35–40（参考）</td></tr>
+        <tr data-page-node-id="m9UGrEj39Ot0F7DowAoYxP"><td data-page-node-id="Ptxh8EkpEr74g3x6fUmDHg" class="q"><!--pnid:PfxdD3ZON2bgMGnAO4YiLi-->SAT + AP</td><td data-page-node-id="PzNw5UKzvFFOXXY9WJ0ag3"><!--pnid:D2ePOyvqAGLiHtsuJnh3Ar-->SAT ≥1190，且 2 门 AP 各 ≥3；<b data-page-node-id="bXYiNQx4zdepPBWNJkgYXr"><!--pnid:hsTuGp9YIQQXXuTKSxxbNb-->或</b><!--pnid:XaeQ2d7FzEiPXiRuHz06C1--> 5 门 AP 各 ≥4</td><td data-page-node-id="16M5WG8oSEsCS2wPXcu9fu"><!--pnid:gwX3g0ku4nEHylrr98HY7h-->中間 50%：SAT <b data-page-node-id="4pSbtkSYGMYDp4qnOwhspV"><!--pnid:CxqjtG9dYuRwP5m3aZNOlT-->1480–1540</b></td></tr>
+        <tr data-page-node-id="uUafVxZAhNheN20qgvaony"><td data-page-node-id="hzzFWsOStfz1oCCLFeLGmI" class="q"><!--pnid:TuXFRkWjxcWCCFYoVhrcHc-->ACT</td><td data-page-node-id="feaz326LUbXElhOdRVTa2h"><!--pnid:CdOes9AaokYu7lzChwJQHt-->综合分 ≥24（须含 Science）</td><td data-page-node-id="1n2jzoDyfcEZTdGhd0qSWb"><!--pnid:pzKZoU4AUorTWIJspH4KlK-->—</td></tr>
+        <tr data-page-node-id="2K7YzOX4SBt1Q0jKwGMuIo"><td data-page-node-id="YvYsKTp8He5tzZizbn0YBk" class="q"><!--pnid:YYLKyyaSW91dZURhI7qY9J-->AP</td><td data-page-node-id="54zjgFJqcI1RDXfDVCQlxr"><!--pnid:1xLPDAb7akP8DQ580yG8bl-->5 门各 ≥4；或 2 门各 ≥3（配合 SAT 1190）</td><td data-page-node-id="j572cSEoA7WqrK19mgAC97"><!--pnid:H6xLqAuCdWxqbceT7ZDTsG-->—</td></tr>
+        <tr data-page-node-id="h1DbJviE2yvwf9WBoYHlQt"><td data-page-node-id="elyjW3tY0B993VN6LLNuVc" class="q"><!--pnid:S4TOkZViysf07uF54akjRS-->第二语言</td><td data-page-node-id="5W3KiVZCBYgiY0E2DdIyep"><!--pnid:QtWJNSuTNM3rDnjLFsESOh-->非英语授课背景须满足英语要求（见下）</td><td data-page-node-id="FHtwmhRjTQL0fH8hHskbZ9"><!--pnid:DHYo3uG6WR6jHmQ6DsTfFf-->—</td></tr>
+      </tbody>
+    </table>
+
+    <h2 data-page-node-id="F4sb7ymbA4rhvKFtw6D2G7" class="sec" style="margin-top:26px"><!--pnid:fTiL4hkhyORl4VlUTRq5L7-->英语语言要求（English Language Requirements）</h2>
+    <table data-page-node-id="0AAyeBG9KFrG8OA5UYeboP" class="tbl">
+      <thead data-page-node-id="9OCCMBLTbtFGOM5Jb8tv0M"><tr data-page-node-id="6MvCJ6lNaSm09RjG1mlYuX"><th data-page-node-id="MIpk7iFAPqtlhCQCWu3MCw"><!--pnid:OijXhZtXPtMQasNMspgMXj-->考试</th><th data-page-node-id="FiU0okGbItF4bYWq8PwpXd"><!--pnid:nYqtDZSw9J7jrwgSyM8dyj-->最低要求</th></tr></thead>
+      <tbody data-page-node-id="BVlSL6vXWbSqfgltVgeDAe">
+        <tr data-page-node-id="YMOi1kSC56RD8r1Y9Udvk0"><td data-page-node-id="M5ZsloFCmWMpkVH98aT8EX" class="q"><!--pnid:QV5eS6S18fgcuNkIPd02ZH-->IELTS Academic</td><td data-page-node-id="W0mx6wPmUemyWptgBriDZn"><!--pnid:EtegAwlBvqdjhEENCKpKBl-->总分 <b data-page-node-id="eWsbVNPtGRgvvc0K8s7jBk"><!--pnid:hF32lkaE3sov8OUQMKZq1T-->6.0</b><!--pnid:h30syxuY3CGIxqLcKl34Mn-->（含 UKVI 版本）</td></tr>
+        <tr data-page-node-id="Z5K5jgi4pzydIfkZOeWG3I"><td data-page-node-id="iXMJzis04GJVNexdxBZYRv" class="q"><!--pnid:V11EvmSPQz1E5poiPQohRN-->TOEFL iBT</td><td data-page-node-id="7vxgoMdYGBkgNkCcyHT71l"><!--pnid:tEObos8MEn7pjIy1VC4B73-->总分 <b data-page-node-id="eq6RbGjaUTyCsh068pZLTY"><!--pnid:X2NaAQxc6Vb9L3LRDOKSJ8-->80</b><!--pnid:v8qIgXDXWUMmqMDMJTGsMk-->（纸笔综合分 60；不接受 Home Edition / Duolingo）</td></tr>
+        <tr data-page-node-id="xWYaZu2E60Ljn4uSRcel03"><td data-page-node-id="jAqcrYxfcDsVpGVHgRpvGE" class="q"><!--pnid:SexhHOOINjaUuDEfPShhdr-->SAT</td><td data-page-node-id="4yuMVUfoPhdpPNTiFoefqe"><!--pnid:Da1uv3SXsH1c6QoOygOEUQ-->Evidence-Based Reading & Writing ≥ <b data-page-node-id="jdVQJeriEmG3yPom3uVm2p"><!--pnid:AxpBrcdTjPzxXAybWhxoqq-->590</b></td></tr>
+        <tr data-page-node-id="WKzAp81GPlDW5XOXVf3ygF"><td data-page-node-id="65oS6nIl2DSWzaJAQuyJgR" class="q"><!--pnid:dv9NXeetxGz2C5ShI9X5d1-->ACT</td><td data-page-node-id="eFeokPrHS330yNdxcMPTX4"><!--pnid:ZFfkAaPRWgobFAl8y4bMsT-->English 与 Reading 各 ≥ <b data-page-node-id="Shp9rdFGvHEBsovApC2U1y"><!--pnid:jKFGPRyay6kQcXH1MdO8zy-->23</b></td></tr>
+        <tr data-page-node-id="7pgSSgvQuHKjMTxzropU5q"><td data-page-node-id="Kll3ehfMMP9lMb9H0OAk2W" class="q"><!--pnid:MIR6cGJWQHqT11qinSDTL3-->IGCSE / GCSE / GCE O-Level</td><td data-page-node-id="CAv9oRtYCJCXH7WLDL6J8Z"><!--pnid:LeTM7gyAgS9d6MaYhlsxdv-->English Language / Literature：Grade <b data-page-node-id="3zADYeIHA2yDF2hER1vzzJ"><!--pnid:1aY4GwoAUfyy5g4sCn5U04-->4 / C</b><!--pnid:s4IfGkRoPLoHI8L9iCx2ks-->；English (Second Language)：Grade <b data-page-node-id="Yks3ducxl4DpiD8MEWUSW1"><!--pnid:W6anvE83DWZpApEKYuVbXl-->5 / B</b></td></tr>
+        <tr data-page-node-id="DyDIIZhZTJLqkTwVpKB4MF"><td data-page-node-id="u5GVaOcYxnxb8n9MNQhG6J" class="q"><!--pnid:2PBo4z8XuarWAo4yeD2kug-->IB 英语</td><td data-page-node-id="TWMNSfIGVsyQRHImbM0nR2"><!--pnid:dlqMKIYTMK9pMgIWpXhzF5-->English A（HL/SL）Grade <b data-page-node-id="rBFP0ph4tQzL1FqJpeCuE8"><!--pnid:upXQRaTENKICFvTpNeoKDr-->4</b><!--pnid:1VOii538GGtkus4zCjY9cR-->；English B HL Grade <b data-page-node-id="j9Y93npfK0Q6BiILFmeceB"><!--pnid:14i4ZXwFoC4kSjNZarfLmX-->4</b><!--pnid:fja6coOF3C2jKtXv0BycCT-->、English B SL Grade <b data-page-node-id="qSbGIIJ878zm9t2k6RmVUp"><!--pnid:LDE6ILMzja4tfY4WIV5cYW-->5</b></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!--pnid:NM7PGVl5Y9c6QK0unbKpps--><!-- 专业卡片 -->
+  <section data-page-node-id="m8HS1OrMQ3tZYgxqozM3vF">
+    <h2 data-page-node-id="EBQkr9Oq3M3vV4ExzvH2Ab" class="sec"><!--pnid:WaTtk9d4ABn5FLDRbbrCd7-->本科专业（按学院）</h2>
+    <div data-page-node-id="2M8sKh45900jFdXBra9TuO" id="groups"></div>
+    <div data-page-node-id="dB2sGpmb2pkLpkRZ4ZPfxq" class="empty" id="empty"><!--pnid:YdfxhThhp13T1JAp4cOxl4-->没有匹配的专业，试试其他关键词。</div>
+  </section>
+
+  <!--pnid:zisH9z8PwiWXzPEsKx1s6Q--><!-- 时间表 -->
+  <section data-page-node-id="oORNSbXZqfM3T38zJrwCEx">
+    <h2 data-page-node-id="PW6ci50R2AdEDnEiOcab8V" class="sec"><!--pnid:fItNLgpRb8vx6x88jKYt5L-->2027 重要日期（国际资格申请）</h2>
+    <table data-page-node-id="kISYDD4DynLbTYOYBxCHZE" class="tbl">
+      <tbody data-page-node-id="8XsxWkAsb0eoDeYrcBqoy5">
+        <tr data-page-node-id="2MvV9lM4RuZ8ZRlYY09PYU"><td data-page-node-id="FpupBB4eO8PCHPgh1qRpt9" class="q"><!--pnid:W7fdKPcI2VszvP2ob2TJGe-->2026-10-02</td><td data-page-node-id="SaNu6Ula8dWNv8uneRKnSH"><!--pnid:slL6LcVYNTQuBDdKzlC1dT-->网上申请系统开放</td></tr>
+        <tr data-page-node-id="ybliizuk1VOiBfTLBFCtfS"><td data-page-node-id="c7mOkuF7Tu7lUw55ixI9U9" class="q"><!--pnid:d619fyjcpRMveqL6xmAPQQ-->2026 年 11 月 25 日</td><td data-page-node-id="PunjzSR91lyX8ssopXU0qQ"><b data-page-node-id="1fUcV1d85kxC9FXJnOKQlX"><!--pnid:gdTEadZ2nkNxV69F29aGgz-->优先轮（Priority Round）截止</b></td></tr>
+        <tr data-page-node-id="aYGalLKkIeH0thT648U10T"><td data-page-node-id="VbEWjUvNCzswCYFgT12Cil" class="q"><!--pnid:fxJswgyCY2mwkMPfsGOKIH-->2026 年 11 月 26 日起</td><td data-page-node-id="UDSRWGsgdjo69wc8h0AqPd"><!--pnid:Cf5yFtr1YdRfHovFGgwv2F-->滚动录取（Rolling Admissions）</td></tr>
+        <tr data-page-node-id="B3slrkrvJ93fHqxWqoiLTy"><td data-page-node-id="JGYPfv8liLwOfTZ1y7zZze" class="q"><!--pnid:o0rAAVBMy8LDlD7n5CeorT-->2026 年 12 月底起</td><td data-page-node-id="V0Xx55jifsBaxW75lAu9Cu"><!--pnid:s8SxkJuJeZs7pKRwTM2WMm-->发放录取通知（优先轮）</td></tr>
+        <tr data-page-node-id="A9jFj5SDYk5EP0sHlW8BSA"><td data-page-node-id="oy62cSDT2sDMOHQ8wMJZxb" class="q"><!--pnid:Zk2AnegNPhZsMK2OS98CsZ-->2027 年 6 月 30 日</td><td data-page-node-id="NBZNn507ItnEFrWb0l3gsa"><!--pnid:gz8EhCTbPMJSNtqSpA0q9k-->申请截止（Final Round）</td></tr>
+      </tbody>
+    </table>
+    <div data-page-node-id="jmudeRvbDn60AOltdPUE9N" class="note"><!--pnid:cNmvYflgsBmnbb4u2pCzJ9-->建议尽早于 2026-11-25 优先轮截止前提交；最多可选 2 个志愿，并注明备选。评估为滚动制，早交早审。</div>
+  </section>
+
+  <!--pnid:MQ25lscUYIVWKBQwrgdQwu--><!-- 学费 -->
+  <section data-page-node-id="p0Wuc7F9ZSwcLLZ4AecrPA">
+    <h2 data-page-node-id="EkOetbOYrENReyeG5bpiD5" class="sec"><!--pnid:JAi6HIJKNUSvh2hieRZb63-->学费参考（2027/28 学年）</h2>
+    <table data-page-node-id="d4GRMuoTDC9nlsaTSqTgRZ" class="tbl">
+      <tbody data-page-node-id="paTyuTUqjprAeLdxM9Z3im">
+        <tr data-page-node-id="5odeGEEODPjVTifercPsDp"><td data-page-node-id="azDf6MPuld8j7v20zP3Bev" class="q"><!--pnid:lnHUWdKZIKFHkAWaJUXVU9-->非本地生学费</td><td data-page-node-id="FOFD3ZfUSBNK3lh0qZTodV"><b data-page-node-id="NOIdLqaRSRjJtG3bQKpZHK"><!--pnid:iE3QsK3SXXEbXn4llHZt8m-->港币 260,000 元 / 年</b><!--pnid:NX7n7axwWznRNbTXNh7pfL-->（约 USD 33,300；较 2026/27 的 215,000 上调）</td></tr>
+        <tr data-page-node-id="qSCpWAZHnBha2R1QWOMudM"><td data-page-node-id="VIr1oxGqW92rdayHCrkvsQ" class="q"><!--pnid:VBbDZbn1cCyCwMeLGPhokc-->本地生学费</td><td data-page-node-id="hQ4jTmI13AlR5do214lYcJ"><!--pnid:lPNI5pA9MQTqJcTeSsyHq5-->港币 49,500 元 / 年（教资会资助）</td></tr>
+        <tr data-page-node-id="AMFTYEe6om5x3YLnsGBGvk"><td data-page-node-id="llKEWe7j2rhfHHHTCBkk26" class="q"><!--pnid:NuL7vKViL1uvt2WEIEeRdo-->宿舍（非本地生）</td><td data-page-node-id="Gq1eHSAjzcjcXG0l9B7Axu"><!--pnid:iVvcQCV5kYO5h0YvxTGBfh-->约港币 21,000–51,000 元 / 年（首年通常提供；其后或需自租）</td></tr>
+        <tr data-page-node-id="p1Dx7OI1Nf49Ak8ZUK7PaD"><td data-page-node-id="toK5GyQXSoS5cLXyinfNfT" class="q"><!--pnid:NHNZPhL1nKzkXv5rOv69Fw-->生活费</td><td data-page-node-id="6cItZYF86JnWPyBOB0kdbM"><!--pnid:BuvmJjpsiGXQUld4PDrPat-->个人开支约港币 60,000 元 / 年</td></tr>
+        <tr data-page-node-id="SmjfcU2soRMhS2Tjgw0wJh"><td data-page-node-id="1aoPfp5YDfCAtsWyQzxmOV" class="q"><!--pnid:TJGCOpyl5KqEnlGZxePSxV-->双学位备注</td><td data-page-node-id="1iIBbsv1eguvrtGMlYQgla"><!--pnid:xLthO0RCy4nLWEa4qH3ykv-->科技及管理学双学位第 5 年为自资，2027/28 学费港币 75,000 元</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer data-page-node-id="auZV5nuRxGoLkPydvO4Tsi">
+    <p data-page-node-id="eahIPjfVqxNTwtl4lLlL3a"><b data-page-node-id="VuwRx1JVA3pd264c6mdsba"><!--pnid:c8UtQP4AHa8GdX92bZFIXt-->资料来源与可信度：</b><!--pnid:NcVt0p1Qn8s4CKF2ajRz8N-->香港科技大学官方招生页（join.hkust.edu.hk）、2027 国际资格招生手册、商学院边界分数、GBUS 录取分数页，以及新东方 / Grove Education 等机构整理的竞争力参考。</p>
+    <p data-page-node-id="hZdENi0ohMIgWGWM30VTJu"><b data-page-node-id="olHfgGzgrwW4aq9TMzpKsb"><!--pnid:9cZ6HYHaCL9ifA8lxHlgyf-->关于 A* 与四分位线：</b><!--pnid:cqC7vbg275BAl6Nmf4cGIt-->本页 <span data-page-node-id="cL7rVon5dvhts9ur9dKBVh" class="astar"><!--pnid:MX4odrEiS1pyu17Xj1TjRJ-->A*</span><!--pnid:iKJcTHGPqOvfj82pEP4HK3--> 已逐处红色加粗标清。港科大<b data-page-node-id="cdYvZDpEivkb3ioBn472ox"><!--pnid:fzR39sHdzA4Tfkof8wvRX9-->真实公布</b><!--pnid:TCukqrc4XfXjdrskEFgvk1-->的中間 50%（mid-50%）仅 A-Level（144–168，即 <span data-page-node-id="UigxOzyFeHozp6dUZzQcEk" class="astar"><!--pnid:OVWDEfBrc8470iYTrNrIO4-->A</span><span data-page-node-id="tZqIOeC6jgOQ2vrWmBlvbm" class="astar"><!--pnid:XP18y8yRBeAzfmupvMsoSH-->A</span><span data-page-node-id="25mjDfa3m6Uz3oNx2hBuZK" class="astar"><!--pnid:fnrpTKmJ2IXaNf4tdyMX7C-->A</span><!--pnid:hcVsi7AwG219CCSkWxUW9F-->–3<span data-page-node-id="aeNtteZYwliy3KRq65wqkU" class="astardemo"><!--pnid:l2ybKHgL1FfvjTUOQtCDzJ-->A*</span><!--pnid:zy5Uo7iFwsM1KFXT1KwZI3-->）与 SAT（1480–1540）；GBUS 公布四分位 IB 45/43/43。其余区间为各专业官方边界分数及录取参考，<b data-page-node-id="xDsNXJbR1QjUozWFHUbeQk"><!--pnid:ImRHJxuEpuHd7ncDq8YsLu-->非官方百分位线</b><!--pnid:murnmlaKeIJOgINwBDyDgL-->，请以官网最新公布为准。</p>
+    <p data-page-node-id="l0Mdj7EzaMuHYa8ShVuH8K"><b data-page-node-id="KhLLrG5Ee5naHxJYdX7MV8"><!--pnid:bUWIr2JkL63l5V4qAUq6qH-->未覆盖 / 待复核：</b><!--pnid:wp1FhUTMC7EtTl6tf98s1S-->① 各专业的逐人录取门槛（官网以「滚动、综合评估」为主，未逐专业公布百分位）；② TOEFL iBT 个别来源提及 2026/1/21 后或有调整，本页采用长期官方标准 80；③ 联合 / 双学位课程细节以官方 Application Guide（de_guide.pdf）为准。</p>
+    <p data-page-node-id="xZaRPACzCO2ZV1ht0xkiGo" class="note"><!--pnid:EvP9a28xquDhqfUpldGBg7-->本页为信息整合工具，不替代官方录取决定。申请前请以香港科技大学官网最新公布为准。</p>
+  </footer>
+</div>
+
+<script data-page-node-id="DrfZlwQ5qkS5xZmZdy8bmK" data-pnid-children="Hv2HW2yMN09zI0ficAV0e1">
+const SCHOOLS = [
+  {key:"science",    zh:"理学院",                 en:"School of Science"},
+  {key:"engineering",zh:"工程学院",               en:"School of Engineering"},
+  {key:"business",   zh:"商学院",                 en:"School of Business and Management"},
+  {key:"humsoc",     zh:"人文社会科学学院",       en:"School of Humanities and Social Science"},
+  {key:"interdisc",  zh:"跨学科学院",             en:"Academy of Interdisciplinary Studies"},
+  {key:"joint",      zh:"跨学院联合课程",         en:"Joint Programmes"}
+];
+
+const PROGRAMS = [
+  // ===== 理学院 =====
+  {s:"science", zh:"理学（A 组：数学 / 物理方向）", en:"Science (Group A)", code:"JS5100", dur:"4 年", subj:"数学 ＋ 物理 / 化学（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"学院内招生，涵盖数学、物理、海洋科学、科学数据分析与 AI 等主修。", url:"https://join.hkust.edu.hk/our-programs/school-of-science"},
+  {s:"science", zh:"理学（B 组：化学 / 生物方向）", en:"Science (Group B)", code:"JS5100", dur:"4 年", subj:"数学 ＋ 化学 / 生物（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"涵盖化学、生物化学及细胞生物学、生物科技、生物医健等主修。", url:"https://join.hkust.edu.hk/our-programs/school-of-science"},
+  {s:"science", zh:"理学 A 组 ＋ 人工智能延伸主修", en:"Science (Group A) with Extended Major in AI", code:"JS5100", dur:"4 年", subj:"数学 ＋ 物理 / 化学（其一）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"物理科学 + AI 双轨延伸主修，竞争较强。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/science-group-a-with-an-extended-major-in-artificial-intelligence"},
+  {s:"science", zh:"生物医健科学", en:"BSc in Biomedical and Health Sciences", code:"JS5118", dur:"4 年", subj:"数学 ＋ 化学 / 生物（其一）", iv:"必须", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"衔接医学与健康研究，面试为必须。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/biomedical-and-health-sciences"},
+  {s:"science", zh:"国际科研 enrichment", en:"International Research Enrichment", code:"JS5120", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物（其一）", iv:"必须", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"科研强化，含海外研究经历，面试为必须。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/international-research-enrichment"},
+  {s:"science", zh:"数学", en:"BSc in Mathematics", code:"JS5100", dur:"4 年", subj:"数学 ＋ 物理 / 化学（Group A）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"归理学 A 组。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/mathematics"},
+  {s:"science", zh:"物理", en:"BSc in Physics", code:"JS5100", dur:"4 年", subj:"数学 ＋ 物理 / 化学（Group A）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"归理学 A 组。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/physics"},
+  {s:"science", zh:"化学", en:"BSc in Chemistry", code:"JS5100", dur:"4 年", subj:"Group A 或 B 科目组合", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"可归 A 组或 B 组。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/chemistry"},
+  {s:"science", zh:"生物化学及细胞生物学", en:"BSc in Biochemistry and Cell Biology", code:"JS5100", dur:"4 年", subj:"数学 ＋ 化学 / 生物（Group B）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"归理学 B 组。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/biochemistry-and-cell-biology"},
+  {s:"science", zh:"生物科技", en:"BSc in Biotechnology", code:"JS5100", dur:"4 年", subj:"数学 ＋ 化学 / 生物（Group B）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"归理学 B 组。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/biotechnology"},
+  {s:"science", zh:"科学数据分析与人工智能", en:"BSc in Data Analytics and AI in Science", code:"JS5100", dur:"4 年", subj:"数学 ＋ 物理 / 化学（Group A）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"归理学 A 组，数据 + AI 方向。", url:"https://join.hkust.edu.hk/our-programs/school-of-science/data-analytics-and-artificial-intelligence-in-science"},
+
+  // ===== 工程学院 =====
+  {s:"engineering", zh:"工程（学院内招生）＋ 人工智能延伸主修", en:"Engineering with Extended Major in AI", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> – 3<span class='astardemo'>A*</span>", est:true, note:"入学后再选工程主修，AI 为延伸主修。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/engineering-with-an-extended-major-in-artificial-intelligence"},
+  {s:"engineering", zh:"计算机科学 / 计算机科学与工程", en:"BEng in Computer Science / CSE", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> – 3<span class='astardemo'>A*</span>", est:true, note:"最热门工程方向之一，A* 常见。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/computer-science"},
+  {s:"engineering", zh:"人工智能", en:"BEng in Artificial Intelligence", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"3<span class='astardemo'>A*</span> 竞争", est:true, note:"独立 AI 主修，竞争激烈。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/artificial-intelligence"},
+  {s:"engineering", zh:"电子工程 / 电子与计算机工程", en:"BEng in Electronic / Electronic & Computer Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> – <span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span>", est:false, note:"硬件 / 芯片 / 通信方向。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/electronic-engineering"},
+  {s:"engineering", zh:"微电子及集成电路", en:"BEng in Microelectronics and Integrated Circuits", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"芯片半导体方向，需求大。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/microelectronics-and-integrated-circuits"},
+  {s:"engineering", zh:"机械工程 / 机械与航天工程", en:"BEng in Mechanical / Mechanical & Aerospace Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"含航空航天方向。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/mechanical-engineering"},
+  {s:"engineering", zh:"航天工程", en:"BEng in Aerospace Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"归机械与航天工程。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/aerospace-engineering"},
+  {s:"engineering", zh:"土木 / 土木及环境工程", en:"BEng in Civil / Civil & Environmental Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/civil-and-environmental-engineering"},
+  {s:"engineering", zh:"化学工程 / 化学与生物工程", en:"BEng in Chemical / Chemical & Biological Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/chemical-engineering"},
+  {s:"engineering", zh:"生物工程", en:"BEng in Bioengineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/bioengineering"},
+  {s:"engineering", zh:"能源及环境工程", en:"BEng in Energy and Environmental Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/energy-and-environmental-engineering"},
+  {s:"engineering", zh:"工业工程与决策分析 / 工程管理", en:"BEng in IEDA / Industrial Engineering & Engineering Management", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"决策分析 / 运筹方向。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/industrial-engineering-and-engineering-management"},
+  {s:"engineering", zh:"计算机工程", en:"BEng in Computer Engineering", code:"JS5200", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"软硬件结合。", url:"https://join.hkust.edu.hk/our-programs/school-of-engineering/computer-engineering"},
+
+  // ===== 商学院 =====
+  {s:"business", zh:"工商管理（学院内招生）", en:"Business and Management", code:"JS5300", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"≥ <span class='astar'>A</span><span class='astar'>A</span>B", est:false, note:"入学后选主修，约半数名额保留给此路线（Major Selection Exercise）。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management"},
+  {s:"business", zh:"经济学", en:"BBA in Economics", code:"JS5311", dur:"4 年", subj:"数学（Mathematics）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"量化方向，需数学。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/economics"},
+  {s:"business", zh:"金融", en:"BBA in Finance", code:"JS5312", dur:"4 年", subj:"数学（Mathematics）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> – <span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span>", est:false, note:"热门专业，边界 AAA–A*A*A。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/finance"},
+  {s:"business", zh:"环球商业", en:"BBA in Global Business (GBUS)", code:"JS5313", dur:"4 年", subj:"无特定科目要求", iv:"必须", range:"3<span class='astardemo'>A*</span> 或以上", est:false, note:"最高竞争专业；IB 中位 43（45/43/43），SAT+AP ≥1470，必须面试。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/global-business"},
+  {s:"business", zh:"信息系统", en:"BBA in Information Systems", code:"JS5314", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/information-systems"},
+  {s:"business", zh:"管理学", en:"BBA in Management", code:"JS5315", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/management"},
+  {s:"business", zh:"市场营销", en:"BBA in Marketing", code:"JS5316", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/marketing"},
+  {s:"business", zh:"营运管理", en:"BBA in Operations Management", code:"JS5317", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/operations-management"},
+  {s:"business", zh:"专业会计", en:"BBA in Professional Accounting", code:"JS5318", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/professional-accounting"},
+  {s:"business", zh:"经济与金融", en:"BSc in Economics and Finance", code:"JS5331", dur:"4 年", subj:"数学 / 进阶数学（Further Mathematics）", iv:"必须", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> – <span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span>", est:false, note:"量化导向，需进阶数学；面试。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/economics-and-finance"},
+  {s:"business", zh:"量化金融", en:"BSc in Quantitative Finance", code:"JS5332", dur:"4 年", subj:"高阶数学（Senior Level Mathematics / Further Math）", iv:"必须", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"最量化专业，需高阶数学；面试。", url:"https://join.hkust.edu.hk/our-programs/school-of-business-and-management/quantitative-finance"},
+  {s:"business", zh:"风险管理与商业智能", en:"BSc in Risk Management & Business Intelligence", code:"JS5814", dur:"4 年", subj:"高阶数学（Senior Level Mathematics）", iv:"必须", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> – <span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span>", est:false, note:"跨学科（商 + 数据），面试。", url:"https://join.hkust.edu.hk/our-programs/joint-school-program/risk-management-and-business-intelligence"},
+  {s:"business", zh:"可持续与绿色金融", en:"BSc in Sustainable and Green Finance", code:"JS5822", dur:"4 年", subj:"数学（Mathematics）", iv:"必须", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"新兴交叉专业，面试。", url:"https://join.hkust.edu.hk/our-programs/joint-school-program/sustainable-and-green-finance"},
+
+  // ===== 人文社会科学学院 =====
+  {s:"humsoc", zh:"环球中国研究", en:"BSc in Global China Studies", code:"JS5410", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"跨学科（社科 + 中国研究）。", url:"https://join.hkust.edu.hk/our-programs/school-of-humanities-and-social-science/global-china-studies"},
+  {s:"humsoc", zh:"量化社会分析", en:"BSc in Quantitative Social Analysis", code:"JS5420", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"社会学 + 数据方法。", url:"https://join.hkust.edu.hk/our-programs/school-of-humanities-and-social-science/quantitative-social-analysis"},
+
+  // ===== 跨学科学院 =====
+  {s:"interdisc", zh:"科技及管理学双学位", en:"Dual Degree in Technology and Management", code:"JS5900", dur:"5 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机（其一）", iv:"必须", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:true, note:"工程 + 商管双学位，第 5 年自资（2027/28 学费 75,000）；面试。", url:"https://join.hkust.edu.hk/our-programs/academy-of-interdisciplinary-studies/dual-degree-program-in-technology-and-management"},
+  {s:"interdisc", zh:"环境管理及科技", en:"BSc in Environmental Management and Technology", code:"JS5910", dur:"4 年", subj:"无特定科目要求", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"环境 + 商管交叉。", url:"https://join.hkust.edu.hk/our-programs/academy-of-interdisciplinary-studies/environmental-management-and-technology"},
+  {s:"interdisc", zh:"科技及创新设计", en:"BSc in Innovation, Design and Technology", code:"JS5920", dur:"4 年", subj:"数学 ＋ 物理 / 化学 / 生物 / 计算机 / 设计（其一）", iv:"必须", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"设计 + 工程交叉，面试。", url:"https://join.hkust.edu.hk/our-programs/academy-of-interdisciplinary-studies/innovation-design-and-technology"},
+  {s:"interdisc", zh:"个性化跨学主修", en:"BSc in Individualized Interdisciplinary Major", code:"JS5930", dur:"4 年", subj:"无特定科目要求（须先入其他学院）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"自定跨学主修路径。", url:"https://join.hkust.edu.hk/our-programs/academy-of-interdisciplinary-studies/individualized-interdisciplinary-major"},
+
+  // ===== 跨学院联合课程 =====
+  {s:"joint", zh:"生物科技及商学", en:"BSc in Biotechnology and Business", code:"JS5811", dur:"4 年", subj:"数学 ＋ 化学 / 生物（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"理学 + 商管联合。", url:"https://join.hkust.edu.hk/our-programs/joint-school-program/biotechnology-and-business"},
+  {s:"joint", zh:"数学及经济", en:"BSc in Mathematics and Economics", code:"JS5812", dur:"4 年", subj:"物理 / 化学 / 生物 / 数学 / 经济（其一）", iv:"否", range:"<span class='astar'>A</span><span class='astar'>A</span><span class='astar'>A</span> 起", est:false, note:"数学 + 经济联合。", url:"https://join.hkust.edu.hk/our-programs/joint-school-program/mathematics-and-economics"},
+  {s:"joint", zh:"数据科学与技术", en:"BSc in Data Science and Technology", code:"JS5813", dur:"4 年", subj:"工程：数学＋物理/化学/生物/计算机/统计；理学 A 组：物理/数学", iv:"否", range:"<span class='astar'>A*</span><span class='astar'>A</span><span class='astar'>A</span> 常见", est:true, note:"工程 + 理学联合数据方向。", url:"https://join.hkust.edu.hk/our-programs/joint-school-program/data-science-and-technology"}
+];
+
+// ---- 渲染 ----
+const astarCls = s => s; // 数据已内联 span
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+
+function renderCards(filterSchool, q){
+  const ql = (q||"").toLowerCase().trim();
+  const groups = document.getElementById('groups');
+  groups.innerHTML = "";
+  let total = 0, shown = 0;
+  SCHOOLS.forEach(sch=>{
+    if(filterSchool && filterSchool!==sch.key) return;
+    const items = PROGRAMS.filter(p=>p.s===sch.key);
+    if(!items.length) return;
+    const matched = items.filter(p=>{
+      if(!ql) return true;
+      const hay = (p.zh+" "+p.en+" "+(p.code||"")+" "+p.subj+" "+p.note+" "+p.range+" "+(p.iv==="必须"?"面试":"")).toLowerCase();
+      return hay.includes(ql);
+    });
+    if(!matched.length) return;
+    total += items.length; shown += matched.length;
+    const g = el(`<div class="facgroup"><h3>${sch.zh} <span class="en">${sch.en}</span> <span class="en">· ${matched.length} 个</span></h3><div class="grid"></div></div>`);
+    const grid = g.querySelector('.grid');
+    matched.forEach(p=>{
+      const tags = [];
+      tags.push(p.iv==="必须" ? `<span class="tag iv">面试必須</span>` : `<span class="tag ok">无面试</span>`);
+      if(p.est) tags.push(`<span class="tag est">参考</span>`);
+      const card = el(`<div class="card">
+        <div class="nm">${p.zh}${p.url?`<a href="${p.url}" target="_blank" rel="noopener" style="font-size:11px;color:#c8102e;font-weight:700;text-decoration:none;margin-left:6px;">官网 ↗</a>`:""}</div>
+        <div class="en">${p.en}${p.code?` · ${p.code}`:""} · ${p.dur}</div>
+        <div class="row"><span class="k">学科要求</span><span class="subj">${p.subj}</span></div>
+        <div class="row"><span class="k">竞争力</span><span class="range">${p.range}</span></div>
+        <div class="row"><span class="k">面试</span><span>${p.iv==="必须"?'<b style="color:var(--astar)">必须</b>':'否'}</span></div>
+        <div class="note2">${tags.join('')}${p.note?`&nbsp; ${p.note}`:""}</div>
+      </div>`);
+      grid.appendChild(card);
+    });
+    groups.appendChild(g);
+  });
+  document.getElementById('stat').textContent = `共 ${PROGRAMS.length} 个专业方向 ｜ 当前显示 ${shown} 个`;
+  document.getElementById('empty').style.display = shown? 'none':'block';
+}
+
+// ---- chips ----
+const chipsBox = document.getElementById('chips');
+let active = null;
+function buildChips(){
+  const all = el(`<div class="chip active" data-k="">全部（${PROGRAMS.length}）</div>`);
+  chipsBox.appendChild(all);
+  SCHOOLS.forEach(sch=>{
+    const n = PROGRAMS.filter(p=>p.s===sch.key).length;
+    const c = el(`<div class="chip" data-k="${sch.key}">${sch.zh}（${n}）</div>`);
+    chipsBox.appendChild(c);
+  });
+  chipsBox.querySelectorAll('.chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      chipsBox.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      active = c.dataset.k || null;
+      renderCards(active, document.getElementById('search').value);
+    });
+  });
+}
+buildChips();
+document.getElementById('search').addEventListener('input',e=>renderCards(active, e.target.value));
+renderCards(null,"");
+</script>
+<div style="background:#0E1B3A;color:#9aa4b2;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;">
+  <div style="max-width:1180px;margin:0 auto;padding:14px 18px;border-top:1px solid #3a4250;">
+    本指南由 <b style="color:#fff;">大维空间</b> 整理 · 数据更新 2026-10-01 · 仅供个人规划参考，录取以各校官网最新公布为准。
+  </div>
+</div>
+<script>
+(function(){
+  var BUILD='2026-10-01.1805';
+  try{ if(new URL(location.href).searchParams.get('v')===BUILD) return; }catch(e){}
+  try{ if(sessionStorage.getItem('hk6.vtry')===BUILD) return; }catch(e){}
+  try{
+    fetch('version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.build||j.build===BUILD) return;
+      try{ sessionStorage.setItem('hk6.vtry',BUILD); }catch(e){}
+      var u=new URL(location.href); u.searchParams.set('v', j.build);
+      location.replace(u.toString());
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+
+<!-- HDS_BAIDU_TONGJI -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?a93e41567d48d33b080d05d7b615d62c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<!-- /HDS_BAIDU_TONGJI -->
+
+<!--DW_PICK_EXPORT_START-->
+<script>
+(function(){
+  var CFG={"title": "香港科技大学 HKUST 本科申请方案", "unit": "专业项目", "item": ".facgroup .grid > .card", "pickIn": "self", "group": ".facgroup", "groupName": "h3", "groupClear": ".en", "id": ["!.nm", ".en"], "cols": [{"h": "高校", "const": "香港科技大学 HKUST"}, {"h": "学院", "from": "group", "sel": "h3", "clear": ".en"}, {"h": "专业 / 方向", "sel": ".nm", "own": true}, {"h": "英文 / 代码 / 学制", "sel": ".en"}, {"h": "关键信息", "sel": ".row", "all": true, "kv": true, "sep": "；"}, {"h": "说明", "sel": ".note2"}, {"h": "官网链接", "sel": ".nm a", "attr": "href"}], "key": "ug_hk_hkust", "short": "香港科技大学 HKUST 本科"};
+  var KEY='dw-picks-'+CFG.key+'-v3';
+  var STAR='<svg viewBox="0 0 100 100" width="18" height="18" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="#b8903f" stroke-width="4" stroke-linejoin="round" fill="rgba(184,144,63,.10)"/></svg>';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+
+  function $(s,root){return (root||document).querySelector(s)}
+  function $$(s,root){return [].slice.call((root||document).querySelectorAll(s))}
+  function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+  function ownText(n){
+    var out='';
+    for(var i=0;i<n.childNodes.length;i++){
+      if(n.childNodes[i].nodeType===3) out+=n.childNodes[i].nodeValue;
+    }
+    return clean(out);
+  }
+  function plain(n,drop){
+    var c=n.cloneNode(true);
+    if(drop){
+      String(drop).split(',').forEach(function(d){
+        var raw=d.trim(), sel=(raw.charAt(0)==='.'||raw.charAt(0)==='#')?raw:raw;
+        if(sel) $$(sel,c).forEach(function(x){x.remove()});
+      });
+    }
+    return clean(c.textContent);
+  }
+  function closest(el,s){return el.closest(s)}
+  function groupEl(el){
+    if(!CFG.group) return null;
+    var sels=CFG.group.split('||');
+    for(var i=0;i<sels.length;i++){var g=closest(el,sels[i]);if(g)return g}
+    return null;
+  }
+  function groupName(el){
+    if(CFG.fixedGroup) return CFG.fixedGroup;
+    var g=groupEl(el);
+    if(!g) return '未分组';
+    var sels=(CFG.groupName||'').split('||')[0];
+    var n=sels?$(sels,g):null;
+    var v=n?(CFG.groupClear?plain(n,CFG.groupClear):clean(n.textContent)):clean(g.textContent.slice(0,60));
+    return v||'未分组';
+  }
+  function field(el,sp){
+    if(!sp) return '';
+    if(sp.const) return sp.const;
+    var base=el;
+    if(sp.from==='ancestor' && sp.ancestor){ base=closest(el,sp.ancestor)||el; }
+    else if(sp.from==='group'){ base=groupEl(el)||el; }
+    else if(sp.from==='next'){ base=el.nextElementSibling||el; }
+    if(sp.attr && !sp.sel) return clean(base.getAttribute(sp.attr));
+    if(sp.idx!=null){ var tds=$$('td,th',el); return clean(tds[sp.idx]?tds[sp.idx].textContent:''); }
+    if(!sp.sel) return '';
+    if(sp.all){
+      var ns=$$(sp.sel,base);
+      return ns.map(function(n){
+        if(sp.kv||sp.boldSep||sp.kvFirst){
+          var keyNode=sp.kvFirst?(n.firstElementChild):(sp.kv?$('.k',n):$('b',n));
+          var kt=keyNode?clean(keyNode.textContent):'';
+          var c=n.cloneNode(true);
+          var kn=sp.kvFirst?c.firstElementChild:(sp.kv?$('.k',c):$('b',c));
+          if(kn)kn.remove();
+          var vt=clean(c.textContent);
+          return kt?(vt?(kt+'：'+vt):kt):vt;
+        }
+        return sp.own?ownText(n):plain(n);
+      }).filter(Boolean).join(sp.sep||'；');
+    }
+    var node=$(sp.sel,base);
+    if(!node){
+      if(sp.fallbackAttr) return clean(el.getAttribute(sp.fallbackAttr));
+      return '';
+    }
+    if(sp.attr) return clean(node.getAttribute(sp.attr));
+    if(sp.own) return ownText(node);
+    if(sp.strip) return plain(node).replace(new RegExp('^'+sp.strip),'').trim();
+    return sp.clear?plain(node,sp.clear):clean(node.textContent);
+  }
+  function itemId(el){
+    var parts=[groupName(el)];
+    (CFG.id||[]).forEach(function(s,i){
+      var own=(CFG.idOwnFirst&&i===0);
+      if(s.charAt(0)==='!'){own=true;s=s.slice(1)}
+      parts.push(field(el,{sel:s,own:own}));
+    });
+    return parts.join('|');
+  }
+
+  // 构建工具栏
+  var bar=document.createElement('div');
+  bar.className='dw-bar';
+  bar.innerHTML='<button class="dw-btn" type="button" data-dw="picked">☑ 已选 <b data-dw="n">0</b></button>'
+    +'<button class="dw-btn dw-primary" type="button" data-dw="doc">导出 Word</button>'
+    +'<button class="dw-btn dw-primary" type="button" data-dw="xls">导出 Excel</button>'
+    +'<button class="dw-btn" type="button" data-dw="clear">清空勾选</button>';
+  var floating=false;
+  var anchor=null;
+  if($('#theme')) anchor=$('#theme');
+  if(!anchor && $('.toolbar .tb-row')) anchor=$('.toolbar .tb-row');
+  if(!anchor && $('.toolbar')) anchor=$('.toolbar');
+  if(!anchor && $('.ctrlbar')) anchor=$('.ctrlbar');
+  if(anchor){
+    if(anchor.parentElement===bar.parentElement || anchor===bar) {}
+    anchor.parentNode.insertBefore(bar,anchor.nextSibling);
+  }else{
+    floating=true;
+    var box=document.createElement('div');
+    box.className='dw-float';
+    box.innerHTML='<button class="dw-toggle" type="button" title="收起/展开">▾</button>'
+      +'<div class="dw-brand">'+STAR+'<span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>'
+      +'<div class="dw-btns"></div>';
+    box.querySelector('.dw-btns').appendChild(bar);
+    document.body.appendChild(box);
+    document.body.classList.add('dw-has-float');
+    var tog=box.querySelector('.dw-toggle');
+    tog.addEventListener('click',function(){
+      box.classList.toggle('collapsed');
+      tog.textContent=box.classList.contains('collapsed')?'▴':'▾';
+    });
+  }
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function count(){
+    var n=0;
+    $$('[data-dw-id]').forEach(function(el){if(state[el.getAttribute('data-dw-id')])n++});
+    var b=bar.querySelector('[data-dw="n"]'); if(b)b.textContent=n;
+  }
+  function bind(){
+    var items=$$(CFG.item);
+    items.forEach(function(el){
+      if(el.getAttribute('data-dw-bound')==='1') return;
+      var host=(CFG.pickIn==='first-td')?(el.querySelector('td,th')||el)
+              :(CFG.pickIn==='first-child')?(el.firstElementChild||el):el;
+      var id=itemId(el);
+      el.setAttribute('data-dw-id',id);
+      el.setAttribute('data-dw-bound','1');
+      host.classList.add('dw-picked-host');
+      var lab=document.createElement('label');
+      lab.className='dw-pick'; lab.title='勾选加入申请方案';
+      var cb=document.createElement('input');
+      cb.type='checkbox'; cb.checked=!!state[id];
+      if(cb.checked) el.classList.add('dw-picked-row');
+      function stop(e){e.preventDefault();e.stopPropagation()}
+      lab.addEventListener('click',stop);
+      cb.addEventListener('click',function(e){e.stopPropagation()});
+      cb.addEventListener('change',function(e){
+        e.stopPropagation();
+        if(cb.checked){state[id]=1;el.classList.add('dw-picked-row')}
+        else{delete state[id];el.classList.remove('dw-picked-row')}
+        save();count();
+      });
+      lab.appendChild(cb);
+      host.insertBefore(lab,host.firstChild);
+    });
+    count();
+  }
+  bind();
+  [80,250,600,1200,2500,5000].forEach(function(t){setTimeout(bind,t)});
+
+  bar.querySelector('[data-dw="clear"]').addEventListener('click',function(){
+    state={};save();
+    $$('[data-dw-id]').forEach(function(el){
+      el.classList.remove('dw-picked-row');
+      var cb=el.querySelector('.dw-pick input'); if(cb)cb.checked=false;
+    });
+    count();
+  });
+  bar.querySelector('[data-dw="picked"]').addEventListener('click',function(){
+    var n=Number(bar.querySelector('[data-dw="n"]').textContent)||0;
+    alert(n?('已勾选 '+n+' 个'+CFG.unit+'，可点击「导出 Word」或「导出 Excel」生成申请方案。'):'尚未勾选，请先在每个'+CFG.unit+'前的方框中勾选。');
+  });
+
+  function collect(){
+    var groups={},order=[],total=0;
+    $$('[data-dw-id]').forEach(function(el){
+      if(!state[el.getAttribute('data-dw-id')])return;
+      var g=groupName(el);
+      if(!groups[g]){groups[g]=[];order.push(g)}
+      var vals=CFG.cols.map(function(c){return field(el,c)});
+      groups[g].push(vals);total++;
+    });
+    return {groups:groups,order:order,total:total,cols:CFG.cols};
+  }
+  function esc(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function dayStr(){
+    var d=new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function metaLine(d){
+    return '生成日期：'+dayStr()+' ｜ 已选项目：'+d.total+' 个 ｜ 涉及分组：'+d.order.length+' 个';
+  }
+  function planHtml(d){
+    var h='<div class="plan">';
+    h+='<div class="brand">'+STAR+'<span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>';
+    h+='<h1>'+esc(CFG.title)+'</h1><p class="meta">'+esc(metaLine(d))+'</p>';
+    h+='<h2>一、分组分布</h2><table><thead><tr><th style="width:42%">分组</th><th style="width:15%">项目数</th><th>已勾选项目</th></tr></thead><tbody>';
+    d.order.forEach(function(g){
+      var ni=d.cols.findIndex(function(c){return /专业|院校|手册/.test(c.h)});
+      if(ni<0)ni=0;
+      h+='<tr><td>'+esc(g)+'</td><td>'+d.groups[g].length+'</td><td>'+esc(d.groups[g].map(function(v){return v[ni]}).join('、'))+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    h+='<h2>二、勾选清单与申请信息</h2><table><thead><tr><th style="width:4%">#</th>'+d.cols.map(function(c){return '<th>'+esc(c.h)+'</th>'}).join('')+'</tr></thead><tbody>';
+    var i=1;
+    d.order.forEach(function(g){d.groups[g].forEach(function(v){
+      h+='<tr><td>'+(i++)+'</td>'+v.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>';
+    })});
+    h+='</tbody></table>';
+    h+='<p class="foot">大维空间 Higher-Dimensional Space · 本方案由已勾选项目自动生成，学费、语言与截止时间请以各校当季官网公布为准。</p></div>';
+    return h;
+  }
+
+  document.querySelector('[data-dw="doc"]').addEventListener('click',function(){
+    var d=collect();
+    if(!d.total){alert('请先勾选至少一个'+CFG.unit+'。');return}
+    var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>'+esc(CFG.title)+'</title><style>'
+      +'body{font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:#111;font-size:10px;line-height:1.45}'
+      +'.brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brand b{font-size:13px;letter-spacing:2px;color:#8a6d3a;display:block}.brand i{font-size:9px;letter-spacing:1.2px;color:#888;font-style:normal}'
+      +'h1{font-size:18px;margin:2px 0 5px}h2{font-size:12px;color:#8a6d3a;margin:14px 0 5px}'
+      +'.meta,.foot{color:#666;font-size:9px}.foot{margin-top:12px;border-top:1px solid #e4d9c4;padding-top:7px}'
+      +'table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #d8cfbe;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}'
+      +'th{background:#f6f1e6;color:#5a4626}</style></head><body>'+planHtml(d)+'</body></html>';
+    var blob=new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='大维空间_'+CFG.short+'_申请方案_'+dayStr()+'.doc';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+  });
+
+  /* ===== 标准 XLSX 生成器（纯前端、无依赖、离线可用） ===== */
+  var CRC_TAB=(function(){var t=new Uint32Array(256);for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
+  function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC_TAB[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+  function zipStore(files){
+    var enc=new TextEncoder(),parts=[],central=[],off=0;
+    files.forEach(function(f){
+      var nm=enc.encode(f.name),data=f.data,crc=crc32(data);
+      var lh=new Uint8Array(30+nm.length),lv=new DataView(lh.buffer);
+      lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+      lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);
+      lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);
+      lv.setUint16(26,nm.length,true);lv.setUint16(28,0,true);lh.set(nm,30);parts.push(lh,data);
+      var ch=new Uint8Array(46+nm.length),cv=new DataView(ch.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+      cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);
+      cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+      cv.setUint16(28,nm.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+      cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,off,true);
+      ch.set(nm,46);central.push(ch);off+=lh.length+data.length;
+    });
+    var cd=0;central.forEach(function(c){cd+=c.length});
+    var eo=new Uint8Array(22),ev=new DataView(eo.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+    ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+    ev.setUint32(12,cd,true);ev.setUint32(16,off,true);ev.setUint16(20,0,true);
+    return new Blob(parts.concat(central,[eo]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  function xe(s){
+    return String(s==null?'':s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function colName(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+  function cellXml(r,c,val,style){
+    var ref=colName(c)+r;
+    if(typeof val==='number'&&isFinite(val))return '<c r="'+ref+'" s="'+style+'"><v>'+val+'</v></c>';
+    return '<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+xe(val)+'</t></is></c>';
+  }
+  function rowH(cells,cols){
+    var mx=0;
+    cells.forEach(function(c,i){
+      var s=String(c.v==null?'':c.v),w=0;
+      for(var k=0;k<s.length;k++)w+=(s.charCodeAt(k)>127?2:1);
+      mx=Math.max(mx,w/(cols[i]||15));
+    });
+    return Math.min(96,Math.max(24,Math.ceil(mx)*16+8));
+  }
+  function sheetXml(cols,rows){
+    var nc=cols.length,nr=rows.length;
+    var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      +'<dimension ref="A1:'+colName(nc)+nr+'"/>'
+      +'<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+      +'<sheetFormatPr defaultRowHeight="18"/><cols>';
+    cols.forEach(function(w,i){x+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'});
+    x+='</cols><sheetData>';
+    rows.forEach(function(row,ri){
+      var r=ri+1;
+      x+='<row r="'+r+'" ht="'+(row.ht||20)+'" customHeight="1">';
+      row.cells.forEach(function(c,ci){x+=cellXml(r,ci+1,c.v,c.s)});
+      x+='</row>';
+    });
+    x+='</sheetData>';
+    if(nr>3)x+='<autoFilter ref="A3:'+colName(nc)+nr+'"/>';
+    return x+'</worksheet>';
+  }
+  var X_URL='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+  var X_MAIN='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+
+  document.querySelector('[data-dw="xls"]').addEventListener('click',function(){
+    var d=collect();
+    if(!d.total){alert('请先勾选至少一个'+CFG.unit+'。');return}
+    var brand='大维空间 Higher-Dimensional Space', meta=CFG.title+' · '+metaLine(d);
+    var top=[{cells:[{v:brand,s:1}],ht:30},{cells:[{v:meta,s:2}],ht:20}];
+    var ni=d.cols.findIndex(function(c){return /专业|院校|手册/.test(c.h)});if(ni<0)ni=0;
+    var rows1=top.slice(), w1=[34,12,80];
+    rows1.push({cells:['分组','项目数','已勾选项目'].map(function(v){return {v:v,s:3}}),ht:26});
+    d.order.forEach(function(g){
+      var cs=[{v:g,s:4},{v:d.groups[g].length,s:4},{v:d.groups[g].map(function(v){return v[ni]}).join('、'),s:4}];
+      rows1.push({cells:cs,ht:rowH(cs,w1)});
+    });
+    var hdr=['序号'].concat(d.cols.map(function(c){return c.h}));
+    var w2=hdr.map(function(h,i){if(i===0)return 7;if(/链接|主页/.test(h))return 42;if(/学费|截止|IELTS|TOEFL|ATAR|A-Level/.test(h))return 22;return 28});
+    var rows2=top.slice();
+    rows2.push({cells:hdr.map(function(v){return {v:v,s:3}}),ht:26});
+    var k=1;
+    d.order.forEach(function(g){d.groups[g].forEach(function(v){
+      var cs=[{v:k++,s:4}].concat(v.map(function(x){return {v:x,s:4}}));
+      rows2.push({cells:cs,ht:rowH(cs,[7].concat(w2.slice(1)))});
+    })});
+
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="'+X_MAIN+'">'
+      +'<fonts count="4"><font><sz val="10"/><color rgb="FF222222"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><b/><sz val="15"/><color rgb="FF8A6D3A"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><b/><sz val="10"/><color rgb="FF5A4626"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><sz val="9"/><color rgb="FF777777"/><name val="Microsoft YaHei"/><family val="2"/></font></fonts>'
+      +'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+      +'<fill><patternFill patternType="solid"><fgColor rgb="FFF6F1E6"/><bgColor indexed="64"/></patternFill></fill></fills>'
+      +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+      +'<border><left style="thin"><color rgb="FFD8CFBE"/></left><right style="thin"><color rgb="FFD8CFBE"/></right>'
+      +'<top style="thin"><color rgb="FFD8CFBE"/></top><bottom style="thin"><color rgb="FFD8CFBE"/></bottom><diagonal/></border></borders>'
+      +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      +'<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+      +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+      +'<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+      +'<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+      +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+      +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+      +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+      +'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+      +'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+      +'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+    var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="'+X_URL+'officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+X_MAIN+'" xmlns:r="'+X_URL+'"><sheets>'
+      +'<sheet name="分组分布" sheetId="1" r:id="rId1"/><sheet name="项目清单" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    var wbrels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="'+X_URL+'worksheet" Target="worksheets/sheet1.xml"/>'
+      +'<Relationship Id="rId2" Type="'+X_URL+'worksheet" Target="worksheets/sheet2.xml"/>'
+      +'<Relationship Id="rId3" Type="'+X_URL+'styles" Target="styles.xml"/></Relationships>';
+    var enc=new TextEncoder(),u8=function(s){return enc.encode(s)};
+    var blob=zipStore([
+      {name:'[Content_Types].xml',data:u8(ct)},{name:'_rels/.rels',data:u8(rels)},
+      {name:'xl/workbook.xml',data:u8(wb)},{name:'xl/_rels/workbook.xml.rels',data:u8(wbrels)},
+      {name:'xl/styles.xml',data:u8(styles)},
+      {name:'xl/worksheets/sheet1.xml',data:u8(sheetXml(w1,rows1))},
+      {name:'xl/worksheets/sheet2.xml',data:u8(sheetXml(w2,rows2))}
+    ]);
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='大维空间_'+CFG.short+'_申请方案_'+dayStr()+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+  });
+})();
+</script>
+<!--DW_PICK_EXPORT_END-->
+</body>
+</html>

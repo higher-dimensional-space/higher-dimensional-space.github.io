@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  版权与许可声明 / COPYRIGHT & LICENSE
+  ----------------------------------------------------------------------------
+  本页面（含设计、文案、22 所大学录取数据整理、配色与交互）的著作权归
+  「大维空间 Higher-Dimensional Space」所有。
+
+  许可范围（LIMITED LICENSE）：
+    · 允许：访客在屏幕上查看、使用本检索库进行选校参考。
+    · 禁止（未经著作权人书面授权，不得）：
+        - 复制、转载、转售、再分发本页面或其衍生物；
+        - 将本页面内容/设计用于商业用途或据以制作竞品；
+        - 移除或修改本版权声明与「大维空间」署名。
+  任何变更、再发布仅可由著作权人或其授权协同者进行。
+  侵权联系：大维空间 Higher-Dimensional Space。
+  ============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加拿大大学本科录取要求检索库 · 医博类 + 综合类 22所</title>
+<style>
+  :root{
+    /* 枫叶红基调：深酒红/赤褐，低饱和不刺眼 */
+    --bg:#221015; --panel:#2c141a; --panel2:#351820; --line:#4d2830;
+    --txt:#f4e9e8; --muted:#c6a3a3; --accent:#e6a64b; --accent2:#7ec9b0;
+    --med:#ffcf8a; --comp:#9acfee; --french:#ff9db0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 低调融入背景的标语 */
+  .slogan-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    opacity:.05; display:flex; align-items:center; justify-content:center;
+  }
+  .slogan-bg span{
+    font-size:clamp(40px,9vw,140px); font-weight:800; letter-spacing:.12em;
+    white-space:nowrap; color:#c75a44; transform:rotate(-8deg);
+    text-shadow:0 0 40px rgba(199,90,68,.25);
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:22px 18px 80px}
+  /* 品牌标语 logo：低调融入页面 */
+  .brand{
+    display:flex; align-items:center; gap:11px; justify-content:center;
+    margin:0 0 14px; opacity:.66; transition:opacity .25s ease;
+  }
+  .brand:hover{opacity:.95}
+  .brand .mark{width:33px; height:33px; flex:0 0 33px; color:var(--accent2)}
+  .brand .bt{display:flex; flex-direction:column; align-items:flex-start; line-height:1.22}
+  .brand .bt b{
+    font-size:13.5px; font-weight:700; letter-spacing:.2em;
+    color:var(--accent2); white-space:nowrap;
+  }
+  .brand .bt i{
+    font-style:normal; font-size:9px; letter-spacing:.24em; color:var(--muted);
+    text-transform:uppercase; white-space:nowrap;
+  }
+  header.top{text-align:center; padding:0 0 10px}
+  header.top h1{font-size:26px; margin:0 0 6px; letter-spacing:.02em}
+  header.top p{color:var(--muted); font-size:14px; margin:0}
+  .toolbar{
+    position:sticky; top:0; z-index:5; background:rgba(34,16,21,.92);
+    backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:14px;
+    padding:14px; margin:18px 0 22px; box-shadow:0 6px 24px rgba(0,0,0,.35);
+    transition:padding .2s ease;
+  }
+  /* 可折叠检索栏 */
+  .tb-head{
+    display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none;
+  }
+  .tb-head .title{
+    flex:0 0 auto; font-size:13px; font-weight:700; color:var(--txt);
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .tb-head .title > svg{flex:0 0 15px; width:15px; height:15px; color:var(--accent)}
+  .tb-head .sum{
+    flex:1; min-width:0; font-size:12px; color:var(--muted);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right;
+  }
+  .tb-head .sum b{color:var(--accent2); font-weight:700}
+  .tb-caret{
+    flex:0 0 auto; width:24px; height:24px; display:grid; place-items:center;
+    border-radius:7px; border:1px solid var(--line); background:var(--panel2);
+    color:var(--muted); transition:transform .25s ease, color .2s, border-color .2s;
+  }
+  .tb-head:hover .tb-caret{color:var(--accent); border-color:var(--accent)}
+  .toolbar.collapsed .tb-caret{transform:rotate(-90deg)}
+  .tb-body{margin-top:13px}
+  .toolbar.collapsed .tb-body{display:none}
+  .search-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  #q{
+    flex:1 1 280px; min-width:240px; padding:11px 14px; font-size:15px;
+    background:var(--panel); border:1px solid var(--line); color:var(--txt);
+    border-radius:10px; outline:none;
+  }
+  #q:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(230,166,75,.22)}
+  select{
+    padding:11px 12px; font-size:14px; background:var(--panel); color:var(--txt);
+    border:1px solid var(--line); border-radius:10px; outline:none; cursor:pointer;
+  }
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .chip{
+    padding:6px 14px; font-size:13px; border-radius:999px; cursor:pointer;
+    background:var(--panel2); border:1px solid var(--line); color:var(--muted);
+    user-select:none; transition:.15s;
+  }
+  .chip:hover{color:var(--txt); border-color:var(--accent)}
+  .chip.active{background:var(--accent); color:#06122a; border-color:var(--accent); font-weight:700}
+  /* 卡片批量折叠控制条 */
+  .ctrlbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:6px 2px 0}
+  .count{color:var(--muted); font-size:13px; flex:1; min-width:0}
+  .ctrl-btns{display:flex; gap:8px}
+  .cbtn{
+    font:inherit; font-size:12.5px; padding:6px 14px; cursor:pointer;
+    background:var(--panel2); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; transition:.15s; white-space:nowrap;
+  }
+  .cbtn:hover{color:var(--txt); border-color:var(--accent); background:rgba(230,166,75,.14)}
+  .cbtn:active{transform:translateY(1px)}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px;
+    box-shadow:0 4px 18px rgba(0,0,0,.25); transition:.18s;
+  }
+  .card:hover{border-color:var(--accent); transform:translateY(-2px)}
+  /* 单卡折叠 */
+  .card-head{cursor:pointer; user-select:none; position:relative; padding-right:26px}
+  .card-head .badges{margin-bottom:0}
+  .card-caret{
+    position:absolute; top:1px; right:0; width:22px; height:22px;
+    display:grid; place-items:center; border-radius:7px; color:var(--muted);
+    border:1px solid var(--line); background:var(--panel2);
+    transition:transform .25s ease, color .2s, border-color .2s;
+  }
+  .card-head:hover .card-caret{color:var(--accent); border-color:var(--accent)}
+  .card.collapsed .card-caret{transform:rotate(-90deg)}
+  .card-body{margin-top:12px}
+  .card.collapsed .card-body{display:none}
+  .card h2{font-size:18px; margin:0 0 2px; line-height:1.3}
+  .card .en{color:var(--muted); font-size:13px; margin-bottom:10px}
+  .badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+  .badge{font-size:11px; padding:3px 9px; border-radius:6px; font-weight:600}
+  .b-cat-med{background:rgba(255,210,125,.16); color:var(--med); border:1px solid rgba(255,210,125,.4)}
+  .b-cat-comp{background:rgba(154,208,255,.16); color:var(--comp); border:1px solid rgba(154,208,255,.4)}
+  .b-loc{background:rgba(126,224,192,.14); color:var(--accent2); border:1px solid rgba(126,224,192,.35)}
+  .b-fr{background:rgba(255,157,176,.16); color:var(--french); border:1px solid rgba(255,157,176,.4)}
+  .fields{font-size:13.5px}
+  .field{margin:9px 0; padding-bottom:9px; border-bottom:1px dashed rgba(42,58,94,.7)}
+  .field:last-child{border-bottom:none; padding-bottom:0; margin-bottom:0}
+  .field .k{
+    display:inline-block; min-width:78px; color:var(--accent); font-weight:700; font-size:12.5px;
+    margin-right:6px; vertical-align:top;
+  }
+  .field .v{display:inline-block; width:calc(100% - 88px); color:var(--txt)}
+  .links{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap}
+  .links a{
+    font-size:12.5px; text-decoration:none; padding:6px 11px; border-radius:8px;
+    background:rgba(230,166,75,.14); color:var(--accent); border:1px solid rgba(230,166,75,.34);
+  }
+  .links a:hover{background:rgba(230,166,75,.24)}
+  .hl{background:rgba(255,210,125,.32); color:#fff; border-radius:3px; padding:0 1px}
+  .empty{text-align:center; color:var(--muted); padding:50px 0; grid-column:1/-1}
+  footer{margin-top:40px; color:var(--muted); font-size:12.5px; text-align:center; line-height:1.8}
+  footer a{color:var(--accent)}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:10px; font-size:12px; color:var(--muted)}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:middle}
+  @media(max-width:520px){ .field .v{width:100%; display:block; margin-top:2px} .field .k{width:auto} }
+
+/* ===== 大维空间 · 勾选与方案导出 ===== */
+.dw-pick{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;cursor:pointer;z-index:20;line-height:1}
+.dw-pick input{width:15px;height:15px;margin:0;accent-color:#a98a4b;cursor:pointer;display:block}
+.dw-picked-host{position:relative!important;padding-left:30px!important}
+.dw-picked-row{box-shadow:inset 3px 0 0 #a98a4b;background-color:rgba(169,138,75,.09)}
+.dw-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.dw-bar .dw-btn,.dw-float .dw-btn{cursor:pointer;border:1px solid #a98a4b;background:#fffdf8;color:#8a6d3a;
+  border-radius:8px;padding:5px 9px;font:12px/1.35 "Microsoft YaHei","微软雅黑",sans-serif;white-space:nowrap}
+.dw-bar .dw-btn.dw-primary,.dw-float .dw-btn.dw-primary{background:#a98a4b;color:#fff;border-color:#a98a4b}
+.dw-bar .dw-btn:hover,.dw-float .dw-btn:hover{filter:brightness(.96)}
+.dw-float{position:fixed;right:14px;top:14px;z-index:99999;max-width:min(380px,calc(100vw - 28px));
+  background:rgba(250,247,240,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid #d8c9a8;border-radius:14px;box-shadow:0 8px 28px rgba(60,45,20,.14);
+  padding:9px 11px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:#5a4626}
+.dw-float .dw-brand{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:#8a6d3a;letter-spacing:.4px}
+.dw-float .dw-brand b{font-size:12px;letter-spacing:1.5px;font-weight:700}
+.dw-float .dw-brand i{font-style:normal;font-size:9px;opacity:.75;letter-spacing:.6px}
+.dw-float .dw-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dw-float .dw-toggle{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#8a6d3a;
+  cursor:pointer;font:14px "Microsoft YaHei","微软雅黑",sans-serif;padding:2px 4px}
+.dw-float.collapsed .dw-btns,.dw-float.collapsed .dw-brand{display:none}
+body.dw-has-float{padding-bottom:30px}
+@media(max-width:640px){
+  .dw-float{left:0;right:0;top:auto;bottom:0;max-width:none;border-radius:14px 14px 0 0;
+    padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-left:0;border-right:0;border-bottom:0}
+  .dw-pick{left:6px;top:7px}
+  .dw-picked-host{padding-left:26px!important}
+  body.dw-has-float{padding-bottom:96px}
+}
+</style>
+</head>
+<body>
+<div class="slogan-bg"><span>大维空间 Higher-Dimensional Space</span></div>
+<div class="wrap">
+  <!-- 品牌标语 logo（低调） -->
+  <div class="brand" title="大维空间 Higher-Dimensional Space">
+    <svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5" y="5" width="17" height="17" rx="2.5" stroke-width="1.7"/>
+      <rect x="18" y="18" width="17" height="17" rx="2.5" stroke-width="1.7" opacity=".72"/>
+      <path d="M5 5 L18 18 M22 5 L35 18 M5 22 L18 35 M22 22 L35 35" stroke-width="1.1" opacity=".45"/>
+    </svg>
+    <span class="bt"><b>大维空间</b><i>Higher-Dimensional Space</i></span>
+  </div>
+  <header class="top">
+    <h1>加拿大大学本科录取要求检索库</h1>
+    <p>医博类 13 所 + 综合类 9 所 · 针对国际本科申请 · 含 AL/AP/SAT/IB/OSSD、雅思/托福、笔面试、时间线、文书、申请系统与官网</p>
+  </header>
+
+  <div class="toolbar" id="toolbar">
+    <div class="tb-head" id="tbHead" role="button" tabindex="0" aria-expanded="true" aria-controls="tbBody">
+      <span class="title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        检索与筛选
+      </span>
+      <span class="sum" id="tbSum"></span>
+      <span class="tb-caret">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </div>
+    <div class="tb-body" id="tbBody">
+      <div class="search-row">
+      <input id="q" type="text" placeholder="搜索学校、省份、考试（如 滑铁卢 / IB / 托福 / 魁北克 / OUAC / Kira）…" autocomplete="off">
+      <select id="prov">
+        <option value="">全部省份</option>
+        <option value="安省">安大略省</option>
+        <option value="BC省">BC省</option>
+        <option value="魁北克">魁北克省</option>
+        <option value="阿尔伯塔">阿尔伯塔省</option>
+        <option value="曼尼托巴">曼尼托巴省</option>
+        <option value="新斯科舍">新斯科舍省（海洋四省）</option>
+      </select>
+      <select id="sys">
+        <option value="">全部申请系统</option>
+        <option value="OUAC">OUAC</option>
+        <option value="直申">学校直申</option>
+        <option value="EducationPlannerBC">EducationPlannerBC</option>
+      </select>
+    </div>
+      <div class="chips" id="chips">
+        <span class="chip active" data-cat="all">全部</span>
+        <span class="chip" data-cat="医博类">医博类 (13)</span>
+        <span class="chip" data-cat="综合类">综合类 (9)</span>
+        <span class="chip" data-cat="法语">法语授课校</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctrlbar">
+    <span class="count" id="count"></span>
+    <span class="ctrl-btns">
+      <button type="button" class="cbtn" id="expandAll">全部展开</button>
+      <button type="button" class="cbtn" id="collapseAll">全部收起</button>
+    </span>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <div class="legend">
+      <span><i style="background:var(--med)"></i>医博类</span>
+      <span><i style="background:var(--comp)"></i>综合类</span>
+      <span><i style="background:var(--accent2)"></i>所在省份 / 城市</span>
+      <span><i style="background:var(--french)"></i>法语授课校</span>
+    </div>
+    <p style="margin-top:14px">
+      数据汇总自各校官方本科招生网站，核实时间 2026-09。加拿大多校在 2026-01-21 起启用 TOEFL iBT 新 1–6 分制，本库同时标注传统分制供对照。<br>
+      各分数线、截止日期与要求均<b>因专业而异</b>，正式申请前务必以各校当年 program 页面为准。本页仅作检索参考。
+    </p>
+    <p style="margin-top:16px; padding-top:12px; border-top:1px solid var(--line); font-size:12px; color:var(--muted)">
+      © 2026 大维空间 Higher-Dimensional Space · 保留所有权利<br>
+      本页面内容、设计与数据的著作权归大维空间所有；未经书面授权，<b style="color:var(--accent)">禁止复制、转载、转售、再分发或据以制作衍生品</b>。任何变更与再发布仅可由著作权人或其授权协同者进行。
+    </p>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+{
+  cn:"麦吉尔大学", en:"McGill University", cat:"医博类", prov:"魁北克", city:"蒙特利尔", french:false,
+  programsUrl:"https://www.mcgill.ca/undergraduate-admissions/programs",
+  admissionUrl:"https://www.mcgill.ca/undergraduate-admissions/",
+  al:"3 门 A-Level（或 2 AL + 2 AS），分属不同学科；竞争激烈，达线不保证录取。",
+  ap:"美式体系需 SAT/ACT；AP 可用于换学分（最高 30 学分）。",
+  sat:"美高体系需 ACT 或 SAT（test-optional）；具竞争力 SAT EBRW≥670、Math≥580（工程/建筑 Math≥620）。",
+  ib:"完成 IB Diploma；每门 HL/SL 科目 ≥5；数学 AA(HL/SL) 或 AI(HL)，AI SL 不可作数学先修。",
+  ossd:"不适用（魁省院校）。",
+  ielts:"总分 6.5，单项 ≥6.0；管理(Desautels)/教育(TESL) 总分 100、单项 21。",
+  toefl:"总分 90、单项 ≥21（新制 4.5）；管院 100。",
+  interview:"Music(Schulich) 需 audition/作品集；部分专业 CASPer/推荐信/个人陈述；管院无强制面试。",
+  timeline:"学校直申 portal（horizon.mcgill.ca）；10/1 开放；申请截止 2027-01-15；材料 2027-03-01；申请费 C$140。",
+  essay:"多数专业无通用文书，按专业 To-Do List 提交补充材料。",
+  system:"学校直申（魁省，不经 OUAC）",
+  notes:"英语校但位于法语省，CAQ + 学签；重学术轻背景；国际生学费按专业锁定。"
+},
+{
+  cn:"多伦多大学", en:"University of Toronto", cat:"医博类", prov:"安省", city:"多伦多", french:false,
+  programsUrl:"https://future.utoronto.ca/programs/",
+  admissionUrl:"https://future.utoronto.ca/apply/",
+  al:"5 门 GCSE/O-Level + 3 门 A-Level（或 4 AS）；各专业要求 English 科目。",
+  ap:"美高需高 GPA + SAT/ACT + 2 门 AP/IB；AP 可满足先修课与换学分。",
+  sat:"test-optional（不强制），提交可助审。",
+  ib:"IB Diploma（含 English HL/SL ≥4）；多数专业预测分 27+；数学 AA/AI(HL) 满足微积分先修。",
+  ossd:"OSSD + 6 门 12 年级 U/M 课程，含 ENG4U 及专业先修。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 89，口语/写作各 ≥22（新制 4.5）；机构码 0982；不接受 MyBest。",
+  interview:"工程 Online Student Profile（书面+视频）；Rotman Commerce 书面+视频；CS 书面；Daniels 建筑补充。",
+  timeline:"国际生 OUAC 105 / 直申；早考虑 2026-11-07；主截止 2027-01-15；部分专业 2/2。三校区独立审核。",
+  essay:"各专业 Supplementary Application（工程/Rotman/CS/Daniels 等）。",
+  system:"OUAC 105 / 国际生直申（三校区：St.George/UTM/UTSC）",
+  notes:"竞争极高，无全校统一均分；语言未达标可走 IFP 桥梁。"
+},
+{
+  cn:"英属哥伦比亚大学", en:"University of British Columbia (UBC)", cat:"医博类", prov:"BC省", city:"温哥华", french:false,
+  programsUrl:"https://you.ubc.ca/programs/",
+  admissionUrl:"https://you.ubc.ca/applying-ubc/",
+  al:"通常 ≥3 门完整 A-Level；录取基准 ABB，热门专业（商/计算机）建议 AAA，数学常需 A。",
+  ap:"AP 换算百分比成绩（5=96%/4=86%）；4 分+ 可换大一学分。",
+  sat:"不要求（test-optional）。",
+  ib:"完整 IB Diploma；竞争力总分通常 30 起，热门 36–38+；HL 须匹配专业先修。",
+  ossd:"不适用（BC 院校）。",
+  ielts:"总分 6.5，单项 ≥6.0（不接受 One Skill Retake）。",
+  toefl:"总分 90（R22/L22/W21/S21，新制 4.5）；机构码 0965。",
+  interview:"Personal Profile 必填（温哥华校区多数直录专业）；Sauder 商学院另加视频面试；护理 Casper。",
+  timeline:"EducationPlannerBC 申请；10 月开放；主截止 2027-01-15；Okanagan 3/31；奖学金 11/15。",
+  essay:"Personal Profile（约 500–2100 字符 + 2 推荐人），替代通用 PS。",
+  system:"学校直申（EducationPlannerBC，非 OUAC）",
+  notes:"最强调综合评估（成绩+Personal Profile+活动）；语言未达标可走 Vantage One。"
+},
+{
+  cn:"麦克马斯特大学", en:"McMaster University", cat:"医博类", prov:"安省", city:"汉密尔顿", french:false,
+  programsUrl:"https://future.mcmaster.ca/programs/",
+  admissionUrl:"https://future.mcmaster.ca/",
+  al:"5 门科目，含 3 门 A-Level(A2) + 2 门 GCSE/IGCSE/O；English 必含。",
+  ap:"5 门 G12 学术课；SAT optional；AP 4+ 换学分。",
+  sat:"optional（不强制）。",
+  ib:"Diploma；热门专业 30–38+；HL 5 分+ 换学分（最多 18）。",
+  ossd:"OSSD + 6 门 12 年级 4U/M，含 ENG4U 及专业先修。",
+  ielts:"总分 6.5，单项 ≥6.0（接受 One Skill Retake）。",
+  toefl:"总分 86，单项 ≥20（新制 4.5）；机构码 0936。",
+  interview:"工程/iBioMed/计算机 强制 Kira Talent（视频+书面）；健康科学书面补充；护理 Casper；商科补充可选。",
+  timeline:"OUAC 105；主截止 2027-01-15；工程/CS 补充 1/28；健康科学 2 月初。",
+  essay:"专业补充（Kira 视频面试权重高）。",
+  system:"OUAC 105",
+  notes:"健康科学(BHSc)竞争全校最高；Kira 视频面试是核心筛选。"
+},
+{
+  cn:"女王大学", en:"Queen's University", cat:"医博类", prov:"安省", city:"金斯顿", french:false,
+  programsUrl:"https://www.queensu.ca/admission/apply/requirements",
+  admissionUrl:"https://www.queensu.ca/admission/",
+  al:"3 门 A-Level（不含 General Paper）+ 2 门 GCSE/IGCSE；竞争力成绩 B+；专业先修需 A-Level。",
+  ap:"G12 毕业，最低 GPA B-；SAT/ACT optional；AP 4+ 换学分。",
+  sat:"optional（不强制）。",
+  ib:"完整 Diploma，总分 ≥28；English ≥4；Math AI SL 不可作数学先修。",
+  ossd:"OSSD + 6 门 12 年级 4U/4M，含 ENG4U。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 88，单项 ≥20（新制 4.5）；机构码 0949。",
+  interview:"Smith Commerce / 健康科学 / 护理 强制 Kira（书面+视频）；Music audition。",
+  timeline:"OUAC 105 / 直申；开放 10/1；商/健/护申请 2/1、补充 2/15；其余 3/1；材料 3/31。",
+  essay:"Kira 补充申请（史密斯商/健科/护理）。",
+  system:"OUAC 105 / 直申",
+  notes:"商科与健康科学极竞争；学术达标但语言未达标可走 QBridge。"
+},
+{
+  cn:"阿尔伯塔大学", en:"University of Alberta", cat:"医博类", prov:"阿尔伯塔", city:"埃德蒙顿", french:false,
+  programsUrl:"https://www.ualberta.ca/en/study.html",
+  admissionUrl:"https://www.ualberta.ca/en/admissions/undergraduate/",
+  al:"至少 2 门 A-Level（部分专业 3 门）；须达 superior standing；A/B 可转学分。",
+  ap:"AP 英语 4 分+ 可满足语言要求；AP 用于满足科目要求。",
+  sat:"美高体系 SAT ≥1200（旧 1800）；ACT ≥26。",
+  ib:"接受 Diploma；IB 英语 A5 / 英语 B6 满足语言要求。",
+  ossd:"认可，按 6 门 4U/4M（含先修）计算均分。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 90，单项 ≥21；机构码 0963。",
+  interview:"多数专业无需面试/文书，以学术成绩为主。",
+  timeline:"学校直申（apply.ualberta.ca）；10/1 开放；截止 2027-03-01；滚动录取。",
+  essay:"多数专业无。",
+  system:"学校直申（不经 OUAC）",
+  notes:"Campus Saint-Jean 为法语校区（单独要求）；语言未达标可走 Bridging Program。"
+},
+{
+  cn:"渥太华大学", en:"University of Ottawa", cat:"医博类", prov:"安省", city:"渥太华", french:false,
+  programsUrl:"https://www.uottawa.ca/study/undergraduate-studies",
+  admissionUrl:"https://www.uottawa.ca/study/undergraduate-studies",
+  al:"至少 2 门 A-Level；总计 5 门（含 AS/O-Level）+ 先修；O-Level 英语及 A/AS 最低 B。",
+  ap:"12 年级均分约 75%+；AP 通常 3 分+。",
+  sat:"约 1200；ACT 约 25。",
+  ib:"Diploma，6 门（≥3 HL+3 SL），平均 29+。",
+  ossd:"至少 6 门 4U/4M（含先修）计算均分。",
+  ielts:"总分 6.5，写作 6.5（总分 6.0 须附加 ESL 课）。",
+  toefl:"总分 86，写作 ≥22（新制 4.5）；机构码 0993。",
+  interview:"多数直录无强制文书/面试。",
+  timeline:"OUAC 105 → uoZone 上传材料；秋季 3/1；冬季 10/15。",
+  essay:"多数无。",
+  system:"OUAC 105",
+  notes:"全球最大英法双语大学；法语项目须 B2；语言未达标可走 EIP。"
+},
+{
+  cn:"达尔豪斯大学", en:"Dalhousie University", cat:"医博类", prov:"新斯科舍", city:"哈利法克斯", french:false,
+  programsUrl:"https://www.dal.ca/admissions.html",
+  admissionUrl:"https://www.dal.ca/admissions/how-to-apply/undergraduate-admissions.html",
+  al:"5 门科目，含 ≥2 门 A-Level 或 4 门 AS；C 及以上。",
+  ap:"12 年级均分 B 起；SAT 1100 / ACT 23；2023 秋起 test-optional；AP 4–5 换学分。",
+  sat:"test-optional；1100（机构码 0915）。",
+  ib:"Diploma 预测/实考 ≥26；HL 英语 A5 / 英语 B6 免语言。",
+  ossd:"5 门 12 年级学术课（含学术英语+先修），均分 70–75%。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 90，单项 ≥20；机构码 0915。",
+  interview:"多数纯量化录取；牙医需面试；音乐/建筑作品集/试镜。",
+  timeline:"学校直申；10/1 开放；秋季 4/1；早录 10/15–1/31。",
+  essay:"多数无。",
+  system:"学校直申（不经 OUAC）",
+  notes:"海洋四省名校；毕业生有省提名移民政策优势。"
+},
+{
+  cn:"拉瓦尔大学", en:"Université Laval", cat:"医博类", prov:"魁北克", city:"魁北克城", french:true,
+  programsUrl:"https://www.ulaval.ca/etudes/programmes",
+  admissionUrl:"https://www.ulaval.ca/etudes/admission",
+  al:"GCE 含 3 门相关 A-Level（DEC 等值之一）。",
+  ap:"按个案评估，可作补充学术证明。",
+  sat:"按个案评估。",
+  ib:"按 DEC 等值个案评估。",
+  ossd:"12 年制文凭通常需先读 30 学分 qualifying year（除非有大学学分）。",
+  ielts:"英语授课项目：总分 6.5（R/L/S 6.5，W 6.0）。",
+  toefl:"英语授课项目：总分 85（R/L 22，W/S 20）。",
+  french:"法语核心：须 TCF-TP ≥361/699（书面 ≥8/20）或 DELF B2 / DALF C1 / TEF / TFI，各专业门槛不同。",
+  interview:"多数无；部分专业动机信(lettre d'intention)或作品集。",
+  timeline:"学校直申；秋季 2/1（部分 11/1 更早）；冬季 7/1；夏季 12/1。",
+  essay:"部分专业动机信。",
+  system:"学校直申（不经 OUAC/SRAM）",
+  notes:"法语校（魁省最古老）；录取后须 CAQ + 学签；法语未达标可走法语沉浸通道。"
+},
+{
+  cn:"蒙特利尔大学", en:"Université de Montréal", cat:"医博类", prov:"魁北克", city:"蒙特利尔", french:true,
+  programsUrl:"https://admission.umontreal.ca/en/programs",
+  admissionUrl:"https://admission.umontreal.ca/en/",
+  al:"按 DEC 等值个案评估。",
+  ap:"按 DEC 等值个案评估。",
+  sat:"美制申请者通常需 1 年大学预科年（除非持 IB/30 大学学分）。",
+  ib:"按 DEC 等值评估；持有 IB 可豁免美制预科年。",
+  ossd:"12 年制文凭通常需满足预科/等值要求。",
+  ielts:"英语轨道：总分 6.5，单项 ≥6.0。",
+  toefl:"英语轨道：总分 90，单项 ≥21。",
+  french:"法语核心（本科必须 B2）：TFI 605+/990、DELF/DALF B2、TCF-Canada B2 等，自 2026 冬须含写作表达。",
+  interview:"多数无；音乐/建筑等动机信/作品集/试镜。",
+  timeline:"Centre étudiant 直申；秋季 2/1；接受录取后缴 C$1000 押金。",
+  essay:"部分专业动机信(lettre de motivation)。",
+  system:"学校直申（Centre étudiant）",
+  notes:"法语校（魁省最大法语大学）；HEC Montréal 与 Polytechnique 为附属独立招生系统。"
+},
+{
+  cn:"西安大略大学", en:"Western University", cat:"医博类", prov:"安省", city:"伦敦", french:false,
+  programsUrl:"https://welcome.uwo.ca/",
+  admissionUrl:"https://welcome.uwo.ca/admissions/admission_requirements.html",
+  al:"≥3 门 A-Level（或 4 AS），平均 B；5 门 GCSE C+。",
+  ap:"不能仅凭 AP 考试录取；AP 4+ 换学分（最多 2.0）。",
+  sat:"约 1100+ / ACT 24（多数国际体系不要求）。",
+  ib:"完整 Diploma（含 TOK/EE）；≥6 门（3 HL），总分 ≥27。",
+  ossd:"OSSD + 6 门 12 年级 U/M（不含 co-op），含 ENG4U；每门先修 ≥70%。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 83，单项 ≥20（新制 4.5）；机构码 0984。",
+  interview:"Ivey AEO 单独在线申请；工程 Casper；Fine Arts 作品集；Music 试镜。",
+  timeline:"OUAC 101/105；平等考虑 2027-01-15；Ivey AEO 1/15；滚动 11 月–5 月。",
+  essay:"Ivey AEO / SASAH 意向书 / CAM 等补充申请。",
+  system:"OUAC 101 / 105",
+  notes:"Ivey 商学院为加拿大顶尖本科商科（HBA 大二后入读，高中可申 AEO）。"
+},
+{
+  cn:"卡尔加里大学", en:"University of Calgary", cat:"医博类", prov:"阿尔伯塔", city:"卡尔加里", french:false,
+  programsUrl:"https://ucalgary.ca/future-students/undergraduate",
+  admissionUrl:"https://ucalgary.ca/future-students/undergraduate/how-apply/dates",
+  al:"5 门：2 AL + 3 GCSE/O（或 4 AS + 1 GCSE）；C 及以上（D/E 不接收）。",
+  ap:"AP 4+ 换学分；录取主要依据高中课程成绩。",
+  sat:"美高体系 ERW+M ≥1190 / ACT 24。",
+  ib:"完整 Diploma；英语 A5 / 英语 B6 免语言；HL 5+ 转学分。",
+  ossd:"等效 OSSD + ENG4U 及先修（约 6 门 12 年级 U/M）。",
+  ielts:"总分 6.5（护理 7.0/教育 8.0）。",
+  toefl:"总分 86（护理 92/教育 108）；新制 4.5；机构码 0813。",
+  interview:"健康科学补充材料；Fine Arts 试镜/作品集。",
+  timeline:"学校直申(eID/Student Centre)；8/15 开放；截止 2027-03-01；首轮 11 月。",
+  essay:"健康科学 / BFA 补充。",
+  system:"学校直申（非 OUAC）",
+  notes:"能源/工程/医学/商科强；Co-op 与创业氛围浓厚。"
+},
+{
+  cn:"曼尼托巴大学", en:"University of Manitoba", cat:"医博类", prov:"曼尼托巴", city:"温尼伯", french:false,
+  programsUrl:"https://umanitoba.ca/explore",
+  admissionUrl:"https://umanitoba.ca/applynow",
+  al:"2 AL + 3 GCSE；平均 C（70%）；商科 B/工程 B。",
+  ap:"AP 4+ 换学分；录取主要依据高中成绩。",
+  sat:"国际生常规不要求。",
+  ib:"Diploma（3 HL+3 SL）总分 ≥24；商科 6/工程 6。",
+  ossd:"高中毕业 + 至少 5 门高三学术课（含英语 40S 等效）。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 86，单项 ≥20。",
+  interview:"Music 试镜/乐理；Art 作品集+陈述。",
+  timeline:"学校直申；10 月开放；直录 3/1；University 1 国际生 5/1。",
+  essay:"一般无。",
+  system:"学校直申（非 OUAC）",
+  notes:"新生通常先入 University 1 灵活大一；设 ICM 桥梁通道与 ELC 语言班。"
+},
+{
+  cn:"西蒙菲莎大学", en:"Simon Fraser University (SFU)", cat:"综合类", prov:"BC省", city:"本拿比", french:false,
+  programsUrl:"https://www.sfu.ca/students/admission.html",
+  admissionUrl:"https://www.sfu.ca/students/admission/admission-requirements.html",
+  al:"≥3 门 A-Level（或 2 AL + 2 AS）；GCSE 英语 B 可免语言。",
+  ap:"AP 4+ 换学分。",
+  sat:"国际生不要求。",
+  ib:"完整 Diploma（≥3 HL）；英语 A 3 分可免语言；HL 5+ 换学分。",
+  ossd:"OSSD + ENG4U；按 4 门 12 年级学术课计算均分。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 88，单项 ≥20（新制 4.5）。",
+  interview:"Beedie 商学院综合补充申请；SCA(BFA) 试镜/作品集/自录视频。",
+  timeline:"EducationPlannerBC；10/1 开放；截止 2027-01-31；材料 2/28。",
+  essay:"Beedie / SCA 补充申请。",
+  system:"EducationPlannerBC（BC 省门户）",
+  notes:"计算机/商科强；Co-op 规模大口碑好；三学期制灵活入学。"
+},
+{
+  cn:"维多利亚大学", en:"University of Victoria (UVic)", cat:"综合类", prov:"BC省", city:"维多利亚", french:false,
+  programsUrl:"https://www.uvic.ca/programs/",
+  admissionUrl:"https://www.uvic.ca/undergraduate/",
+  al:"3 AL / 2 AL+2 AS / 4 AS（每门 C）；工程每门 B、建议 BBB。",
+  ap:"AP 4–5 换学分；AP 英语 4 免语言。",
+  sat:"美高体系 SAT ≥1250 / ACT 26。",
+  ib:"Diploma ≥27（工程 30）；HL 数学/理化 ≥4。",
+  ossd:"OSSD + ENG4U；按 4 门 12 年级学术课计算。",
+  ielts:"总分 6.5，单项 ≥6.0（条件录取 6.0/5.5）。",
+  toefl:"总分 90，单项 ≥20（新制 4.5；条件 79）。",
+  interview:"Fine Arts 作品集+陈述；Music 试镜。",
+  timeline:"EducationPlannerBC；多数专业 1/31；部分 5/1。",
+  essay:"部分专业作品集/试镜。",
+  system:"EducationPlannerBC（BC 省门户）",
+  notes:"海洋/环境/法律(JD)/计算机强；加拿大历史最久最大的 Co-op 之一。"
+},
+{
+  cn:"滑铁卢大学", en:"University of Waterloo", cat:"综合类", prov:"安省", city:"滑铁卢", french:false,
+  programsUrl:"https://uwaterloo.ca/future-students/programs",
+  admissionUrl:"https://uwaterloo.ca/future-students/admissions",
+  al:"5 门 GCSE/IGCSE + 2 门 A-Level；竞争力 BBB–A*AA。",
+  ap:"视为 12 年级 U 等效；单科 4+ 换学分。",
+  sat:"optional（可作补充）。",
+  ib:"Diploma 总分 ≥28；工程/数学/会计金融建议 HL 数学；英语 A1 ≥5。",
+  ossd:"OSSD + 6 门 4U/4M（含 ENG4U+先修），取 top 6；工程/数学竞争均分 mid-80s–low-90s。",
+  ielts:"总分 6.5（W6.5/S6.5/R6.0/L6.0）。",
+  toefl:"总分 90（W25/S25，新制 4.5；写作/口语 5）。",
+  interview:"AIF 强制（工程/数学/CFM/药学等）；视频面试强制（工程，建筑除外）；软件工程 SIF。",
+  timeline:"OUAC 105 + 门户；滚动 12 月–5 月；工程 AIF 2/1，其余 2/15。",
+  essay:"AIF（Admission Information Form）强制，含 6 道简答题。",
+  system:"OUAC 105 + 申请者门户",
+  notes:"全球最大 Co-op；录取采用 Waterloo Adjustment Factor(WAF) 调整高中成绩。"
+},
+{
+  cn:"圭尔夫大学", en:"University of Guelph", cat:"综合类", prov:"安省", city:"圭尔夫", french:false,
+  programsUrl:"https://www.uoguelph.ca/admission/undergraduate/programs",
+  admissionUrl:"https://admission.uoguelph.ca/international/",
+  al:"2 AL + 3 GCSE/O（共 5 门）；期望 A/B；C+ 转学分。",
+  ap:"AP 4+ 转学分（上限 2.0）。",
+  sat:"optional（2027 秋不强制）。",
+  ib:"Diploma ≥28（3 HL+3 SL）；HL 5+ 转学分。",
+  ossd:"OSSD + 6 门 4U/M（含 ENG4U+先修），取 top 6。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 89，单项 ≥21（新制 4.5）。",
+  interview:"SPF 可选（强烈建议）；景观建筑 BIF 强制。",
+  timeline:"OUAC 105；早考虑 2027-01-15；主截止 2/15；之后滚动。",
+  essay:"SPF 可选 / BIF（景观建筑）强制。",
+  system:"OUAC 105",
+  notes:"农业/食品/兽医(OVC 全加第一)/生命科学强；多数专业提供 Co-op。"
+},
+{
+  cn:"卡尔顿大学", en:"Carleton University", cat:"综合类", prov:"安省", city:"渥太华", french:false,
+  programsUrl:"https://admissions.carleton.ca/programs/",
+  admissionUrl:"https://admissions.carleton.ca/",
+  al:"5 门 O-Level + 2 门合适 A-Level。",
+  ap:"AP 4+ 转学分（上限 3.0）。",
+  sat:"美制申请者 B- 均分；鼓励提交 SAT/ACT。",
+  ib:"≥28（3 HL+3 SL）；HL 5+ 转学分。",
+  ossd:"OSSD + 6 门 4U/M（含先修）；总体均分 ≥70%。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 86（W/S22,R/L20，新制 4.5）。",
+  interview:"多数无；Grades-Plus 专业（建筑/新闻/护理/航空等）需作品集/短文/试镜。",
+  timeline:"OUAC 105 或 Carleton360 直申；滚动；建议 1 月前。",
+  essay:"Grades-Plus 专业补充材料；可发 ESL 条件录取。",
+  system:"OUAC 105 / 直申",
+  notes:"传媒/新闻/公共事务/航空工程/IT 强；位于首都，实习资源佳。"
+},
+{
+  cn:"约克大学", en:"York University", cat:"综合类", prov:"安省", city:"多伦多", french:false,
+  programsUrl:"https://futurestudents.yorku.ca/programs",
+  admissionUrl:"https://futurestudents.yorku.ca/requirements",
+  al:"2 A2 + 3 GCSE/O；平均 C；E 级不计。",
+  ap:"SAT/ACT optional；AP 酌情参考。",
+  sat:"optional（不强制）。",
+  ib:"≥28（3 HL+3 SL 或 2 HL+4 SL）；HL 5+ 转学分。",
+  ossd:"OSSD + ENG4U + 5 门 4U/M；典型均分 low-to-mid 70s。",
+  ielts:"通用 6.5(6.0)；Schulich/护理 7.0。",
+  toefl:"通用 88；Schulich/护理 94（新制 5.0）。",
+  interview:"Schulich BBA 强制补充（视频+短文）；AMPD 作品集/试镜。",
+  timeline:"OUAC 105 + MyFile；国际生 2027-03-24；Schulich 1/15。",
+  essay:"Schulich / AMPD 补充申请。",
+  system:"OUAC 105 + MyFile 门户",
+  notes:"Schulich 商学院 / Osgoode 法学院强；可发语言条件录取（YUELI）。"
+},
+{
+  cn:"劳里埃大学", en:"Wilfrid Laurier University", cat:"综合类", prov:"安省", city:"滑铁卢/布兰特福德", french:false,
+  programsUrl:"https://www.wlu.ca/future-students/undergraduate/programs.html",
+  admissionUrl:"https://www.wlu.ca/future-students/undergraduate/admissions.html",
+  al:"A-Level 等效；按专业逐区评估，无统一线。",
+  ap:"AP 4+ 转学分（上限 6 门课）。",
+  sat:"美制申请者非强制。",
+  ib:"≥24（3 HL）；HL 5+ 转学分。",
+  ossd:"取 top 6 门 4U/M；ENG4U ≥60%；BBA 竞争均分 high 80s–low 90s。",
+  ielts:"总分 6.5，单项 ≥6.0。",
+  toefl:"总分 83，单项 ≥20（新制 4.5）。",
+  interview:"ABS 可选；音乐专业试镜/乐理。",
+  timeline:"OUAC 105 + 门户；滚动；建议 1 月前。",
+  essay:"Applicant Background Summary(ABS) 可选。",
+  system:"OUAC 105 + 申请者门户",
+  notes:"Lazaridis 商学院(BBA) 强；与滑铁卢合办双学位（BBA+CS）。"
+},
+{
+  cn:"多伦多城市大学", en:"Toronto Metropolitan University (原 Ryerson)", cat:"综合类", prov:"安省", city:"多伦多", french:false,
+  programsUrl:"https://www.torontomu.ca/programs/",
+  admissionUrl:"https://www.torontomu.ca/undergraduate/admission/",
+  al:"英制等效（按国际学历页评估）。",
+  ap:"AP 英语 4 分免语言；非强制。",
+  sat:"国际生非强制。",
+  ib:"总分 ≥28（3 HL+3 SL，各科 ≥4）。",
+  ossd:"OSSD + 6 门 4U/M；总体均分 ≥70%；含 ENG4U 及先修。",
+  ielts:"总分 6.5（单项 6.0）。",
+  toefl:"多数 92（工程/科学 83）；新制 4.5。",
+  interview:"Grades-Plus 专业（RTA 媒体/新闻/设计/表演等）作品集/面试/试镜。",
+  timeline:"OUAC 105 或 ChooseTMU 直申；保证审理 2027-02-01；之后滚动。",
+  essay:"Grades-Plus 专业补充材料。",
+  system:"OUAC 105 / ChooseTMU 直申",
+  notes:"传媒(RTA/新闻)/设计/商科(Ted Rogers)强；多伦多市中心，职业导向强。"
+},
+{
+  cn:"康考迪亚大学", en:"Concordia University", cat:"综合类", prov:"魁北克", city:"蒙特利尔", french:false,
+  programsUrl:"https://www.concordia.ca/academics/programs.html",
+  admissionUrl:"https://www.concordia.ca/admissions/undergraduate.html",
+  al:"≥2 门 A-Level；文科 CD / 工程 CD–AB / 理科 CD–AA / 商科 CC。",
+  ap:"非强制；可申免修。",
+  sat:"不要求（NOT required）。",
+  ib:"文凭 26–29（因专业）；HL 可转学分。",
+  ossd:"OSSD + 6 门 4U/M（含 ENG4U）；BComm/工程加数学。",
+  ielts:"通用 6.0(5.5)；高要求专业 7.0(写作 6.5)。",
+  toefl:"通用 70（新制 4.0）；高要求专业 100。",
+  interview:"艺术/设计强制作品集(15–20 件)+意向信(Letter of Intent)。",
+  timeline:"学校直申（魁省）；国际生建议 2027-02-01；常规 3/01。",
+  essay:"艺术/设计意向信。",
+  system:"学校直申（不走 OUAC）",
+  notes:"英语授课但位于法语区蒙特利尔；录取后须 CAQ + 学签；John Molson 商学院强。"
+}
+];
+
+const FIELD_LABELS = [
+  ["al","A-Level (AL)"],
+  ["ap","AP"],
+  ["sat","SAT / ACT"],
+  ["ib","IB"],
+  ["ossd","OSSD（安省）"],
+  ["ielts","雅思 IELTS"],
+  ["toefl","托福 TOEFL"],
+  ["interview","笔面试"],
+  ["timeline","申请时间线 / DDL"],
+  ["essay","文书 / 个人陈述"],
+  ["system","申请系统"],
+  ["french","法语要求"],
+  ["notes","备注"]
+];
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const qEl = document.getElementById('q');
+const provEl = document.getElementById('prov');
+const sysEl = document.getElementById('sys');
+const toolbar = document.getElementById('toolbar');
+const tbHead = document.getElementById('tbHead');
+const tbSumEl = document.getElementById('tbSum');
+let curCat = 'all';
+// 记录处于折叠状态的卡片（以中文名为唯一 key，跨重渲染保持状态）
+const collapsedCards = new Set();
+
+// 折叠时标题栏显示当前筛选状态摘要
+function updateTbSum(n, q){
+  const parts = [];
+  parts.push(curCat === 'all' ? '全部类别' : curCat);
+  parts.push(provEl.options[provEl.selectedIndex].text);
+  parts.push(sysEl.options[sysEl.selectedIndex].text);
+  if(q) parts.push(`“${q}”`);
+  if(tbSumEl){
+    tbSumEl.innerHTML = `<b>${n}</b> 所 · ${parts.map(p=>p.replace(/</g,'&lt;')).join(' · ')}`;
+  }
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function highlight(text, q){
+  if(!q) return escapeHtml(text);
+  const safe = escapeHtml(text);
+  try{
+    const re = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+    return safe.replace(re,'<span class="hl">$1</span>');
+  }catch(e){return safe;}
+}
+
+function render(){
+  const q = qEl.value.trim();
+  const prov = provEl.value;
+  const sys = sysEl.value;
+  const ql = q.toLowerCase();
+
+  const list = DATA.filter(d=>{
+    if(curCat==='法语' && !d.french) return false;
+    else if(curCat!=='all' && curCat!=='法语' && d.cat!==curCat) return false;
+    if(prov && d.prov!==prov) return false;
+    if(sys && !d.system.includes(sys)) return false;
+    if(ql){
+      const hay = (d.cn+d.en+d.cat+d.prov+d.city+d.system+Object.values(d).join(' ')).toLowerCase();
+      if(!hay.includes(ql)) return false;
+    }
+    return true;
+  });
+
+  const collapsedNum = list.filter(d=>collapsedCards.has(d.cn)).length;
+  countEl.textContent = `共 ${list.length} 所大学${q?`（匹配"${q}"）`:''}${collapsedNum?` · 已收起 ${collapsedNum} 张`:''}`;
+  updateTbSum(list.length, q);
+
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty">未找到匹配的学校，试试其他关键词。</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(d=>{
+    const catClass = d.cat==='医博类' ? 'b-cat-med' : 'b-cat-comp';
+    const isCol = collapsedCards.has(d.cn);
+    const fieldsHtml = FIELD_LABELS.filter(([k])=> d[k]).map(([k,label])=>{
+      return `<div class="field"><span class="k">${label}</span><span class="v">${highlight(d[k], q)}</span></div>`;
+    }).join('');
+    return `<div class="card${isCol?' collapsed':''}" data-cn="${escapeHtml(d.cn)}">
+      <div class="card-head" role="button" tabindex="0" aria-expanded="${!isCol}">
+        <span class="card-caret">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+        <h2>${highlight(d.cn,q)}</h2>
+        <div class="en">${highlight(d.en,q)}</div>
+        <div class="badges">
+          <span class="badge ${catClass}">${d.cat}</span>
+          <span class="badge b-loc">${d.prov} · ${d.city}</span>
+          ${d.french?'<span class="badge b-fr">法语授课</span>':''}
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="fields">${fieldsHtml}</div>
+        <div class="links">
+          <a href="${d.programsUrl}" target="_blank" rel="noopener">本科项目官网</a>
+          <a href="${d.admissionUrl}" target="_blank" rel="noopener">本科招生官网</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('chips').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  curCat = chip.dataset.cat;
+  render();
+});
+// 搜索时自动展开匹配的卡片，便于查看高亮结果
+qEl.addEventListener('input', ()=>{ collapsedCards.clear(); render(); });
+provEl.addEventListener('change', render);
+sysEl.addEventListener('change', render);
+
+// 单张卡片折叠 / 展开（事件委托）
+grid.addEventListener('click', e=>{
+  if(e.target.closest('.links')) return;            // 点官网链接不触发折叠
+  const head = e.target.closest('.card-head');
+  if(!head) return;
+  const card = head.closest('.card');
+  const cn = card.dataset.cn;
+  const nowCol = !card.classList.contains('collapsed');
+  if(nowCol) collapsedCards.add(cn); else collapsedCards.delete(cn);
+  card.classList.toggle('collapsed', nowCol);
+  head.setAttribute('aria-expanded', String(!nowCol));
+});
+grid.addEventListener('keydown', e=>{
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const head = e.target.closest('.card-head');
+  if(!head) return;
+  e.preventDefault();
+  head.click();
+});
+
+// 批量全部展开 / 全部收起
+document.getElementById('expandAll').addEventListener('click', ()=>{
+  DATA.forEach(d=>collapsedCards.delete(d.cn));
+  render();
+});
+document.getElementById('collapseAll').addEventListener('click', ()=>{
+  DATA.forEach(d=>collapsedCards.add(d.cn));
+  render();
+});
+
+// 检索栏折叠 / 展开
+function toggleTb(){
+  const collapsed = toolbar.classList.toggle('collapsed');
+  tbHead.setAttribute('aria-expanded', String(!collapsed));
+}
+tbHead.addEventListener('click', toggleTb);
+tbHead.addEventListener('keydown', e=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleTb(); }
+});
+
+render();
+</script>
+<script>
+(function(){/*__dw_sc_fix*/
+  try{
+    var sc=new URLSearchParams(location.search).get("sharecode")||"X4FZ6F6JKD";
+    var a=document.querySelectorAll("a[href]");
+    for(var i=0;i<a.length;i++){
+      var h=a[i].getAttribute("href");
+      if(!h) continue;
+      if(/^(https?:|mailto:|tel:|javascript:|#|\/\/)/i.test(h)) continue;
+      if(h.indexOf("sharecode=")>-1) continue;
+      a[i].setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"sharecode="+sc);
+    }
+  }catch(e){}
+})();
+</script>
+<!-- HDS_BAIDU_TONGJI -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?a93e41567d48d33b080d05d7b615d62c";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<!-- /HDS_BAIDU_TONGJI -->
+
+<!--DW_PICK_EXPORT_START-->
+<script>
+(function(){
+  var CFG={"title": "加拿大本科选校方案", "item": ".card", "pickIn": "self", "group": null, "groupName": null, "fixedGroup": "加拿大本科院校", "id": [".card-head h2", ".card-head .en"], "cols": [{"h": "院校（中文）", "sel": ".card-head h2"}, {"h": "院校（英文）", "sel": ".card-head .en"}, {"h": "类别 / 地区", "sel": ".badges .badge", "all": true, "sep": "、"}, {"h": "录取要求", "sel": ".fields .field", "all": true, "kv": true, "sep": "；"}, {"h": "官网链接", "sel": ".links a", "attr": "href"}], "key": "ug_ca", "short": "加拿大本科", "unit": "院校/手册"};
+  var KEY='dw-picks-'+CFG.key+'-v3';
+  var STAR='<svg viewBox="0 0 100 100" width="18" height="18" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="#b8903f" stroke-width="4" stroke-linejoin="round" fill="rgba(184,144,63,.10)"/></svg>';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+
+  function $(s,root){return (root||document).querySelector(s)}
+  function $$(s,root){return [].slice.call((root||document).querySelectorAll(s))}
+  function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+  function ownText(n){
+    var out='';
+    for(var i=0;i<n.childNodes.length;i++){
+      if(n.childNodes[i].nodeType===3) out+=n.childNodes[i].nodeValue;
+    }
+    return clean(out);
+  }
+  function plain(n,drop){
+    var c=n.cloneNode(true);
+    if(drop){
+      String(drop).split(',').forEach(function(d){
+        var raw=d.trim(), sel=(raw.charAt(0)==='.'||raw.charAt(0)==='#')?raw:raw;
+        if(sel) $$(sel,c).forEach(function(x){x.remove()});
+      });
+    }
+    return clean(c.textContent);
+  }
+  function closest(el,s){return el.closest(s)}
+  function groupEl(el){
+    if(!CFG.group) return null;
+    var sels=CFG.group.split('||');
+    for(var i=0;i<sels.length;i++){var g=closest(el,sels[i]);if(g)return g}
+    return null;
+  }
+  function groupName(el){
+    if(CFG.fixedGroup) return CFG.fixedGroup;
+    var g=groupEl(el);
+    if(!g) return '未分组';
+    var sels=(CFG.groupName||'').split('||')[0];
+    var n=sels?$(sels,g):null;
+    var v=n?(CFG.groupClear?plain(n,CFG.groupClear):clean(n.textContent)):clean(g.textContent.slice(0,60));
+    return v||'未分组';
+  }
+  function field(el,sp){
+    if(!sp) return '';
+    var base=el;
+    if(sp.from==='ancestor' && sp.ancestor){ base=closest(el,sp.ancestor)||el; }
+    else if(sp.from==='group'){ base=groupEl(el)||el; }
+    if(sp.attr && !sp.sel) return clean(base.getAttribute(sp.attr));
+    if(sp.idx!=null){ var tds=$$('td,th',el); return clean(tds[sp.idx]?tds[sp.idx].textContent:''); }
+    if(!sp.sel) return '';
+    if(sp.all){
+      var ns=$$(sp.sel,base);
+      return ns.map(function(n){
+        if(sp.kv||sp.boldSep){
+          var keyNode=$(sp.kv?'.k':'b',n), kt=keyNode?clean(keyNode.textContent):'';
+          var c=n.cloneNode(true), kn=$(sp.kv?'.k':'b',c); if(kn)kn.remove();
+          var vt=clean(c.textContent);
+          return kt?(vt?(kt+'：'+vt):kt):vt;
+        }
+        return sp.own?ownText(n):plain(n);
+      }).filter(Boolean).join(sp.sep||'；');
+    }
+    var node=$(sp.sel,base);
+    if(!node){
+      if(sp.fallbackAttr) return clean(el.getAttribute(sp.fallbackAttr));
+      return '';
+    }
+    if(sp.attr) return clean(node.getAttribute(sp.attr));
+    if(sp.own) return ownText(node);
+    if(sp.strip) return plain(node).replace(new RegExp('^'+sp.strip),'').trim();
+    return sp.clear?plain(node,sp.clear):clean(node.textContent);
+  }
+  function itemId(el){
+    var parts=[groupName(el)];
+    (CFG.id||[]).forEach(function(s,i){
+      parts.push(field(el,{sel:s,own:(CFG.idOwnFirst&&i===0)}));
+    });
+    return parts.join('|');
+  }
+
+  // 构建工具栏
+  var bar=document.createElement('div');
+  bar.className='dw-bar';
+  bar.innerHTML='<button class="dw-btn" type="button" data-dw="picked">☑ 已选 <b data-dw="n">0</b></button>'
+    +'<button class="dw-btn dw-primary" type="button" data-dw="doc">导出 Word</button>'
+    +'<button class="dw-btn dw-primary" type="button" data-dw="xls">导出 Excel</button>'
+    +'<button class="dw-btn" type="button" data-dw="clear">清空勾选</button>';
+  var floating=false;
+  var anchor=null;
+  if($('#theme')) anchor=$('#theme');
+  if(!anchor && $('.toolbar .tb-row')) anchor=$('.toolbar .tb-row');
+  if(!anchor && $('.toolbar')) anchor=$('.toolbar');
+  if(!anchor && $('.ctrlbar')) anchor=$('.ctrlbar');
+  if(anchor){
+    if(anchor.parentElement===bar.parentElement || anchor===bar) {}
+    anchor.parentNode.insertBefore(bar,anchor.nextSibling);
+  }else{
+    floating=true;
+    var box=document.createElement('div');
+    box.className='dw-float';
+    box.innerHTML='<button class="dw-toggle" type="button" title="收起/展开">▾</button>'
+      +'<div class="dw-brand">'+STAR+'<span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>'
+      +'<div class="dw-btns"></div>';
+    box.querySelector('.dw-btns').appendChild(bar);
+    document.body.appendChild(box);
+    document.body.classList.add('dw-has-float');
+    var tog=box.querySelector('.dw-toggle');
+    tog.addEventListener('click',function(){
+      box.classList.toggle('collapsed');
+      tog.textContent=box.classList.contains('collapsed')?'▴':'▾';
+    });
+  }
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function count(){
+    var n=0;
+    $$('[data-dw-id]').forEach(function(el){if(state[el.getAttribute('data-dw-id')])n++});
+    var b=bar.querySelector('[data-dw="n"]'); if(b)b.textContent=n;
+  }
+  function bind(){
+    var items=$$(CFG.item);
+    items.forEach(function(el){
+      if(el.getAttribute('data-dw-bound')==='1') return;
+      var host=(CFG.pickIn==='first-td')?(el.querySelector('td,th')||el)
+              :(CFG.pickIn==='first-child')?(el.firstElementChild||el):el;
+      var id=itemId(el);
+      el.setAttribute('data-dw-id',id);
+      el.setAttribute('data-dw-bound','1');
+      host.classList.add('dw-picked-host');
+      var lab=document.createElement('label');
+      lab.className='dw-pick'; lab.title='勾选加入申请方案';
+      var cb=document.createElement('input');
+      cb.type='checkbox'; cb.checked=!!state[id];
+      if(cb.checked) el.classList.add('dw-picked-row');
+      function stop(e){e.preventDefault();e.stopPropagation()}
+      lab.addEventListener('click',stop);
+      cb.addEventListener('click',function(e){e.stopPropagation()});
+      cb.addEventListener('change',function(e){
+        e.stopPropagation();
+        if(cb.checked){state[id]=1;el.classList.add('dw-picked-row')}
+        else{delete state[id];el.classList.remove('dw-picked-row')}
+        save();count();
+      });
+      lab.appendChild(cb);
+      host.insertBefore(lab,host.firstChild);
+    });
+    count();
+  }
+  bind();
+  [80,250,600,1200,2500,5000].forEach(function(t){setTimeout(bind,t)});
+
+  bar.querySelector('[data-dw="clear"]').addEventListener('click',function(){
+    state={};save();
+    $$('[data-dw-id]').forEach(function(el){
+      el.classList.remove('dw-picked-row');
+      var cb=el.querySelector('.dw-pick input'); if(cb)cb.checked=false;
+    });
+    count();
+  });
+  bar.querySelector('[data-dw="picked"]').addEventListener('click',function(){
+    var n=Number(bar.querySelector('[data-dw="n"]').textContent)||0;
+    alert(n?('已勾选 '+n+' 个'+CFG.unit+'，可点击「导出 Word」或「导出 Excel」生成申请方案。'):'尚未勾选，请先在每个'+CFG.unit+'前的方框中勾选。');
+  });
+
+  function collect(){
+    var groups={},order=[],total=0;
+    $$('[data-dw-id]').forEach(function(el){
+      if(!state[el.getAttribute('data-dw-id')])return;
+      var g=groupName(el);
+      if(!groups[g]){groups[g]=[];order.push(g)}
+      var vals=CFG.cols.map(function(c){return field(el,c)});
+      groups[g].push(vals);total++;
+    });
+    return {groups:groups,order:order,total:total,cols:CFG.cols};
+  }
+  function esc(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function dayStr(){
+    var d=new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function metaLine(d){
+    return '生成日期：'+dayStr()+' ｜ 已选项目：'+d.total+' 个 ｜ 涉及分组：'+d.order.length+' 个';
+  }
+  function planHtml(d){
+    var h='<div class="plan">';
+    h+='<div class="brand">'+STAR+'<span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>';
+    h+='<h1>'+esc(CFG.title)+'</h1><p class="meta">'+esc(metaLine(d))+'</p>';
+    h+='<h2>一、分组分布</h2><table><thead><tr><th style="width:42%">分组</th><th style="width:15%">项目数</th><th>已勾选项目</th></tr></thead><tbody>';
+    d.order.forEach(function(g){
+      var ni=d.cols.findIndex(function(c){return /专业|院校|手册/.test(c.h)});
+      if(ni<0)ni=0;
+      h+='<tr><td>'+esc(g)+'</td><td>'+d.groups[g].length+'</td><td>'+esc(d.groups[g].map(function(v){return v[ni]}).join('、'))+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    h+='<h2>二、勾选清单与申请信息</h2><table><thead><tr><th style="width:4%">#</th>'+d.cols.map(function(c){return '<th>'+esc(c.h)+'</th>'}).join('')+'</tr></thead><tbody>';
+    var i=1;
+    d.order.forEach(function(g){d.groups[g].forEach(function(v){
+      h+='<tr><td>'+(i++)+'</td>'+v.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>';
+    })});
+    h+='</tbody></table>';
+    h+='<p class="foot">大维空间 Higher-Dimensional Space · 本方案由已勾选项目自动生成，学费、语言与截止时间请以各校当季官网公布为准。</p></div>';
+    return h;
+  }
+
+  document.querySelector('[data-dw="doc"]').addEventListener('click',function(){
+    var d=collect();
+    if(!d.total){alert('请先勾选至少一个'+CFG.unit+'。');return}
+    var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>'+esc(CFG.title)+'</title><style>'
+      +'body{font-family:"Microsoft YaHei","微软雅黑",sans-serif;color:#111;font-size:10px;line-height:1.45}'
+      +'.brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}.brand b{font-size:13px;letter-spacing:2px;color:#8a6d3a;display:block}.brand i{font-size:9px;letter-spacing:1.2px;color:#888;font-style:normal}'
+      +'h1{font-size:18px;margin:2px 0 5px}h2{font-size:12px;color:#8a6d3a;margin:14px 0 5px}'
+      +'.meta,.foot{color:#666;font-size:9px}.foot{margin-top:12px;border-top:1px solid #e4d9c4;padding-top:7px}'
+      +'table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #d8cfbe;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}'
+      +'th{background:#f6f1e6;color:#5a4626}</style></head><body>'+planHtml(d)+'</body></html>';
+    var blob=new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='大维空间_'+CFG.short+'_申请方案_'+dayStr()+'.doc';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+  });
+
+  /* ===== 标准 XLSX 生成器（纯前端、无依赖、离线可用） ===== */
+  var CRC_TAB=(function(){var t=new Uint32Array(256);for(var i=0;i<256;i++){var c=i;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
+  function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC_TAB[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+  function zipStore(files){
+    var enc=new TextEncoder(),parts=[],central=[],off=0;
+    files.forEach(function(f){
+      var nm=enc.encode(f.name),data=f.data,crc=crc32(data);
+      var lh=new Uint8Array(30+nm.length),lv=new DataView(lh.buffer);
+      lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+      lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);
+      lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);
+      lv.setUint16(26,nm.length,true);lv.setUint16(28,0,true);lh.set(nm,30);parts.push(lh,data);
+      var ch=new Uint8Array(46+nm.length),cv=new DataView(ch.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+      cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);
+      cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+      cv.setUint16(28,nm.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+      cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,off,true);
+      ch.set(nm,46);central.push(ch);off+=lh.length+data.length;
+    });
+    var cd=0;central.forEach(function(c){cd+=c.length});
+    var eo=new Uint8Array(22),ev=new DataView(eo.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+    ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+    ev.setUint32(12,cd,true);ev.setUint32(16,off,true);ev.setUint16(20,0,true);
+    return new Blob(parts.concat(central,[eo]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  function xe(s){
+    return String(s==null?'':s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function colName(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+  function cellXml(r,c,val,style){
+    var ref=colName(c)+r;
+    if(typeof val==='number'&&isFinite(val))return '<c r="'+ref+'" s="'+style+'"><v>'+val+'</v></c>';
+    return '<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+xe(val)+'</t></is></c>';
+  }
+  function rowH(cells,cols){
+    var mx=0;
+    cells.forEach(function(c,i){
+      var s=String(c.v==null?'':c.v),w=0;
+      for(var k=0;k<s.length;k++)w+=(s.charCodeAt(k)>127?2:1);
+      mx=Math.max(mx,w/(cols[i]||15));
+    });
+    return Math.min(96,Math.max(24,Math.ceil(mx)*16+8));
+  }
+  function sheetXml(cols,rows){
+    var nc=cols.length,nr=rows.length;
+    var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+      +'<dimension ref="A1:'+colName(nc)+nr+'"/>'
+      +'<sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+      +'<sheetFormatPr defaultRowHeight="18"/><cols>';
+    cols.forEach(function(w,i){x+='<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'});
+    x+='</cols><sheetData>';
+    rows.forEach(function(row,ri){
+      var r=ri+1;
+      x+='<row r="'+r+'" ht="'+(row.ht||20)+'" customHeight="1">';
+      row.cells.forEach(function(c,ci){x+=cellXml(r,ci+1,c.v,c.s)});
+      x+='</row>';
+    });
+    x+='</sheetData>';
+    if(nr>3)x+='<autoFilter ref="A3:'+colName(nc)+nr+'"/>';
+    return x+'</worksheet>';
+  }
+  var X_URL='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+  var X_MAIN='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+
+  document.querySelector('[data-dw="xls"]').addEventListener('click',function(){
+    var d=collect();
+    if(!d.total){alert('请先勾选至少一个'+CFG.unit+'。');return}
+    var brand='大维空间 Higher-Dimensional Space', meta=CFG.title+' · '+metaLine(d);
+    var top=[{cells:[{v:brand,s:1}],ht:30},{cells:[{v:meta,s:2}],ht:20}];
+    var ni=d.cols.findIndex(function(c){return /专业|院校|手册/.test(c.h)});if(ni<0)ni=0;
+    var rows1=top.slice(), w1=[34,12,80];
+    rows1.push({cells:['分组','项目数','已勾选项目'].map(function(v){return {v:v,s:3}}),ht:26});
+    d.order.forEach(function(g){
+      var cs=[{v:g,s:4},{v:d.groups[g].length,s:4},{v:d.groups[g].map(function(v){return v[ni]}).join('、'),s:4}];
+      rows1.push({cells:cs,ht:rowH(cs,w1)});
+    });
+    var hdr=['序号'].concat(d.cols.map(function(c){return c.h}));
+    var w2=hdr.map(function(h,i){if(i===0)return 7;if(/链接|主页/.test(h))return 42;if(/学费|截止|IELTS|TOEFL|ATAR|A-Level/.test(h))return 22;return 28});
+    var rows2=top.slice();
+    rows2.push({cells:hdr.map(function(v){return {v:v,s:3}}),ht:26});
+    var k=1;
+    d.order.forEach(function(g){d.groups[g].forEach(function(v){
+      var cs=[{v:k++,s:4}].concat(v.map(function(x){return {v:x,s:4}}));
+      rows2.push({cells:cs,ht:rowH(cs,[7].concat(w2.slice(1)))});
+    })});
+
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="'+X_MAIN+'">'
+      +'<fonts count="4"><font><sz val="10"/><color rgb="FF222222"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><b/><sz val="15"/><color rgb="FF8A6D3A"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><b/><sz val="10"/><color rgb="FF5A4626"/><name val="Microsoft YaHei"/><family val="2"/></font>'
+      +'<font><sz val="9"/><color rgb="FF777777"/><name val="Microsoft YaHei"/><family val="2"/></font></fonts>'
+      +'<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+      +'<fill><patternFill patternType="solid"><fgColor rgb="FFF6F1E6"/><bgColor indexed="64"/></patternFill></fill></fills>'
+      +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+      +'<border><left style="thin"><color rgb="FFD8CFBE"/></left><right style="thin"><color rgb="FFD8CFBE"/></right>'
+      +'<top style="thin"><color rgb="FFD8CFBE"/></top><bottom style="thin"><color rgb="FFD8CFBE"/></bottom><diagonal/></border></borders>'
+      +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      +'<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+      +'<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+      +'<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"><alignment vertical="center"/></xf>'
+      +'<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+      +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+      +'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+      +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+      +'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+      +'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+      +'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+    var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="'+X_URL+'officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+X_MAIN+'" xmlns:r="'+X_URL+'"><sheets>'
+      +'<sheet name="分组分布" sheetId="1" r:id="rId1"/><sheet name="项目清单" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    var wbrels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      +'<Relationship Id="rId1" Type="'+X_URL+'worksheet" Target="worksheets/sheet1.xml"/>'
+      +'<Relationship Id="rId2" Type="'+X_URL+'worksheet" Target="worksheets/sheet2.xml"/>'
+      +'<Relationship Id="rId3" Type="'+X_URL+'styles" Target="styles.xml"/></Relationships>';
+    var enc=new TextEncoder(),u8=function(s){return enc.encode(s)};
+    var blob=zipStore([
+      {name:'[Content_Types].xml',data:u8(ct)},{name:'_rels/.rels',data:u8(rels)},
+      {name:'xl/workbook.xml',data:u8(wb)},{name:'xl/_rels/workbook.xml.rels',data:u8(wbrels)},
+      {name:'xl/styles.xml',data:u8(styles)},
+      {name:'xl/worksheets/sheet1.xml',data:u8(sheetXml(w1,rows1))},
+      {name:'xl/worksheets/sheet2.xml',data:u8(sheetXml(w2,rows2))}
+    ]);
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='大维空间_'+CFG.short+'_申请方案_'+dayStr()+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+  });
+})();
+</script>
+<!--DW_PICK_EXPORT_END-->
+</body>
+</html>
