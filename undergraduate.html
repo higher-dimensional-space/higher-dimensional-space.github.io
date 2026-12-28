@@ -38,13 +38,6 @@
   .brand .bt{display:flex; flex-direction:column; align-items:flex-start; line-height:1.2}
   .brand .bt b{font-size:15px; font-weight:700; letter-spacing:.22em; color:var(--gold); white-space:nowrap}
   .brand .bt i{font-style:normal; font-size:9.5px; letter-spacing:.26em; color:var(--muted); text-transform:uppercase; white-space:nowrap}
-  .topnav{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 0 18px}
-  .topnav a{
-    text-decoration:none; font-size:12.5px; letter-spacing:.1em; padding:7px 18px; border-radius:999px;
-    color:var(--muted); border:1px solid var(--line); background:rgba(44,34,24,.36);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:.2s;
-  }
-  .topnav a:hover,.topnav a.on{color:#241405; background:var(--gold); border-color:var(--gold); font-weight:700}
   header.top{text-align:center; padding:12px 0 6px}
   header.top .kicker{color:var(--gold); font-size:14px; letter-spacing:.34em; font-weight:700; text-transform:uppercase}
   header.top h1{font-size:clamp(34px,5vw,52px); margin:14px 0 12px; letter-spacing:.03em; line-height:1.12;
@@ -59,10 +52,11 @@
   }
   .lead b{color:var(--cream); font-weight:700}
   .rows{display:flex; flex-direction:column; gap:22px}
-  .row{display:flex; flex-wrap:wrap; justify-content:center; gap:22px}
+  /* 三列严格等宽、同行等高 */
+  .row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch}
   .card{
-    flex:1 1 300px; max-width:340px; min-width:260px;
     display:flex; flex-direction:column; position:relative; overflow:hidden;
+    width:100%; height:100%; min-width:0;
     background:linear-gradient(180deg,var(--panel),var(--panel2));
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line); border-radius:18px; padding:22px 20px 20px;
@@ -119,19 +113,18 @@
   @media(max-width:960px){
     .home-cols{grid-template-columns:1fr}
     .home-col{padding:16px 14px}
+    .row{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  @media(max-width:560px){
+  @media(max-width:620px){
     .wrap{padding:30px 14px 64px}
-    .card{flex:1 1 100%; max-width:420px}
+    .row{grid-template-columns:1fr}
     .home-grid{grid-template-columns:1fr}
     header.top .kicker{font-size:12px; letter-spacing:.22em}
-    .topnav a{padding:7px 14px; font-size:12px}
   }
 </style></head><body>
 <div class="bg-img"></div><div class="tint"></div><div class="vignette"></div>
 <div class="wrap">
-  <div class="brand"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="#e8c25a" stroke-width="3.2" stroke-linejoin="round" fill="rgba(232,194,90,.12)"/></svg><span class="bt"><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>
-  <nav class="topnav"><a href="index.html">全球选校大全</a><a href="undergraduate.html" class="on">本科引导</a><a href="postgraduate.html">硕士引导</a></nav>
+  <div class="brand"><svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="#d9c096" stroke-width="0.7"/><circle cx="50" cy="4" r="1.6" fill="#c69c5c"/><circle cx="50" cy="50" r="31" stroke="#e8d6b3" stroke-width="0.7"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(0.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(22.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(45.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(67.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(90.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(112.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(135.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(157.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(180.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(202.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(225.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(247.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(270.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(292.5 50 50)"/><polygon points="50,4.5 48.6,18.6 51.4,18.6" fill="#c69c5c" transform="rotate(315.0 50 50)"/><polygon points="50,9.2 49.3,18.6 50.7,18.6" fill="#e2c89b" transform="rotate(337.5 50 50)"/><circle cx="50" cy="50" r="19.5" fill="#c69c5c"/><circle cx="50" cy="50" r="14.5" fill="#e9cf9e"/><circle cx="50" cy="50" r="8.8" fill="#f8eccf"/></svg><span class="bt"><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>
   <header class="top">
     <div class="kicker">Global Undergraduate Admissions Hub</div>
     <h1>全球本科选校总览</h1>
@@ -193,8 +186,7 @@
   
 </div></div></div>
   <footer>
-    <div><a href="index.html">全球选校大全</a>·<a href="undergraduate.html">本科引导</a>·<a href="postgraduate.html">硕士引导</a></div>
-    <div>大维空间 · Higher-Dimensional Space ｜ 全球选校大全 · 勾选导出增强版</div>
+    <div>大维空间 · Higher-Dimensional Space ｜ 勾选导出增强版</div>
     <div class="copy">各手册内容由「大维空间」独立整理，仅供选校参考；分数线、学费与截止日期因专业 / 年份而异，请以各校官方当季发布为准。<br>页面跳转在新标签打开，勾选记录保存在本机浏览器。</div>
   </footer>
 </div>
