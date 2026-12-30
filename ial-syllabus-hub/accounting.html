@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAL 会计学大纲解析 · Pearson Edexcel International Advanced Level Accounting</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1a2540; --muted:#5b6770;
+    --line:#dde5f0; --accent:#1e40af; --accent2:#2563eb; --accent3:#0ea5e9;
+    --warn:#b54708; --warnbg:#fff4ec;
+    --fa:#1e40af; --ma:#0e7490; --conv:#4f46e5;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(30,58,138,.18);}
+  header.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent);}
+  h4{font-size:15px;margin:14px 0 6px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#e8eef9;color:#1e3a8a;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#1e40af;} .p2{background:#2563eb;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;}
+  ul.tops.columns2{columns:2;column-gap:26px;}
+  @media(max-width:820px){ul.tops.columns2{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f4f7fb;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .big li{margin:5px 0;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .cFA{background:#1e40af;} .cMA{background:#0e7490;} .cCONV{background:#4f46e5;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr;}}
+  .data-note{margin:18px 0;padding:16px 18px;border:1px solid #c7d2fe;background:#eef2ff;
+    border-radius:10px;font-size:13.5px;color:#3730a3;}
+  .data-note b{color:#1e1b4b;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>IAL 会计学 · 考试大纲解析（Pearson Edexcel International Advanced Level Accounting）</h1>
+  <p>依据 Pearson Edexcel 官方规范《International Advanced Subsidiary/Advanced Level in Accounting – Specification, Issue 2, September 2018》整理</p>
+  <p>适用：现行 IAL 会计学框架（2015 年首教，2016/2017 年首考；1 月、6 月、10 月三次考季）</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源：</b>本解析的权威依据为 Pearson Edexcel 官方 Specification（Issue 2），涵盖两个单元的完整内容、
+  考评目标（AO）权重、公式表（Appendix 7）、指令词（Appendix 8）与 IAS 术语对照表（Appendix 6）。
+  IAL 会计学采用<b>国际会计准则（IAS）术语</b>与<b>国际标准格式</b>呈现，全英文作答，与同目录下
+  <code>AP微观经济学2026大纲解析.html</code> 为同一留学咨询系列的标准化产出。
+</div>
+
+<!-- 1. 考试结构总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、考试形式与整体结构</h2>
+  <p>IAL 会计学为<b>模块化资格</b>，由 <b>2 个单元</b>组成：Unit 1（IAS）+ Unit 2（IA2）。
+  IAS（国际准高级程度）可单独作为独立资格颁发，或占 IAL 的 50%；IAL 需完成两个单元。100% 外部考试，无课程作业。</p>
+
+  <table>
+    <tr><th>项目</th><th>Unit 1（IAS）</th><th>Unit 2（IA2）</th></tr>
+    <tr>
+      <td><b>单元名称</b></td>
+      <td>The Accounting System and Costing<br>会计系统与成本核算</td>
+      <td>Corporate and Management Accounting<br>公司与管理会计</td>
+    </tr>
+    <tr>
+      <td><b>单元代码</b></td>
+      <td>WAC11/01</td>
+      <td>WAC12/01</td>
+    </tr>
+    <tr>
+      <td><b>考试时长</b></td>
+      <td>3 小时</td>
+      <td>3 小时</td>
+    </tr>
+    <tr>
+      <td><b>满分（原始分）</b></td>
+      <td>200 分</td>
+      <td>200 分</td>
+    </tr>
+    <tr>
+      <td><b>占 IAS 比重</b></td>
+      <td>100%</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><b>占 IAL 比重</b></td>
+      <td>50%</td>
+      <td>50%</td>
+    </tr>
+    <tr>
+      <td><b>题型结构</b></td>
+      <td colspan="2" style="text-align:left;">
+        <b>Section A：</b>2 道必答题，每题 55 分，多小问，基于给定数据<br>
+        <b>Section B：</b>3 道选答题（4 选 3），每题 30 分，多小问<br>
+        每卷总分 = 55×2 + 30×3 = <b>200 分</b>
+      </td>
+    </tr>
+    <tr>
+      <td><b>资源手册</b></td>
+      <td colspan="2">每卷附 Resource Booklet（资源手册），包含考试所需数据与情境信息</td>
+    </tr>
+    <tr>
+      <td><b>计算器</b></td>
+      <td colspan="2">允许使用计算器（须符合 Appendix 9 规定，不可有代数运算、符号微分积分或通信功能）</td>
+    </tr>
+    <tr>
+      <td><b>考季</b></td>
+      <td colspan="2">每年 1 月、6 月、10 月三次（Unit 1 自 2016 年 6 月起；Unit 2 自 2017 年 6 月起）</td>
+    </tr>
+    <tr>
+      <td><b>语言</b></td>
+      <td colspan="2">仅限英文（建议 CEFR B2 水平以上）</td>
+    </tr>
+  </table>
+
+  <p class="big">两个单元呈现清晰的<b>「财务会计 → 管理会计」递进</b>：Unit 1 以复式记账与财务报表编制为核心，
+  兼顾成本核算入门与报表分析；Unit 2 延伸至公司会计（报表、资本结构、现金流）与管理决策工具
+  （预算、标准成本、项目评估、保本分析、边际/吸收成本法）。AO3+AO4（分析与评价）权重从 IAS 的
+  <b>26–27%</b> 升至 IA2 的 <b>33–35%</b>，高阶思维要求显著提升。</p>
+</section>
+
+<!-- 2. 逐单元内容详解 -->
+<section>
+  <h2><span class="tag">内容</span>二、逐单元内容详解</h2>
+
+  <!-- Unit 1 -->
+  <div class="unit-card">
+    <div class="uh">
+      <h3>Unit 1 · The Accounting System and Costing（会计系统与成本核算）</h3>
+      <span class="pill p1">IAS · 3h · 200 marks · 占 IAL 50%</span>
+    </div>
+    <p class="kv"><b>定位：</b>全课程的地基单元——从复式记账原理出发，经控制程序与期末调整，最终编制各类组织的财务报表；
+    同时引入成本核算（存货计价、制造费用分配、分批成本法）与比率分析，并触及社会与伦理会计。共 <b>6 个主题</b>。</p>
+
+    <h4><span class="tagcode cFA">FA</span>1.1 Principles of Accounting and Double Entry Bookkeeping（会计原理与复式记账）</h4>
+    <ul class="tops">
+      <li><b>会计的角色与目的</b>（1.1.1–1.1.2）：记录、分析与向使用者传达会计信息；辅助经营管理决策</li>
+      <li><b>复式记账系统</b>（1.1.3–1.1.7）：交易记录于账簿；原始分录账簿（books of prime entry）；期末转账与调整；
+        不可收回账款准备金（allowance for irrecoverable debts）的分类账维护与计算；ICT 在交易记录与对账中的应用</li>
+      <li><b>会计概念与惯例</b>（1.1.8–1.1.10）：持续经营（going concern）、谨慎性（prudence）、权责发生制（accruals）、
+        一致性（consistency）；历史成本、重要性、货币计量、实现原则、企业主体；国际会计准则（IAS）的使用</li>
+      <li><b>资本支出与收益支出</b>（1.1.11–1.1.12）：区分标准与正确会计处理</li>
+      <li><b>非流动资产折旧</b>（1.1.13–1.1.20）：折旧原因与目的；<b>余额递减法、直线法、重估值法</b>；
+        非流动资产与折旧准备的分类账；不同方法及方法变更对利润的影响；处置账户与处置会计；非流动资产明细表</li>
+    </ul>
+
+    <h4><span class="tagcode cFA">FA</span>1.2 Control Procedures（控制程序）</h4>
+    <ul class="tops">
+      <li><b>试算平衡表</b>（1.2.1–1.2.2）：编制及其局限性</li>
+      <li><b>统制账户</b>（1.2.3–1.2.4）：作为应收/应付明细账的独立核对；应收与应付统制账户</li>
+      <li><b>错账更正</b>（1.2.5–1.2.9）：影响/不影响试算平衡的错账类型；更正分录（journal entries）；
+        暂记账户（suspense account）；修正利润表；统制账户中的错账更正</li>
+    </ul>
+
+    <h4><span class="tagcode cFA">FA</span>1.3 Financial Statements of Organisations（组织财务报表）</h4>
+    <ul class="tops columns2">
+      <li><b>独资企业</b>（1.3.1–1.3.2）：损益及其他综合收益表（显示毛利与全年利润）；财务状况表</li>
+      <li><b>期末调整</b>（1.3.3–1.3.6）：预付/应计收支；准备金的性质与使用；折旧准备；坏账与坏账准备</li>
+      <li><b>部门记录</b>（1.3.7）：分栏式损益表显示各部门利润/亏损</li>
+      <li><b>不完整记录</b>（1.3.8）：从不完整信息编制损益表与财务状况表</li>
+      <li><b>合伙企业</b>（1.3.9–1.3.13）：损益表与分配账户；合伙人往来账与资本账（固定/浮动制）；
+        合伙协议在利润/亏损分配中的应用；《合伙法》第 24 条（薪金、利润分配、贷款利息、资本与提款）；
+        合伙人加入/退出（含商誉处理）</li>
+      <li><b>社团与非营利组织</b>（1.3.14–1.3.19）：收支与支付账户；不同活动的交易账户；会费账户；
+        长期/终身会籍；存货或现金损失；收益与支出表及财务状况表</li>
+      <li><b>制造业</b>（1.3.20–1.3.22）：制造账户（含主要成本 prime cost、工厂间接费 factory overhead、
+        在产品 work in progress、生产成本 production cost）；成本在产品/职能间的分配与分摊；自制商品未实现利润</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>1.4 Introduction to Costing（成本核算入门）</h4>
+    <ul class="tops">
+      <li><b>存货计价</b>（1.4.1–1.4.3）：FIFO、LIFO、可变现净值（NRV）特征；永续盘存与定期盘存下的 FIFO/LIFO；
+        不同计价方法对利润与财务状况表存货值的影响</li>
+      <li><b>人工成本</b>（1.4.4–1.4.6）：劳动生产率；报酬方式（计时 day work、计件 piecework、个人与团队奖金）；
+        不同报酬方式下的雇主成本与雇员收入</li>
+      <li><b>制造费用</b>（1.4.7–1.4.11）：固定、半固定、半变动、变动成本特征；费用的分配、分摊与吸收；
+        服务部门的分摊与连续分配；机器小时率与人工小时率；超额与不足吸收</li>
+      <li><b>分批成本法</b>（1.4.12–1.4.13）：分批成本法特征；批次生产与客户订单的成本计算</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>1.5 Analysis of Accounting Statements（会计报表分析）</h4>
+    <ul class="tops">
+      <li><b>比率</b>（1.5.1–1.5.3）：毛利率（毛利占收入百分比）、加成率、净利率、资本回报率 ROCE、
+        非流动资产周转率、存货周转率、流动比率、速动比率（酸性测试）、应付账款支付期、应收账款回收期</li>
+      <li>将<b>盈利能力、流动性与资产运用</b>比率用于评估独资与合伙财务报表</li>
+      <li>利用比率进行未来财务预测</li>
+    </ul>
+
+    <h4><span class="tagcode cCONV">CONV</span>1.6 Social and Ethical Accounting（社会与伦理会计）</h4>
+    <ul class="tops">
+      <li><b>社会会计</b>（1.6.1–1.6.3）：会计决策对地方社区、环境、劳动力、健康安全与自然资源的影响；
+        非财务因素的意义；对不同利益相关者的影响</li>
+      <li><b>伦理</b>（1.6.4）：会计分析与决策中的伦理考量</li>
+    </ul>
+  </div>
+
+  <!-- Unit 2 -->
+  <div class="unit-card">
+    <div class="uh">
+      <h3>Unit 2 · Corporate and Management Accounting（公司与管理会计）</h3>
+      <span class="pill p2">IA2 · 3h · 200 marks · 占 IAL 50%</span>
+    </div>
+    <p class="kv"><b>定位：</b>进阶单元——从独资/合伙延伸至<b>有限公司</b>会计（报表、资本结构、合并与收购），
+    引入现金流量表（IAS 7）与投资比率，并在管理会计侧深化为预算编制、标准成本与差异分析、项目评估（NPV/IRR）、
+    保本分析与边际/吸收成本法决策。共 <b>9 个主题</b>。</p>
+
+    <h4><span class="tagcode cFA">FA</span>2.1 Limited Companies（有限公司）</h4>
+    <ul class="tops columns2">
+      <li><b>财务报表</b>（2.1.1–2.1.3）：按 IAS 1 编制综合收益表、权益变动表、财务状况表；
+        审计师角色与审计报告/董事报告；持续与终止经营披露及异常项目</li>
+      <li><b>资本结构</b>（2.1.4–2.1.11）：资本储备与收益储备；留存收益、一般储备、外汇、股本溢价、
+        重估储备、赎回储备的创建与使用；法定股本、已发行与已催缴股本；配股与红股；
+        新股、红股、配股的分类账与日记账分录（<b>不考查股份没收</b>）；股份与债券特征；资本杠杆及其影响；准备金的创建与特征</li>
+      <li><b>合并或收购</b>（2.1.12–2.1.15）：购买或合并的分类账与日记账分录——重估账户、变现账户、
+        股东账户、收购账户；以股份或现金收购；收购价格计算（资产负债重估）；合并/收购后的财务状况表；商誉的计算与处理</li>
+    </ul>
+
+    <h4><span class="tagcode cFA">FA</span>2.2 Investment Ratios（投资比率）</h4>
+    <ul class="tops">
+      <li>（2.2.1）每股收益 EPS、市盈率 P/E、每股股利、股息收益率、股息保障倍数、资本回报率 ROCE
+        <br><span class="kv" style="color:var(--muted)">注：同时需熟悉 Unit 1 的盈利能力、流动性与资产运用比率</span></li>
+    </ul>
+
+    <h4><span class="tagcode cFA">FA</span>2.3 Statement of Cash Flows（现金流量表）</h4>
+    <ul class="tops">
+      <li>（2.3.1）按 IAS 7 编制现金流量表</li>
+      <li>（2.3.2）流动性对公司的重要性</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>2.4 Budgeting（预算编制）</h4>
+    <ul class="tops">
+      <li>预算作为<b>计划、预测与控制</b>的管理工具（2.4.1）</li>
+      <li>预算编制流程（2.4.2）</li>
+      <li>各类预算（2.4.3）：收入、生产、采购、存货、应收账款、应付账款、资本、现金</li>
+      <li>预算综合收益表与财务状况表（2.4.4）</li>
+      <li>弹性预算（应对活动水平变动）（2.4.5）</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>2.5 Standard Costing（标准成本法）</h4>
+    <ul class="tops">
+      <li>标准成本法目的（2.5.1）；建立标准成本系统的阶段——从会计记录收集数据（2.5.2）</li>
+      <li><b>差异分析</b>（2.5.3）：材料差异（价格、用量、总差异）、人工差异（工资率、效率、总差异）、
+        固定制造费用总差异、变动制造费用总差异</li>
+      <li>差异的可能原因（2.5.4）；差异间的相互关系（2.5.5）</li>
+      <li>例外管理原则在差异分析中的应用（2.5.6）</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>2.6 Project Appraisal（项目评估）</h4>
+    <ul class="tops">
+      <li><b>贴现方法</b>（2.6.1）：净现值 NPV、加权平均资本成本 WACC、盈利指数、内部收益率 IRR</li>
+      <li><b>非贴现方法</b>（2.6.2）：平均收益率（会计收益率 ARR）、回收期 payback period</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>2.7 Break-even Analysis（保本分析）</h4>
+    <ul class="tops">
+      <li>固定、半固定、半变动、变动成本、售价与净利润计算（2.7.1）</li>
+      <li>贡献 contribution、保本点 break-even point、安全边际 margin of safety（2.7.2）</li>
+      <li><b>图示法</b>（2.7.3）：固定成本线、总成本线、销售收入线、保本点、安全边际、入射角、利润/亏损区域</li>
+    </ul>
+
+    <h4><span class="tagcode cMA">MA</span>2.8 Marginal Costing and Absorption Costing（边际成本法与吸收成本法）</h4>
+    <ul class="tops">
+      <li>边际成本法与吸收成本法的概念（2.8.1）；各自优缺点（2.8.2）</li>
+      <li>两种方法下的存货计价（2.8.3）</li>
+      <li><b>边际成本法在决策中的应用</b>（2.8.4）：接受/拒绝新订单、自制或外购、服务/产品的延续或终止</li>
+      <li>两种方法下的损益表（2.8.5）；有限因素下的最优行动选择（2.8.6）</li>
+    </ul>
+
+    <h4><span class="tagcode cCONV">CONV</span>2.9 ICT in Accounting（会计中的信息通信技术）</h4>
+    <ul class="tops">
+      <li>ICT 在成本核算与管理信息提供中的应用（2.9.1）：电子表格（如预算）、发票/应付账款清单/工资/税务软件、
+        电子销售点（EPOS）存货控制系统</li>
+      <li>使用 ICT 的优缺点（2.9.2）：审计追踪、财务、技术、人力等层面
+        <br><span class="kv" style="color:var(--muted)">注：不考查特定应用软件或软件包</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. AO 权重表 -->
+<section>
+  <h2><span class="tag">AO</span>三、考评目标（Assessment Objectives）及权重</h2>
+  <p>IAL 会计学设 <b>4 个考评目标</b>，从知识理解（AO1）到应用（AO2）、分析（AO3）、评价与决策（AO4）逐层递进。
+  以下为各 AO 在 IAS、IA2 与 IAL 整体中的权重分布：</p>
+
+  <table>
+    <tr><th>AO</th><th>内涵</th><th>IAS 权重</th><th>IA2 权重</th><th>IAL 整体</th></tr>
+    <tr>
+      <td><b>AO1</b><br>知识理解</td>
+      <td>展示对会计程序与技术的知识，以及其所依据的原则与概念的理解</td>
+      <td><b>30%</b></td>
+      <td><b>24–25%</b></td>
+      <td><b>27–28%</b></td>
+    </tr>
+    <tr>
+      <td><b>AO2</b><br>应用</td>
+      <td>选择并应用会计程序、技术、概念与原则于多种会计情境；以适当格式呈现会计信息</td>
+      <td><b>43–44%</b></td>
+      <td><b>41–42%</b></td>
+      <td><b>42–43%</b></td>
+    </tr>
+    <tr>
+      <td><b>AO3</b><br>分析</td>
+      <td>分析财务信息，解释财务数据与信息，传达推理过程并展示理解</td>
+      <td><b>17%</b></td>
+      <td><b>23–24%</b></td>
+      <td><b>20–21%</b></td>
+    </tr>
+    <tr>
+      <td><b>AO4</b><br>评价与决策</td>
+      <td>评价财务与非财务证据，做出有据可依的建议与决策</td>
+      <td><b>9–10%</b></td>
+      <td><b>10–11%</b></td>
+      <td><b>10%</b></td>
+    </tr>
+  </table>
+
+  <h3>各 AO 在 IAL 两单元中的拆分</h3>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2</th><th>AO3</th><th>AO4</th></tr>
+    <tr><td><b>Unit 1</b></td><td>15%</td><td>21–22%</td><td>8–9%</td><td>4–5%</td></tr>
+    <tr><td><b>Unit 2</b></td><td>12–13%</td><td>20–21%</td><td>11–12%</td><td>5–6%</td></tr>
+    <tr><td><b>IAL 合计</b></td><td>27–28%</td><td>42–43%</td><td>20–21%</td><td>10%</td></tr>
+  </table>
+
+  <p class="flownote"><b>关键提示：</b>AO2（应用）是占比最大的目标（42–43%），意味着「编制报表、做分录、算比率」
+  这类实操技能是考试核心。同时，<b>AO3+AO4 从 IAS 的 26–27% 升至 IA2 的 33–35%</b>，
+  说明 Unit 2 对分析与评价的要求显著提高——尤其在预算评估、差异解释、项目评估建议、边际成本法决策等题型中，
+  考生须给出有证据支撑的判断（Evaluate / Recommend）。</p>
+</section>
+
+<!-- 4. 内在逻辑 SVG 图 -->
+<section>
+  <h2><span class="tag">逻辑</span>四、财务会计 × 管理会计——双线递进与汇合</h2>
+  <p class="big">IAL 会计学的两个单元并非孤立主题的堆叠，而是沿着<b>两条主线</b>螺旋推进：
+  <b>财务会计主线</b>（记账 → 控制 → 报表 → 公司报表）与<b>管理会计主线</b>（成本 → 分析 → 预算 → 决策）。
+  两条线在 Unit 1 内即有交叉（财务报表供比率分析），最终在 Unit 2 汇合于「决策与评价」（AO3 + AO4）。
+  社会与伦理会计（1.6）及 ICT（2.9）则作为贯穿全程的底层支撑。</p>
+
+  <svg viewBox="0 0 680 470" role="img" aria-label="IAL会计财务会计与管理会计双线递进与汇合逻辑图">
+    <defs>
+      <marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 Z" fill="#64748b"/>
+      </marker>
+      <marker id="arFA" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 Z" fill="#1e40af"/>
+      </marker>
+      <marker id="arC" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L7,3 L0,6 Z" fill="#4f46e5"/>
+      </marker>
+    </defs>
+
+    <!-- Title -->
+    <text x="340" y="24" text-anchor="middle" font-size="13" fill="#334155" font-weight="700">IAL 会计：财务会计 × 管理会计——双线递进与汇合</text>
+    <line x1="40" y1="36" x2="640" y2="36" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+    <!-- FA track label -->
+    <text x="340" y="58" text-anchor="middle" font-size="11.5" fill="#1e40af" font-weight="700">财务会计主线 Financial Accounting（记账 → 控制 → 报表 → 公司报表）</text>
+
+    <!-- FA boxes -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="41" y="70" width="142" height="56" rx="9" fill="#1e40af"/>
+      <text x="112" y="93" fill="#fff" font-weight="700">① 记账基础与概念</text>
+      <text x="112" y="110" fill="#dbe4f5" font-size="9.5">复式记账·概念·折旧 U1.1</text>
+
+      <rect x="193" y="70" width="142" height="56" rx="9" fill="#2563eb"/>
+      <text x="264" y="93" fill="#fff" font-weight="700">② 控制程序</text>
+      <text x="264" y="110" fill="#dbe7fb" font-size="9.5">试算平衡·统制账户·错账 U1.2</text>
+
+      <rect x="345" y="70" width="142" height="56" rx="9" fill="#3b82f6"/>
+      <text x="416" y="93" fill="#fff" font-weight="700">③ 财务报表编制</text>
+      <text x="416" y="110" fill="#e8f0fe" font-size="9.5">独资·合伙·社团·制造 U1.3</text>
+
+      <rect x="497" y="70" width="142" height="56" rx="9" fill="#0ea5e9"/>
+      <text x="568" y="93" fill="#fff" font-weight="700">④ 公司报表·现金流</text>
+      <text x="568" y="110" fill="#e0f2fe" font-size="9.5">公司报表·现金流·投资比率 U2.1-2.3</text>
+    </g>
+
+    <!-- FA sequential arrows -->
+    <g stroke="#64748b" stroke-width="2" marker-end="url(#ar)">
+      <line x1="183" y1="98" x2="191" y2="98"/>
+      <line x1="335" y1="98" x2="343" y2="98"/>
+      <line x1="487" y1="98" x2="495" y2="98"/>
+    </g>
+
+    <!-- Cross-link: FA-3 (statements) → MA-2 (ratio analysis) -->
+    <path d="M416,126 C416,165 264,175 264,212" fill="none" stroke="#1e40af" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arFA)"/>
+    <text x="345" y="172" text-anchor="middle" font-size="10" fill="#1e40af">财务报表 → 供比率分析</text>
+
+    <!-- MA track label -->
+    <text x="340" y="200" text-anchor="middle" font-size="11.5" fill="#0e7490" font-weight="700">管理会计主线 Management Accounting（成本 → 分析 → 预算 → 决策）</text>
+
+    <!-- MA boxes -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="41" y="212" width="142" height="56" rx="9" fill="#0e7490"/>
+      <text x="112" y="235" fill="#fff" font-weight="700">⑤ 成本核算入门</text>
+      <text x="112" y="252" fill="#cffafe" font-size="9.5">存货计价·人工·制造费用·分批 U1.4</text>
+
+      <rect x="193" y="212" width="142" height="56" rx="9" fill="#0891b2"/>
+      <text x="264" y="235" fill="#fff" font-weight="700">⑥ 报表分析与比率</text>
+      <text x="264" y="252" fill="#cffafe" font-size="9.5">盈利·流动·资产运用比率 U1.5</text>
+
+      <rect x="345" y="212" width="142" height="56" rx="9" fill="#0284c7"/>
+      <text x="416" y="235" fill="#fff" font-weight="700">⑦ 预算·标准成本</text>
+      <text x="416" y="252" fill="#e0f2fe" font-size="9.5">预算编制·差异分析 U2.4-2.5</text>
+
+      <rect x="497" y="212" width="142" height="56" rx="9" fill="#4f46e5"/>
+      <text x="568" y="235" fill="#fff" font-weight="700">⑧ 决策技巧</text>
+      <text x="568" y="252" fill="#e0e7ff" font-size="9.5">项目评估·保本·边际/吸收成本法 U2.6-2.8</text>
+    </g>
+
+    <!-- MA sequential arrows -->
+    <g stroke="#64748b" stroke-width="2" marker-end="url(#ar)">
+      <line x1="183" y1="240" x2="191" y2="240"/>
+      <line x1="335" y1="240" x2="343" y2="240"/>
+      <line x1="487" y1="240" x2="495" y2="240"/>
+    </g>
+
+    <!-- Convergence box -->
+    <rect x="170" y="350" width="340" height="64" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <text x="340" y="376" text-anchor="middle" font-size="13" fill="#3730a3" font-weight="700">决策与评价 Decision &amp; Evaluation</text>
+    <text x="340" y="396" text-anchor="middle" font-size="10.5" fill="#4f46e5">AO3 分析 + AO4 评价建议 · 社会与伦理会计 U1.6 · ICT U2.9</text>
+
+    <!-- Convergence arrows: FA-4 → convergence (routes through gap between col 3-4) -->
+    <path d="M497,98 C490,160 490,300 390,350" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arC)"/>
+    <!-- MA-4 → convergence -->
+    <path d="M568,268 C568,310 450,340 390,350" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arC)"/>
+
+    <text x="445" y="300" text-anchor="middle" font-size="10" fill="#4f46e5">公司报表·投资比率 → 评价</text>
+    <text x="470" y="322" text-anchor="middle" font-size="10" fill="#4f46e5">决策技巧 → 评价</text>
+
+    <!-- Bottom band: enablers -->
+    <text x="340" y="442" text-anchor="middle" font-size="10.5" fill="#64748b">贯穿全程：会计概念（持续经营·谨慎性·权责发生·一致性）· ICT · 社会与伦理</text>
+  </svg>
+
+  <h3>逐层递进关系</h3>
+  <ul class="big">
+    <li><b>① → ② → ③ 是财务会计的「流水线」：</b>复式记账（①）是所有会计信息的来源；控制程序（②）通过试算平衡表、
+      统制账户与错账更正确保信息可靠；财务报表编制（③）则将经过验证的数据转化为损益表与财务状况表——
+      涵盖独资、合伙、社团、制造业等多种组织形式。</li>
+    <li><b>③ → ⑥ 是两条主线的第一次交汇：</b>财务报表（③）是比率分析（⑥）的输入——
+      没有准确的报表，盈利能力、流动性与资产运用比率便无从计算。这也解释了为何比率分析被放在 Unit 1 末尾而非开头。</li>
+    <li><b>⑤ → ⑦ → ⑧ 是管理会计的纵深推进：</b>成本核算入门（⑤）建立存货计价、制造费用分配与分批成本法的基础；
+      预算与标准成本（⑦）将成本数据用于计划与控制（差异分析）；决策技巧（⑧）则引入项目评估（NPV/IRR）、
+      保本分析与边际/吸收成本法，直接服务于管理决策。</li>
+    <li><b>④ 延伸财务会计至公司层面：</b>从独资/合伙报表升级为按 IAS 1 编制的有限公司报表（含权益变动表）、
+      IAS 7 现金流量表与投资比率，并触及合并与收购的复杂会计处理（商誉、重估账户、变现账户）。</li>
+    <li><b>双线汇合于「决策与评价」：</b>公司报表与投资比率（④）提供财务评价依据，决策技巧（⑧）提供管理决策工具，
+      两者共同支撑 AO3（分析）与 AO4（评价与建议）——这正是 IA2 相比 IAS 高阶思维权重提升的原因。</li>
+  </ul>
+</section>
+
+<!-- 5. 核心术语中英对照表 -->
+<section>
+  <h2><span class="tag">术语</span>五、核心术语中英对照表</h2>
+  <p>IAL 会计学采用<b>国际会计准则（IAS）术语</b>，与英国 GAAP 旧术语存在系统差异（如 Inventory 对应 Stock、
+  Trade Receivables 对应 Debtors）。下表收录 <b>24 条核心术语</b>，涵盖复式记账、财务报表、成本核算与管理决策四大领域：</p>
+
+  <table>
+    <tr><th>#</th><th>English（IAS 术语）</th><th>中文</th><th>说明 / 旧 UK GAAP 术语</th></tr>
+    <tr><td>1</td><td>Double-Entry Bookkeeping</td><td>复式记账</td><td>每笔交易借贷双方记录，会计信息系统的基础</td></tr>
+    <tr><td>2</td><td>Trial Balance</td><td>试算平衡表</td><td>验证总账借贷方合计是否相等的控制工具，但有局限性</td></tr>
+    <tr><td>3</td><td>Statement of Profit or Loss</td><td>损益表（利润表）</td><td>旧称 Trading and Profit and Loss Account；显示毛利与全年利润</td></tr>
+    <tr><td>4</td><td>Statement of Financial Position</td><td>财务状况表（资产负债表）</td><td>旧称 Balance Sheet</td></tr>
+    <tr><td>5</td><td>Depreciation</td><td>折旧</td><td>非流动资产成本在其使用期内系统性分摊；直线法、余额递减法、重估值法</td></tr>
+    <tr><td>6</td><td>Accruals</td><td>应计（应计费用）</td><td>旧称 Other Payables；已发生但未支付的费用</td></tr>
+    <tr><td>7</td><td>Prepayments</td><td>预付（预付款项）</td><td>旧称 Other Receivables；已支付但未消耗的费用</td></tr>
+    <tr><td>8</td><td>Irrecoverable Debts</td><td>坏账（不可收回账款）</td><td>旧称 Bad Debts</td></tr>
+    <tr><td>9</td><td>Partnership</td><td>合伙企业</td><td>两人以上共同经营，涉及分配账户、往来账与资本账</td></tr>
+    <tr><td>10</td><td>Limited Company</td><td>有限公司</td><td>独立法人，按 IAS 1 编制报表，涉及股本、储备与审计</td></tr>
+    <tr><td>11</td><td>Manufacturing Account</td><td>制造账户</td><td>含主要成本 prime cost、工厂间接费、在产品、生产成本</td></tr>
+    <tr><td>12</td><td>Cost of Sales</td><td>销售成本</td><td>旧称 Cost of Goods Sold (COGS)</td></tr>
+    <tr><td>13</td><td>Inventory</td><td>存货</td><td>旧称 Stock；可用 FIFO、LIFO 或 NRV 计价</td></tr>
+    <tr><td>14</td><td>Control Account</td><td>统制账户</td><td>应收/应付统制账户，作为明细账的独立核对</td></tr>
+    <tr><td>15</td><td>Job Costing</td><td>分批成本法</td><td>按批次或客户订单归集成本</td></tr>
+    <tr><td>16</td><td>Marginal Costing</td><td>边际成本法</td><td>仅变动成本计入产品成本，固定成本作为期间成本；用于决策</td></tr>
+    <tr><td>17</td><td>Absorption Costing</td><td>吸收成本法</td><td>变动与固定制造费用均分配至产品成本</td></tr>
+    <tr><td>18</td><td>Budgeting</td><td>预算编制</td><td>计划、预测与控制的管理工具；含弹性预算</td></tr>
+    <tr><td>19</td><td>Variance Analysis</td><td>差异分析</td><td>实际与标准成本差异的拆解（材料价格/用量、人工工资率/效率等）</td></tr>
+    <tr><td>20</td><td>Ratio Analysis</td><td>比率分析</td><td>盈利能力、流动性、资产运用与投资比率</td></tr>
+    <tr><td>21</td><td>Statement of Cash Flows</td><td>现金流量表</td><td>旧称 Cash Flow Statement；按 IAS 7 编制</td></tr>
+    <tr><td>22</td><td>Going Concern</td><td>持续经营</td><td>假设企业在可预见未来持续运营，非流动资产按成本减折旧计价</td></tr>
+    <tr><td>23</td><td>Consistency</td><td>一致性</td><td>会计方法一经采用应各期一致，不得随意变更</td></tr>
+    <tr><td>24</td><td>Capital Employed</td><td>运用资本</td><td>独资/合伙 = 资本 + 非流动负债；公司 = 已发行股本 + 储备 + 非流动负债；用于 ROCE</td></tr>
+  </table>
+</section>
+
+<!-- 6. 评分与等级 -->
+<section>
+  <h2><span class="tag">评分</span>六、评分等级与 UMS 换算</h2>
+  <p>原始分（Raw Marks）转换为统一分数（Uniform Mark Scale, UMS）以实现跨单元比例化汇总。
+  每个单元 UMS 满分 300，IAL 整体 UMS 满分 600。</p>
+
+  <table>
+    <tr><th>等级</th><th>单元 UMS 阈值<br>（Unit 1 / Unit 2，满分 300）</th><th>IAS UMS 阈值<br>（满分 300）</th><th>IAL UMS 阈值<br>（满分 600）</th></tr>
+    <tr><td><b>A*</b></td><td>—</td><td>—</td><td><b>480 + IA2 ≥ 270</b></td></tr>
+    <tr><td><b>A</b></td><td>240</td><td>240</td><td>480</td></tr>
+    <tr><td><b>B</b></td><td>210</td><td>210</td><td>420</td></tr>
+    <tr><td><b>C</b></td><td>180</td><td>180</td><td>360</td></tr>
+    <tr><td><b>D</b></td><td>150</td><td>150</td><td>300</td></tr>
+    <tr><td><b>E</b></td><td>120</td><td>120</td><td>240</td></tr>
+    <tr><td><b>U</b></td><td colspan="3" style="text-align:center;">低于最低标准，不记录等级</td></tr>
+  </table>
+
+  <p class="flownote"><b>A* 条件：</b>需在 IAL 整体达到 A（≥480 UMS），<b>且</b> IA2 单元合计达到 90%（≥270 UMS）。
+  IAS 按 A–E 五级评分，IAL 按 A*–E 六级评分。重考规则：同一单元可重考，仅取最近两次中较好的一次计入资格聚合。</p>
+</section>
+
+<!-- 7. 指令词与公式 -->
+<section>
+  <h2><span class="tag">工具</span>七、指令词（Command Words）与核心公式速览</h2>
+
+  <h3>指令词（Appendix 8）</h3>
+  <table>
+    <tr><th>指令词</th><th>要求</th></tr>
+    <tr><td><code>Calculate</code></td><td>使用数学过程与公式计算数值题，须展示过程</td></tr>
+    <tr><td><code>Comment</code></td><td>基于情境给出简明陈述并说明其重要性</td></tr>
+    <tr><td><code>Complete</code></td><td>完成表格或结构（可能含计算）</td></tr>
+    <tr><td><code>Define</code></td><td>精确陈述会计术语的含义</td></tr>
+    <tr><td><code>Evaluate</code></td><td>综合信息形成结论，须有证据支撑的判断/决策</td></tr>
+    <tr><td><code>Explain</code></td><td>给出有逻辑关联的论证/举例</td></tr>
+    <tr><td><code>Identify</code></td><td>从范围、列表或给定材料中选取信息</td></tr>
+    <tr><td><code>Prepare</code></td><td>将财务信息排列为标准格式</td></tr>
+    <tr><td><code>Recommend</code></td><td>审阅情境后建议解决方案/决策并给出理由</td></tr>
+    <tr><td><code>State</code></td><td>回忆一条或多条信息</td></tr>
+  </table>
+
+  <h3>核心公式（Appendix 7，考试不提供，须熟记）</h3>
+  <div class="grid2">
+    <div class="skillbox">
+      <h4>盈利能力 Profitability</h4>
+      <ul class="tops">
+        <li>毛利率 = (毛利 / 收入) × 100</li>
+        <li>加成率 = (毛利 / 销售成本) × 100</li>
+        <li>净利率 = (全年净利 / 收入) × 100</li>
+        <li>ROCE = (息税前利润 NPBI / 运用资本) × 100</li>
+      </ul>
+    </div>
+    <div class="skillbox">
+      <h4>流动性 Liquidity</h4>
+      <ul class="tops">
+        <li>流动比率 = 流动资产 / 流动负债</li>
+        <li>速动比率 = (流动资产 − 存货) / 流动负债</li>
+        <li>存货周转率 = 销售成本 / 平均存货</li>
+        <li>应付支付期 = (应付账款 / 信用采购) × 365</li>
+        <li>应收回收期 = (应收账款 / 信用销售) × 365</li>
+      </ul>
+    </div>
+    <div class="skillbox">
+      <h4>资产运用 Use of Assets</h4>
+      <ul class="tops">
+        <li>非流动资产周转率 = 收入 / 非流动资产</li>
+      </ul>
+    </div>
+    <div class="skillbox">
+      <h4>投资比率 Investment</h4>
+      <ul class="tops">
+        <li>杠杆比率 = 固定成本资本(债) / 总运用资本(债+权益) × 100</li>
+        <li>EPS = (税后净利 − 优先股股利) / 已发行普通股数</li>
+        <li>P/E = 每股市价 / EPS</li>
+        <li>每股股利 = 已付普通股利总额 / 已发行普通股数</li>
+        <li>股息收益率 = 每股股利 / 每股市价</li>
+        <li>股息保障倍数 = (税后利润 − 优先股利) / 普通股利总额</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 数据说明 -->
+<div class="data-note">
+  <b>📊 数据说明：</b>本页所有单元结构、考试时长、满分、题型分值（Section A 2×55 + Section B 3×30 = 200）、
+  AO 权重（IAS/IA2/IAL 四档）、UMS 等级阈值（单元 300、IAS 300、IAL 600）、A* 条件（480 + 270）、
+  指令词与公式均<b>逐字提取自 Pearson Edexcel 官方 Specification Issue 2（September 2018）</b>。
+  术语对照基于 Appendix 6 的 IAS ↔ UK GAAP 映射。SVG 逻辑图为本解析基于规范内容的结构化重构，
+  非官方文件。建议结合历年真题（Sample Assessment Materials）与 Examiner Reports 核实题型分布细节。
+</div>
+
+<p class="foot">资料来源：Pearson Edexcel《International Advanced Subsidiary/Advanced Level in Accounting – Specification, Issue 2, September 2018》（ISBN 978 1 446 95129 3）。
+本页为基于官方大纲的结构化解读，具体考题分布以当年真题为准。与《AP 微观经济学 2026 大纲解析》同属「锦途远景留学 · 申学大全」标准化产出系列。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

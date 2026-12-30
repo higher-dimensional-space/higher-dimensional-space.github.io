@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel IAL 英语文学（English Literature）考试大纲详解</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#17233d; --muted:#5b6770;
+    --line:#dde4ee; --accent:#1e3a8a; --accent2:#2563eb; --accent3:#7c3aed;
+    --poetry:#7c3aed; --prose:#0d9488; --drama:#e11d48; --gold:#b45309;
+    --warn:#b54708; --warnbg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(30,58,138,.22);}
+  header.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.93;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#e9effc;color:#16264f;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfe;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#2563eb;} .p2{background:#7c3aed;} .p3{background:#0d9488;} .p4{background:#e11d48;}
+  .p5{background:#b45309;} .p6{background:#1e3a8a;}
+  ul.tops{margin:8px 0 4px;padding-left:20px;columns:2;column-gap:26px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;break-inside:avoid;}
+  @media(max-width:820px){ul.tops{columns:1;}}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f0f4fb;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .tPOET{background:#7c3aed;} .tPROS{background:#0d9488;} .tDRAM{background:#e11d48;} .tALL{background:#1e3a8a;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+  .supp{border:1px dashed var(--accent2);border-radius:10px;padding:10px 14px;background:#f3f7ff;font-size:13px;color:#33415c;}
+  .term-table td:first-child{font-weight:700;color:var(--accent);white-space:nowrap;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel International Advanced Level · 英语文学（English Literature）考试大纲详解</h1>
+  <p>依据 Pearson 官方规范文件《Edexcel International Advanced Subsidiary / Advanced Level in English Literature — Specification，Issue 6（May 2021）》整理</p>
+  <p>资格代码：IAS（XET01）· IAL（YET01）｜单元代码：WET01/01–WET04/01｜考试季：每年 1 月与 6 月</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源与核对说明：</b>本报告以同目录 <code>ialenglit.txt</code>（即上述官方规范 Issue 6，共 58 页）为权威依据，
+  全部单元名称、分值、评估目标（AO1–AO5 <b>五项</b>）权重、指定文本清单均提取自该文件。
+  与任务简报中的简化描述存在两处差异，一律<b>以规范为准</b>：
+  ① 单元 1 实为「Post-2000 Poetry and Prose（2000 年后诗歌与散文）」，单元 3 为「Poetry and Prose（陌生诗歌与主题散文）」，并非单纯的散文/诗歌单元；
+  ② 本资格使用 <b>AO1–AO5 五个评估目标</b>（AO5 = 不同解读的多元理解），非四个。
+</div>
+
+<!-- 1. 考试总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、考试形式与资格结构</h2>
+  <table>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>资格构成</td><td><b>模块化（Modular）</b>：共 4 个外部单元。Unit 1–2 构成 IAS（国际高级辅助级），Unit 1–4 合计构成 IAL（国际高级水平）</td></tr>
+    <tr><td>评估方式</td><td><b>100% 外部书面考试（externally assessed）</b>，四个单元全部为 <b>开卷考试（open book）</b>，每年 1 月与 6 月两个考试季</td></tr>
+    <tr><td>单单元规格</td><td>每单元考试 <b>2 小时</b>、满分 <b>50 分（raw marks）</b>，分 A、B 两节，各 25 分（Unit 3 除外：A 节 20 分 + B 节 30 分）</td></tr>
+    <tr><td>占比</td><td>IAS = Unit 1 + Unit 2（各占 IAS 的 50%，占 IAL 的 25%）；IA2 = Unit 3 + Unit 4（各占 IAL 的 25%）</td></tr>
+    <tr><td>计分（UMS）</td><td>每单元满分 UMS 100（A=80 / B=70 / C=60 / D=50 / E=40）；IAS 满分 200；IAL 满分 400</td></tr>
+    <tr><td>成绩等级</td><td>IAS：A–E 五级；IAL：<b>A*–E</b> 六级（A* 需总分 ≥320 且 IA2 两单元 UMS ≥180，即 IA2 的 90%）</td></tr>
+    <tr><td>是否含 Coursework</td><td><b>无内部评估/Coursework 选项</b>——四个单元 100% 外部笔试；课外可另考独立的 Level 3 Extended Project（不计入本资格成绩）</td></tr>
+  </table>
+
+  <h3>四单元一览</h3>
+  <table>
+    <tr><th>单元</th><th>名称</th><th>阶段</th><th>题量结构</th><th>满分</th><th>占 IAL</th><th>考查 AO</th></tr>
+    <tr><td><b>Unit 1</b></td><td>2000 年后诗歌与散文<br>Post-2000 Poetry and Prose</td><td>IAS</td><td>A 诗歌比较题 + B 小说题</td><td>50</td><td><b>25%</b></td><td>A：AO1·2·4｜B：AO1·2·3</td></tr>
+    <tr><td><b>Unit 2</b></td><td>戏剧 Drama</td><td>IAS</td><td>A 1900 前戏剧 + B 1900 后戏剧</td><td>50</td><td><b>25%</b></td><td>A/B：AO1·2·3·5</td></tr>
+    <tr><td><b>Unit 3</b></td><td>诗歌与散文 Poetry and Prose</td><td>IA2</td><td>A 陌生诗歌（必答）+ B 主题双文本比较</td><td>50</td><td><b>25%</b></td><td>A：AO1·2｜B：AO1·2·3·4</td></tr>
+    <tr><td><b>Unit 4</b></td><td>莎士比亚与 1900 年前诗歌<br>Shakespeare and Pre-1900 Poetry</td><td>IA2</td><td>A 莎剧 + B 文学运动诗选</td><td>50</td><td><b>25%</b></td><td>A/B：AO1·2·3·5</td></tr>
+  </table>
+  <p class="flownote">四个单元均发放 <b>Source Booklet（源文本册）</b>：Unit 1 诗歌部分、Unit 3 陌生诗歌的原文会在卷内印出；
+  其余单元考生自带所读版本入场。开卷考试中，<b>带现代"逐行翻译"注释、含学习笔记或含评论资料的版本一律禁用</b>（莎士比亚剧作版本不得含评论材料）。</p>
+</section>
+
+<!-- 2. 逐单元详解 -->
+<section>
+  <h2><span class="tag">内容</span>二、逐单元内容详解</h2>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · Post-2000 Poetry and Prose（2000 年后诗歌与散文）</h3><span class="pill p1">IAS · 25% IAL · 2h · 50 分</span></div>
+    <p class="kv"><b>定位：</b>以「当代」为切入口建立文学分析方法——既研究 21 世纪诗歌的<b>形式、内容与意义</b>及诗与诗之间的联系，
+    也围绕<b>叙事技巧（narrative）</b>与语境批评研读一部当代长篇小说。</p>
+    <p class="kv"><b>Section A · 诗歌（25 分，AO1+AO2+AO4）：</b>从两道题中选一题作答。题目为<b>比较题</b>——给出<b>一首指定诗</b>，考生自选指定诗单中的第二首进行比较分析。
+    文本为《Poems of the Decade: An Anthology of the Forward Books of Poetry 2002–2011》中的指定诗目（如 Agbabi《Eat Me》、Armitage《Chainsaw Versus the Pampas Grass》、
+    Duffy《The Map Woman》、Heaney《Out of the Bag》、Nagra《Look We Have Coming to Dover》等 20 首）。</p>
+    <p class="kv"><b>Section B · 散文（25 分，AO1+AO2+AO3）：</b>从两道题中选一题，围绕考生选读的<b>一部当代小说</b>作答；题干给出一个观点陈述（statement），要求回应并考虑<b>相关语境因素</b>。
+    小说五选一：<code>Brooklyn</code>（托宾）、<code>The Kite Runner</code>（胡赛尼）、<code>The Life of Pi</code>（扬·马特尔）、<code>Purple Hibiscus</code>（阿迪契）、<code>The White Tiger</code>（阿迪加）。</p>
+    <ul class="tops">
+      <li><b>诗歌关键特征：</b>形式与结构 Form &amp; Structure</li>
+      <li>语言选择 Language Choice</li>
+      <li>意象·象征·母题 Imagery / Symbols / Motifs</li>
+      <li>韵脚与节奏 Rhyme &amp; Rhythm</li>
+      <li>主题 Theme</li>
+      <li>语气与氛围 Tone &amp; Mood</li>
+      <li>声音 Voice</li>
+      <li><b>散文关键特征：</b>人物塑造 Characterisation</li>
+      <li>形式与结构 Form &amp; Structure</li>
+      <li>语法结构 Grammatical Structure</li>
+      <li>意象·象征·母题</li>
+      <li>语言选择 Language Choices</li>
+      <li>叙事声音 Voice</li>
+      <li>主题 Theme</li>
+      <li>对话运用 Use of Dialogue</li>
+    </ul>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · Drama（戏剧）</h3><span class="pill p2">IAS · 25% IAL · 2h · 50 分</span></div>
+    <p class="kv"><b>定位：</b>围绕<b>文学手法 + 戏剧手法（dramatic devices）</b>的双重分析，理解剧作家如何通过舞台形式塑造意义并唤起观众反应；
+    同时要求纳入<b>语境因素</b>与<b>不同读者/观众解读（AO5）</b>。</p>
+    <p class="kv"><b>Section A · 1900 年前戏剧（25 分，AO1+AO2+AO3+AO5）：</b>五选一：<code>Doctor Faustus</code>（马洛，须用 A 文本，如 New Mermaids 版）、
+    <code>Othello</code>（莎士比亚）、<code>The Rover</code>（阿芙拉·贝恩）、<code>She Stoops to Conquer</code>（哥尔德斯密斯）、<code>Twelfth Night</code>（莎士比亚）。</p>
+    <p class="kv"><b>Section B · 1900 年后戏剧（25 分，AO1+AO2+AO3+AO5）：</b>五选一：<code>A Raisin in the Sun</code>（汉斯贝里）、
+    <code>A Streetcar Named Desire</code>（田纳西·威廉斯）、<code>Death of a Salesman</code>（阿瑟·米勒）、<code>Top Girls</code>（卡丽尔·丘吉尔）、<code>Waiting for Godot</code>（贝克特）。</p>
+    <ul class="tops">
+      <li><b>关键戏剧形式 Key Dramatic Forms：</b>人物塑造 Characterisation</li>
+      <li>形式与结构 Form &amp; Structure</li>
+      <li>意象·象征·母题</li>
+      <li>语言选择 Language Choices</li>
+      <li>主题 Theme</li>
+      <li>语气与氛围 Tone &amp; Mood</li>
+      <li><b>舞台指示与舞台技法 Stage Directions &amp; Stagecraft</b>（灯光 lighting、布景 sets、道具 props 等）</li>
+    </ul>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · Poetry and Prose（诗歌与散文）</h3><span class="pill p3">IA2 · 25% IAL · 2h · 50 分</span></div>
+    <p class="kv"><b>定位：</b>IA2 第一关，引入<b>陌生文本（unseen）即兴分析</b>与<b>主题制跨文本比较</b>，把 Unit 1 的技能推向"未准备材料 + 多文本综合"，是
+    <b>综合考查（synoptic assessment）</b>的正式起点。</p>
+    <p class="kv"><b>Section A · 陌生诗歌（20 分，AO1+AO2，必答）：</b>对 Source Booklet 中印出的一首 <b>1900 年后未读过的诗</b>写一篇分析文——直接检验 Unit 1 习得的诗歌分析能力是否可迁移到陌生材料。</p>
+    <p class="kv"><b>Section B · 主题散文比较（30 分，AO1+AO2+AO3+AO4）：</b>从四主题中各选 <b>两部小说</b>，从两道题中选一题做<b>比较文</b>，须比较两文本并考虑相关语境：</p>
+    <ul class="tops">
+      <li><b>成长 Growing Up：</b>The Color Purple（沃克）/ Great Expectations（狄更斯）/ What Maisie Knew（詹姆斯）</li>
+      <li><b>殖民及其后果 Colonisation and After：</b>Heart of Darkness（康拉德）/ The Lonely Londoners（塞尔冯）/ A Passage to India（福斯特）</li>
+      <li><b>科学与社会 Science and Society：</b>Frankenstein（雪莱）/ The Handmaid's Tale（阿特伍德）/ Never Let Me Go（石黑一雄）</li>
+      <li><b>女性与社会 Women and Society：</b>Beloved（莫里森）/ Mrs Dalloway（伍尔夫）/ Wuthering Heights（艾米莉·勃朗特）</li>
+    </ul>
+    <p class="kv"><b>学习方法提示：</b>官方建议"把 Unit 1 的诗歌学习应用到陌生诗歌"，"把 Unit 1 的小说学习应用到两部主题小说"，并在<b>主题层面</b>建立文本间的联系（AO4）。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · Shakespeare and Pre-1900 Poetry（莎士比亚与 1900 年前诗歌）</h3><span class="pill p4">IA2 · 25% IAL · 2h · 50 分</span></div>
+    <p class="kv"><b>定位：</b>IA2 收官单元，把 Unit 2 的戏剧分析法迁移到<b>莎剧</b>，把诗歌技能深化到<b>具体文学运动（literary movement）</b>，
+    两者均强调语境（AO3）与<b>不同解读（AO5）</b>，是深度与综合度最高的单元。</p>
+    <p class="kv"><b>Section A · 莎士比亚（25 分，AO1+AO2+AO3+AO5）：</b>四选一：<code>Hamlet</code>、<code>King Lear</code>、
+    <code>Measure for Measure</code>、<code>The Taming of the Shrew</code>。题干给出陈述，要求回应并考虑语境与不同解读。</p>
+    <p class="kv"><b>Section B · 1900 年前诗歌运动（25 分，AO1+AO2+AO3+AO5）：</b>三大运动<b>三选一</b>：</p>
+    <ul class="tops">
+      <li><b>玄学派诗人 Metaphysical Poets</b>（多恩 Donne、赫伯特 Herbert、马维尔 Marvell、卡鲁 Carew、勒夫莱斯 Lovelace、沃恩 Vaughan 等；诗选为 Burrow 编 Penguin 版）</li>
+      <li><b>浪漫派 The Romantics</b>（布莱克、华兹华斯、拜伦、雪莱、济慈；诗选为 Wright 编 Penguin 版）</li>
+      <li><b>维多利亚派 The Victorians</b>（丁尼生、勃朗特姐妹、伊丽莎白·勃朗宁、罗伯特·勃朗宁、罗塞蒂、哈代等；诗选为 Ricks 编 Oxford 版）</li>
+    </ul>
+    <p class="kv"><b>方法论：</b>两节都强调"把 Unit 2/Unit 1 习得的方法应用到新文本"——即知识迁移；官方要求阅读中<b>独立地</b>回应不同观众/读者的解读（如演出史、评论史）。</p>
+  </div>
+</section>
+
+<!-- 3. AO 权重 -->
+<section>
+  <h2><span class="tag">评分</span>三、评估目标（Assessment Objectives）与权重</h2>
+  <p>官方共设 <b>五项评估目标</b>。以下是官方定义的中译与 IAS / IA2 / IAL 三个层面的权重：</p>
+  <table>
+    <tr><th>评估目标</th><th>官方定义（中译）</th><th>IAS</th><th>IA2</th><th>IAL 合计</th></tr>
+    <tr><td><b>AO1</b> 写作与回应</td><td>对文学文本作出有依据的、个人化的、创造性的回应，运用相关概念与术语，并以连贯、准确的书面表达呈现</td><td><b>25%</b></td><td><b>30%</b></td><td><b>27.5%</b></td></tr>
+    <tr><td><b>AO2</b> 意义分析</td><td>分析文学文本中意义被塑造的方式（语言、形式、结构、手法）</td><td><b>25%</b></td><td><b>30%</b></td><td><b>27.5%</b></td></tr>
+    <tr><td><b>AO3</b> 语境理解</td><td>理解文学文本<b>创作与接受</b>语境的重要性与影响</td><td><b>25%</b></td><td><b>20%</b></td><td><b>22.5%</b></td></tr>
+    <tr><td><b>AO4</b> 跨文本联系</td><td>探索不同文学文本之间的联系（比较）</td><td><b>10%</b></td><td><b>10%</b></td><td><b>10%</b></td></tr>
+    <tr><td><b>AO5</b> 多元解读</td><td>受不同解读（interpretations）启发来探索文学文本（批评史、演出史、读者反应）</td><td><b>15%</b></td><td><b>10%</b></td><td><b>12.5%</b></td></tr>
+  </table>
+  <p class="flownote"><b>关键解读：</b>AO1（表达）+ AO2（文本分析）合计占 IAL 55%，是「文学素养的硬核」；AO3（语境）22.5% 紧随其后；
+  AO4（比较）在 IAS 阶段只出现在 Unit 1 诗歌比较与 Unit 3 散文比较中，是「比较题」的专属目标；
+  AO5（解读）集中于戏剧/莎剧/诗歌运动等"以观点陈述为题眼"的题目。IA2 相比 IAS，AO1/AO2 权重上升（25→30%），AO3 下降（25→20%），
+  说明 <b>A2 阶段更考深度分析与独立表达</b>，对语境的依赖转向"精准调用而非铺陈"。 </p>
+
+  <h3>单元 × 评估目标 权重矩阵（官方原表，IAL 口径）</h3>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2</th><th>AO3</th><th>AO4</th><th>AO5</th></tr>
+    <tr><td>Unit 1（IAS）</td><td>7.5%</td><td>7.5%</td><td>5%</td><td>5%</td><td>—</td></tr>
+    <tr><td>Unit 2（IAS）</td><td>5%</td><td>5%</td><td>7.5%</td><td>—</td><td>7.5%</td></tr>
+    <tr><td>Unit 3（IA2）</td><td>7.5%</td><td>7.5%</td><td>5%</td><td>5%</td><td>—</td></tr>
+    <tr><td>Unit 4（IA2）</td><td>7.5%</td><td>7.5%</td><td>5%</td><td>—</td><td>5%</td></tr>
+    <tr><td><b>IAL 合计</b></td><td><b>27.5%</b></td><td><b>27.5%</b></td><td><b>22.5%</b></td><td><b>10%</b></td><td><b>12.5%</b></td></tr>
+  </table>
+  <p class="kv"><b>AO3 官方语境指引（可调用维度）：</b>① 作者生平与个人处境（仅在与文本相关时）；② 文本的历史背景、时间与地点；
+  ③ 社会文化语境（社会态度、不同文化群体的期待）；④ 文学语境（文学运动、文类惯例）；⑤ <b>接受语境</b>（文本如何被评论、使用、随时间被编订、戏剧如何被搬演、影视改编、读者与批评家如何得出不同解读）。</p>
+</section>
+
+<!-- 4. 内在逻辑图 -->
+<section>
+  <h2><span class="tag">逻辑</span>四、内在逻辑：三大文体 × 五大评估目标 矩阵与 AS→A2 递进</h2>
+  <p class="big">本资格用一条清晰的螺旋主线组织：<b>文体（诗歌 / 散文·小说 / 戏剧）沿横轴分布</b>，<b>五大评估目标（写作→分析→语境→比较→解读）沿纵轴贯穿</b>，
+  每个交叉格显示"该文体在哪些单元的题目中接受该 AO 的检验"。整体呈 <b>IAS（U1·U2）→ IA2（U3·U4）</b> 的递进：从"准备过的材料"走向"陌生文本 + 多文本综合（synoptic）"。</p>
+
+  <svg viewBox="0 0 680 660" role="img" aria-label="IAL英语文学三大文体与五大评估目标矩阵结构图">
+    <defs>
+      <marker id="ar15" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#5b6770"/>
+      </marker>
+    </defs>
+
+    <!-- 标题 -->
+    <text x="340" y="26" text-anchor="middle" font-size="15" fill="#1e3a8a" font-weight="700">三大文体（横轴） × 五大评估目标（纵轴）· 矩阵结构</text>
+    <text x="340" y="44" text-anchor="middle" font-size="11.5" fill="#5b6770">格内为「文体 × AO」被考查的单元节（如 U1A = Unit 1 Section A）</text>
+
+    <!-- IAS → IA2 递进条 -->
+    <rect x="130" y="56" width="180" height="30" rx="9" fill="#1e3a8a"/>
+    <text x="220" y="75" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">IAS 阶段 · U1 + U2 · 50%</text>
+    <line x1="315" y1="71" x2="353" y2="71" stroke="#5b6770" stroke-width="2" marker-end="url(#ar15)"/>
+    <rect x="362" y="56" width="188" height="30" rx="9" fill="#2563eb"/>
+    <text x="456" y="75" text-anchor="middle" font-size="12.5" fill="#fff" font-weight="700">IA2 阶段 · U3 + U4 · 50%</text>
+    <text x="640" y="75" text-anchor="end" font-size="11" fill="#5b6770">熟悉文本 → 陌生文本 · 综合</text>
+
+    <!-- 文体列头 -->
+    <rect x="16" y="96" width="92" height="54" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="118" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">评估目标</text>
+    <text x="62" y="138" text-anchor="middle" font-size="10" fill="#c7d5f5">AO1–AO5</text>
+
+    <rect x="116" y="96" width="178" height="54" rx="8" fill="#7c3aed"/>
+    <text x="205" y="118" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">诗歌 Poetry</text>
+    <text x="205" y="138" text-anchor="middle" font-size="10.5" fill="#ece3ff">U1A 当代诗 · U3A 陌生诗 · U4B 运动诗</text>
+
+    <rect x="302" y="96" width="178" height="54" rx="8" fill="#0d9488"/>
+    <text x="391" y="118" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">散文 · 小说 Prose</text>
+    <text x="391" y="138" text-anchor="middle" font-size="10.5" fill="#e2f5f2">U1B 当代小说 · U3B 主题双文本</text>
+
+    <rect x="488" y="96" width="178" height="54" rx="8" fill="#e11d48"/>
+    <text x="577" y="118" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">戏剧 Drama</text>
+    <text x="577" y="138" text-anchor="middle" font-size="10.5" fill="#ffe6ec">U2A 1900前 · U2B 1900后 · U4A 莎剧</text>
+
+    <!-- 五个 AO 行 -->
+    <!-- 通用：行高 84，行距 92 -->
+    <!-- AO1 -->
+    <rect x="16" y="160" width="92" height="84" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="192" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">AO1</text>
+    <text x="62" y="212" text-anchor="middle" font-size="10.5" fill="#c7d5f5">写作与回应</text>
+    <text x="62" y="228" text-anchor="middle" font-size="9" fill="#93a9d8">27.5%</text>
+
+    <rect x="116" y="160" width="178" height="84" rx="8" fill="#fbf7ff" stroke="#d8c9f5"/>
+    <rect x="116" y="160" width="178" height="6" rx="3" fill="#7c3aed"/>
+    <text x="205" y="192" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1A / U3A / U4B</text>
+    <text x="205" y="214" text-anchor="middle" font-size="10.5" fill="#5b6770">比较 · 陌生 · 运动诗均考写作</text>
+
+    <rect x="302" y="160" width="178" height="84" rx="8" fill="#f2fbf9" stroke="#bfe3dc"/>
+    <rect x="302" y="160" width="178" height="6" rx="3" fill="#0d9488"/>
+    <text x="391" y="192" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1B / U3B</text>
+    <text x="391" y="214" text-anchor="middle" font-size="10.5" fill="#5b6770">两题均考连贯书面表达</text>
+
+    <rect x="488" y="160" width="178" height="84" rx="8" fill="#fdf2f5" stroke="#f1c0cc"/>
+    <rect x="488" y="160" width="178" height="6" rx="3" fill="#e11d48"/>
+    <text x="577" y="192" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U2A / U2B / U4A</text>
+    <text x="577" y="214" text-anchor="middle" font-size="10.5" fill="#5b6770">戏剧论述 · 舞台化表达</text>
+
+    <!-- AO2 -->
+    <rect x="16" y="252" width="92" height="84" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="284" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">AO2</text>
+    <text x="62" y="304" text-anchor="middle" font-size="10.5" fill="#c7d5f5">意义分析</text>
+    <text x="62" y="320" text-anchor="middle" font-size="9" fill="#93a9d8">27.5%</text>
+
+    <rect x="116" y="252" width="178" height="84" rx="8" fill="#fbf7ff" stroke="#d8c9f5"/>
+    <rect x="116" y="252" width="178" height="6" rx="3" fill="#7c3aed"/>
+    <text x="205" y="284" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1A / U3A / U4B</text>
+    <text x="205" y="306" text-anchor="middle" font-size="10.5" fill="#5b6770">语言·形式·结构·意象分析</text>
+
+    <rect x="302" y="252" width="178" height="84" rx="8" fill="#f2fbf9" stroke="#bfe3dc"/>
+    <rect x="302" y="252" width="178" height="6" rx="3" fill="#0d9488"/>
+    <text x="391" y="284" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1B / U3B</text>
+    <text x="391" y="306" text-anchor="middle" font-size="10.5" fill="#5b6770">叙事手法 · 语法 · 对话</text>
+
+    <rect x="488" y="252" width="178" height="84" rx="8" fill="#fdf2f5" stroke="#f1c0cc"/>
+    <rect x="488" y="252" width="178" height="6" rx="3" fill="#e11d48"/>
+    <text x="577" y="284" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U2A / U2B / U4A</text>
+    <text x="577" y="306" text-anchor="middle" font-size="10.5" fill="#5b6770">语言与舞台手法共同造义</text>
+
+    <!-- AO3 -->
+    <rect x="16" y="344" width="92" height="84" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="376" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">AO3</text>
+    <text x="62" y="396" text-anchor="middle" font-size="10.5" fill="#c7d5f5">语境理解</text>
+    <text x="62" y="412" text-anchor="middle" font-size="9" fill="#93a9d8">22.5%</text>
+
+    <rect x="116" y="344" width="178" height="84" rx="8" fill="#fbf7ff" stroke="#d8c9f5"/>
+    <rect x="116" y="344" width="178" height="6" rx="3" fill="#7c3aed"/>
+    <text x="205" y="376" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U4B</text>
+    <text x="205" y="398" text-anchor="middle" font-size="10.5" fill="#5b6770">运动语境（玄学派/浪漫/维多利亚）</text>
+
+    <rect x="302" y="344" width="178" height="84" rx="8" fill="#f2fbf9" stroke="#bfe3dc"/>
+    <rect x="302" y="344" width="178" height="6" rx="3" fill="#0d9488"/>
+    <text x="391" y="376" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1B / U3B</text>
+    <text x="391" y="398" text-anchor="middle" font-size="10.5" fill="#5b6770">创作与接受语境贯穿散文两题</text>
+
+    <rect x="488" y="344" width="178" height="84" rx="8" fill="#fdf2f5" stroke="#f1c0cc"/>
+    <rect x="488" y="344" width="178" height="6" rx="3" fill="#e11d48"/>
+    <text x="577" y="376" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U2A / U2B / U4A</text>
+    <text x="577" y="398" text-anchor="middle" font-size="10.5" fill="#5b6770">语境 + 搬演接受史</text>
+
+    <!-- AO4 -->
+    <rect x="16" y="436" width="92" height="84" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="468" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">AO4</text>
+    <text x="62" y="488" text-anchor="middle" font-size="10.5" fill="#c7d5f5">跨文本联系</text>
+    <text x="62" y="504" text-anchor="middle" font-size="9" fill="#93a9d8">10%</text>
+
+    <rect x="116" y="436" width="178" height="84" rx="8" fill="#fbf7ff" stroke="#d8c9f5"/>
+    <rect x="116" y="436" width="178" height="6" rx="3" fill="#7c3aed"/>
+    <text x="205" y="468" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U1A</text>
+    <text x="205" y="490" text-anchor="middle" font-size="10.5" fill="#5b6770">指定诗 + 自选诗比较</text>
+
+    <rect x="302" y="436" width="178" height="84" rx="8" fill="#f2fbf9" stroke="#bfe3dc"/>
+    <rect x="302" y="436" width="178" height="6" rx="3" fill="#0d9488"/>
+    <text x="391" y="468" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U3B</text>
+    <text x="391" y="490" text-anchor="middle" font-size="10.5" fill="#5b6770">主题双文本比较（30 分大题）</text>
+
+    <rect x="488" y="436" width="178" height="84" rx="8" fill="#eef0f5" stroke="#d3d8e2"/>
+    <text x="577" y="480" text-anchor="middle" font-size="12.5" fill="#8a93a5">—（戏剧无比较题）</text>
+
+    <!-- AO5 -->
+    <rect x="16" y="528" width="92" height="84" rx="8" fill="#1e3a8a"/>
+    <text x="62" y="560" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">AO5</text>
+    <text x="62" y="580" text-anchor="middle" font-size="10.5" fill="#c7d5f5">多元解读</text>
+    <text x="62" y="596" text-anchor="middle" font-size="9" fill="#93a9d8">12.5%</text>
+
+    <rect x="116" y="528" width="178" height="84" rx="8" fill="#fbf7ff" stroke="#d8c9f5"/>
+    <rect x="116" y="528" width="178" height="6" rx="3" fill="#7c3aed"/>
+    <text x="205" y="560" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U4B</text>
+    <text x="205" y="582" text-anchor="middle" font-size="10.5" fill="#5b6770">以观点陈述为题眼 · 批评史切入</text>
+
+    <rect x="302" y="528" width="178" height="84" rx="8" fill="#eef0f5" stroke="#d3d8e2"/>
+    <text x="391" y="572" text-anchor="middle" font-size="12.5" fill="#8a93a5">—（散文不考 AO5）</text>
+
+    <rect x="488" y="528" width="178" height="84" rx="8" fill="#fdf2f5" stroke="#f1c0cc"/>
+    <rect x="488" y="528" width="178" height="6" rx="3" fill="#e11d48"/>
+    <text x="577" y="560" text-anchor="middle" font-size="13" fill="#17233d" font-weight="700">U2A / U2B / U4A</text>
+    <text x="577" y="582" text-anchor="middle" font-size="10.5" fill="#5b6770">不同观众/演出版本解读</text>
+
+    <!-- 底部总结条 -->
+    <rect x="16" y="622" width="650" height="30" rx="9" fill="#eef3ff" stroke="#c8d6f5"/>
+    <text x="341" y="641" text-anchor="middle" font-size="11.5" fill="#243b6b" font-weight="700">IA2 综合（Synoptic）：U1 当代诗+小说 → U2 戏剧 → U3 陌生诗+主题散文 → U4 莎剧+文学运动诗</text>
+  </svg>
+
+  <h3>贯穿逻辑要点</h3>
+  <ul class="big">
+    <li><b>文体先行、方法复用：</b>Unit 1 建立诗歌与小说的基本分析方法 → Unit 3 将其<b>迁移到陌生诗歌与双文本比较</b>；
+      Unit 2 建立戏剧分析法 → Unit 4 迁移到<b>莎剧与文学运动</b>。两条"方法链"互不交叉、各自加深，这正是"散文→戏剧→诗歌"三线并行的设计逻辑。</li>
+    <li><b>AO 纵轴决定题型语法：</b>诗歌比较题、散文双文本比较题里才出现 AO4（比较）；戏剧、莎剧、运动诗题目里才出现 AO5（解读）；
+      两种"综合型 AO"与文体绑定，考生选文体组合时就选定了自己的 AO 主战场。</li>
+    <li><b>IAS → IA2 的能力递进：</b>IAS（U1·U2）全部考"已备文本"，IA2（U3·U4）引入<b>陌生文本（unseen）</b>与<b>跨文本综合</b>——
+      从"背熟文本后的应答"走向"独立面对新材料的能力"，同时官方在 IA2 明确写入 <b>synoptic assessment（综合考查）</b>。</li>
+    <li><b>开卷=考"证据运用"而非记忆：</b>全部开卷意味着考场比的是如何快速定位原文、用原文证据支撑论点（AO1/AO2），并组织语境与解读（AO3/AO5）。</li>
+  </ul>
+</section>
+
+<!-- 5. 术语表 -->
+<section>
+  <h2><span class="tag">术语</span>五、核心术语中英对照表（考试高频词汇）</h2>
+  <p>以下术语均为作答与评分中最常出现的批评词汇。中文释义为便于理解所拟，正式作答仍应使用英文术语：</p>
+  <table class="term-table">
+    <tr><th>英文术语</th><th>中译</th><th>含义与应用</th></tr>
+    <tr><td>Prose</td><td>散文 / 小说</td><td>非韵文的叙事文体；本考试主要指小说（novel/fiction）</td></tr>
+    <tr><td>Drama</td><td>戏剧</td><td>以对话、舞台指示与演出为本位的文学体裁</td></tr>
+    <tr><td>Poetry</td><td>诗歌</td><td>以分行、韵律、凝练语言见长的文体</td></tr>
+    <tr><td>Sonnet</td><td>十四行诗</td><td>固定 14 行、有韵式结构的诗体（英式/彼特拉克式）</td></tr>
+    <tr><td>Soliloquy</td><td>独白</td><td>人物独自在场时的内心倾诉（莎剧典型手法，如哈姆雷特"To be or not to be"）</td></tr>
+    <tr><td>Tragedy</td><td>悲剧</td><td>主人公因性格缺陷或命运走向毁灭、唤起怜悯与恐惧的戏剧文类</td></tr>
+    <tr><td>Comedy</td><td>喜剧</td><td>以误解、机智、身份错位推进、多团圆结局的戏剧文类</td></tr>
+    <tr><td>Narrative</td><td>叙事</td><td>故事的讲述方式：视角、顺序、聚焦点与叙述者声音</td></tr>
+    <tr><td>Characterisation</td><td>人物塑造</td><td>通过言行、对话、他人评价等塑造人物的手法</td></tr>
+    <tr><td>Imagery</td><td>意象</td><td>语言唤起的具体感官画面（视觉、听觉等）</td></tr>
+    <tr><td>Metaphor</td><td>隐喻</td><td>无 like/as 的直接比拟（如"世界是舞台"）</td></tr>
+    <tr><td>Simile</td><td>明喻</td><td>带 like/as 的显性比拟</td></tr>
+    <tr><td>Symbol</td><td>象征</td><td>承载超越字面含义的事物（如《白牙》中的虎）</td></tr>
+    <tr><td>Motif</td><td>母题</td><td>文本中反复出现的意象、主题或模式，起凝聚结构的作用</td></tr>
+    <tr><td>Form</td><td>形式</td><td>体裁的总体框架（诗体、幕场结构、书信体等）</td></tr>
+    <tr><td>Structure</td><td>结构</td><td>文本内部内容的组织顺序、章节安排与节奏起伏</td></tr>
+    <tr><td>Rhyme &amp; Rhythm</td><td>韵脚与节奏</td><td>语音的重叠与音步的流动，是诗歌音乐性的来源</td></tr>
+    <tr><td>Blank Verse</td><td>无韵诗</td><td>不押韵的五步抑扬格（iambic pentameter），莎剧台词的主要诗体</td></tr>
+    <tr><td>Voice</td><td>声音</td><td>诗中的说话者（speaker）或小说中的叙述者（narrator）</td></tr>
+    <tr><td>Tone &amp; Mood</td><td>语气与氛围</td><td>文本传达的态度与营造的情绪场</td></tr>
+    <tr><td>Context</td><td>语境 / 背景</td><td>文本创作与接受的时空、社会、文化与文学环境（AO3 核心）</td></tr>
+    <tr><td>Intertextuality</td><td>互文性</td><td>文本间相互指涉、对话与改造的关系</td></tr>
+    <tr><td>Close Reading</td><td>细读</td><td>逐词逐句地密集分析语言、形式与结构的阅读方法（AO2 的抓手）</td></tr>
+    <tr><td>Thematic</td><td>主题的</td><td>围绕主题（theme）展开的分析或比较</td></tr>
+    <tr><td>Genre</td><td>文类 / 体裁</td><td>文学类型及其惯例（悲剧、喜剧、成长小说等）</td></tr>
+    <tr><td>Dramatic Irony</td><td>戏剧反讽</td><td>观众知情而剧中人物不知情的张力</td></tr>
+    <tr><td>Stagecraft</td><td>舞台技法</td><td>灯光、布景、道具、走位等剧场手段（Unit 2/4 必考分析面）</td></tr>
+    <tr><td>Unseen Text</td><td>陌生文本</td><td>考场上首次见到的文本，要求即兴分析（Unit 3 Section A）</td></tr>
+  </table>
+</section>
+
+<!-- 6. 文学批评视角与备考 -->
+<section>
+  <h2><span class="tag">策略</span>六、文学批评视角与备考建议</h2>
+  <div class="supp"><b>※ 公开知识补充说明：</b>本规范文本未点名要求任何特定批评流派，但其主题选材与 AO3/AO5 评分目标天然承接若干经典批评视角。
+  以下为备考常用的视角清单，可帮助"解读不同文本"（AO5）与"调用语境"（AO3），非大纲强制内容。</div>
+  <h3>常用批评视角与对应文本</h3>
+  <div class="grid2">
+    <div class="skillbox">
+      <h4><span class="tagcode tALL">CL</span>新批评 / 细读（New Criticism · Close Reading）</h4>
+      <p class="kv">聚焦文本内部的<b>张力、悖论、意象与结构</b>，不做外部考证——对应 AO2 的"意义如何被塑造"，是所有文体的基本功。</p>
+    </div>
+    <div class="skillbox">
+      <h4><span class="tagcode tALL">HT</span>历史 / 语境批评（Historical &amp; Contextual）</h4>
+      <p class="kv">把文本放回<b>时代、社会与文学运动</b>中理解（如维多利亚时期的宗教焦虑之于玄学派诗、工业革命之于浪漫派），对应 AO3。</p>
+    </div>
+    <div class="skillbox">
+      <h4><span class="tagcode tPROS">FE</span>女性主义批评（Feminist Criticism）</h4>
+      <p class="kv">考察性别权力与女性经验。对口文本：<i>The Color Purple</i>、<i>Beloved</i>、<i>The Rover</i>、<i>Purple Hibiscus</i>、<i>Top Girls</i>，以及 Women and Society 主题。</p>
+    </div>
+    <div class="skillbox">
+      <h4><span class="tagcode tPROS">PC</span>后殖民批评（Postcolonial Criticism）</h4>
+      <p class="kv">分析殖民权力、他者化与身份。对口文本：<i>Heart of Darkness</i>、<i>A Passage to India</i>、<i>The Lonely Londoners</i>、<i>The White Tiger</i>，即 Colonisation and After 主题。</p>
+    </div>
+    <div class="skillbox">
+      <h4><span class="tagcode tPOET">RR</span>读者反应 / 接受史（Reader-response &amp; Reception）</h4>
+      <p class="kv">关注不同读者、不同时代的解读与演出史——直接对应 AO5（多元解读），莎剧（哈姆雷特的两百年演出史）是绝佳案例。</p>
+    </div>
+    <div class="skillbox">
+      <h4><span class="tagcode tDRAM">PS</span>心理分析 / 阶级视角（Psychoanalytic · Marxist）</h4>
+      <p class="kv">心理分析适用于 <i>Hamlet</i>、<i>Beloved</i>；阶级与"美国梦"批判适用于 <i>Death of a Salesman</i>、<i>A Raisin in the Sun</i>，可支撑戏剧题的 AO5。</p>
+    </div>
+  </div>
+
+  <h3>备考要点</h3>
+  <ul class="big">
+    <li><b>按文体建立"特征清单"：</b>诗歌盯住 form/structure、imagery、rhyme/rhythm、voice；散文盯住 characterisation、narrative、dialogue、grammatical structure；戏剧多一层 stagecraft（灯光、布景、道具）。答题时对照清单逐项检验，不遗漏 AO2 的得分面。</li>
+    <li><b>开卷考试要练"证据速查"：</b>建立每部文本的<b>关键引文索引</b>（按主题/人物/手法分类），考场上 2 小时写 2 篇文章，时间紧张，快速定位原文证据是 AO1 高分的前提。</li>
+    <li><b>比较题先立"比较轴"：</b>U1A 与 U3B 的两类比较题，先想清楚"比什么"（共同主题/差异手法/时代语境），再分配篇幅，避免逐首逐本"平行介绍"。</li>
+    <li><b>陌生诗歌靠"通用工具箱"：</b>Unit 3A 的陌生诗无法准备内容，只能准备<b>方法</b>——按 语音→词汇→句法→意象→结构→语气 的固定流程做十分钟速读笔记，再成文。</li>
+    <li><b>AO5 观点要"有对象"：</b>回应题干陈述时，明确"我同意/反对/部分修正这一观点"，并引用至少一种其他解读（批评家、演出版本、时代读者）作为参照，而非空谈"有多种理解"。</li>
+    <li><b>语境精选而非堆砌：</b>AO3 占比随 IA2 下调（25→20%），说明 A2 更看重语境与论证的<b>整合度</b>——每段只引一条最有力的语境证据即可，忌百科式背景铺陈。</li>
+  </ul>
+</section>
+
+<!-- 7. 数据说明 -->
+<section>
+  <h2><span class="tag">说明</span>七、数据说明</h2>
+  <table>
+    <tr><th>项目</th><th>说明</th></tr>
+    <tr><td>权威来源</td><td>《Pearson Edexcel International Advanced Subsidiary / Advanced Level in English Literature — Specification》，Issue 6（May 2021，© Pearson Education Limited），共 58 页；本报告由该规范文本 <code>ialenglit.txt</code> 全文解析而来</td></tr>
+    <tr><td>资格代码</td><td>IAS：XET01（U1–U2，A–E）；IAL：YET01（U1–U4，A*–E）；单元代码 WET01/01–WET04/01</td></tr>
+    <tr><td>考试信息</td><td>100% 外部评估；每年 1 月与 6 月；全部单元为开卷笔试、2 小时、raw 满分 50 分；卷面配 Source Booklet</td></tr>
+    <tr><td>计分换算</td><td>raw 分换算为 UMS（每单元满分 100，A=80…E=40）；IAS 满分 200，IAL 满分 400；A* 条件：IAL 总分 ≥320 且 IA2 两单元 UMS ≥180</td></tr>
+    <tr><td>权重口径</td><td>AO1 27.5% / AO2 27.5% / AO3 22.5% / AO4 10% / AO5 12.5%（IAL 层，官方注明个别数字有进舍）</td></tr>
+    <tr><td>版本差异</td><td>2022 年 6 月起，Unit 1 诗单移除 7 首、Unit 4 前 1900 诗单移除 7 首（详见规范第 3 页变更说明）；以官网最新发布为准</td></tr>
+    <tr><td>补充内容</td><td>第六节文学批评视角与术语表中"含义与应用"栏，为依据公开文学批评知识对大纲文本的<b>教学化补全</b>，已以"※公开知识补充"标注；权重、文本清单、单元结构均严格取自官方规范</td></tr>
+    <tr><td>文本版本注意</td><td>Doctor Faustus 须用 A 文本；Frankenstein 官方推荐 1831 版；开卷禁用含"逐行白话翻译 / 学习笔记 / 评论材料"的版本</td></tr>
+  </table>
+</section>
+
+<p class="foot">资料来源：Pearson《International Advanced Level in English Literature Specification》（Issue 6，May 2021）。
+本页为基于官方大纲的结构化中文解读，具体命题以当年试卷与官方最新公告为准。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

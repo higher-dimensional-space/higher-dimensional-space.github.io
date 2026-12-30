@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel IAL 心理学 考试大纲详解</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --accent:#2f6fed; --accent2:#274b8a; --accent3:#1d3557;
+    --warn:#b54708; --warnbg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#1d3557,#2f6fed);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(29,53,87,.25);}
+  header.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.93;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  .note.blue{border-left-color:#2f6fed;background:#eef4ff;color:#24406e;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent2);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#eaf2fc;color:#1d3557;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#2f6fed;} .p2{background:#274b8a;} .p3{background:#1d3557;} .p4{background:#3565b0;}
+  .pill.gray{background:#6b7a90;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;columns:2;column-gap:26px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;break-inside:avoid;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:820px){.grid2,.grid4{grid-template-columns:1fr;} ul.tops{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f4f7fb;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .cS{background:#2f6fed;} .cC{background:#274b8a;} .cB{background:#0b7285;} .cL{background:#3565b0;}
+  .cD{background:#1d3557;} .cE{background:#5d8fdb;} .cF{background:#d6336c;} .cG{background:#e8833a;}
+  .cH{background:#6b7a90;} .cI{background:#7b3fe4;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+  .sup{font-size:11px;font-weight:700;color:#b54708;background:#fff1e8;border-radius:5px;
+    padding:1px 7px;margin-right:5px;white-space:nowrap;}
+  .studies{margin:10px 0;font-size:13.5px;background:#f6f9ff;border:1px dashed #c8d6f5;border-radius:9px;padding:10px 13px;}
+  .studies b{color:#1d3557;}
+  .method{margin:8px 0 0;font-size:13.2px;color:var(--muted);}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel IAL 心理学 · 考试大纲详解（International Advanced Level Psychology）</h1>
+  <p>依据 Pearson 官方规范《International Advanced Level Psychology Specification — Issue 5（February 2021，共 80 页）》整理</p>
+  <p>适用：International Advanced Subsidiary（XPS01）与 International Advanced Level（YPS01）· 2015 年 9 月起首授，2016 年 6 月起首考</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源：</b>本解析全部取自同目录下的 <code>ialpsy.txt</code>（即官方 PDF 规范全文转写，含 Qualification at a glance、Unit 1–4 内容细则、Assessment objectives、
+  统计公式表与指令词分类等）。规范为 <b>Issue 5</b>，主要变更为：资格不再在 <b>10 月考季</b>提供测评；其余结构自 2015/2016 启用以来保持稳定。
+  部分术语（如 Prejudice、Criminal Profiling 等）未在大纲中单列，已按心理学公开知识补全并标注 <span class="sup">※公开知识补全</span>。
+</div>
+
+<!-- 1. 考试总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、考试形式与整体结构</h2>
+  <p class="big">IAL 心理学是 <b>模块制（modular）</b>、<b>100% 外部笔试</b>的资格：完整 IAL 由 4 个单元组成，其中
+  <b>Unit 1–2 构成 International Advanced Subsidiary（IAS，占 IAL 总分 50%）</b>，<b>Unit 3–4 构成 International A2（IA2，占 IAL 总分 50%）</b>。
+  学生可只修 IAS 取得独立资格（XPS01），或修满 4 单元取得 IAL（YPS01）。</p>
+  <table>
+    <tr><th>单元</th><th>阶段</th><th>权重（占 IAS/IA2）</th><th>权重（占 IAL）</th><th>时长</th><th>原始满分</th><th>首考</th></tr>
+    <tr><td><b>Unit 1</b> 社会与认知心理学<br>Social and Cognitive Psychology</td><td>IAS</td><td>40% of IAS</td><td><b>20%</b></td><td>1 小时 30 分</td><td>64 分</td><td>2016 年 6 月</td></tr>
+    <tr><td><b>Unit 2</b> 生物心理学、学习理论与发展<br>Biological Psychology, Learning Theories &amp; Development</td><td>IAS</td><td>60% of IAS</td><td><b>30%</b></td><td>2 小时</td><td>96 分</td><td>2016 年 6 月</td></tr>
+    <tr><td><b>Unit 3</b> 心理学的应用<br>Applications of Psychology</td><td>IA2</td><td>40% of IA2</td><td><b>20%</b></td><td>1 小时 30 分</td><td>64 分</td><td>2017 年 1 月</td></tr>
+    <tr><td><b>Unit 4</b> 临床心理学与心理技能<br>Clinical Psychology &amp; Psychological Skills</td><td>IA2</td><td>60% of IA2</td><td><b>30%</b></td><td>2 小时</td><td>96 分</td><td>2017 年 6 月</td></tr>
+  </table>
+  <p class="flownote"><b>题型与共性：</b>全部单元均为<b>短答题（short-answer）+ 开放式论述题（extended open-response）</b>，
+  无选择题与课程作业；卷面附官方《公式与统计表》（Appendix 8），<b>计算器全程允许使用</b>。数学技能占总体成绩至少 <b>10%</b>。
+  各卷可含刺激材料（stimulus material）题，要求用跨主题的概念、理论与研究作答；评估研究时须考虑效度、信度、可信度、可推广性、客观性与主观性。</p>
+  <p class="big"><b>内容结构：</b>完整 IAL 共 <b>9 个主题（Topic A–I）</b>，但学生只需完成 <b>8 个</b>——
+  必修 <b>A、B、C、D、E、H、I</b>，并在 <b>F（犯罪心理学）与 G（健康心理学）</b>中二选一。</p>
+  <div class="grid4">
+    <div class="skillbox"><h4><span class="tagcode cS">A</span>社会心理学</h4><p class="kv">Unit 1 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cC">B</span>认知心理学</h4><p class="kv">Unit 1 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cB">C</span>生物心理学</h4><p class="kv">Unit 2 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cL">D</span>学习理论与发展</h4><p class="kv">Unit 2 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cE">E</span>发展心理学</h4><p class="kv">Unit 3 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cF">F</span>犯罪心理学</h4><p class="kv">Unit 3 · F/G 二选一</p></div>
+    <div class="skillbox"><h4><span class="tagcode cG">G</span>健康心理学</h4><p class="kv">Unit 3 · F/G 二选一</p></div>
+    <div class="skillbox"><h4><span class="tagcode cH">H</span>临床心理学</h4><p class="kv">Unit 4 · 必修</p></div>
+    <div class="skillbox"><h4><span class="tagcode cI">I</span>心理技能（综合）</h4><p class="kv">Unit 4 · 必修</p></div>
+  </div>
+</section>
+
+<!-- 2. 单元试卷结构 -->
+<section>
+  <h2><span class="tag">结构</span>二、各单元试卷结构（Assessment Information）</h2>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · 社会与认知心理学（Topic A + B）</h3><span class="pill p1">WPS01/01 · 1h30 · 64 分 · 20% IAL</span></div>
+    <table>
+      <tr><th>Section</th><th>内容</th><th>分值</th><th>构成</th></tr>
+      <tr><td>A</td><td>社会心理学 Social Psychology</td><td>26 分</td><td>短答题 + 1 道 8 分开放式论述</td></tr>
+      <tr><td>B</td><td>认知心理学 Cognitive Psychology</td><td>26 分</td><td>短答题 + 1 道 8 分开放式论述</td></tr>
+      <tr><td>C</td><td>社会或认知心理学（二选主题）</td><td>12 分</td><td>1 道 12 分开放式论述（社会 / 认知择一命题）</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · 生物心理学、学习理论与发展（Topic C + D）</h3><span class="pill p2">WPS02/01 · 2h · 96 分 · 30% IAL</span></div>
+    <table>
+      <tr><th>Section</th><th>内容</th><th>分值</th><th>构成</th></tr>
+      <tr><td>A</td><td>生物心理学 Biological Psychology</td><td>34 分</td><td>短答题 + 1 道 8 分开放式论述</td></tr>
+      <tr><td>B</td><td>学习理论与发展 Learning Theories &amp; Development</td><td>34 分</td><td>短答题 + 1 道 8 分开放式论述</td></tr>
+      <tr><td>C</td><td>两主题综合</td><td>28 分</td><td>1 道 12 分题（生物 / 学习理论择一）+ 1 道 16 分题（<b>两主题联合</b>命题）</td></tr>
+    </table>
+    <p class="method">Unit 2 可考查 Unit 1（Topic A/B）中习得的研究方法。16 分综合题是本单元「跨主题贯通」的象征，为 A2 阶段综合能力（synopticity）打底。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · 心理学的应用（Topic E + 选 F 或 G）</h3><span class="pill p3">WPS03/01 · 1h30 · 64 分 · 20% IAL</span></div>
+    <table>
+      <tr><th>Section</th><th>内容</th><th>分值</th><th>构成</th></tr>
+      <tr><td>A</td><td>发展心理学 Developmental Psychology</td><td>32 分</td><td>短答题 + 2 道 8 分开放式论述（其一为<b>综合题</b>：结合 Unit 1/2 议题的发展心理学问题）</td></tr>
+      <tr><td>B</td><td>犯罪心理学 Criminological <b>或</b> 健康心理学 Health</td><td>32 分</td><td>短答题 + 2 道 8 分开放式论述（考生自选其一作答）</td></tr>
+    </table>
+    <p class="method">Unit 3 可考查 Unit 1/2 的研究方法；Section A 中那道 8 分综合题正式引入「结合前修单元议题」的 IA2 综合要求。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · 临床心理学与心理技能（Topic H + I）</h3><span class="pill p4">WPS04/01 · 2h · 96 分 · 30% IAL</span></div>
+    <table>
+      <tr><th>Section</th><th>内容</th><th>分值</th><th>构成</th></tr>
+      <tr><td>A</td><td>临床心理学（Topic H）</td><td>32 分</td><td>短答题</td></tr>
+      <tr><td>B</td><td>临床心理学（Topic H）</td><td>16 分</td><td>1 道 16 分开放式论述</td></tr>
+      <tr><td>C</td><td>心理技能（Topic I）</td><td>20 分</td><td>短答题，考查来自其他主题（<b>不含 F/G</b>）的研究方法</td></tr>
+      <tr><td>D</td><td>心理技能（Topic I）</td><td>8 分</td><td>基于其他主题（不含 F/G）「关键问题」分析的开放式论述</td></tr>
+      <tr><td>E</td><td>心理技能（Topic I）</td><td>20 分</td><td>1 道 20 分<b>综合题</b>：基于其他主题（不含 F/G）的议题与争论（issues &amp; debates）</td></tr>
+    </table>
+    <p class="method">Section C/D/E 全部考查 <b>synopticity（综合贯通）</b>：须调动前修各主题的知识。这是 IAL 心理学的「收口关」——把方法、议题与争论融为一炉。</p>
+  </div>
+
+  <p class="flownote"><b>评分与成绩：</b>Unit 1/3 满分 UMS 80（A=64），Unit 2/4 满分 UMS 120（A=96）。IAS 总分 200（A=160），IAL 总分 400（A=320）；
+  IAL 授予 A*–E 六档，A* 需达到 IAL 总分 A 档且 <b>IA2 两单元合计 UMS ≥ 180（即 90%）</b>。学生可重考任一单元，成绩取最近两次中的较高者。</p>
+</section>
+
+<!-- 3. 逐单元内容详解 -->
+<section>
+  <h2><span class="tag">内容</span>三、逐单元内容详解（Unit Content）</h2>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · 社会与认知心理学</h3><span class="pill p1">IAS 必修 · 40% of IAS</span></div>
+
+    <h3 style="margin-top:14px">Topic A · 社会心理学（社会影响 Social Influence）</h3>
+    <ul class="tops">
+      <li><b>服从 Obedience：</b>代理理论（agency theory）与社会权力理论（social power theory）</li>
+      <li><b>服从研究：</b>Milgram（1963）原实验 + 3 项变体——废弃办公楼（Exp.10）、电话指令（Exp.7）、普通人下指令（Exp.13），用于展示鼓励反抗（dissent）的情境因素</li>
+      <li><b>影响服从与抵抗的因素：</b>个体差异（人格与性别）、情境与文化</li>
+      <li><b>从众 Conformity：</b>类型与解释；Asch（1951）及变体研究（1952、1956）</li>
+      <li><b>少数派影响：</b>Moscovici（1976）；影响因素含个体差异、情境与文化</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>问卷与访谈设计（含研究者效应）、原始/二手数据、结构化/半结构化/非结构化访谈、开放式/封闭式（含排序量表）问题、备择假设；
+    随机/分层/志愿者/机会抽样；描述统计（集中趋势、频数表、条形图/直方图、离中趋势、百分比/比率/分数）；正态与偏态分布；主题分析（thematic analysis）；BPS 伦理准则（2009）。</p>
+    <div class="studies">
+      <b>经典研究：</b>Moscovici et al.（1969）<i>少数派的一致性对多数派色彩判断的影响</i>　｜　
+      <b>当代研究：</b>Burger（2009）<i>复刻 Milgram：今天人们还会服从吗？</i>　｜　
+      <b>二选一当代研究：</b>Yi Huang et al.（2014）<i>对他人的观点从众不超过 3 天</i> 或 Haun et al.（2014）<i>儿童向同伴行为从众，而其他类人猿坚持己见</i>
+    </div>
+    <p class="method"><b>实践任务：</b>设计并实施一份问卷，同时收集定性与定量数据（如「男性是否自评比女性更服从」「基于情境的从众自评」），完成描述统计 + 主题分析。</p>
+
+    <h3 style="margin-top:14px">Topic B · 认知心理学（记忆 Memory）</h3>
+    <ul class="tops">
+      <li><b>多重存储模型：</b>Atkinson &amp; Shiffrin（1968）——信息加工、编码、存储、提取、容量与持续时间</li>
+      <li><b>工作记忆模型：</b>Baddeley &amp; Hitch（1974）——语音回路、中央执行器、视空间画板、情景缓冲器</li>
+      <li><b>重建性记忆：</b>Bartlett（1932）与图式理论（schema theory）</li>
+      <li><b>脑损伤病人研究：</b>亨利·莫莱森（Henry Molaison, HM）等记忆个案</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>实验（实验室/现场）设计、自变量/因变量、实验假设与零假设、方向性（单尾）/非方向性（双尾）检验、被试内/被试间/匹配组设计及控制；
+    变量操作化、额外变量/混淆变量、对照组、平衡法、随机化与顺序效应；客观性、信度与效度（内部/预测/生态）；主试效应、需求特征。</p>
+    <p class="kv"><b>推断统计（List B）：</b>测量水平；Wilcoxon 符号秩检验（含 Spearman 等级相关、卡方检验）；概率与显著性水平（p≤.10/.05/.01）；观测值与临界值；单/双尾检验；I 型与 II 型错误。</p>
+    <div class="studies">
+      <b>经典研究：</b>Bartlett（1932）<i>幽灵之战（War of the Ghosts）</i>　｜　
+      <b>当代研究：</b>Schmolck et al.（2002）<i>病人 HM 及其他双侧颞叶病变患者的语义知识</i>　｜　
+      <b>二选一当代研究：</b>Darling et al.（2007）<i>视空间工作记忆内部分离的行为证据</i> 或 Sacchi et al.（2007）<i>篡改照片改变对过往公共事件的记忆</i>
+    </div>
+    <p class="method"><b>实践任务：</b>以被试内设计实施实验室实验（如双任务实验考察工作记忆的语音/视空间成分；词的声音相似性对短时记忆的影响），用描述统计 + Wilcoxon 检验。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · 生物心理学、学习理论与发展</h3><span class="pill p2">IAS 必修 · 60% of IAS</span></div>
+
+    <h3 style="margin-top:14px">Topic C · 生物心理学（聚焦攻击与身体节律）</h3>
+    <ul class="tops">
+      <li><b>脑区结构与功能（聚焦攻击）：</b>中枢神经系统（CNS）与神经递质；神经元结构与突触传递；前额叶皮层、边缘系统与攻击行为</li>
+      <li><b>激素与基因：</b>在攻击行为中的作用及相关研究</li>
+      <li><b>身体节律：</b>内部起搏点（生物钟）与外部授时因子（zeitgebers）调节昼夜睡眠—觉醒周期</li>
+      <li><b>长节律：</b>月经周期、季节性情感障碍（SAD）及其疗法（光照疗法）；昼夜与长节律的研究</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>相关研究（协变量、正/负相关、散点图、因果问题）；脑扫描技术（CAT、PET、fMRI）用于研究攻击行为；双生子研究考察遗传关联性与攻击；List A 描述统计 + Spearman 等级相关（List B）。</p>
+    <div class="studies">
+      <b>经典研究：</b>Raine et al.（1997）<i>以正电子发射断层扫描（PET）揭示杀人犯的脑异常</i>　｜　
+      <b>当代研究：</b>Brendgen et al.（2005）<i>6 岁双胞胎社会攻击的遗传与环境效应</i>　｜　
+      <b>二选一当代研究：</b>McDermott（2008）<i>MAOA 基因预测受挑衅后的行为攻击</i> 或 Hoefelmann et al.（2006）<i>高中生睡眠相关行为：横断面与前瞻性分析</i>
+    </div>
+    <p class="method"><b>实践任务：</b>围绕攻击或身体节律设计相关研究（如年龄/社交媒体时长与睡眠；身高与攻击自评），散点图呈现 + Spearman 检验。</p>
+
+    <h3 style="margin-top:14px">Topic D · 学习理论与发展</h3>
+    <ul class="tops">
+      <li><b>经典条件作用：</b>UCS / UCR / CS / NS / CR；消退、自发恢复、刺激泛化</li>
+      <li><b>操作条件作用：</b>正/负强化、正/负惩罚；强化物属性（一级/二级与程序表）；Skinner（1948）<i>鸽子的迷信</i></li>
+      <li><b>社会学习理论：</b>观察、模仿、榜样与替代强化；注意、保持、动机与复现</li>
+      <li><b>弗洛伊德心理性欲阶段：</b>口欲期、肛欲期、性器期、潜伏期、生殖期；潜意识在人格发展中的作用</li>
+      <li><b>治疗：</b>系统脱敏疗法；精神分析（自由联想、梦的分析、移情与反移情、客体关系学派）</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>观察法（参与/非参与、结构化/自然、显性/隐蔽；tallying、事件/时间抽样）；内容分析；弗洛伊德的个案研究法；主题分析；卡方检验（List B）；
+    动物实验与伦理（1986《科学程序法案》与内政部条例）。</p>
+    <div class="studies">
+      <b>经典研究：</b>Watson &amp; Rayner（1920）<i>小阿尔伯特：条件性情绪反应</i>　｜　
+      <b>当代研究：</b>Capafóns et al.（1998）<i>系统脱敏疗法治疗飞行恐惧</i>　｜　
+      <b>二选一当代研究：</b>Prot（2014）<i>亲社会媒介使用、共情与亲社会行为的长期关系</i> 或 Bastian et al.（2011）<i>去人性化：暴力视频游戏削弱人性</i>
+    </div>
+    <p class="method"><b>实践任务：</b>实施两项观察（或一项同时收集定性与定量数据的观察），考察习得行为（如年龄与性别对驾驶速度的影响；男女助人/礼貌行为差异），含行为类别、编码表、tallying、卡方检验与主题分析。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · 心理学的应用（Topic E + 选 F 或 G）</h3><span class="pill p3">IA2 必修 · 40% of IA2</span></div>
+
+    <h3 style="margin-top:14px">Topic E · 发展心理学（出生前至青春期及以后）</h3>
+    <ul class="tops">
+      <li><b>依恋、分离与剥夺：</b>依恋的学习理论（含 O'Connor et al. 2013 社会学习、养育与依恋研究）；Bowlby 母爱剥夺假说与依恋理论（含 1944 年 44 名少年小偷研究）；Ainsworth 依恋类型与照料者敏感性；陌生情境程序（Strange Situation）与依恋类型跨文化研究</li>
+      <li><b>认知与语言发展：</b>Piaget 认知与语言发展阶段；Vygotsky 最近发展区（ZPD）；语言发展阶段；语言理论——学习论（Skinner）、先天论（Chomsky 语言习得装置 LAD）、互动论（Vygotsky）</li>
+      <li><b>社会与情绪发展：</b>Erikson 心理社会发展阶段；Vygotsky 社会发展理论；正念提升社会、情绪与认知发展</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>临床访谈（走进儿童的世界）、民族志田野工作（Punch 2002 玻利维亚）、纵向/横断研究、跨文化研究（含陌生情境）、元分析；UNCRC（1989）伦理——参与权与保护权、以儿童为被试的伦理问题。</p>
+    <div class="studies">
+      <b>经典研究：</b>Van IJzendoorn &amp; Kroonenberg（1988）<i>依恋的跨文化模式：陌生情境元分析</i>　｜　
+      <b>当代研究：</b>Cassibba et al.（2013）<i>意大利式依恋</i>　｜　
+      <b>二选一当代研究：</b>Ashdown &amp; Bernard（2012）<i>社会情绪学习技能的直接教学是否有利于儿童发展、幸福感与学业成就</i> 或 Ding et al.（2014）<i>婴儿早期依恋与童年期依恋及认知发展结果的关系</i>
+    </div>
+
+    <h3 style="margin-top:14px">Topic F · 犯罪心理学（备选之一）</h3>
+    <ul class="tops">
+      <li><b>犯罪与反社会行为的解释：</b>自我实现预言；媒介中的社会学习；反社会人格障碍（ASPD）</li>
+      <li><b>理解罪犯：</b>目击者认知访谈技术；用心理学（个案）推论（case formulation）理解个体犯罪的功能</li>
+      <li><b>罪犯识别的可靠性：</b>事后信息、武器聚焦效应、异族效应、压力与创伤对目击者记忆的影响</li>
+      <li><b>陪审团决策：</b>被告特征（吸引力、种族）、审前舆论；专家证词研究（Penrod &amp; Cutler 1989）</li>
+      <li><b>治疗：</b>针对罪犯的认知行为疗法（CBT）及其有效性</li>
+    </ul>
+    <div class="studies">
+      <b>经典研究：</b>Loftus &amp; Palmer（1974）<i>汽车撞毁事件的重建：语言与记忆的交互</i>　｜　
+      <b>当代研究：</b>Bradbury &amp; Williams（2013）<i>种族对陪审员决策的影响</i>　｜　
+      <b>二选一当代研究：</b>Ruva, McEvoy &amp; Bryant（2007）<i>审前舆论与陪审团评议对偏见和来源记忆错误的影响</i> 或 Valentine &amp; Mesout（2009）<i>伦敦地牢中的压力与目击辨认</i>
+    </div>
+
+    <h3 style="margin-top:14px">Topic G · 健康心理学（备选之一，聚焦压力）</h3>
+    <ul class="tops">
+      <li><b>压力的生理机制：</b>下丘脑—垂体—肾上腺轴（HPA 轴）；皮质醇；与压力相关的脑区（海马、杏仁核、前额叶皮层）；Selye 一般适应综合征（GAS，含警戒反应）</li>
+      <li><b>影响压力的因素：</b>生活事件与日常烦恼（Holmes &amp; Rahe 压力量表）；个体差异（人格特质、A 型人格）；社会支持（家庭、朋友、社区）</li>
+      <li><b>应对策略：</b>评估聚焦、问题聚焦、情绪聚焦；积极与消极技术</li>
+      <li><b>焦虑的治疗（生物与心理）：</b>SSRIs、SNRIs；焦虑障碍的 CBT 及其有效性</li>
+    </ul>
+    <div class="studies">
+      <b>经典研究：</b>Brady（1958）<i>「行政猴」的溃疡</i>　｜　
+      <b>当代研究：</b>Nakonz &amp; Shik（2009）<i>宗教应对策略：香港菲律宾移工</i>　｜　
+      <b>二选一当代研究：</b>Avdagic et al.（2014）<i>ACT 与 CBT 治疗广泛性焦虑的随机对照试验</i> 或 Russell et al.（2015）<i>青少年应对评估在治疗性休闲与户外冒险情境中的改编</i>
+    </div>
+    <p class="method"><b>Topic G 方法补充：</b>标准化问卷（如青少年生活方式问卷 ALQ）、焦点小组；非人类动物实验的实践与伦理问题（1986《科学程序法案》）。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · 临床心理学与心理技能（Topic H + I）</h3><span class="pill p4">IA2 必修 · 60% of IA2</span></div>
+
+    <h3 style="margin-top:14px">Topic H · 临床心理学（心理健康议题）</h3>
+    <ul class="tops">
+      <li><b>异常的定义与诊断争论：</b>异常的历史；统计罕见性定义；不能充分功能（failure to function adequately，Rosenhan &amp; Seligman 1989）</li>
+      <li><b>分类系统：</b>ICD（ICD-10、修订版 ICD-11）；DSM（DSM-IV-R、DSM-V）</li>
+      <li><b>诊断争论：</b>文化问题、诊断的信度、诊断的效度</li>
+      <li><b>精神分裂症：</b>症状与特征（思维插入、幻觉、妄想、思维紊乱）；神经递质解释 + 另一项生物解释</li>
+      <li><b>第二类障碍（单相抑郁 <b>或</b> 神经性厌食二选一）：</b>症状与特征；两种不同解释（一项生物、一项非生物）</li>
+      <li><b>治疗：</b>精神分裂症——药物治疗 + 家庭治疗；抑郁/厌食——药物治疗 + CBT</li>
+    </ul>
+    <p class="kv"><b>研究方法：</b>随机对照试验（RCTs）；神经影像（结构性与功能性脑扫描）；已发表心理学研究的规范（摘要、引言、目的与假设、方法、结果、讨论）与同行评议；临床从业者 HCPC 指南。</p>
+    <div class="studies">
+      <b>经典研究：</b>Rosenhan（1973）<i>在疯人院里做正常人</i>　｜　
+      <b>当代研究（精神分裂症）：</b>Suzuki et al.（2014）<i>日本精神分裂症住院患者的低体重与营养不良高发</i>　｜　
+      <b>二选一当代研究：</b>抑郁——Hans &amp; Hiller（2013）<i>门诊 CBT 治疗成人单相抑郁的有效性：非随机研究的元分析</i> 或 Ma, Quan &amp; Liu（2014）<i>社会支持在自我评价与抑郁之间的中介作用</i>；
+      厌食——Becker et al.（2002）<i>斐济少女长期接触电视后的进食行为与态度</i> 或 Reichel et al.（2014）<i>「玻璃仙女」与「骨感儿童」：厌食症者对极度消瘦图片的躯体惊吓反射反应</i>
+    </div>
+    <p class="method"><b>实践任务：</b>内容分析（content analysis）——比较至少两份媒体来源（广播访谈、报纸、杂志等）对心理健康的公众态度。</p>
+
+    <h3 style="margin-top:14px">Topic I · 心理技能（综合贯通）</h3>
+    <ul class="tops">
+      <li><b>方法盘点（9.1）：</b>数据类型（定性/定量、原始/二手）；抽样；实验/研究设计；假设；问卷与访谈；实验；观察；相关研究；补充方法（双生子研究、动物实验、脑损伤个案、脑扫描、RCTs、内容分析、临床访谈、儿童民族志田野、纵向/横断、跨文化、元分析）；控制问题；描述统计（List A）；推断统计（List B：Wilcoxon、Spearman、卡方、显著性水平、I/II 型错误）；方法学问题；主题分析；论文撰写规范与同行评议；伦理（BPS、UNCRC、HCPC、1986 法案）</li>
+      <li><b>社会关键问题（9.2）：</b>运用 Topic A–H（不含 F/G）的概念、理论或研究回应社会关切</li>
+      <li><b>议题与争论（9.3）：</b>研究伦理；研究设计与实施的实践问题；还原论 vs 整体论；不同解释方式（不同取向/模型/理论）；「心理学是一门科学吗」；文化与性别议题；天性与教养；心理学随时代的发展；心理学用于社会控制；心理知识在社会中的运用；社会敏感研究</li>
+    </ul>
+    <p class="kv"><b>定位：</b>Topic I 是 A–H 各主题已学方法论的「收束站」（不含 F/G 以保证公平），其 20 分综合题（Section E）要求就议题与争论调动全课程证据——这是 IAL 心理学最重要的高阶技能关。</p>
+  </div>
+</section>
+
+<!-- 4. AO 权重 -->
+<section>
+  <h2><span class="tag">权重</span>四、评估目标（Assessment Objectives）与权重</h2>
+  <p>三类评估目标定义「会做什么」：AO1 考<b>知道并理解</b>，AO2 考<b>运用</b>（理论/实践情境、定性与定量数据处理），AO3 考<b>分析、解读与评价</b>（作出判断与结论、完善研究设计）。</p>
+  <table>
+    <tr><th>评估目标</th><th>核心能力</th><th>IAS</th><th>IA2</th><th>IAL</th></tr>
+    <tr><td><b>AO1</b> 知识与理解</td><td>展现对科学思想、过程、技术与程序的知与理解</td><td><b>35–40%</b></td><td><b>30–35%</b></td><td><b>30–35%</b></td></tr>
+    <tr><td><b>AO2</b> 应用</td><td>将科学思想/过程/技术/程序应用于理论情境、实践情境、定性数据与定量数据处理</td><td><b>30–35%</b></td><td><b>30–35%</b></td><td><b>30–35%</b></td></tr>
+    <tr><td><b>AO3</b> 分析评价</td><td>分析、解读与评价科学信息、思想与证据（结合议题），作出判断与结论，完善研究设计</td><td><b>30–35%</b></td><td><b>35–40%</b></td><td><b>35–40%</b></td></tr>
+  </table>
+
+  <h3>各单元对 IAL 评估目标的贡献（官方数值区间）</h3>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2</th><th>AO3</th><th>合计（占 IAL）</th></tr>
+    <tr><td>Unit 1</td><td>7–9%</td><td>6–8%</td><td>6–8%</td><td>≈20%</td></tr>
+    <tr><td>Unit 2</td><td>10–12%</td><td>9–11%</td><td>9–11%</td><td>≈30%</td></tr>
+    <tr><td>Unit 3</td><td>6–8%</td><td>6–8%</td><td>7–9%</td><td>≈20%</td></tr>
+    <tr><td>Unit 4</td><td>8–10%</td><td>8–10%</td><td>12–14%</td><td>≈30%</td></tr>
+    <tr><td><b>IAL 合计</b></td><td><b>30–35%</b></td><td><b>30–35%</b></td><td><b>35–40%</b></td><td><b>100%</b></td></tr>
+  </table>
+  <p class="flownote"><b>进阶信号：</b>从 IAS 到 IA2，AO1 权重由 35–40% 降至 30–35%，AO3 由 30–35% 升至 35–40%——
+  说明 A2 阶段明确加大「分析评价」比重；Unit 4 的 AO3 高达 12–14%，是全课程论述评价要求最高的单元（对应 Section E 20 分综合题）。</p>
+</section>
+
+<!-- 5. 逻辑图 -->
+<section>
+  <h2><span class="tag">逻辑</span>五、内在逻辑：五大理论视角 × 四单元的交叉递进</h2>
+  <p class="big">IAL 心理学虽然按主题组织内容，但贯穿始终的是 <b>五个经典理论视角</b>：<b>生物（Biological）、行为/学习（Behaviourist）、认知（Cognitive）、社会（Social）、精神动力学（Psychodynamic）</b>。
+  它们不是独立科目，而是像「经线」一样在每个单元中以不同密度出现；课程整体呈现 <b>「AS 打基础 → A2 做应用」</b>的递进：Unit 1–2 建立各视角的理论与方法底座，Unit 3–4 把视角投向真实世界（儿童发展、犯罪、健康、临床）并加以综合评价。</p>
+
+  <svg viewBox="0 0 680 520" role="img" aria-label="IAL心理学五大理论视角与四单元交叉分布图">
+    <defs>
+      <marker id="ar2" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#7b8794"/>
+      </marker>
+    </defs>
+
+    <!-- 标题与 IAS/IA2 分界 -->
+    <text x="340" y="24" text-anchor="middle" font-size="13" fill="#1d3557" font-weight="700">五大理论视角在四个单元中的交叉分布（理论经线 × 单元纬线）</text>
+    <rect x="40"  y="40" width="280" height="24" rx="6" fill="#1d3557"/><text x="180" y="57" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">IAS 基础（50% of IAL）</text>
+    <rect x="360" y="40" width="280" height="24" rx="6" fill="#2f6fed"/><text x="500" y="57" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">IA2 应用（50% of IAL）</text>
+
+    <!-- 单元列头 -->
+    <g font-size="12" text-anchor="middle" font-weight="700" fill="#1d3557">
+      <text x="125" y="90">Unit 1</text>
+      <text x="320" y="90">Unit 2</text>
+      <text x="490" y="90">Unit 3</text>
+      <text x="600" y="90">Unit 4</text>
+    </g>
+    <g font-size="10" text-anchor="middle" fill="#5b6770">
+      <text x="125" y="105">社会+认知</text>
+      <text x="320" y="105">生物+学习</text>
+      <text x="490" y="105">应用(发展+选F/G)</text>
+      <text x="600" y="105">临床+心理技能</text>
+    </g>
+
+    <!-- 网格 -->
+    <g fill="none" stroke="#e3e8ee" stroke-width="1">
+      <line x1="50" y1="128" x2="650" y2="128"/>
+      <line x1="50" y1="205" x2="650" y2="205"/>
+      <line x1="50" y1="282" x2="650" y2="282"/>
+      <line x1="50" y1="359" x2="650" y2="359"/>
+      <line x1="50" y1="436" x2="650" y2="436"/>
+    </g>
+
+    <!-- 行标签 -->
+    <g font-size="11.5" fill="#1d3557" font-weight="700">
+      <text x="6" y="172">生物</text>
+      <text x="6" y="249">行为/学习</text>
+      <text x="6" y="326">认知</text>
+      <text x="6" y="403">社会</text>
+      <text x="6" y="480">精神动力学</text>
+    </g>
+
+    <!-- 列分隔线 -->
+    <line x1="235" y1="128" x2="235" y2="436" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="400" y1="128" x2="400" y2="436" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="530" y1="128" x2="530" y2="436" stroke="#cbd5e0" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- 生物视角 (深青蓝 #0b7285) -->
+    <circle cx="320" cy="166" r="14" fill="#0b7285"/><text x="320" y="170" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">C</text>
+    <text x="348" y="164" font-size="10" fill="#0b7285">脑区/神经递质/激素/基因 · 身体节律</text>
+    <circle cx="490" cy="166" r="14" fill="#0b7285"/><text x="490" y="170" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">G</text>
+    <text x="512" y="164" font-size="10" fill="#0b7285">HPA轴/皮质醇/SSRI</text>
+    <circle cx="600" cy="166" r="14" fill="#0b7285"/><text x="600" y="170" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">H</text>
+    <text x="500" y="184" font-size="10" fill="#0b7285">精神分裂症的神经递质解释 · 药物治疗</text>
+
+    <!-- 行为/学习视角 (#3565b0) -->
+    <circle cx="320" cy="243" r="14" fill="#3565b0"/><text x="320" y="247" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">D</text>
+    <text x="348" y="241" font-size="10" fill="#3565b0">经典/操作条件作用 · 社会学习理论</text>
+    <circle cx="490" cy="243" r="14" fill="#3565b0"/><text x="490" y="247" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">E·F</text>
+    <text x="512" y="241" font-size="10" fill="#3565b0">依恋的学习理论 · 媒介学习/罪犯CBT</text>
+    <circle cx="600" cy="243" r="14" fill="#3565b0"/><text x="600" y="247" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">H</text>
+    <text x="500" y="261" font-size="10" fill="#3565b0">系统脱敏 · 行为治疗（作为异常的解释与治疗）</text>
+
+    <!-- 认知视角 (#274b8a) -->
+    <circle cx="125" cy="320" r="14" fill="#274b8a"/><text x="125" y="324" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">B</text>
+    <text x="148" y="318" font-size="10" fill="#274b8a">记忆模型 · 图式重建</text>
+    <circle cx="490" cy="320" r="14" fill="#274b8a"/><text x="490" y="324" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">F·G</text>
+    <text x="512" y="318" font-size="10" fill="#274b8a">目击记忆 · 认知评估/应对</text>
+    <circle cx="600" cy="320" r="14" fill="#274b8a"/><text x="600" y="324" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">H</text>
+    <text x="500" y="338" font-size="10" fill="#274b8a">认知解释 · CBT 治疗（抑郁/焦虑/罪犯）</text>
+
+    <!-- 社会视角 (#2f6fed) -->
+    <circle cx="125" cy="397" r="14" fill="#2f6fed"/><text x="125" y="401" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">A</text>
+    <text x="148" y="395" font-size="10" fill="#2f6fed">服从/从众/少数派影响 · 跨文化</text>
+    <circle cx="490" cy="397" r="14" fill="#2f6fed"/><text x="490" y="401" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">F·G</text>
+    <text x="512" y="395" font-size="10" fill="#2f6fed">犯罪社会解释 · 社会支持/舆论</text>
+    <circle cx="600" cy="397" r="14" fill="#2f6fed"/><text x="600" y="401" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">I</text>
+    <text x="500" y="415" font-size="10" fill="#2f6fed">心理学的社会控制 · 社会敏感研究</text>
+
+    <!-- 精神动力学视角 (#5d8fdb) -->
+    <circle cx="320" cy="474" r="14" fill="#5d8fdb"/><text x="320" y="478" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">D</text>
+    <text x="348" y="472" font-size="10" fill="#5d8fdb">弗洛伊德心理性欲阶段 · 精神分析</text>
+    <circle cx="490" cy="474" r="14" fill="#5d8fdb"/><text x="490" y="478" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">E</text>
+    <text x="512" y="472" font-size="10" fill="#5d8fdb">Erikson 心理社会发展阶段</text>
+    <circle cx="600" cy="474" r="14" fill="#5d8fdb"/><text x="600" y="478" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">I</text>
+    <text x="500" y="492" font-size="10" fill="#5d8fdb">作为解释方式的争论（还原论/科学性问题）</text>
+
+    <!-- 递进箭头 -->
+    <path d="M60,470 C60,505 220,505 230,505 L630,505 C640,505 640,500 640,495" fill="none" stroke="#274b8a" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <text x="340" y="517" text-anchor="middle" font-size="12" fill="#274b8a" font-weight="700">递进主线：AS 建立理论+方法（U1/U2） → A2 投向应用+综合评价（U3/U4）</text>
+  </svg>
+
+  <h3>为什么是这个顺序（三段递进）</h3>
+  <ul class="big">
+    <li><b>AS 阶段 = 「理论与方法双引擎」：</b>Unit 1 先用社会（服从/从众）与认知（记忆）两大主题引入「人的行为如何受他人与内部信息加工影响」，同时完整训练问卷、实验、描述统计与推断统计；Unit 2 接着补上生物（脑、递质、节律）与学习（条件作用、社会学习、精神分析）两大解释系统，并扩展相关研究、观察、脑扫描与动物实验伦理。AS 结束时学生已握有<b>全部五视角 + 全套研究方法</b>。</li>
+    <li><b>IA2 阶段 = 「应用与综合」：</b>Unit 3 把理论投向人的成长与社会议题——发展心理学（依恋、认知/语言、社会情绪）是 U1/U2 理论在「童年」上的重演；犯罪与健康主题则是把生物/认知/社会/行为视角用于解释犯罪与压力，并引入 CBT 等干预。Unit 4 临床心理学是「视角会师」：同一障碍（精神分裂症、抑郁/厌食）须用生物与非生物解释并置比较；Topic I 心理技能则把全部方法、议题与争论收束为 20 分综合题。</li>
+    <li><b>贯穿暗线 = 「评价能力螺旋上升」：</b>AO3 权重从 IAS 的 30–35% 抬升到 IA2 的 35–40%；Unit 1 的 8 分论述只需评价单个研究，Unit 4 的 Section E 却要求跨主题调动证据辩论「心理学是否科学」「天性与教养」等元问题——这正是「从会做研究，到会思考心理学本身」的学术进阶。</li>
+  </ul>
+</section>
+
+<!-- 6. 术语表 -->
+<section>
+  <h2><span class="tag">术语</span>六、核心术语中英对照表</h2>
+  <table>
+    <tr><th>中文</th><th>English</th><th>含义（IAL 语境）</th><th>出处</th></tr>
+    <tr><td>社会心理学</td><td>Social Psychology</td><td>研究个体与他人、群体及社会关系中的行为，含文化对行为的影响</td><td>Topic A</td></tr>
+    <tr><td>认知心理学</td><td>Cognitive Psychology</td><td>研究知觉、记忆、选择性注意、语言与问题解决等认知过程在大脑中的信息加工</td><td>Topic B</td></tr>
+    <tr><td>生物心理学</td><td>Biological Psychology</td><td>研究身体机制（脑、神经递质、激素、基因）如何影响行为，聚焦攻击与身体节律</td><td>Topic C</td></tr>
+    <tr><td>行为主义取向</td><td>Behaviourist Approach <span class="sup">※公开知识补全</span></td><td>主张行为来自环境学习（经典/操作条件作用），只关注可观察行为；对应 Topic D 学习理论</td><td>Topic D</td></tr>
+    <tr><td>经典条件作用</td><td>Classical Conditioning</td><td>巴甫洛夫式刺激—反应联结：UCS/UCR、CS/CR、中性刺激、消退、自发恢复、刺激泛化</td><td>Topic D</td></tr>
+    <tr><td>操作条件作用</td><td>Operant Conditioning</td><td>行为由结果塑造：正/负强化、正/负惩罚、一级/二级强化物与强化程序（Skinner）</td><td>Topic D</td></tr>
+    <tr><td>社会学习理论</td><td>Social Learning Theory</td><td>通过观察、模仿、榜样与替代强化学习，含注意、保持、动机、复现四环节（Bandura 系）</td><td>Topic D</td></tr>
+    <tr><td>精神动力学</td><td>Psychodynamic</td><td>弗洛伊德式取向：潜意识与心理性欲阶段决定人格发展；治疗用自由联想、梦的分析、移情</td><td>Topic D / E</td></tr>
+    <tr><td>记忆</td><td>Memory</td><td>编码、存储与提取信息的过程；考察多重存储模型、工作记忆模型与重建性记忆</td><td>Topic B</td></tr>
+    <tr><td>图式</td><td>Schema <span class="sup">※公开知识补全</span></td><td>组织知识的认知框架，解释记忆的重建性——已有经验塑造对新信息的编码与提取</td><td>Topic B</td></tr>
+    <tr><td>归因</td><td>Attribution <span class="sup">※公开知识补全</span></td><td>人们解释自己与他人行为原因的过程（内部/外部、稳定/不稳定维度）；社会心理学经典议题</td><td>Topic A 延伸</td></tr>
+    <tr><td>偏见</td><td>Prejudice <span class="sup">※公开知识补全</span></td><td>基于群体成员身份形成的负面态度或刻板印象；与文化影响、群体行为议题相关</td><td>Topic A 延伸</td></tr>
+    <tr><td>从众</td><td>Conformity</td><td>个体在他人（多数派）压力下调整自身判断与行为；Asch 线长实验与少数派影响并考</td><td>Topic A</td></tr>
+    <tr><td>服从</td><td>Obedience</td><td>对权威指令的遵从；Milgram 电击实验及变体展示情境因素如何引发反抗</td><td>Topic A</td></tr>
+    <tr><td>神经递质</td><td>Neurotransmitter</td><td>跨突触传递信号的化学物质；其异常参与攻击行为与精神分裂症等解释</td><td>Topic C / H</td></tr>
+    <tr><td>脑功能定位</td><td>Brain Localisation <span class="sup">※公开知识补全</span></td><td>特定脑区承担特定功能；大纲考察前额叶皮层、边缘系统与攻击、压力、记忆的关系</td><td>Topic C 延伸</td></tr>
+    <tr><td>心理障碍</td><td>Mental Disorder</td><td>精神健康异常状态；研究异常定义、诊断分类（ICD/DSM）、信度效度与文化问题</td><td>Topic H</td></tr>
+    <tr><td>恐惧症</td><td>Phobia <span class="sup">※公开知识补全</span></td><td>对特定对象/情境的强烈持久恐惧；大纲以飞行恐惧等为例考察系统脱敏疗法</td><td>Topic D 延伸</td></tr>
+    <tr><td>抑郁症</td><td>Depression (Unipolar)</td><td>单相抑郁：持久的情绪低落与功能受损；须掌握症状、一项生物+一项非生物解释及药物/CBT 治疗</td><td>Topic H</td></tr>
+    <tr><td>精神分裂症</td><td>Schizophrenia</td><td>以思维插入、幻觉、妄想、思维紊乱为特征；神经递质解释、另一生物解释与药物治疗、家庭治疗</td><td>Topic H</td></tr>
+    <tr><td>犯罪心理画像</td><td>Criminal Profiling <span class="sup">※公开知识补全</span></td><td>依据现场与行为特征推断罪犯特征；大纲以认知访谈、个案推论（case formulation）实现理解罪犯</td><td>Topic F 延伸</td></tr>
+    <tr><td>依恋</td><td>Attachment</td><td>婴幼儿与照料者间的情感联结；Bowlby 理论、Ainsworth 陌生情境与依恋类型跨文化研究</td><td>Topic E</td></tr>
+    <tr><td>系统脱敏疗法</td><td>Systematic Desensitisation</td><td>行为主义治疗：逐步暴露 + 放松训练，消退恐惧的条件性反应（如飞行恐惧）</td><td>Topic D</td></tr>
+    <tr><td>认知行为疗法</td><td>Cognitive Behavioural Therapy (CBT)</td><td>修正功能不良认知与行为的干预；用于罪犯、焦虑、抑郁等多种情境并评估有效性</td><td>Topic F / G / H</td></tr>
+    <tr><td>压力</td><td>Stress</td><td>生理与心理的应激反应；HPA 轴、皮质醇、GAS、生活事件、社会支持与应对策略</td><td>Topic G</td></tr>
+    <tr><td>假设</td><td>Hypothesis</td><td>对变量关系的可检验预测；区分实验假设/零假设、方向性（单尾）/非方向性（双尾）</td><td>Topic B 等方法</td></tr>
+  </table>
+</section>
+
+<!-- 7. 备考建议 -->
+<section>
+  <h2><span class="tag">策略</span>七、备考要点与学习路线建议</h2>
+  <ul class="big">
+    <li><b>权重决定投入：</b>Unit 2 与 Unit 4 各占 IAL 的 30%，且同为 2 小时长卷——合计六成权重，应投入最多精力；Unit 1/3 各 20% 不可轻视。AS 阶段 Unit 2 是「半壁江山」，务必夯实。</li>
+    <li><b>研究方法=硬通货：</b>研究方法（问卷、实验、相关、观察、个案、内容分析）反复跨主题考查，且 Topic I 在 Unit 4 专门收束。建议建立「方法—统计检验—效度信度—伦理」四合一清单：Wilcoxon/ Spearman / 卡方各自何时用、单双尾如何判、临界值表如何查。</li>
+    <li><b>经典+当代研究成对记忆：</b>每个主题固定考「1 经典 + 1 指定当代 + 1 二选一当代」。经典研究（Milgram、Asch、Bartlett、Watson &amp; Rayner、Loftus &amp; Palmer、Rosenhan、Raine 等）几乎必考，务必掌握目的、程序、结果、局限四要素。</li>
+    <li><b>A2 重在「综合与评价」：</b>Unit 3 的 8 分综合题与 Unit 4 的 20 分 Section E 要求跨主题调动证据。提前围绕「心理学是科学吗」「天性与教养」「还原论 vs 整体论」「社会敏感研究」等议题准备可复用的论点库。</li>
+    <li><b>数学不裸考：</b>数学技能占 ≥10%，计算器允许。练熟集中趋势、离中趋势（含标准差）、百分比、散点图判相关、显著性水平符号（p≤.05）与检验统计量的报告格式。</li>
+    <li><b>指令词训练：</b>官方只用一个指令词/题（不再出现「describe and evaluate」双指令）。区分 <code>Analyse</code>（拆解关系）、<code>Evaluate</code>（综述证据后下判断）、<code>Explain</code>（含推理/论证）、<code>Discuss</code>（呈现对比观点）等，作答结构须对应用分要求。</li>
+  </ul>
+</section>
+
+<!-- 8. 数据说明 -->
+<section>
+  <h2><span class="tag">数据</span>八、数据说明</h2>
+  <div class="note blue">
+    <b>本报告所有数值、结构、研究文献与内容条目均直接提取自</b><code>ialpsy.txt</code>（Pearson Edexcel IAL Psychology Specification，Issue 5，2021 年 2 月，共 80 页）。
+    权威要点：① 资格代码 XPS01（IAS）/ YPS01（IAL），2015 年 9 月首授、2016 年 6 月首考；② 4 单元全部为外部笔试，无选择题与课程作业；
+    ③ 完整 IAL = 9 主题选 8（必修 A/B/C/D/E/H/I，F/G 二选一）；④ 数学技能占 ≥10%，计算器允许；⑤ 2021 年 Issue 5 起不再提供 10 月考季；
+    ⑥ 成绩等级：IAS 为 A–E，IAL 为 A*–E（A* 需总分 A 档 + IA2 合计 UMS≥180）。<b>标注「※公开知识补全」的术语</b>（如归因、偏见、恐惧症、犯罪心理画像、脑功能定位、行为主义取向等）
+    未在规范正文单列，系按心理学学科公开知识补充，供读者建立完整术语框架，不改变官方考查范围。考试具体题目分布以当年试卷为准。</div>
+</section>
+
+<p class="foot">资料来源：Pearson Edexcel《International Advanced Level Psychology Specification》（XPS01/YPS01，Issue 5，© Pearson Education Limited 2021）。
+本页为基于官方规范的结构化中文解读，与同系列 IAL 各学科大纲解析同属「锦途远景留学 · 申学大全」标准化产出。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

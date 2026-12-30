@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel IAL 法律 · 考试大纲解析</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --accent:#1a4d8f; --accent2:#2d6a9f; --accent3:#0f9d8c;
+    --warn:#b54708; --warnbg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#0d3b66,#1a4d8f);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(13,59,102,.18);}
+  header.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#eaf1fb;color:#0d3b66;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#1a4d8f;} .p2{background:#2d6a9f;} .p3{background:#0f9d8c;}
+  .p4{background:#e8833a;} .p5{background:#7b3fe4;} .p6{background:#d6336c;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;}
+  ul.tops.two{columns:2;column-gap:26px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr;} ul.tops.two{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f4f7fb;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .cSYS{background:#1a4d8f;} .cMKT{background:#2d6a9f;} .cCRM{background:#d6336c;}
+  .cCVL{background:#0f9d8c;} .cPUB{background:#7b3fe4;} .cSKL{background:#e8833a;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+  .sub-list{font-size:13px;color:var(--muted);margin:6px 0 2px 18px;}
+  .sub-list li{margin:3px 0;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel IAL 法律 · 考试大纲解析</h1>
+  <p>依据 Pearson Edexcel 官方文件《International Advanced Level in Law Specification — Issue 4（© 2021）》整理</p>
+  <p>适用：2026 考试季现行框架（YLA1，线性资格，每年 6 月考试季；规范 Issue 4 自 2021 年 11 月生效）</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源：</b>您引用的 <code>iallaw.txt</code> 即本解析的权威依据（Pearson Edexcel IAL Law Specification，Issue 4，共 48 页）。
+  下方所有考试结构、单元内容、AO 权重、主题领域均提取自该文件的 <i>Qualification at a glance</i>、<i>Law content</i>（Paper 1 / Paper 2）与
+  <i>Assessment objectives and weightings</i> 章节，与同目录下 <code>AP微观经济学2026大纲解析.html</code> 为同一留学咨询系列的标准化产出。
+</div>
+
+<!-- 1. 考试总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、考试形式与整体结构</h2>
+  <table>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>资格名称</td><td>Pearson Edexcel International Advanced Level in Law（YLA1）</td></tr>
+    <tr><td>资格类型</td><td>线性资格（Linear），<b>仅 IAL 层级</b>（无 IAS 独立认证）；首次教学 2015 年 9 月，首次考试 2017 年 6 月</td></tr>
+    <tr><td>考试组成</td><td><b>2 张必考卷</b>，须在同一考试季完成；不可单独重考某一卷</td></tr>
+    <tr><td>考试季</td><td>每年 <b>6 月</b>（自 2021 起仅 5/6 月系列；10 月系列已取消）</td></tr>
+    <tr><td>总分与等级</td><td>每卷 100 分（共 200 分），等级 <b>A*–E</b>（A* 最高，E 最低，不足则为 U）</td></tr>
+    <tr><td>语言要求</td><td>仅英语（CEFR B2 水平推荐）</td></tr>
+    <tr><td>法律时效</td><td>考生须掌握课程开始时点的法律；新法律变动在变更后<b>首两年不纳入考核</b></td></tr>
+  </table>
+  <p class="big">IAL 法律考试以<b>纯笔试</b>方式考查，无课程作业/内部评估。两张卷分别为「法律制度原理」与「法律实务应用」，
+  均为 3 小时 / 100 分 / 5 道大题（每题 20 分），涵盖<b>简短开放作答（short open-response）</b>与<b>扩展开放作答（extended open-response）</b>两类题型。
+  Paper 2 特别要求考生对<b>法律情境（legal scenario）</b>进行分析评估。</p>
+</section>
+
+<!-- 2. 考试结构表 -->
+<section>
+  <h2><span class="tag">结构</span>二、两张试卷对比一览</h2>
+  <table>
+    <tr>
+      <th>维度</th>
+      <th>Paper 1：法律制度原理<br><span style="font-weight:400;font-size:12.5px;color:var(--muted)">Underlying Principles of Law and the English Legal System</span></th>
+      <th>Paper 2：法律实务应用<br><span style="font-weight:400;font-size:12.5px;color:var(--muted)">The Law in Action</span></th>
+    </tr>
+    <tr><td>试卷代码</td><td>YLA1/01</td><td>YLA1/02</td></tr>
+    <tr><td>考试时长</td><td><b>3 小时</b></td><td><b>3 小时</b></td></tr>
+    <tr><td>满分</td><td>100 分</td><td>100 分</td></tr>
+    <tr><td>占 IAL 总成绩</td><td><b>50%</b></td><td><b>50%</b></td></tr>
+    <tr><td>题量与分值</td><td>5 道大题，每题 20 分，<b>全部必答</b></td><td>5 道大题，每题 20 分，<b>全部必答</b></td></tr>
+    <tr><td>题型</td><td>简短开放作答 + 扩展开放作答</td><td>简短开放作答 + 扩展开放作答（含<b>情境分析题</b>）</td></tr>
+    <tr><td>考查侧重</td><td>法律本质、法律理论、法律渊源、法院体系、法律人员与成本</td><td>合同法、过失侵权、刑法犯罪、人权与隐私等<b>实体法应用</b></td></tr>
+    <tr><td>AO 偏重</td><td>AO1（知识理解）与 AO4（评价）并重</td><td>AO2（应用）与 AO3（分析）并重</td></tr>
+    <tr><td>首次评估</td><td>2017 年 6 月</td><td>2017 年 6 月</td></tr>
+  </table>
+  <p class="flownote"><b>关键提示：</b>两张卷各占 50%，均须在同一考试季完成。Paper 1 侧重法律体系与理论（"法律是什么"），
+  Paper 2 侧重实体法在真实情境中的适用（"法律怎么用"）。Paper 2 的<b>情境题</b>要求考生将法律规则应用于具体案件事实，是区分高下成绩的关键。</p>
+</section>
+
+<!-- 3. 逐单元内容详解 -->
+<section>
+  <h2><span class="tag">内容</span>三、Paper 1 内容详解：法律制度原理</h2>
+  <p>Paper 1 聚焦法律的本质、目的与英国法律体系的运作。内容分为两大板块：<b>法律本质与责任</b>（1.1）和<b>英国法渊源、执行与运作</b>（1.2）。</p>
+
+  <div class="unit-card">
+    <div class="uh"><h3>1.1 法律的本质、目的与责任</h3><span class="pill p1">理论根基</span></div>
+    <ul class="tops two">
+      <li><b>1.1.1–1.1.3</b> 规则与法律的区别（定义、差异、举例）：确定性、可执行性、国家制裁</li>
+      <li><b>1.1.4</b> 权利、义务、特权、责任与法律人格（含举例）</li>
+      <li><b>1.1.5</b> 民法中的责任与救济：类型/分支、当事人术语、举证责任与证明标准</li>
+      <li><b>1.1.6</b> 刑法中的责任与制裁：举证责任与证明标准、当事人术语、不同制裁</li>
+      <li><b>1.1.7</b> 民事与刑事制裁的关系与差异</li>
+      <li><b>1.1.8</b> 刑罚理论：复仇、报应、改造、赔偿、恢复、谴责、威慑——各理论的举例与适用性，及其与量刑/制裁的关系（《Criminal Justice Act 2003》）</li>
+      <li><b>1.1.9</b> 法律实证主义（Positivism）</li>
+      <li><b>1.1.10</b> 自然法（Natural Law）</li>
+      <li><b>1.1.11</b> 功利主义（Utilitarianism）</li>
+      <li><b>1.1.12</b> Hart/Devlin 论辩与 Wolfenden 报告</li>
+      <li><b>1.1.13</b> 公共道德与私人道德（定义、举例与应用）</li>
+      <li><b>1.1.14</b> 道德的法律解释——结合相关判例法的应用</li>
+    </ul>
+    <p class="kv"><b>定位：</b>法律哲学与基本概念的地基——从"规则与法律有何不同"出发，建立法律确定性、国家强制力等核心认知，
+    并引入三大法学理论（实证主义、自然法、功利主义）和 Hart/Devlin 道德论辩，为后续实体法学习提供理论框架。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>1.2 英国法的渊源、执行与运作</h3><span class="pill p2">制度核心</span></div>
+
+    <h3 style="margin:14px 0 6px;">立法（Legislation）</h3>
+    <ul class="tops two">
+      <li><b>1.2.1</b> 议会立法的创建阶段（《Parliament Acts 1911 &amp; 1949》、《Royal Assent Act 1967》）</li>
+      <li><b>1.2.2</b> 法律改革的影响因素：政党、压力团体、法律改革机构（如法律委员会 Law Commission）、法官、媒体——成功与不足之处</li>
+      <li><b>1.2.3</b> 成文法的司法解释——解释必要性：字面规则（literal）、黄金规则（golden）、 mischief 规则、同类解释（ejusdem generis）——各自优劣及相关判例；目的解释（purposive approach）、推定、内在/外在辅助工具；《Human Rights Act 1998》的影响；《Interpretation Act 1978》</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">授权立法（Delegated Legislation）</h3>
+    <ul class="tops two">
+      <li><b>1.2.4</b> 授权立法的类型：枢密院令（Orders in Council）、法定文书（Statutory Instruments）、地方法规（Bylaws）——定义、举例、优劣</li>
+      <li><b>1.2.5</b> 授权立法的监督：司法监督、议会监督、《Legislative and Regulatory Reform Act 2006》</li>
+      <li><b>1.2.6</b> 授权立法的优势与劣势</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">司法造法（Judicial Law Making）</h3>
+    <ul class="tops two">
+      <li><b>1.2.7</b> 先例原则在法院等级体系中的运用：stare decisis（遵循先例）、ratio decidendi（裁决理由）、obiter dicta（附带意见）、法院等级、上诉程序、上级法院对下级法院的约束力、1966 年上议院《Practice Statement》、相关判例</li>
+      <li><b>1.2.8</b> 衡平法在合同法救济发展中的作用——优劣分析：衡平法救济（equitable remedies）的适用条件、特定履行（specific performance）、撤销（rescission）</li>
+      <li><b>1.2.9</b> 司法造法的优势与劣势</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">欧盟法（EU Law and Its Institutions）</h3>
+    <ul class="tops two">
+      <li><b>1.2.10</b> 指令（Directives）——举例</li>
+      <li><b>1.2.11</b> 规则（Regulations）——举例</li>
+      <li><b>1.2.12</b> 欧洲法院判决与欧洲委员会的角色</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">民事纠纷解决方式与替代性纠纷解决（ADR）</h3>
+    <ul class="tops two">
+      <li><b>1.2.13</b> 法院：等级体系、三级体制、金额限制；各法院管辖权；《Civil Procedure Rules》</li>
+      <li><b>1.2.14</b> 公共裁判所（Public Tribunals）：层级、管辖权、合议庭、《Tribunals, Courts and Enforcement Act 2007》</li>
+      <li><b>1.2.15</b> 仲裁（Arbitration）</li>
+      <li><b>1.2.16</b> 调停（Conciliation）</li>
+      <li><b>1.2.17</b> 调解（Mediation）</li>
+      <li><b>1.2.18</b> 协商（Negotiation）</li>
+      <li><b>1.2.19</b> 巡视官（Ombudsman）</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">法律中的人员：角色、选任与任命</h3>
+    <ul class="tops two">
+      <li><b>1.2.20</b> 法官（含《Courts and Legal Services Act 1990》与《Constitutional Reform Act 2005》）</li>
+      <li><b>1.2.21</b> 法律职业：事务律师（solicitors）、出庭律师（barristers）</li>
+      <li><b>1.2.22</b> 非专业人士（Lay people）：治安法官（magistrates，含《Justices of the Peace Act 1979》）、陪审员（jurors，含《Juries Act 1974》）、裁判所成员、调解员、调停员、巡视官、仲裁员</li>
+    </ul>
+
+    <h3 style="margin:14px 0 6px;">诉诸法律的成本</h3>
+    <ul class="tops two">
+      <li><b>1.2.23</b> 法律行动的成本：诉讼费、律师代理费、败诉方承担费用、声誉损失等隐性成本</li>
+      <li><b>1.2.24</b> 法律资金来源：保险、国家资助（含《Legal Aid, Sentencing and Punishment of Offenders Act 2012》）、条件收费（conditional fees）、工会会员、公民咨询局（Citizens Advice Bureau）、公益法律服务（pro bono）</li>
+    </ul>
+
+    <p class="kv"><b>定位：</b>英国法律制度的全景图——从法律"怎么产生"（议会立法、授权立法、司法造法、欧盟法）到"怎么用"
+   （法院体系、ADR、法律人员），再到"花多少钱"（成本与资助）。是 Paper 1 的骨架，约占该卷全部考查范围。</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="tag">内容</span>四、Paper 2 内容详解：法律实务应用</h2>
+  <p>Paper 2 探讨<b>实体法</b>的具体适用，涵盖民事与刑事后果的交叉、合同法、过失侵权、刑法犯罪及个人权利保护。
+  内容分为三大板块：<b>市场</b>（2.1 合同与过失）、<b>犯罪者</b>（2.2 刑事实体法）和<b>个人</b>（2.3 人权与隐私）。</p>
+
+  <div class="unit-card">
+    <div class="uh"><h3>2.1 市场（The Market）——合同法与过失侵权</h3><span class="pill p3">民事核心</span></div>
+
+    <h3 style="margin:10px 0 6px;">合同法</h3>
+    <ul class="tops two">
+      <li><b>2.1.1</b> 合同的成立：要约（offer）、承诺（accept）、对价（consideration）、缔约意图（legal intention）、行为能力（capacity）</li>
+      <li><b>2.1.2</b> 合同条款：明示条款（express）、默示条款（implied）、条件（condition）、担保（warranty）、免责条款（exclusion clauses）——含《Unfair Contract Terms Act 1977》第 2、3、11 条及《Consumer Rights Act 2015》第 31、57、62、65 条</li>
+      <li><b>2.1.3</b> 《Consumer Rights Act 2015》：货物合同默示条款（第 9 条满意质量、第 10 条特定用途适用、第 11 条描述符合）；违约救济（第 20 条短期拒绝权、第 23 条修理/更换权、第 24 条降价/最终拒绝权）；服务合同默示条款（第 49 条合理谨慎与技能、第 52 条合理时间内履行）；违约救济（第 55 条重新履行权、第 56 条降价权）</li>
+      <li><b>2.1.4</b> 合同效力：虚假陈述（misrepresentation，含《Misrepresentation Act 1967》与《Law Reform (Contributory Negligence) Act 1945》）、错误（mistake）、合同解除——履行、协议、违约、受挫（frustration，含《Law Reform (Frustrated Contracts) Act 1943》）</li>
+      <li><b>2.1.5</b> 合同相对性（Privity of contract），含《Contracts (Rights of Third Parties) Act 1999》的影响</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">过失侵权（Negligence）——作为合同法的替代救济</h3>
+    <ul class="tops two">
+      <li><b>2.1.6</b> 过失：注意义务（duty of care）、注意义务的违反（breach）、违反注意义务导致的损害（含 <i>res ipsa loquitur</i>）、损害赔偿作为救济</li>
+      <li><b>2.1.7</b> 抗辩：自甘风险（<i>volenti non fit injuria</i>，即同意）、共同过失（含《Law Reform (Contributory Negligence) Act 1945》）</li>
+      <li><b>2.1.8</b> 市场救济：损害赔偿（含减损义务 mitigation of loss）、禁令（injunctions）</li>
+    </ul>
+
+    <p class="kv"><b>定位：</b>从合同成立（要约/承诺/对价）到条款类型与消费者保护，再到合同效力的瑕疵与解除；
+    同时以过失侵权作为合同外的替代救济路径，形成"合同 + 侵权"双轨民事救济体系。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>2.2 犯罪者（The Criminal Offender）——刑事实体法</h3><span class="pill p4">刑事核心</span></div>
+
+    <h3 style="margin:10px 0 6px;">刑事责任的本质</h3>
+    <ul class="tops two">
+      <li><b>2.2.1</b> 犯罪行为（<i>actus reus</i>）：因果关系（causation）、不作为的责任（liability for omissions）</li>
+      <li><b>2.2.2</b> 犯罪意图（<i>mens rea</i>）：故意（intention，含 transferred malice 转移恶意）、主观轻率（subjective recklessness）</li>
+      <li><b>2.2.3</b> 严格责任（Strict Liability）</li>
+    </ul>
+    <p class="kv" style="font-size:13px;color:var(--muted);">注：《Offences Against the Person Act 1861》第 18、20、47 条可用于说明刑事责任性质。</p>
+
+    <h3 style="margin:10px 0 6px;">财产犯罪</h3>
+    <ul class="tops two">
+      <li><b>2.2.4</b> 《Theft Act 1968》：盗窃（第 1–6 条）、抢劫（第 8 条）、入室盗窃（第 9 条）、敲诈（第 21、34 条）</li>
+      <li><b>2.2.5</b> 《The Fraud Act 2006》：虚假陈述欺诈（第 2、5 条）、不诚实获取服务（第 11 条）</li>
+      <li><b>2.2.6</b> 《The Theft Act 1978》：不付款逃逸（第 3 条）</li>
+      <li><b>2.2.7</b> 《The Criminal Damage Act 1971》：刑事损害（第 1 条）、无合法理由（第 5 条）</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">一般抗辩</h3>
+    <ul class="tops two">
+      <li><b>2.2.8</b> 胁迫：威胁胁迫（duress of threats）与情境胁迫（duress of circumstances）</li>
+      <li><b>2.2.9</b> 醉酒：自愿醉酒（voluntary）与非自愿醉酒（involuntary）</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">制裁与量刑</h3>
+    <ul class="tops two">
+      <li><b>2.2.10</b> 《Criminal Justice Act 2003》：监禁刑（custodial sentences）、社区令（community orders）、罚金（fines）、 discharge（释放）</li>
+    </ul>
+
+    <p class="kv"><b>定位：</b>刑事实体法核心——从犯罪构成双要件（actus reus + mens rea）到具体财产犯罪
+    （盗窃/欺诈/刑事损害），再到一般抗辩与量刑框架，构成完整的"犯罪认定→抗辩→制裁"逻辑链。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>2.3 个人（The Individual）——人权、隐私与占地者责任</h3><span class="pill p5">权利保护</span></div>
+
+    <h3 style="margin:10px 0 6px;">言论自由与诽谤</h3>
+    <ul class="tops two">
+      <li><b>2.3.1</b> 《Defamation Act 2013》第 1、2、3、4、15 条：书面诽谤（libel）、口头诽谤（slander）、抗辩与救济</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">《Human Rights Act 1998》</h3>
+    <ul class="tops two">
+      <li><b>2.3.2</b> 《HRA 1998》对言论自由与集会自由的保护：第 10 条（表达自由）、第 11 条（集会自由）</li>
+      <li><b>2.3.3</b> 向欧洲人权法院上诉：欧洲人权法院的角色、申诉程序与法院功能</li>
+      <li><b>2.3.4</b> 成功上诉对政府的影响</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">隐私权</h3>
+    <ul class="tops two">
+      <li><b>2.3.5</b> 保护隐私与保密的法律行动：《Data Protection Act 2018》第 1–7、43、45、170 条；《欧洲人权公约》第 8 条（尊重私人与家庭生活、住所及通信的权利）</li>
+      <li><b>2.3.6</b> 《Freedom of Information Act 2000》：获取官方、政府及个人记录</li>
+    </ul>
+
+    <h3 style="margin:10px 0 6px;">占地者责任与侵入</h3>
+    <ul class="tops two">
+      <li><b>2.3.7</b> 《Occupiers' Liability Act 1957》</li>
+      <li><b>2.3.8</b> 《Occupiers' Liability Act 1984》</li>
+      <li><b>2.3.9</b> 土地侵入（Trespass to land）：非法进入、故意且直接干涉、持续性侵入与救济</li>
+      <li><b>2.3.10</b> 个人救济</li>
+    </ul>
+
+    <p class="kv"><b>定位：</b>个人权利的法律保护——从言论自由与诽谤法的平衡，到人权公约框架下的表达/集会/隐私权，
+    再到占地者责任与土地侵入，形成"权利边界→侵犯救济"的保护闭环。</p>
+  </div>
+</section>
+
+<!-- 5. AO 权重表 -->
+<section>
+  <h2><span class="tag">AO</span>五、评估目标（Assessment Objectives）及权重</h2>
+  <p>IAL 法律设 <b>4 个评估目标</b>（AO1–AO4），覆盖从知识记忆到评价论证的完整认知阶梯。两卷各 AO 占比均为 10–15%，合计如下：</p>
+  <table>
+    <tr><th>AO</th><th>描述</th><th>IAL 总权重</th></tr>
+    <tr><td><b>AO1</b></td><td>展示对法律术语、概念、判例、制定法和理论的知识与理解</td><td><b>23–25%</b></td></tr>
+    <tr><td><b>AO2</b></td><td>将法律规则与原则的知识和理解<b>应用于具体情境</b></td><td><b>22–24%</b></td></tr>
+    <tr><td><b>AO3</b></td><td>分析法律问题，展示对法律如何解决纠纷的理解</td><td><b>27–28%</b></td></tr>
+    <tr><td><b>AO4</b></td><td>评价法律与法律理论在情境中的应用，以连贯、合逻辑的方式运用所学法律领域</td><td><b>25–27%</b></td></tr>
+  </table>
+
+  <h3>各卷 AO 分布</h3>
+  <table>
+    <tr><th>试卷</th><th>AO1</th><th>AO2</th><th>AO3</th><th>AO4</th></tr>
+    <tr><td><b>Paper 1</b></td><td>10–15%</td><td>10–15%</td><td>10–15%</td><td>10–15%</td></tr>
+    <tr><td><b>Paper 2</b></td><td>10–15%</td><td>10–15%</td><td>10–15%</td><td>10–15%</td></tr>
+    <tr><td><b>IAL 合计</b></td><td>23–25%</td><td>22–24%</td><td>27–28%</td><td>25–27%</td></tr>
+  </table>
+  <p class="flownote"><b>关键提示：</b>AO3（分析，27–28%）与 AO4（评价，25–27%）合计超过 50%，说明考试<b>重心在高阶思维</b>——
+  不仅要求记住法律规则（AO1，约 1/4），更要求能<b>应用于情境、分析纠纷、评价法律优劣</b>。
+  这与 Paper 2 的情境分析题高度呼应：考生须将法律规则嵌入具体案件事实，分析争议焦点，并评价法律适用是否公正合理。</p>
+
+  <h3>指令词（Command Words）分类</h3>
+  <table>
+    <tr><th>指令词</th><th>定义</th><th>对应 AO 偏重</th></tr>
+    <tr><td><b>Analyse</b>（分析）</td><td>详细审查，将各组成部分方法性地拆解，识别要素间关系</td><td>AO3</td></tr>
+    <tr><td><b>Assess</b>（评估）</td><td>权衡可能适用的因素与事件，识别最重要或最相关的</td><td>AO3 / AO4</td></tr>
+    <tr><td><b>Describe</b>（描述）</td><td>用文字描绘，展示法律术语的含义</td><td>AO1</td></tr>
+    <tr><td><b>Evaluate</b>（评价）</td><td>识别并分析相关法律领域，审阅信息并援引证据，以法律理解支撑论证或应用于情境并得出结论</td><td>AO4</td></tr>
+    <tr><td><b>Explain</b>（解释）</td><td>对某一点进行有逻辑的论证/举例说明</td><td>AO1 / AO2</td></tr>
+    <tr><td><b>Give/State</b>（给出/陈述）</td><td>回忆一条或多条信息</td><td>AO1</td></tr>
+    <tr><td><b>Identify</b>（识别）</td><td>找出各组成部分，需回忆法律信息</td><td>AO1 / AO2</td></tr>
+  </table>
+</section>
+
+<!-- 6. 内在逻辑 SVG -->
+<section>
+  <h2><span class="tag">逻辑</span>六、IAL 法律的内在逻辑脉络</h2>
+  <p class="big">IAL 法律课程呈现一条<b>「法律制度 → 实体法 → 法律技能」</b>的递进结构。
+  Paper 1 构建"法律从何而来、由谁运作"的制度基础，Paper 2 将制度落地为"合同/侵权/刑法/人权"等实体法适用，
+  贯穿全程的是 <b>IRAC 分析法</b>（Issue—Rule—Application—Conclusion）的法律推理技能。下面用结构图概括：</p>
+
+  <svg viewBox="0 0 680 520" role="img" aria-label="IAL法律课程逻辑结构图">
+    <defs>
+      <marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#5b6770"/>
+      </marker>
+      <marker id="ar2" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1a4d8f"/>
+      </marker>
+    </defs>
+
+    <!-- 第一层：法律制度 -->
+    <text x="340" y="26" text-anchor="middle" font-size="13" fill="#1a4d8f" font-weight="700">第一层：法律制度（Paper 1 · 1.2）</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="50"  y="42" width="160" height="52" rx="10" fill="#1a4d8f"/>
+      <text x="130" y="65" fill="#fff" font-weight="700">立法 Law Making</text>
+      <text x="130" y="82" fill="#d0e0f0" font-size="10.5">议会立法 · 授权立法 · 司法造法</text>
+
+      <rect x="260" y="42" width="160" height="52" rx="10" fill="#2d6a9f"/>
+      <text x="340" y="65" fill="#fff" font-weight="700">司法 Adjudication</text>
+      <text x="340" y="82" fill="#d0e8f0" font-size="10.5">法院体系 · 先例原则 · ADR</text>
+
+      <rect x="470" y="42" width="160" height="52" rx="10" fill="#0f9d8c"/>
+      <text x="550" y="65" fill="#fff" font-weight="700">执法 Enforcement</text>
+      <text x="550" y="82" fill="#d0f0ec" font-size="10.5">法律人员 · 成本 · 资助</text>
+    </g>
+
+    <!-- 第一层内部连接箭头 -->
+    <g stroke="#5b6770" stroke-width="1.8" marker-end="url(#ar)">
+      <line x1="212" y1="68" x2="256" y2="68"/>
+      <line x1="422" y1="68" x2="466" y2="68"/>
+    </g>
+
+    <!-- 向下箭头：制度 → 实体法 -->
+    <line x1="340" y1="96" x2="340" y2="130" stroke="#1a4d8f" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <text x="355" y="118" font-size="11" fill="#1a4d8f" font-weight="600">制度落地为实体法</text>
+
+    <!-- 第二层：实体法 -->
+    <text x="340" y="156" text-anchor="middle" font-size="13" fill="#1a4d8f" font-weight="700">第二层：实体法（Paper 2）</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="30"  y="172" width="195" height="58" rx="10" fill="#d6336c"/>
+      <text x="127" y="196" fill="#fff" font-weight="700">刑法 Criminal Law</text>
+      <text x="127" y="214" fill="#ffd6e4" font-size="10.5">actus reus · mens rea · 财产犯罪</text>
+      <text x="127" y="226" fill="#ffd6e4" font-size="10.5">抗辩 · 量刑</text>
+
+      <rect x="242" y="172" width="195" height="58" rx="10" fill="#0f9d8c"/>
+      <text x="339" y="196" fill="#fff" font-weight="700">民法 Civil Law</text>
+      <text x="339" y="214" fill="#d0f0ec" font-size="10.5">合同法 · 过失侵权</text>
+      <text x="339" y="226" fill="#d0f0ec" font-size="10.5">合同成立 · 条款 · 救济</text>
+
+      <rect x="455" y="172" width="195" height="58" rx="10" fill="#7b3fe4"/>
+      <text x="552" y="196" fill="#fff" font-weight="700">公法 Public Law</text>
+      <text x="552" y="214" fill="#ece4ff" font-size="10.5">人权法 · 诽谤 · 隐私</text>
+      <text x="552" y="226" fill="#ece4ff" font-size="10.5">占地者责任 · 侵入</text>
+    </g>
+
+    <!-- 民刑交叉线 -->
+    <text x="340" y="252" text-anchor="middle" font-size="10.5" fill="#5b6770">← 同一事件可同时产生民事与刑事后果（Paper 2 核心主题）→</text>
+
+    <!-- 向下箭头：实体法 → 法律技能 -->
+    <line x1="340" y1="262" x2="340" y2="296" stroke="#1a4d8f" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <text x="355" y="284" font-size="11" fill="#1a4d8f" font-weight="600">实体法通过 IRAC 方法适用</text>
+
+    <!-- 第三层：法律技能 IRAC -->
+    <text x="340" y="322" text-anchor="middle" font-size="13" fill="#1a4d8f" font-weight="700">第三层：法律技能 IRAC 分析法</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="30"  y="340" width="145" height="48" rx="10" fill="#e8833a"/>
+      <text x="102" y="362" fill="#fff" font-weight="700">I — Issue</text>
+      <text x="102" y="378" fill="#fff1e6" font-size="10.5">识别法律争议焦点</text>
+
+      <rect x="188" y="340" width="145" height="48" rx="10" fill="#e8833a"/>
+      <text x="260" y="362" fill="#fff" font-weight="700">R — Rule</text>
+      <text x="260" y="378" fill="#fff1e6" font-size="10.5">援引相关法律规则</text>
+
+      <rect x="346" y="340" width="145" height="48" rx="10" fill="#e8833a"/>
+      <text x="418" y="362" fill="#fff" font-weight="700">A — Application</text>
+      <text x="418" y="378" fill="#fff1e6" font-size="10.5">将规则适用于案件事实</text>
+
+      <rect x="504" y="340" width="146" height="48" rx="10" fill="#e8833a"/>
+      <text x="577" y="362" fill="#fff" font-weight="700">C — Conclusion</text>
+      <text x="577" y="378" fill="#fff1e6" font-size="10.5">得出结论并评价</text>
+    </g>
+
+    <!-- IRAC 内部连接箭头 -->
+    <g stroke="#5b6770" stroke-width="1.8" marker-end="url(#ar)">
+      <line x1="177" y1="364" x2="184" y2="364"/>
+      <line x1="335" y1="364" x2="342" y2="364"/>
+      <line x1="493" y1="364" x2="500" y2="364"/>
+    </g>
+
+    <!-- 底部总结框 -->
+    <rect x="60" y="420" width="560" height="80" rx="12" fill="#eef3ff" stroke="#c8d6f5"/>
+    <text x="340" y="444" text-anchor="middle" font-size="13" fill="#1a4d8f" font-weight="700">认知进阶：法律从何而来（制度） → 法律管什么（实体法）</text>
+    <text x="340" y="464" text-anchor="middle" font-size="13" fill="#1a4d8f" font-weight="700">→ 法律怎么用（IRAC 技能） → 法律好不好（AO4 评价）</text>
+    <text x="340" y="486" text-anchor="middle" font-size="11" fill="#5b6770">Paper 1 制度基础 × Paper 2 实体应用 × IRAC 推理贯穿 = IAL 法律完整闭环</text>
+  </svg>
+
+  <h3>三层递进关系（为什么是这个结构）</h3>
+  <ul class="big">
+    <li><b>第一层——法律制度（Paper 1）：法律从哪来、谁来用。</b>从议会立法到司法造法，从法院等级到先例原则（stare decisis / ratio decidendi / obiter dicta），
+      从法官/律师/治安法官/陪审团到 ADR 与法律资助——回答"法律是如何被创造和执行的"。
+      没有 Paper 1 的制度框架，Paper 2 中的合同/刑法/人权规则无从产生和执行。</li>
+    <li><b>第二层——实体法（Paper 2）：法律管什么。</b>合同法管市场交易（要约/承诺/对价→条款→效力→救济），
+      过失侵权管注意义务的违反与损害赔偿，刑法治犯罪行为（actus reus + mens rea → 具体犯罪 → 抗辩 → 量刑），
+      公法管个人权利与国家权力的边界（诽谤/隐私/人权）。Paper 2 的核心特色是<b>同一事件可同时引发民事与刑事后果</b>，
+      这正是两卷交叉考查的连接点。</li>
+    <li><b>第三层——法律技能 IRAC：法律怎么用。</b>无论 Paper 1 的制度论述还是 Paper 2 的情境分析，
+      均要求考生按"<b>I 识别争议 → R 援引规则 → A 适用事实 → C 得出结论</b>"的逻辑展开论证。
+      这与 AO3（分析）和 AO4（评价）直接对应——IRAC 的 A 和 C 正是高阶思维得分点。</li>
+  </ul>
+
+  <h3>贯穿全程的两条暗线</h3>
+  <ul class="big">
+    <li><b>民刑交叉暗线：</b>Paper 2 明确以"同一事件的民事与刑事后果交叉"为主题——如一场人身伤害既可构成过失侵权（民事赔偿），
+      又可能是伤害罪（刑事制裁）。理解举证责任（民事"优势证据"vs 刑事"排除合理怀疑"）与制裁目的（赔偿 vs 惩罚）的差异是核心。</li>
+    <li><b>评价思维暗线：</b>AO4（评价，25–27%）贯穿两卷——不仅要求描述法律规则，更要求评价规则是否公正、合理、有效。
+      如 Hart/Devlin 道德论辩（道德与法律的关系）、司法造法的优劣势、严格责任是否公平、消费者保护法是否平衡了买卖双方——
+      均要求考生形成有理有据的独立判断。</li>
+  </ul>
+</section>
+
+<!-- 7. 核心术语中英对照表 -->
+<section>
+  <h2><span class="tag">术语</span>七、核心术语中英对照表</h2>
+  <table>
+    <tr><th>英文术语</th><th>中文译名</th><th>释义</th></tr>
+    <tr><td><b>Common Law</b></td><td>普通法</td><td>通过司法判例而非成文法发展起来的法律体系，英国法的核心特征</td></tr>
+    <tr><td><b>Statute Law</b></td><td>制定法 / 成文法</td><td>由议会通过的成文法律（Act of Parliament），效力高于判例法</td></tr>
+    <tr><td><b>Judicial Precedent</b></td><td>司法先例</td><td>上级法院的判决对下级法院具有约束力，遵循先例（stare decisis）</td></tr>
+    <tr><td><b>Ratio Decidendi</b></td><td>裁决理由</td><td>判例中构成裁决法律基础的核心说理部分，对后续案件有约束力</td></tr>
+    <tr><td><b>Obiter Dicta</b></td><td>附带意见</td><td>法官在裁决理由之外的附带评论，仅有说服力而无约束力</td></tr>
+    <tr><td><b>Stare Decisis</b></td><td>遵循先例</td><td>下级法院须遵循上级法院已确立的法律原则，保障法律的可预测性</td></tr>
+    <tr><td><b>Delegated Legislation</b></td><td>授权立法</td><td>议会授权行政机关制定的次级法规，如法定文书、枢密院令、地方法规</td></tr>
+    <tr><td><b>Actus Reus</b></td><td>犯罪行为</td><td>犯罪的客观要件——被告的外部行为或不行（omission），含因果关系</td></tr>
+    <tr><td><b>Mens Rea</b></td><td>犯罪意图</td><td>犯罪的主观要件——被告的心理状态，如故意（intention）或轻率（recklessness）</td></tr>
+    <tr><td><b>Strict Liability</b></td><td>严格责任</td><td>无需证明 mens rea 即可构成犯罪的情形，常见于公共安全领域</td></tr>
+    <tr><td><b>Burden of Proof</b></td><td>举证责任</td><td>提出证据证明主张的责任；民事为"优势证据"，刑事为"排除合理怀疑"</td></tr>
+    <tr><td><b>Contract</b></td><td>合同</td><td>具有法律约束力的协议，须具备要约、承诺、对价、缔约意图与行为能力</td></tr>
+    <tr><td><b>Consideration</b></td><td>对价</td><td>合同成立的核心要件——各方须给予对方某种有价值的东西作为交换</td></tr>
+    <tr><td><b>Negligence</b></td><td>过失</td><td>侵权法的核心——违反注意义务并造成可预见损害的行为</td></tr>
+    <tr><td><b>Duty of Care</b></td><td>注意义务</td><td>一方对另一方负有的避免可预见损害的法律义务，过失侵权的首要要件</td></tr>
+    <tr><td><b>Breach</b></td><td>违反</td><td>未达到法律所要求的行为标准（如违反注意义务或违反合同条款）</td></tr>
+    <tr><td><b>Causation</b></td><td>因果关系</td><td>被告行为与损害结果之间的法律因果联系，须证明事实因果与法律因果</td></tr>
+    <tr><td><b>Damages</b></td><td>损害赔偿</td><td>以金钱补偿受害方损失的最常见民事救济方式，含减损义务（mitigation）</td></tr>
+    <tr><td><b>Tort</b></td><td>侵权</td><td>一方对另一方造成民事损害的法律责任领域，如过失、侵入、诽谤</td></tr>
+    <tr><td><b>Criminal Law</b></td><td>刑法</td><td>规定犯罪与制裁的法律分支，以国家追诉为核心，以惩罚为目的</td></tr>
+    <tr><td><b>Civil Law</b></td><td>民法</td><td>处理私人纠纷的法律分支，以赔偿为核心，以恢复原状为目的</td></tr>
+    <tr><td><b>Magistrates</b></td><td>治安法官</td><td>非专业司法人员，在治安法院审理轻微刑事案件及部分民事案件</td></tr>
+    <tr><td><b>Jury</b></td><td>陪审团</td><td>由普通公民组成的审判团体，在刑事审判中就事实问题作出裁决</td></tr>
+    <tr><td><b>Appeal</b></td><td>上诉</td><td>当事人对下级法院裁决不服，向上一级法院请求重新审查的程序</td></tr>
+  </table>
+</section>
+
+<!-- 8. 备考建议 -->
+<section>
+  <h2><span class="tag">策略</span>八、备考要点与学习路线建议</h2>
+  <ul class="big">
+    <li><b>两卷并重，不可偏废：</b>各占 50% 且须同季完成、同季重考。Paper 1 侧重制度记忆与理论评价，Paper 2 侧重情境应用与分析——
+      备考策略须差异化：Paper 1 多做法理论述述题，Paper 2 多做情境分析题（scenario question）。</li>
+    <li><b>主攻 AO3+AO4（合计 52–55%）：</b>考试超过一半分值在"分析"和"评价"上。不能仅记忆法条和判例名称，
+      须训练"识别争议焦点→援引规则→适用于事实→得出结论并评价"的完整 IRAC 论证链。</li>
+    <li><b>情境题是 Paper 2 的分水岭：</b>Paper 2 每题均含法律情境。须反复练习将法律规则嵌入案件事实的能力——
+      如对一组伤害事件同时分析民事过失侵权责任与刑事伤害罪责任，比较举证标准与制裁差异。</li>
+    <li><b>抓住"民刑交叉"主线：</b>Paper 2 的核心特色是同一事件的双重法律后果。须熟练掌握民事（举证：优势证据；目的：赔偿）
+      与刑事（举证：排除合理怀疑；目的：惩罚/威慑）的系统差异，能在情境中切换分析视角。</li>
+    <li><b>法理理论不可裸考：</b>Paper 1 的法律实证主义、自然法、功利主义以及 Hart/Devlin 道德论辩是理论评价题的高频考点，
+      须理解各理论的核心主张、典型举例和优劣分析，做到能评价而非仅描述。</li>
+    <li><b>关注法律时效规则：</b>法律变动在变更后首两年不纳入考核，考生须掌握课程开始时点的法律。
+      提示：关注 <code>legislation.gov.uk</code> 上的最新修订版本。</li>
+    <li><b>善用指令词定位作答深度：</b>看到 <code>Identify/Give</code> 简答即可；<code>Explain</code> 须有论证链；
+      <code>Analyse</code> 须拆解要素并显示关系；<code>Evaluate</code> 须形成有证据支撑的独立判断并得出结论。</li>
+  </ul>
+</section>
+
+<!-- 9. 数据说明 -->
+<section>
+  <h2><span class="tag">说明</span>九、数据说明</h2>
+  <div class="flownote">
+    <p><b>数据来源：</b>本页所有考试结构（时长、满分、权重、题型）、单元内容、AO 权重、指令词定义均直接提取自
+    Pearson Edexcel 官方规范文件《International Advanced Level in Law Specification — Issue 4》（© Pearson Education Limited 2021，ISBN 978 1 446 91478 6，共 48 页）。</p>
+    <p><b>AO 权重说明：</b>规范给出的 AO 权重为<b>区间值</b>（如 AO1 为 23–25%），反映命题的灵活平衡。
+    各卷 AO 占比均为 10–15%，取值在区间内浮动；合计可能有舍入误差，以规范原文为准。</p>
+    <p><b>法律时效：</b>考生须掌握课程开始时点的法律；法律变更在变更后首两年不纳入考核。
+    规范中所有制定法均以"修订后版本"（as amended）为准。</p>
+    <p><b>术语翻译：</b>核心术语中英对照表中的中文译名为本系列编辑翻译，旨在辅助中文读者理解；
+    官方考试语言为英语，答题须使用英语。法律术语以英语原文为权威表述。</p>
+    <p><b>补充说明：</b>Issue 4 相对 Issue 3 的修订主要为澄清性调整（如题型表述从"多选题+简答+扩展"更正为"简答+扩展"，
+    10 月考试系列取消，各内容点增加具体制定法条号等），不构成对考核实质内容的改变。本页与《AP 微观经济学 2026 大纲解析》同属"锦途远景留学 · 申学大全"标准化产出系列。</p>
+  </div>
+</section>
+
+<p class="foot">资料来源：Pearson Edexcel《International Advanced Level in Law Specification》（Issue 4，© 2021，48 页）。
+本页为基于官方规范的结构化解读，具体考题分布以当年真题为准。与《AP 微观经济学 2026 大纲解析》同属"锦途远景留学 · 申学大全"标准化产出系列。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

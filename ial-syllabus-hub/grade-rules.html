@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱德思 IAL 成绩合并规则 · 逐条解析</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#fff; --ink:#1f2a44; --sub:#5b6b8c;
+    --line:#e3e8f0; --accent:#2f6df6; --accent2:#0e9f6e; --warn:#c0392b; --gold:#b8860b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.7;padding:28px 16px;}
+  .wrap{max-width:1000px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#2f6df6,#0e9f6e);color:#fff;border-radius:16px;
+         padding:24px 28px;box-shadow:0 8px 24px rgba(47,109,246,.18);}
+  header h1{margin:0 0 6px;font-size:23px;}
+  header p{margin:0;opacity:.92;font-size:13.5px;}
+  .toc{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+       padding:16px 20px;font-size:13.5px;}
+  .toc b{color:var(--sub);}
+  .toc a{color:var(--accent);text-decoration:none;margin-right:14px;white-space:nowrap;}
+  .toc a:hover{text-decoration:underline;}
+  section{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+          padding:20px 22px;box-shadow:0 2px 10px rgba(31,42,68,.04);}
+  .rhead{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);
+         padding-bottom:10px;margin-bottom:14px;}
+  .badge{background:var(--accent);color:#fff;border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap;}
+  .rhead h2{margin:0;font-size:18px;}
+  .rhead .en{color:var(--sub);font-size:13px;font-weight:400;}
+  h3{font-size:14.5px;margin:16px 0 6px;color:var(--accent2);}
+  .box{border-radius:10px;padding:12px 14px;margin:8px 0;font-size:13.8px;}
+  .orig{background:#f0f4fb;border-left:4px solid var(--accent);}
+  .cn{background:#f3fbf7;border-left:4px solid var(--accent2);}
+  .stu{background:#fff8ec;border-left:4px solid var(--gold);}
+  .trap{background:#fdecea;border-left:4px solid var(--warn);color:#7a2018;}
+  .box b{display:block;margin-bottom:4px;font-size:12.5px;letter-spacing:.3px;text-transform:uppercase;color:var(--sub);}
+  .orig b{color:var(--accent);} .cn b{color:var(--accent2);} .stu b{color:var(--gold);}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:#f0f4fb;color:var(--sub);}
+  .ex{background:#fafbff;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13px;margin:8px 0;}
+  .ex b{color:var(--ink);}
+  footer{margin-top:26px;text-align:center;font-size:12px;color:var(--sub);}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>爱德思 IAL 数学 / 进阶数学 / 纯数学 · 成绩合并规则逐条解析</h1>
+  <p>Aggregation Rules &amp; Guidance for Centres（2018 版）· Rule 1–10 + 附录 逐条拆解</p>
+</header>
+
+<div class="toc">
+  <b>跳转到：</b><br>
+  <a href="#r1">Rule 1 分级两步法</a><a href="#r2">Rule 2 最大化顺序</a>
+  <a href="#r3">Rule 3 锁定</a><a href="#r4">Rule 4 IAL前置</a>
+  <a href="#r5">Rule 5 IAS高数</a><a href="#r6">Rule 6 单/双锁定</a>
+  <a href="#r7">Rule 7 重合并资格</a><a href="#r8">Rule 8 纯数锁定成绩</a>
+  <a href="#r9">Rule 9 纯数双路</a><a href="#r10">Rule 10 纯数二选一</a>
+  <a href="#app">附录 纯数不锁</a>
+</div>
+
+<!-- Rule 1 -->
+<section id="r1">
+  <div class="rhead"><span class="badge">Rule 1</span><h2>资格分级原则<span class="en"> · Grading of qualifications</span></h2></div>
+  <div class="box orig"><b>原文要点</b>资格等级按两步确定：(i) 先最大化资格等级（grade maximisation）；(ii) 在 (i) 已定等级下，最大化各资格的统一分数总分（UMS total maximisation）。</div>
+  <div class="box cn"><b>中文解析</b>考试局合并成绩时，第一优先级是"拿到尽可能高的等级组合"，第二优先级才是在等级不变的前提下"总分尽量高"。也就是说，绝不会为了总分多几分而牺牲一个等级。例 1 中，若把 S2 换进数学、把 M1 留给高数，数学总分更高，但高数会从 A 掉到 B——这违反 (i)，所以不被采用。</div>
+  <div class="box stu"><b>学生须知</b>你看到的合并结果是"全局最优等级组合"，不是"单科总分最高"。例 2 中 7 个单元只够合并出一个 B（444 分），M2 留在成绩库（bank）待用。</div>
+  <div class="ex"><b>例 1：</b>12 单元成绩 → 数学(P1P2P3P4M1S1)=510=A；高数(FP1FP2M2M3D1S2)=480=A。两 A。若数学改用 S2 替 M1，数学总分更高但高数变 B，故不取。</div>
+  <div class="ex"><b>例 2：</b>7 单元(P1P2P3P4M1M2S1)=444=B，M2 留库。若同时申 IAS，则 P1P2S1=B(232)。</div>
+</section>
+
+<!-- Rule 2 -->
+<section id="r2">
+  <div class="rhead"><span class="badge">Rule 2</span><h2>最大化顺序<span class="en"> · Sequence of maximisation</span></h2></div>
+  <div class="box orig"><b>原文要点</b>按以下顺序最大化：IAL 数学 → IAL 进阶数学 → IAS 数学/IAS 纯数学 → IAS 进阶数学。等级组合按字母序比较：AU 优于 BE，BU 优于 CE。含 U 等级的组合，可申请改为"算术上可行"的替代组合；其他组合一般不允许更改。</div>
+  <div class="box cn"><b>中文解析</b>当学生同时持有两个资格时，考试局优先保住"排在前面的资格"的最高等级。等级按 A&gt;B&gt;C&gt;D&gt;E&gt;U 比较，逐个字母比（先比第一个资格等级，再比第二个）。唯一开放"反悔"的窗口是：若原组合含 U，可申请换成不含 U 的可行组合。</div>
+  <div class="box trap"><b>易错点</b>不含 U 的组合不能挑！例：拿到 B+D，你更想要 C+C，不行，必须接受 B+D。只有"A+U 想改 B+E"这类含 U 的情况才能申请改。</div>
+  <div class="box stu"><b>学生须知</b>例：有合适单元时，考试局会先给数学 A、进阶数学 B，而不会反过来。拿 A+U 想换 B+E 的，可以提申请。</div>
+</section>
+
+<!-- Rule 3 -->
+<section id="r3">
+  <div class="rhead"><span class="badge">Rule 3</span><h2>锁定机制<span class="en"> · Locking to qualification group</span></h2></div>
+  <div class="box orig"><b>原文要点</b>单元一旦用于某资格，即"锁定"到该资格组别。组别划分：Group A（1级 IAS 数学/纯数学；2级 IAL 数学）；Group B（1级 IAS 进阶数学；2级 IAL 进阶数学）。纯数学单元用于 IAS 时不锁定。IAL 纯数学不在表中（不能与本系列其他资格同时拿）。同一单元不能在同一考期为两个组别计数，但后续考期重报可触发解锁（见 Rule 6）。</div>
+  <div class="box cn"><b>中文解析</b>"锁定"是这份文件最核心的机制：一个单元被某个组别用掉后，默认只能在该组别内复用，不能跨组。组 A=数学/纯数学，组 B=进阶数学。注意纯数学单元用在 IAS 阶段不锁定（留给学生后面选择走数学路线还是纯数路线）。</div>
+  <div class="box stu"><b>学生须知</b>用单元换了 IAS/IAL 数学，若单元仍"锁着"，就不能再用于 IAS/IAL 进阶数学。重考时应尽量让单元"解锁"（见 Rule 6、7）。</div>
+  <table>
+    <tr><th>组别 Group</th><th>级别 Level</th><th>资格 Qualification</th></tr>
+    <tr><td rowspan="2">A</td><td>1</td><td>IAS 数学 / IAS 纯数学 †</td></tr>
+    <tr><td>2</td><td>IAL 数学</td></tr>
+    <tr><td rowspan="2">B</td><td>1</td><td>IAS 进阶数学</td></tr>
+    <tr><td>2</td><td>IAL 进阶数学</td></tr>
+  </table>
+  <p class="box trap" style="margin-top:6px"><b>注意</b>†纯数学单元用于任何 IAS 颁证时不锁定（见附录）。</p>
+</section>
+
+<!-- Rule 4 -->
+<section id="r4">
+  <div class="rhead"><span class="badge">Rule 4</span><h2>IAL 的前置条件<span class="en"> · IAL prerequisite</span></h2></div>
+  <div class="box orig"><b>原文要点</b>除 IAS 进阶数学（见 Rule 5）外，某组别的 IAL 必须先于（或同时于）其后续组别资格颁出。</div>
+  <div class="box cn"><b>中文解析</b>递进关系：必须先把 IAL 数学拿到（或同批拿），才能拿 IAL 进阶数学。这是组别之间的"先后门槛"。</div>
+  <div class="box stu"><b>学生须知</b>没拿到 IAL 数学之前，不能单独拿到 IAL 进阶数学。</div>
+</section>
+
+<!-- Rule 5 -->
+<section id="r5">
+  <div class="rhead"><span class="badge">Rule 5</span><h2>IAS 进阶数学可先于 IAL 数学<span class="en"> · IAS F Maths before IAL Maths</span></h2></div>
+  <div class="box orig"><b>原文要点</b>允许先颁 IAS 进阶数学、后颁 IAL 数学；但 IAS 进阶数学只有在 IAS 数学已颁（或同时颁）时才发。</div>
+  <div class="box cn"><b>中文解析</b>Rule 4 的例外：进阶数学这条线里，低一级的 IAS 进阶数学可以走在 IAL 数学前面，但前提是 IAS 数学已经（或同时）到手。即"IAS 数学"是"IAS 进阶数学"的前置，而非"IAL 数学"。</div>
+  <div class="box stu"><b>学生须知</b>想先拿 IAS 进阶数学可以，但得先有 IAS 数学打底。</div>
+</section>
+
+<!-- Rule 6 -->
+<section id="r6">
+  <div class="rhead"><span class="badge">Rule 6</span><h2>单锁定 / 双锁定 / 解锁<span class="en"> · Single / Double locking &amp; Unlocking</span></h2></div>
+  <div class="box orig"><b>原文要点</b>单锁定：单元只用于该组别中"一个"资格。双锁定：同时用于该组别中 IAS 与 IAL 两个资格。单锁定单元——重报它所用过的那个资格即解锁；双锁定单元——只能重报 IAL 资格才解锁。解锁=让已用单元可在任意组别复用。</div>
+  <div class="box cn"><b>中文解析</b>"解锁"靠"重报资格"触发。只用了 IAS 的就重报 IAS；两个都用了就必须重报 IAL 才能一起解开。解锁后该单元才可跨组（如从数学组转到进阶数学组）重新组合。</div>
+  <div class="box trap"><b>易错点（建议）</b>文件明确建议：凡申请合并任何 IAS/IAL 数学或进阶数学，都应"同时重新申请"所有之前报过的合并代码。这样等级最大化才会发生，且不会带来任何不利。</div>
+  <div class="ex"><b>例 1：</b>首考数学 B(471)、高数 C(418)。只重报高数并重考 D1→高数变 B(435)，数学仍 B。若同时重报数学合并，12 单元可重组为数学 A(481)+高数 B(425)——更好！</div>
+</section>
+
+<!-- Rule 7 -->
+<section id="r7">
+  <div class="rhead"><span class="badge">Rule 7</span><h2>重新合并资格<span class="en"> · Entitlement to re-cash-in</span></h2></div>
+  <div class="box orig"><b>原文要点</b>满足以下任一即获得"重新合并资格"：①有单元在"上次颁证之后"的考期被重考/报考；②成绩库中有未被锁定到任何组的单元。获得后，合并申请次数无限制。</div>
+  <div class="box cn"><b>中文解析</b>想再合并一次，必须有"新动作"或"闲置单元"。只要满足，哪怕是只重考一个单元，也能同时要求把 IAL 数学和 IAL 进阶数学都重新合并。</div>
+  <div class="box trap"><b>易错点</b>例：上学期只合并了 IAS 进阶数学(表1)，这学期想"补申请"IAL 数学以改善组合——若在本考期内晚申请，可以；若等到下一个考期再申请，不行（所有单元已锁，且无重报动作，资格已失效）。</div>
+  <div class="box stu"><b>学生须知</b>任何重考，都应把所有相关合并代码一起重报，保证解锁单元能最优重组。</div>
+</section>
+
+<!-- Rule 8 -->
+<section id="r8">
+  <div class="rhead"><span class="badge">Rule 8</span><h2>纯数学：IAL 锁成绩 / IAS 不锁<span class="en"> · Pure Maths locking</span></h2></div>
+  <div class="box orig"><b>原文要点</b>颁 IAL 纯数学锁的是"单元成绩(unit results)"而非"单元"——这些成绩永不能用于 GCE 数学系列任何资格，反之亦然。颁 IAS 纯数学"什么都不锁"（既不限单元也不限成绩）。</div>
+  <div class="box cn"><b>中文解析</b>纯数学路线和数学/进阶数学路线共享 P1–P4、FP 等单元，所以必须在"成绩"层面区分：IAL 纯数学一旦合并，相关 P/FP 成绩即被独占，不能再拿去换 IAL 数学。而 IAS 纯数学最宽松——P1P2FP1 合并后，这些单元还能继续用来冲 IAL 数学(加 P3P4S1M1)或 IAL 纯数学(加 P3P4FP2/FP3)。</div>
+  <div class="box stu"><b>学生须知</b>IAS 纯数学是"可逆"的跳板；IAL 纯数学是"单行道"。</div>
+</section>
+
+<!-- Rule 9 -->
+<section id="r9">
+  <div class="rhead"><span class="badge">Rule 9</span><h2>纯数学的双路线可用<span class="en"> · IAS Pure dual-route</span></h2></div>
+  <div class="box orig"><b>原文要点</b>IAS 纯数学同时存在于"IAL 数学路线"和"IAL 纯数学路线"中。若此前只颁过 IAS 纯数学，其单元后续既可用于 IAL 数学/进阶数学，也可用于 IAL 纯数学。</div>
+  <div class="box cn"><b>中文解析</b>因为 IAS 纯数学不锁定，学生用它打了底之后，后面两条路都还畅通，可灵活选择。</div>
+  <div class="box stu"><b>学生须知</b>先拿 IAS 纯数学(P1P2FP1)，之后既能续 IAL 数学，也能续 IAL 纯数学，二选一仍自由。</div>
+</section>
+
+<!-- Rule 10 -->
+<section id="r10">
+  <div class="rhead"><span class="badge">Rule 10</span><h2>纯数核心单元二选一<span class="en"> · Core/FP results one-way lock</span></h2></div>
+  <div class="box orig"><b>原文要点</b>可用于 IAL 纯数学评级的所有核心与进阶纯数单元成绩，将锁定到 IAL 纯数学；可用于 IAL 数学/进阶数学评级的，将锁定到 IAL 数学或 IAL 进阶数学。</div>
+  <div class="box cn"><b>中文解析</b>一旦走到 IAL 层面并动用这些纯数成绩，就必须在"纯数"与"数学/进阶数学"之间二选一，成绩被独占，不能脚踏两条船。</div>
+  <div class="box trap"><b>易错点</b>学生必须"选边站"：纯数学 或 数学/进阶数学。IAL 层面两条路线互斥。</div>
+</section>
+
+<!-- Appendix -->
+<section id="app">
+  <div class="rhead"><span class="badge">附录</span><h2>纯数单元用于 IAS 时不锁定<span class="en"> · Appendix</span></h2></div>
+  <div class="box orig"><b>原文要点</b>纯数单元用于颁 IAS（数学/纯数/进阶数学）时不锁定；但随后用于 IAL（数学/进阶/纯数）时锁定。IAS 纯数单元是 IAL 数学与 IAL 纯数的子集，故仅在申请 IAL 合并时才需锁成绩。目的：减少考试局与中心的行政负担（单看 IAS 纯数无法判断学生要走哪条路）。</div>
+  <div class="box cn"><b>中文解析</b>附录用三个例子说明同一批纯数单元在不同路线下的锁定结果：(i) 走 IAL 纯数→P/FP 成绩锁到纯数；(ii) 走 IAL 数学→P 成绩锁到数学，M1/S1 锁到组 A；(iii) 仅 IAS 数学→只有纯数单元不锁，M1 已锁组 A。核心约束：IAL 数学+IAS 进阶数学需 9 个不同单元；IAL 数学+IAL 进阶数学需 12 个不同单元；单元成绩不能既用于 IAL 纯数又用于 IAL 数学/进阶数学。</div>
+  <div class="box stu"><b>学生须知</b>IAS 阶段保留最大灵活度；真正"锁死路线"发生在 IAL 合并那一刻。</div>
+</section>
+
+<footer>整理：WorkBuddy ｜ 依据《Edexcel IAL Mathematics Aggregation Rules &amp; Guidance for Centres (2018)》，共 18 页</footer>
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱德思 IAL 国际课程体系 · 大纲解析综合索引</title>
+<style>
+  :root{
+    --bg:#eef2f8; --card:#fff; --ink:#1e293b; --muted:#5b6770; --line:#dbe3f0;
+    --navy:#172554; --accent:#1e40af; --accent2:#2f6df6; --accent3:#0e7490;
+    --t1:#1e3a8a; --t2:#0e7490; --t3:#7c3aed; --t4:#b45309; --t5:#0f9d8c;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 20px 70px;}
+
+  /* ===== 大维空间 H 标志 ===== */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;display:flex;align-items:center;
+    justify-content:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+
+  /* ===== Hero ===== */
+  header.hero{background:linear-gradient(135deg,#172554,#1e40af 60%,#2f6df6);
+    color:#fff;border-radius:20px;padding:38px 36px 34px;box-shadow:0 12px 30px rgba(23,37,84,.25);}
+  header.hero .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;
+    background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;margin-bottom:14px;opacity:.95;}
+  header.hero h1{margin:0 0 10px;font-size:30px;letter-spacing:.5px;line-height:1.3;}
+  header.hero p.lead{margin:6px 0;font-size:15px;opacity:.94;max-width:760px;}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;
+    padding:12px 16px;min-width:120px;}
+  .stat b{display:block;font-size:22px;font-weight:800;line-height:1.1;}
+  .stat span{font-size:12px;opacity:.9;}
+
+  /* ===== Intro ===== */
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+    margin:22px 0;box-shadow:0 2px 10px rgba(20,30,50,.05);font-size:14.5px;}
+  .intro h3{margin:0 0 8px;font-size:16px;color:var(--accent);}
+  .intro p{margin:8px 0;color:#334155;}
+  .intro .order-note{border-left:4px solid var(--accent2);background:#f2f7ff;border-radius:8px;
+    padding:12px 14px;font-size:13.5px;color:#334155;margin-top:12px;}
+
+  /* ===== Tier ===== */
+  .tier{margin-top:34px;}
+  .tier-head{display:flex;align-items:center;gap:12px;margin:0 0 16px;}
+  .tier-no{flex:0 0 auto;width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .tier-head h2{margin:0;font-size:20px;color:var(--ink);}
+  .tier-head .sub{font-size:13px;color:var(--muted);}
+  .t1 .tier-no{background:var(--t1);} .t2 .tier-no{background:var(--t2);}
+  .t3 .tier-no{background:var(--t3);} .t4 .tier-no{background:var(--t4);} .t5 .tier-no{background:var(--t5);}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    box-shadow:0 2px 10px rgba(20,30,50,.05);display:flex;flex-direction:column;
+    transition:transform .15s ease,box-shadow .15s ease;border-top:4px solid var(--ac);}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,30,50,.12);}
+  .card .ctop{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .badge{flex:0 0 auto;width:46px;height:46px;border-radius:12px;color:#fff;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;letter-spacing:.3px;}
+  .card h3{margin:0;font-size:17px;color:var(--ink);line-height:1.25;}
+  .card .en{font-size:11.5px;color:var(--muted);font-weight:500;}
+  .card p.desc{font-size:13.6px;color:#334155;margin:6px 0 10px;flex:1;}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .fact{font-size:11.5px;background:#f1f5fb;color:#334155;border-radius:999px;padding:3px 10px;
+    border:1px solid #e2e8f0;}
+  .card a.go{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    color:#fff;background:var(--ac);text-decoration:none;font-size:13.5px;font-weight:600;
+    padding:8px 15px;border-radius:10px;transition:filter .15s;}
+  .card a.go:hover{filter:brightness(1.08);}
+  .card a.go .arr{transition:transform .15s;}
+  .card a.go:hover .arr{transform:translateX(3px);}
+
+  /* color accents per subject */
+  .c-math{--ac:#1e3a8a;} .c-phys{--ac:#2563eb;} .c-chem{--ac:#0f9d8c;}
+  .c-bio{--ac:#2d7d8a;} .c-eco{--ac:#1a4fa0;} .c-acc{--ac:#4f46e5;}
+  .c-bus{--ac:#0d47a1;} .c-psy{--ac:#7c3aed;} .c-it{--ac:#1d4ed8;}
+  .c-law{--ac:#1a4d8f;} .c-eng{--ac:#b45309;}
+  .c-g1{--ac:#0e7490;} .c-g2{--ac:#0f9d8c;} .c-g3{--ac:#0d9488;}
+
+  footer{margin-top:40px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7;}
+  footer .src{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+
+<header class="hero">
+  <span class="eyebrow">Pearson Edexcel · International Advanced Level</span>
+  <h1>爱德思 IAL 国际课程体系 · 大纲解析综合索引</h1>
+  <p class="lead">11 门科目大纲详解 + 成绩合并规则专题，全部依据 Pearson Edexcel 官方 Specification 结构化整理，一站式导航、按需跳转。</p>
+  <p class="lead">按「科目重要度」分层排列：数学置顶，依次为物理/化学/生物、经济/会计/商务、心理/IT/法律/英语文学，最后为跨科目必读的成绩合并规则。</p>
+  <div class="stats">
+    <div class="stat"><b>11</b><span>科目大纲详解</span></div>
+    <div class="stat"><b>3</b><span>成绩合并规则专题</span></div>
+    <div class="stat"><b>模块化</b><span>单元制 · 可重考取优</span></div>
+    <div class="stat"><b>1 / 6 / 10 月</b><span>每年三次考季</span></div>
+  </div>
+</header>
+
+<section class="intro">
+  <h3>什么是爱德思 IAL？</h3>
+  <p><b>IAL（International Advanced Level）</b>是培生爱德思（Pearson Edexcel）面向英国以外地区推出的国际版 A Level 资格，相当于英国本土 A Level 的国际版本。多数科目采用<b>模块化（modular）</b>单元制：先考出 <b>IAS（国际准高级程度，即 AS 段）</b>，再用后续单元拼成完整 <b>IAL（A Level）</b>；单元可单独报考、重考并取最优成绩合并（cash-in）。</p>
+  <p>IAL 成绩被全球大学广泛认可，是英联邦及众多国家/地区本科申请的核心学术凭证之一。本索引汇总了各科目的考试结构、单元主题、评估目标（AO）权重与备考要点。</p>
+  <div class="order-note">📌 <b>排列逻辑（重要度）：</b>数学是理工、工程、经济、计算机等绝大多数专业的硬性门槛或强烈推荐科目，故置顶；物理/化学/生物构成经典理科组合，是医学、工程、生化方向的基石；经济/会计/商务为商科社科热门；心理/IT/法律/英语文学为人文与拓展方向；成绩合并规则跨科目通用，单列于末。</div>
+</section>
+
+<!-- ===== Tier 1 ===== -->
+<section class="tier t1">
+  <div class="tier-head">
+    <div class="tier-no">1</div>
+    <div><h2>核心基石 · 理工/经济/商科硬通货</h2><div class="sub">几乎所有顶尖专业申请的「第一科目」</div></div>
+  </div>
+  <div class="grid">
+    <div class="card c-math">
+      <div class="ctop"><div class="badge" style="background:#1e3a8a">数学</div>
+        <div><h3>数学 Mathematics</h3><div class="en">IAL Mathematics (YMA01)</div></div></div>
+      <p class="desc">模块化资格：纯数 P1–P4 递进主线 + 力学 M / 统计 S / 决策数学 D 三大应用分支并行。以「3 单元 AS + 3 单元 A2」拼成 6 单元 A Level，每单元独立笔试、占 1/6。</p>
+      <div class="facts"><span class="fact">6 单元 · 600 分</span><span class="fact">P1→P2→P3→P4 递进</span><span class="fact">A*：P3+P4≥180/200</span><span class="fact">理工/经济/计算机必选</span></div>
+      <a class="go" href="math.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tier 2 ===== -->
+<section class="tier t2">
+  <div class="tier-head">
+    <div class="tier-no">2</div>
+    <div><h2>理科经典三件套 · 物理 / 化学 / 生物</h2><div class="sub">医学、工程、生命科学方向的基石</div></div>
+  </div>
+  <div class="grid">
+    <div class="card c-phys">
+      <div class="ctop"><div class="badge" style="background:#2563eb">物理</div>
+        <div><h3>物理 Physics</h3><div class="en">IAL Physics (YPH11)</div></div></div>
+      <p class="desc">6 单元（Unit 1–6），IAS(1–3) 与 IA2(4–6) 各占 50%。涵盖力学、电场与电路、材料、波与粒子、量子与核物理、天体物理等模块。</p>
+      <div class="facts"><span class="fact">6 单元</span><span class="fact">IAS 50% + IA2 50%</span><span class="fact">工程/物理/医学核心</span></div>
+      <a class="go" href="physics.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-chem">
+      <div class="ctop"><div class="badge" style="background:#0f9d8c">化学</div>
+        <div><h3>化学 Chemistry</h3><div class="en">IAL Chemistry (YCH11)</div></div></div>
+      <p class="desc">6 单元，物理化学 / 无机化学 / 有机化学 三大板块 + 核心实验清单。IAS(Unit 1–3) 与 IA2(Unit 4–6) 各占 50%。</p>
+      <div class="facts"><span class="fact">6 单元</span><span class="fact">三大板块 + 实验</span><span class="fact">医药/化工/生化基石</span></div>
+      <a class="go" href="chemistry.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-bio">
+      <div class="ctop"><div class="badge" style="background:#2d7d8a">生物</div>
+        <div><h3>生物 Biology</h3><div class="en">IAL Biology (YBI11)</div></div></div>
+      <p class="desc">6 单元 + 18 项核心实验（Core Practical 1–18）。IAS(Unit 1–3) 与 IA2(Unit 4–6) 各占 50%，每年 1/6/10 月三次考季。</p>
+      <div class="facts"><span class="fact">6 单元</span><span class="fact">18 项核心实验</span><span class="fact">医学/药学/兽医必选</span></div>
+      <a class="go" href="biology.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tier 3 ===== -->
+<section class="tier t3">
+  <div class="tier-head">
+    <div class="tier-no">3</div>
+    <div><h2>商科与社科热门 · 经济 / 会计 / 商务</h2><div class="sub">金融、管理、财会方向的高频选择</div></div>
+  </div>
+  <div class="grid">
+    <div class="card c-eco">
+      <div class="ctop"><div class="badge" style="background:#1a4fa0">经济</div>
+        <div><h3>经济学 Economics</h3><div class="en">IAL Economics (YEC11)</div></div></div>
+      <p class="desc">4 单元（Unit 1–4）：微观经济学 + 宏观经济学。IAS(Unit 1–2) 与 IA2(Unit 3–4) 各占 50%，强调定量技能与指令词运用。</p>
+      <div class="facts"><span class="fact">4 单元</span><span class="fact">微观 + 宏观</span><span class="fact">商科/经济/金融热门</span></div>
+      <a class="go" href="economics.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-acc">
+      <div class="ctop"><div class="badge" style="background:#4f46e5">会计</div>
+        <div><h3>会计学 Accounting</h3><div class="en">IAL Accounting (YAC11)</div></div></div>
+      <p class="desc">2 单元：Unit 1 财务会计（FA）+ Unit 2 管理会计（MA）。IAS 与 IAL 合并认证，含公式表与指令词附录。</p>
+      <div class="facts"><span class="fact">2 单元</span><span class="fact">FA + MA</span><span class="fact">财会/审计直接对口</span></div>
+      <a class="go" href="accounting.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-bus">
+      <div class="ctop"><div class="badge" style="background:#0d47a1">商务</div>
+        <div><h3>商务 Business</h3><div class="en">IAL Business (YBS11)</div></div></div>
+      <p class="desc">4 单元（Unit 1–4），覆盖四大主题领域 + 9 项定量技能（QS1–QS9）。纯考试制（Exam-only），无课程作业。</p>
+      <div class="facts"><span class="fact">4 单元</span><span class="fact">主题领域 + QS1–9</span><span class="fact">管理/营销/创业</span></div>
+      <a class="go" href="business.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tier 4 ===== -->
+<section class="tier t4">
+  <div class="tier-head">
+    <div class="tier-no">4</div>
+    <div><h2>人文与拓展 · 心理 / 信息技术 / 法律 / 英语文学</h2><div class="sub">人文社科、法学、传媒与语言的拓展方向</div></div>
+  </div>
+  <div class="grid">
+    <div class="card c-psy">
+      <div class="ctop"><div class="badge" style="background:#7c3aed">心理</div>
+        <div><h3>心理学 Psychology</h3><div class="en">IAL Psychology (YPS01)</div></div></div>
+      <p class="desc">模块化资格：五大研究领域（社会/认知/生物/学习/临床）+ 核心研究 + 研究方法，含大量经典实验与批判性评估。</p>
+      <div class="facts"><span class="fact">模块化</span><span class="fact">5 大领域 + 核心研究</span><span class="fact">社科/教育/神经科学</span></div>
+      <a class="go" href="psychology.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-it">
+      <div class="ctop"><div class="badge" style="background:#1d4ed8">IT</div>
+        <div><h3>信息技术 Information Technology</h3><div class="en">IAL IT (YIT11)</div></div></div>
+      <p class="desc">4 单元；Unit 2 与 Unit 4 为考场上机实践卷（编码/数据库任务）。不设课程作业（coursework），全部外部评估。</p>
+      <div class="facts"><span class="fact">4 单元</span><span class="fact">Unit 2/4 上机</span><span class="fact">编程/数据库/信息系统</span></div>
+      <a class="go" href="it.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-law">
+      <div class="ctop"><div class="badge" style="background:#1a4d8f">法律</div>
+        <div><h3>法律 Law</h3><div class="en">IAL Law (YLA1)</div></div></div>
+      <p class="desc">线性资格（每年 6 月考试季）。Paper 1/2 覆盖英格兰法律体系、刑法、侵权法、合同法等主题领域。</p>
+      <div class="facts"><span class="fact">线性资格</span><span class="fact">Paper 1 / 2</span><span class="fact">法学/政治/国际关系</span></div>
+      <a class="go" href="law.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-eng">
+      <div class="ctop"><div class="badge" style="background:#b45309">文学</div>
+        <div><h3>英语文学 English Literature</h3><div class="en">IAL English Literature (YET01)</div></div></div>
+      <p class="desc">4 单元（诗歌 / 散文 / 戏剧），评估目标 AO1–AO5（含多元解读）。含指定文本清单，强调文本分析与比较。</p>
+      <div class="facts"><span class="fact">4 单元</span><span class="fact">AO1–AO5</span><span class="fact">人文/传媒/语言</span></div>
+      <a class="go" href="english-literature.html">查看大纲详解 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Tier 5 ===== -->
+<section class="tier t5">
+  <div class="tier-head">
+    <div class="tier-no">5</div>
+    <div><h2>跨科目必读 · 成绩合并规则 (Cash-in & Aggregation)</h2><div class="sub">适用于数学/高数/纯数学，关系到最终等级如何计算</div></div>
+  </div>
+  <div class="grid">
+    <div class="card c-g1">
+      <div class="ctop"><div class="badge" style="background:#0e7490">规则</div>
+        <div><h3>成绩合并规则 · 逐条解析</h3><div class="en">Aggregation Rules · Rule 1–10 + 附录</div></div></div>
+      <p class="desc">依据 Edexcel《Aggregation Rules & Guidance for Centres》逐条拆解：cash-in 码、单元复用限制、A* 计算逻辑与常见陷阱。</p>
+      <div class="facts"><span class="fact">Rule 1–10</span><span class="fact">逐条中英对照</span><span class="fact">含案例</span></div>
+      <a class="go" href="grade-rules.html">查看逐条解析 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-g2">
+      <div class="ctop"><div class="badge" style="background:#0f9d8c">图示</div>
+        <div><h3>成绩合并规则 · 可视化详解</h3><div class="en">Aggregation Rules · Visualised</div></div></div>
+      <p class="desc">用流程图与单元芯片（chip）直观呈现 IAS→IAL 拼装、单元锁定/释放、重考取优等全部案例，一读即懂。</p>
+      <div class="facts"><span class="fact">流程图</span><span class="fact">单元芯片</span><span class="fact">全部案例</span></div>
+      <a class="go" href="grade-visual.html">查看可视化详解 <span class="arr">→</span></a>
+    </div>
+    <div class="card c-g3">
+      <div class="ctop"><div class="badge" style="background:#0d9488">术语</div>
+        <div><h3>成绩合并 · 核心术语中英对照</h3><div class="en">Core Terminology Bilingual Glossary</div></div></div>
+      <p class="desc">汇总 IAL 成绩合并相关的资格、体系、cash-in、UMS 等核心术语中英对照，便于阅读官方规则原文。</p>
+      <div class="facts"><span class="fact">中英对照</span><span class="fact">18 页原文</span><span class="fact">速查表</span></div>
+      <a class="go" href="grade-terms.html">查看术语对照 <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="src">
+    资料来源：Pearson Edexcel 各科目官方 Specification（Issue 1–6，2017–2021）及《Aggregation Rules & Guidance for Centres》（2018）。<br>
+    本索引为基于官方规范的结构化中文解读，单元权重、AO 权重、A* 规则、考季安排等均以当年官方原文为准。<br>
+    大维空间 · Higher-Dimensional Space ｜ 留学课程大纲解析系列
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

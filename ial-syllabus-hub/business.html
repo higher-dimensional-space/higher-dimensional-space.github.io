@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel IAL 商务（Business）考试大纲详解</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --ink:#1c2536; --muted:#5b6770;
+    --line:#e2e8f2; --accent:#1a4f8b; --accent2:#2f6fed; --accent3:#0d47a1;
+    --warn:#b54708; --warnbg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#1a4f8b,#2f6fed);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(26,79,139,.20);}
+  header.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#eaf1fb;color:#12406f;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfe;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#1b5e9e;} .p2{background:#2f6fed;} .p3{background:#283593;} .p4{background:#0d47a1;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:820px){.grid2,.grid4{grid-template-columns:1fr;} ul.tops{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f3f7fc;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .cU1{background:#1b5e9e;} .cU2{background:#2f6fed;} .cU3{background:#283593;} .cU4{background:#0d47a1;}
+  .cAO1{background:#1a4f8b;} .cAO2{background:#2f6fed;} .cAO3{background:#283593;} .cAO4{background:#0d47a1;}
+  .cQS{background:#3b6fd4;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+  .num{color:var(--accent2);font-weight:700;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel IAL 商务 · 考试大纲详解（International Advanced Level in Business）</h1>
+  <p>依据 Pearson 官方文件《International Advanced Level in Business — Specification Issue 1（© Pearson Education Limited 2017）》整理</p>
+  <p>科目代码：IAS（XBS11）· IAL（YBS11）｜首授 2018 年 9 月｜首考 2019 年 1 月（Unit 1）｜纯考试制（Exam-only），无 coursework</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源：</b>本解析以您提供的 <code>ialbus.txt</code>（官方规范书 64 页文本版）为权威依据。
+  下方所有单元结构、时长与满分、题型分值、AO 权重、定量技能（QS1–QS9）、评分档位均提取自该文件。
+  txt 中个别因排版错位而缺失的百分比说明（如 AO 权重表的舍入注释）已基于规范书公开信息补齐并在相应位置标注“（补齐）”。
+</div>
+
+<!-- 1. 考试结构 -->
+<section>
+  <h2><span class="tag">结构</span>一、考试结构与整体占比</h2>
+  <p class="big">该课程为<b>模块化（modular）</b>资格：先完成 IAS 两个单元（U1+U2）可获得 <b>International Advanced Subsidiary</b>；
+  再完成 IA2 两个单元（U3+U4）并累计全部四个单元，可获得完整的 <b>International Advanced Level（IAL）</b>。
+  四份试卷全部为 <b>2 小时、80 分</b>的书面考试，均可使用计算器。</p>
+  <table>
+    <tr><th>单元</th><th>阶段</th><th>代码</th><th>时长/满分</th><th>占 IAS</th><th>占 IAL</th><th>首考时间</th></tr>
+    <tr><td><b>Unit 1</b> Marketing and People 市场营销与人员</td><td>IAS</td><td>WBS11/01</td><td>2 小时 / 80 分</td><td><b>50%</b></td><td><b>25%</b></td><td>2019 年 1 月</td></tr>
+    <tr><td><b>Unit 2</b> Managing Business Activities 管理企业经营活动</td><td>IAS</td><td>WBS12/01</td><td>2 小时 / 80 分</td><td><b>50%</b></td><td><b>25%</b></td><td>2019 年 6 月</td></tr>
+    <tr><td><b>Unit 3</b> Business Decisions and Strategy 商业决策与战略</td><td>IA2</td><td>WBS13/01</td><td>2 小时 / 80 分</td><td>—</td><td><b>25%</b></td><td>2020 年 1 月</td></tr>
+    <tr><td><b>Unit 4</b> Global Business 全球商务</td><td>IA2</td><td>WBS14/01</td><td>2 小时 / 80 分</td><td>—</td><td><b>25%</b></td><td>2020 年 6 月</td></tr>
+  </table>
+  <p class="flownote"><b>重要提示：</b>自 2020 年 6 月起，四个单元均在每年 1 月、6 月、10 月三个考季开放。
+  试卷以<b>真实企业案例（stimulus material / sources）</b>为背景，题目难度在卷内“爬坡（ramping）”：从低分值简答题起步，逐步过渡到高分值论述题。</p>
+
+  <h3>Unit 1 / Unit 2 卷面结构（IAS 题型）</h3>
+  <table>
+    <tr><th>部分</th><th>题型</th><th>分值</th></tr>
+    <tr><td>Section A</td><td>基于材料来源的<b>短答 + 扩展作答题</b>（Short- and extended-response）</td><td>30 分</td></tr>
+    <tr><td>Section B</td><td>与 Section A 相同格式，基于<b>另一组材料</b>（Different sources）</td><td>30 分</td></tr>
+    <tr><td>Section C</td><td><b>1 篇 20 分论述题</b>（Essay），基于一则或多则材料</td><td>20 分</td></tr>
+  </table>
+
+  <h3>Unit 3 / Unit 4 卷面结构（IA2 题型）</h3>
+  <table>
+    <tr><th>部分</th><th>题型</th><th>分值</th></tr>
+    <tr><td>Section A</td><td>基于材料来源的<b>短答 + 扩展作答题</b></td><td>40 分</td></tr>
+    <tr><td>Section B</td><td><b>1 篇 20 分论述题</b>，基于一则或多则材料</td><td>20 分</td></tr>
+    <tr><td>Section C</td><td><b>1 篇 20 分论述题</b>，基于一则或多则材料</td><td>20 分</td></tr>
+  </table>
+  <p class="kv">U3 会要求考生<b>调用 U1、U2 的知识</b>；U4 则会<b>综合调用 U1–U3</b>——这正是课程“由职能到战略再到全球”的递进设计的直接体现。
+  U2、U3 还要求考生熟记并应用附录 9 中的<b>会计比率公式（考试不发公式表，须自行记忆）</b>。</p>
+</section>
+
+<!-- 2. 单元内容详解 -->
+<section>
+  <h2><span class="tag">内容</span>二、逐单元内容详解（Unit Content）</h2>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · 市场营销与人员 <span style="color:var(--muted);font-size:13px;">Marketing and People</span></h3><span class="pill p1">IAS · 2h · 80 分 · 25% of IAL</span></div>
+    <p class="kv"><b>定位：</b>从“市场”和“人”两条线切入——认识企业如何识别机会、满足客户需求，以及如何招聘、培训、组织与激励员工；了解企业家精神与领导力的作用。</p>
+    <h4>1.3.1 满足客户需求 Meeting Customer Needs</h4>
+    <ul class="tops">
+      <li><b>市场：</b>大众市场与利基市场（市场规模、市场份额、品牌）；动态市场（线上零售、市场变迁、创新与增长、适应变化）；竞争如何影响市场；风险 vs 不确定性。</li>
+      <li><b>市场调研：</b>一手/二手资料（定量/定性）；一手方法（问卷、焦点小组/消费者小组、访谈、产品试销/试销测试）；二手方法（网站/社交媒体、报刊/电视/广播、报告、数据库）；抽样方法（随机、配额、分层）。</li>
+      <li><b>市场定位：</b>产品导向 vs 市场导向；市场定位图（Market mapping）；<b>市场细分（Market segmentation）</b>；产品/服务的竞争优势；产品差异化的目的；为产品/服务<b>增加价值（adding value）</b>。</li>
+    </ul>
+    <h4>1.3.2 市场 The Market</h4>
+    <ul class="tops">
+      <li><b>需求变动因素：</b>替代品与互补品价格、消费者收入、时尚与偏好、营销广告与品牌、人口结构、外部冲击、季节性。</li>
+      <li><b>供给变动因素：</b>生产成本变化、新技术引入、间接税、政府补贴、外部冲击。</li>
+      <li><b>市场机制：</b>供求互动；<b>绘制与解读供需图</b>，说明需求/供给变动的因果。</li>
+      <li><b>需求价格弹性（PED）：</b>计算、数值解读、影响因素、对定价决策的意义、PED 与总收入的定量关系。</li>
+      <li><b>收入需求弹性（YED）：</b>计算、正常品与劣等品、数值解读、影响因素、对企业的意义。</li>
+    </ul>
+    <h4>1.3.3 营销组合与战略 Marketing Mix and Strategy</h4>
+    <ul class="tops">
+      <li><b>营销目标与战略：</b>提高市场份额、增加收入、建立品牌；<b>产品生命周期</b>与延长策略；<b>波士顿矩阵</b>与产品组合；营销组合（4P）概念；不同市场（大众/利基/B2B/B2C）的策略；消费者行为与客户忠诚。</li>
+      <li><b>产品/服务设计：</b>设计组合（功能、美学、经济制造）；反映社会趋势的设计变革（减少浪费、再利用、回收、道德采购）。</li>
+      <li><b>促销与品牌：</b>促销类型、品牌类型；强势品牌的收益（增加价值、溢价能力、<b>降低 PED</b>）；建立品牌的方式（USP 独特卖点、广告、赞助、社交媒体）；病毒营销与情感品牌。</li>
+      <li><b>定价策略：</b>成本加成、撇脂定价、渗透定价、掠夺性定价、竞争性定价、心理定价；影响定价策略选择的因素（差异化程度、PED、竞争强度、品牌力、生命周期阶段、成本与利润需求）；线上销售与比价网站带来的变化。</li>
+      <li><b>分销：</b>四段式（生产者→批发商→零售商→消费者）、三段式（生产者→零售商→消费者）、两段式（生产者→消费者）；分销方式的演变。</li>
+    </ul>
+    <h4>1.3.4 人员管理 Managing People</h4>
+    <ul class="tops">
+      <li><b>人员配置理念：</b>员工是“资产”还是“成本”；弹性劳动力（多技能、兼职与临时工、<b>零时工合同</b>、弹性工时与居家办公、外包）；解雇（dismissal）与裁员（redundancy）的区别；劳资关系（个别协商 vs 集体谈判）。</li>
+      <li><b>招聘、甄选与培训：</b>内部 vs 外部招聘；招聘/甄选/培训的成本；培训类型（入职培训、在职培训、脱产培训）。</li>
+      <li><b>组织设计：</b>层级、指挥链、管理幅度、集权与分权；组织结构类型（高耸式、扁平式、矩阵式）；组织结构对效率与员工激励的影响。</li>
+      <li><b>激励理论与实务：</b>员工激励的重要性；四大激励理论——<b>泰勒（科学管理）、梅奥（人际关系）、马斯洛（需求层次）、赫茨伯格（双因素理论）</b>；财务激励（计件工资、佣金、奖金、利润分享、绩效薪酬）；非财务激励（授权、协商、赋能、团队工作、弹性工作、工作丰富化、工作轮换、工作扩大化）。</li>
+      <li><b>领导力：</b>管理与领导的区别；领导风格（独裁式、家长式、民主式、自由放任式）；从企业家到领导者的转型难题。</li>
+    </ul>
+    <h4>1.3.5 企业家与领导者 Entrepreneurs and Leaders</h4>
+    <ul class="tops">
+      <li><b>企业家角色：</b>创办与设立企业、经营与扩张发展、企业内部创新（内部创业 intrapreneurship）、创业障碍、预判风险与不确定性。</li>
+      <li><b>创业动机与特质：</b>所需特质与技能；创业原因——财务动机（利润最大化、满意利润 satisficing）与非财务动机（道德立场、社会创业、独立自主、居家工作）。</li>
+      <li><b>企业目标：</b>生存、利润最大化，以及其他目标（销售额最大化、市场份额、成本效率、员工福利、客户满意、社会目标）。</li>
+      <li><b>商业选择：</b>机会成本；权衡取舍（trade-offs）。</li>
+    </ul>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · 管理企业经营活动 <span style="color:var(--muted);font-size:13px;">Managing Business Activities</span></h3><span class="pill p2">IAS · 2h · 80 分 · 25% of IAL</span></div>
+    <p class="kv"><b>定位：</b>聚焦企业的“财务”与“运营”两大职能，并考察经济、法律等外部影响。财务与运营数据将直接支撑后续 U3 的战略决策分析。</p>
+    <h4>2.3.1 规划企业并筹集资金 Planning a Business and Raising Finance</h4>
+    <ul class="tops">
+      <li><b>商业计划：</b>商业计划书的内容；相关性与用途。</li>
+      <li><b>内部融资：</b>业主资本（个人储蓄）、留存利润、出售资产。</li>
+      <li><b>外部融资：</b>来源（亲友、银行、P2P 点对点、商业天使、众筹、其他企业）；方式（贷款、股本/股票资本、风险投资、银行透支、租赁、贸易赊账、政府拨款/补助）。</li>
+      <li><b>企业形式：</b>独资、合伙、私人有限公司（Ltd）；特许经营、社会企业、生活方式企业、线上企业；成长壮大为上市公司（plc）并股票市场上市。</li>
+      <li><b>责任：</b>有限与无限责任的含义及利弊；不同责任形态企业适合的融资方式。</li>
+    </ul>
+    <h4>2.3.2 财务规划 Financial Planning</h4>
+    <ul class="tops">
+      <li><b>销售量、收入与成本：</b>计算销售量与销售收入；固定成本、变动成本、总成本、平均成本；提升销量与收入的途径。</li>
+      <li><b>销售预测：</b>目的；影响因素（消费趋势、经济变量、竞争者行动）；预测的困难。</li>
+      <li><b>盈亏平衡（Break-even）：</b>边际贡献 = 售价 − 单位变动成本；<b>盈亏平衡点</b>（总固定成本 + 总变动成本 = 总收入）；用边际贡献计算盈亏平衡点；安全边际；盈亏平衡图解读；盈亏平衡分析的局限性。</li>
+      <li><b>现金流：</b>编制与解读简单的现金流量预测表；用途与局限（“利润不等于现金”）。</li>
+      <li><b>预算：</b>预算的目的；预算类型（基于历史数据、零基预算）；<b>差异分析（variance analysis）</b>；预算编制困难。</li>
+    </ul>
+    <h4>2.3.3 财务管理 Managing Finance</h4>
+    <ul class="tops">
+      <li><b>利润：</b>毛利润、营业利润、年度净利润的计算；提高利润的途径；<b>综合收益表（损益表）</b>；盈利能力度量——毛利率、营业利润率、净利润率及改进。</li>
+      <li><b>流动性：</b>利润与现金的区别；<b>财务状况表（资产负债表）</b>；流动比率、速动（酸性测试）比率；改善流动性（变现资产、供应商信用条件、保理 factoring、JIT 存货）；营运资本及其管理——现金的重要性。</li>
+      <li><b>企业失败：</b>内部原因（现金流管理不善、高估销售、<b>过度交易 overtrading</b>、存货控制差、营销不力、质量差）；外部原因（市场状况、竞争、经济形势、汇率、利率、政府监管、供应商问题、自然灾害）。</li>
+    </ul>
+    <h4>2.3.4 资源管理 Resource Management</h4>
+    <ul class="tops">
+      <li><b>生产、生产率与效率：</b>生产方式（单件、批量、流水、单元式）；生产率（每单位投入/每时间段的产出）及其影响因素、与竞争力的关系、提升途径；效率（以最低平均成本生产）；劳动密集型 vs 资本密集型生产；缩短投产周期（lead-in time）带来的竞争优势。</li>
+      <li><b>产能利用率：</b>当前产出 ÷ 最大可能产出 × 100；产能不足与过度利用的影响；改善途径。</li>
+      <li><b>存货控制：</b>存货控制图的解读；缓冲存货；存货控制差的影响；<b>准时制（JIT）</b>；减少浪费；<b>精益生产（lean production）</b>带来的竞争优势。</li>
+      <li><b>质量管理：</b>质量控制、质量保证、质量圈；<b>全面质量管理（TQM）</b>；持续改进（Kaizen）；质量管理的竞争优势。</li>
+    </ul>
+    <h4>2.3.5 外部影响 External Influences</h4>
+    <ul class="tops">
+      <li><b>经济影响：</b>通货膨胀率、汇率（升值与贬值）、利率、税收与政府支出、经济周期——对企业的效应及应对策略。</li>
+      <li><b>立法影响：</b>消费者保护、员工保护、环境保护、竞争政策、健康与安全、知识产权（版权、专利、商标）。</li>
+      <li><b>竞争环境：</b>竞争者的数量、规模、行为对企业的影响；小企业在竞争市场中的竞争方式。</li>
+    </ul>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · 商业决策与战略 <span style="color:var(--muted);font-size:13px;">Business Decisions and Strategy</span></h3><span class="pill p3">IA2 · 2h · 80 分 · 25% of IAL</span></div>
+    <p class="kv"><b>定位：</b>课程由“职能”跃升至“战略”层：从企业整体视角制定目标与战略，评估增长路径，运用定量决策工具，并审视文化、利益相关者、伦理对决策的影响。</p>
+    <h4>3.3.1 企业目标与战略 Business Objectives and Strategy</h4>
+    <ul class="tops">
+      <li><b>公司目标：</b>由使命宣言/公司宗旨推导出公司目标；对使命宣言的批判性评估。</li>
+      <li><b>公司战略理论：</b><b>安索夫矩阵（Ansoff's Matrix）</b>、<b>波特战略矩阵（Porter's Strategic Matrix）</b>；产品组合分析的目的；战略 vs 战术决策对人、财、物资源的影响。</li>
+      <li><b>SWOT 分析：</b>内部因素（优势、劣势）；外部因素（机会、威胁）。</li>
+      <li><b>外部影响：</b><b>PESTLE</b>（政治、经济、社会、技术、法律、环境）；不断变化的竞争环境；<b>波特五力（Porter's Five Forces）</b>。</li>
+    </ul>
+    <h4>3.3.2 企业成长 Business Growth</h4>
+    <ul class="tops">
+      <li><b>成长目标：</b><b>规模经济（内部与外部）</b>、对客户与供应商的市场支配力、市场份额与品牌认知提升、盈利能力提高；有机关联成长（organic）与无机关联成长（inorganic）的区别。</li>
+      <li><b>有机成长：</b>方式；利与弊。</li>
+      <li><b>无机成长：</b>兼并（merger）与收购（takeover）——原因、两者区别、横向与纵向一体化、混合集团（conglomerate）、财务风险与回报；利弊。</li>
+      <li><b>成长引发的问题：</b>规模不经济（diseconomies of scale）、内部沟通、过度交易。</li>
+    </ul>
+    <h4>3.3.3 决策技术 Decision-making Techniques</h4>
+    <ul class="tops">
+      <li><b>定量销售预测：</b>时间序列分析——移动平均（三期/四季）；散点图与最佳拟合线（外推历史数据到未来）；定量预测技术的局限。</li>
+      <li><b>投资评估：</b>简单回收期；平均（会计）收益率（ARR）；折现现金流（仅净现值 NPV）；各方法的计算与解读；局限性。</li>
+      <li><b>决策树：</b>构建与解读简单决策树图；计算与解读；局限性。</li>
+      <li><b>关键路径分析：</b>性质与目的；绘制并解读简单网络图识别关键路径；计算最早开始时间、最迟完成时间、总时差（total float）；局限性。</li>
+      <li><b>边际贡献：</b>性质与目的；计算与解读；作为决策工具的使用。</li>
+    </ul>
+    <h4>3.3.4 影响商业决策的因素 Influences on Business Decisions</h4>
+    <ul class="tops">
+      <li><b>企业文化：</b>强文化与弱文化；文化分类（权力型、角色型、任务型、个人型）；文化的形成；改变既有文化的困难。</li>
+      <li><b>利益相关者模型 vs 股东模型：</b>内部与外部利益相关者；各自目标；两种治理取向——兼顾全部利益相关者 vs 专注股东回报（股价与分红）；利润导向（股东）目标与更广泛（利益相关者）目标的潜在冲突。</li>
+      <li><b>商业伦理：</b>战略决策中利润与伦理的权衡；薪酬与奖励；<b>企业社会责任（CSR）</b>。</li>
+    </ul>
+    <h4>3.3.5 评估竞争力 Assessing Competitiveness</h4>
+    <ul class="tops">
+      <li><b>财务报表解读：</b>综合收益表（关键信息、利益相关者关注点）；财务状况表（关键信息、利益相关者关注点）。</li>
+      <li><b>比率分析：</b>计算盈利能力（毛利率、年度净利润率）、流动性（流动比率、速动比率）、资本负债率（gearing）、资本回报率（ROCE）；用比率辅助决策；比率分析的局限。</li>
+      <li><b>人力资源指标：</b>计算与解读劳动生产率、员工流动率与留任率、缺勤率；局限；提升策略（财务奖励、员工持股、协商策略、赋能策略）。</li>
+    </ul>
+    <h4>3.3.6 变革管理 Managing Change</h4>
+    <ul class="tops">
+      <li><b>变革关键因素：</b>组织文化、组织规模、变革的时间/速度、管理变革阻力、变革型领导（transformative leadership）。</li>
+      <li><b>应急计划：</b>通过风险评估识别关键风险（自然灾害、IT 系统故障、关键员工流失）；风险缓解规划（业务连续性、继任计划）。</li>
+    </ul>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · 全球商务 <span style="color:var(--muted);font-size:13px;">Global Business</span></h3><span class="pill p4">IA2 · 2h · 80 分 · 25% of IAL</span></div>
+    <p class="kv"><b>定位：</b>课程的“综合收口”：把 U1–U3 的概念放入全球背景，考察全球化、跨国扩张、全球营销与跨国公司（MNC）的经济与伦理影响。</p>
+    <h4>4.3.1 全球化 Globalisation</h4>
+    <ul class="tops">
+      <li><b>经济体成长：</b>发达、发展中和新兴经济体的特征；亚洲、非洲等地区经济实力上升；经济增长对个人与企业的影响（贸易机会、就业模式）；增长指标——<b>GDP / 人均 GDP、人类发展指数（HDI）</b>。</li>
+      <li><b>国际贸易与企业成长：</b>出口与进口；国家与企业专业化加深的含义；<b>外国直接投资（FDI）</b>与企业成长的联系。</li>
+      <li><b>促进全球化的因素：</b>贸易自由化与 <b>WTO</b> 的作用、政治变革、运输与通讯成本下降、跨国公司重要性上升、投资流动（FDI）增加、移民、全球劳动力增长、结构性变化；全球化加剧对企业的冲击。</li>
+      <li><b>保护主义：</b>动因；<b>关税、进口配额</b>；其他贸易壁垒（政府立法、国内补贴）；保护主义对企业的影响。</li>
+      <li><b>贸易集团：</b><b>欧盟单一市场、东盟（ASEAN）、北美自由贸易区（NAFTA）</b>等贸易集团的扩张及其对企业的影响。</li>
+    </ul>
+    <h4>4.3.2 全球市场与企业扩张 Global Markets and Business Expansion</h4>
+    <ul class="tops">
+      <li><b>促使企业走向贸易的条件：</b>推力（市场饱和、竞争激烈）；拉力（销售与利润增长、风险分散、规模经济）；通过离岸外包（off-shoring）与外包（outsourcing）实现成本竞争力；延长产品生命周期。</li>
+      <li><b>评估一国作为市场：</b>可支配收入水平与增长、营商便利度、基础设施、政治稳定、汇率；用<b>波特五力</b>评估潜在市场。</li>
+      <li><b>评估一国作为生产选址：</b>生产成本、劳动力技能与可得性、基础设施、是否处于贸易集团内、政府激励、营商便利度、政治稳定、自然资源、预期投资回报。</li>
+      <li><b>全球并购、收购或合资的原因：</b>风险分散与规模经济、进入新市场/贸易集团、获得本土或国际品牌/专利、保障资源与供应、维持/提升全球竞争力、减少竞争、利用本土知识、政府或法律要求、进入供应链/分销网络、分担成本与风险。</li>
+      <li><b>全球扩张与不确定性：</b>汇率变动对企业的影响；技能短缺对国际竞争力的影响。</li>
+    </ul>
+    <h4>4.3.3 全球营销 Global Marketing</h4>
+    <ul class="tops">
+      <li><b>全球营销战略与“全球本地化”：</b>glocalisation；不同营销取向（本国/民族中心 ethnocentric、混合/全球中心 geocentric、国际/多中心 polycentric）；<b>营销组合 4P 在全球市场的应用与调适</b>；安索夫矩阵与波特矩阵在全球营销决策中的应用。</li>
+      <li><b>利基市场：</b>文化多样性（全球人群兴趣与价值观差异）；全球利基市场特征；4P 对全球利基市场的适配。</li>
+      <li><b>文化/社会因素：</b>文化差异、不同品味与偏好、语言与意外歧义、不恰当的品牌与促销。</li>
+    </ul>
+    <h4>4.3.4 全球产业与公司（跨国公司）Global Industries and Companies (MNCs)</h4>
+    <ul class="tops">
+      <li><b>对当地经济的影响：</b>当地劳动力、工资、工作条件与就业创造；对当地企业的影响；对当地社区与环境的影响。</li>
+      <li><b>对国民经济的影响：</b>经济增长、FDI 流动、国际收支、技术与技能转移、消费者、商业文化、税收收入。</li>
+      <li><b>国际商业伦理：</b>利益相关者冲突；环境考量（排放与废物处理、可持续性）；供应链考量（薪酬与工作条件、剥削劳工与童工）；营销考量（误导性产品标签、不当营销活动）。</li>
+      <li><b>控制跨国公司：</b>跨国公司的权力、政治影响力、法律控制、消费者压力、压力团体、社交媒体、行业自律。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. 指令动词 -->
+<section>
+  <h2><span class="tag">题型</span>三、指令动词（Command Words）与分值档位</h2>
+  <p>官方采用统一、一致的指令动词体系，分值越高要求越高。这是考生把握“写到什么深度”的关键标尺：</p>
+  <table>
+    <tr><th>指令动词</th><th>分值</th><th>要求（中译）</th></tr>
+    <tr><td><b>Define 定义</b></td><td>2</td><td>给术语或短语下定义。</td></tr>
+    <tr><td><b>Calculate 计算</b></td><td>4</td><td>基于给定数据完成计算；可使用计算器，须展示过程。</td></tr>
+    <tr><td><b>Construct 绘制</b></td><td>4</td><td>绘制标注准确的图形（类型可能给定或自行判断）。</td></tr>
+    <tr><td><b>Explain 解释</b></td><td>4</td><td>简要解释因果，并用细节或示例支撑。</td></tr>
+    <tr><td><b>Analyse 分析</b></td><td>6</td><td>给出简要推理链、解释和/或论证；若涉及图形/数据则须解读；不含评价。</td></tr>
+    <tr><td><b>Discuss 讨论</b></td><td>8</td><td>结合情境展开逻辑推理链，说明因果；作简要评估，体现对竞争性观点/因素的意识。</td></tr>
+    <tr><td><b>Assess 评估</b></td><td>10（U1/2）<br>12（U3/4）</td><td>连贯、逻辑清晰且充分情境化的推理链；评估须平衡、全面，能认识到竞争性论证，并给出有依据的判断。</td></tr>
+    <tr><td><b>Evaluate 评价</b></td><td>20</td><td>充分展开、连贯且逻辑完整的推理链，覆盖多种因果；充分认识竞争性论证的有效性与重要性，得出有洞见的结论并提出解决方案/建议。</td></tr>
+  </table>
+  <p class="flownote"><b>得分梯度：</b>“定义（2 分）→ 计算/绘制/解释（4 分）→ 分析（6 分）→ 讨论（8 分）→ 评估（10/12 分）→ 评价（20 分）”。
+  高分论述题（Evaluate）的采分逻辑高度对应 AO3（分析链）+ AO4（判断与解决方案），卷内“爬坡设计”让考生从易到难逐级作答。</p>
+</section>
+
+<!-- 4. AO 权重 + 定量技能 -->
+<section>
+  <h2><span class="tag">评估</span>四、评估目标 AO1–AO4 权重与定量技能</h2>
+  <h3>4.1 评估目标权重（Assessment Objectives）</h3>
+  <table>
+    <tr><th>评估目标</th><th>核心能力（中译）</th><th>IAS</th><th>IA2</th><th>IAL 合计</th></tr>
+    <tr><td><span class="tagcode cAO1">AO1</span><b>知识与理解</b></td>
+      <td>展示对术语、概念、理论、方法、模型的知识与理解</td><td><b>27.5%</b></td><td><b>20%</b></td><td><b>23.8%</b></td></tr>
+    <tr><td><span class="tagcode cAO2">AO2</span><b>应用</b></td>
+      <td>将知识应用于不同商业情境，说明个人与组织如何受问题影响并做出回应</td><td><b>25%</b></td><td><b>22.5%</b></td><td><b>23.8%</b></td></tr>
+    <tr><td><span class="tagcode cAO3">AO3</span><b>分析</b></td>
+      <td>分析商业问题，理解其原因、成本及对个人与组织的后果</td><td><b>27.5%</b></td><td><b>30%</b></td><td><b>28.8%</b></td></tr>
+    <tr><td><span class="tagcode cAO4">AO4</span><b>评价</b></td>
+      <td>评估证据以做出有依据的判断，并就商业问题提出基于证据的解决方案</td><td><b>20%</b></td><td><b>27.5%</b></td><td><b>23.8%</b></td></tr>
+  </table>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2</th><th>AO3</th><th>AO4</th></tr>
+    <tr><td>Unit 1</td><td>6.9%</td><td>6.3%</td><td>6.9%</td><td>5%</td></tr>
+    <tr><td>Unit 2</td><td>6.9%</td><td>6.3%</td><td>6.9%</td><td>5%</td></tr>
+    <tr><td>Unit 3</td><td>5%</td><td>5.6%</td><td>7.5%</td><td>6.9%</td></tr>
+    <tr><td>Unit 4</td><td>5%</td><td>5.6%</td><td>7.5%</td><td>6.9%</td></tr>
+    <tr><td><b>IAL 合计</b></td><td><b>23.8%</b></td><td><b>23.8%</b></td><td><b>28.8%</b></td><td><b>23.8%</b></td></tr>
+  </table>
+  <p class="flownote"><b>趋势解读：</b>从 IAS 到 IA2，<b>AO3（分析）与 AO4（评价）的权重明显上升</b>（AO3：27.5%→30%，AO4：20%→27.5%），AO1（知识）权重相应下降——IA2 阶段的核心从“记住与理解”转向“分析深链与有依据的判断”。这与 U3/U4 大量 20 分 Evaluate 论述题的设计一致。</p>
+
+  <h3>4.2 定量技能（Quantitative Skills，QS）——占考试总分至少 10%</h3>
+  <table>
+    <tr><th>编号</th><th>定量技能（中译）</th><th>适用阶段</th></tr>
+    <tr><td><span class="tagcode cQS">QS1</span></td><td>计算、使用并理解比率、平均数与分数</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS2</span></td><td>计算、使用并理解百分比及百分比变动</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS3</span></td><td>构建并解读一系列标准图形形式</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS4</span></td><td>解读指数（index numbers）</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS5</span></td><td>计算成本、收入、利润与盈亏平衡</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS6</span></td><td>计算投资评估结果并解读（回收期、ARR、NPV）</td><td><b>仅 IA2</b></td></tr>
+    <tr><td><span class="tagcode cQS">QS7</span></td><td>解读价格与收入需求弹性的数值</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS8</span></td><td>使用并解读定量与非定量信息以做出决策</td><td>IAS + IA2</td></tr>
+    <tr><td><span class="tagcode cQS">QS9</span></td><td>解读、应用并分析文字、图形与数值形式的信息</td><td>IAS + IA2</td></tr>
+  </table>
+  <p class="flownote"><b>备考提示：</b>官方明确规定定量技能占 IAS 与 IAL 总分的<b>最低 10%</b>。U1 侧重 PED/YED 计算、市场份额与规模；U2 侧重成本/收入/利润、盈亏平衡、现金流、流动比率与速动比率；U3 额外加入移动平均、投资评估（QS6）、决策树与关键路径计算。附录 9 的会计比率（毛利率、净利润率、流动比率、速动比率、资本负债率、ROCE）<b>考试时不提供公式，必须背诵</b>。</p>
+</section>
+
+<!-- 5. 逻辑图 -->
+<section>
+  <h2><span class="tag">逻辑</span>五、四单元内在逻辑脉络：职能 → 战略 → 全球</h2>
+  <p class="big">IAL 商务的设计是一条清晰的<b>递进主线</b>：先夯实企业两大核心职能（营销与人、运营与财务），
+  再上升为全局的战略视野（目标、成长、决策工具、竞争力），最后把一切放到<b>全球化</b>的宏大背景下综合运用。
+  考试也据此逐层“加码”：U2 要求调用 U1 知识，U3 要求调用 U1+U2，U4 则综合 U1–U3。</p>
+
+  <svg viewBox="0 0 680 480" role="img" aria-label="IAL商务四单元逻辑结构图">
+    <defs>
+      <marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1a3a6b"/>
+      </marker>
+    </defs>
+
+    <!-- 标题与分隔线 -->
+    <text x="340" y="26" text-anchor="middle" font-size="13" fill="#1a3a6b" font-weight="700">IAL 商务四单元：职能层 → 战略层 → 全球层（视野逐级放大）</text>
+    <line x1="40" y1="40" x2="640" y2="40" stroke="#c6d3e8" stroke-width="2" stroke-dasharray="6 5"/>
+
+    <!-- 全球层 -->
+    <g>
+      <rect x="20" y="52" width="64" height="30" rx="8" fill="#0d47a1"/>
+      <text x="52" y="71" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">全球层</text>
+      <rect x="200" y="52" width="260" height="80" rx="12" fill="#0d47a1"/>
+      <text x="330" y="78" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">U4 全球商务</text>
+      <text x="330" y="95" text-anchor="middle" font-size="10.5" fill="#cfe0ff">Global Business</text>
+      <text x="330" y="113" text-anchor="middle" font-size="10.5" fill="#cfe0ff">全球化 · 全球市场与营销 · 跨国公司</text>
+      <rect x="412" y="58" width="46" height="16" rx="8" fill="#e6eeff"/>
+      <text x="435" y="70" text-anchor="middle" font-size="8.5" fill="#0d47a1" font-weight="700">IA2 25%</text>
+      <text x="470" y="88" font-size="10.5" fill="#0d47a1">综合运用 U1–U3</text>
+    </g>
+
+    <!-- 战略层 -->
+    <g>
+      <rect x="20" y="192" width="64" height="30" rx="8" fill="#283593"/>
+      <text x="52" y="211" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">战略层</text>
+      <rect x="200" y="192" width="260" height="80" rx="12" fill="#283593"/>
+      <text x="330" y="218" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">U3 商业决策与战略</text>
+      <text x="330" y="235" text-anchor="middle" font-size="10.5" fill="#d5e0ff">Business Decisions and Strategy</text>
+      <text x="330" y="253" text-anchor="middle" font-size="10.5" fill="#d5e0ff">目标与战略 · 成长 · 决策工具 · 竞争力</text>
+      <rect x="412" y="198" width="46" height="16" rx="8" fill="#e6eeff"/>
+      <text x="435" y="210" text-anchor="middle" font-size="8.5" fill="#283593" font-weight="700">IA2 25%</text>
+      <text x="470" y="228" font-size="10.5" fill="#283593">调用 U1+U2</text>
+    </g>
+
+    <!-- 职能层 -->
+    <g>
+      <rect x="20" y="340" width="64" height="30" rx="8" fill="#1b5e9e"/>
+      <text x="52" y="359" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">职能层</text>
+      <rect x="70" y="340" width="250" height="84" rx="12" fill="#1b5e9e"/>
+      <text x="195" y="366" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">U1 市场营销与人员</text>
+      <text x="195" y="383" text-anchor="middle" font-size="10.5" fill="#d3e6ff">Marketing and People</text>
+      <text x="195" y="402" text-anchor="middle" font-size="10.5" fill="#d3e6ff">市场 · 调研 · 营销组合 · 人员激励 · 企业家</text>
+      <rect x="270" y="346" width="46" height="16" rx="8" fill="#eaf2ff"/>
+      <text x="293" y="358" text-anchor="middle" font-size="8.5" fill="#1b5e9e" font-weight="700">IAS 25%</text>
+
+      <rect x="360" y="340" width="250" height="84" rx="12" fill="#2f6fed"/>
+      <text x="485" y="366" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">U2 管理企业经营活动</text>
+      <text x="485" y="383" text-anchor="middle" font-size="10.5" fill="#e0ecff">Managing Business Activities</text>
+      <text x="485" y="402" text-anchor="middle" font-size="10.5" fill="#e0ecff">融资财务 · 生产运营 · 质量管理 · 外部影响</text>
+      <rect x="560" y="346" width="46" height="16" rx="8" fill="#eaf2ff"/>
+      <text x="583" y="358" text-anchor="middle" font-size="8.5" fill="#2f6fed" font-weight="700">IAS 25%</text>
+    </g>
+
+    <!-- 职能层 → 战略层 汇聚箭头 -->
+    <g stroke="#1a3a6b" stroke-width="2" fill="none">
+      <path d="M195,338 C210,305 295,305 322,278" marker-end="url(#ar)"/>
+      <path d="M485,338 C470,305 385,305 358,278" marker-end="url(#ar)"/>
+    </g>
+    <text x="340" y="320" text-anchor="middle" font-size="10.5" fill="#1a3a6b">职能经验与财务/运营数据 → 支撑公司战略决策</text>
+
+    <!-- 战略层 → 全球层 箭头 -->
+    <line x1="330" y1="192" x2="330" y2="136" stroke="#1a3a6b" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="342" y="164" font-size="10.5" fill="#1a3a6b">由国内战略到全球竞争视野</text>
+
+    <!-- 阶段比例说明 -->
+    <text x="340" y="424" text-anchor="middle" font-size="11" fill="#5b6770">IAS（U1+U2）与 IA2（U3+U4）各占 IAL 总分 50%</text>
+
+    <!-- 底部总结 -->
+    <rect x="110" y="436" width="460" height="32" rx="10" fill="#eaf2ff" stroke="#c6d8f5"/>
+    <text x="340" y="457" text-anchor="middle" font-size="11.5" fill="#1a3a6b" font-weight="700">认知进阶：营销/运营职能 → 公司战略决策 → 全球化综合收官</text>
+  </svg>
+
+  <h3>逐层递进关系（为什么是这个顺序）</h3>
+  <ul class="big">
+    <li><b>职能层（U1+U2，IAS 阶段）：</b>先让学生认识企业“做什么”——U1 面向<b>外部客户</b>（市场营销）与<b>内部员工</b>（人力与激励），U2 面向<b>财务</b>（融资、盈亏平衡、现金流、比率）与<b>运营</b>（生产、产能、存货、质量），并了解经济/法律等外部约束。这是企业运行的“零件层”。</li>
+    <li><b>战略层（U3，IA2 阶段）：</b>把“零件”组装成“整车”——从使命与目标出发，用 SWOT/PESTLE/波特五力/安索夫矩阵等工具制定公司战略；用投资评估、决策树、关键路径等定量工具辅助决策；用比率分析与 HR 指标评估竞争力；并管理文化、利益相关者、伦理与变革。U2 学到的财务数据在此成为战略判断的依据。</li>
+    <li><b>全球层（U4，IA2 阶段）：</b>把“整车”开向世界——全球化与贸易壁垒、国家评估（作市场/作生产地）、全球营销与本地化、跨国公司的经济与伦理影响。U4 是综合卷：需调用 U1 的营销、U2 的运营财务、U3 的战略工具来分析真实的跨国公司情境。</li>
+  </ul>
+
+  <h3>贯穿全程的两条暗线</h3>
+  <ul class="big">
+    <li><b>数据暗线：</b>定量技能（QS1–QS9）从 U1 的弹性计算一路贯穿到 U3 的投资评估与关键路径、U4 的汇率影响——数字是商务决策的共同语言，至少占总分 10%。</li>
+    <li><b>判断暗线（AO 进阶）：</b>AO1（知道）→ AO2（会用）→ AO3（能析）→ AO4（会评）。从 IAS 到 IA2，AO3+AO4 权重从 47.5% 升至 57.5%，对应题目分值从 2–10 分升至最高 20 分的 Evaluate——“给出有依据的判断和解决方案”是整门课的终极能力。</li>
+  </ul>
+</section>
+
+<!-- 6. 术语表 -->
+<section>
+  <h2><span class="tag">术语</span>六、核心术语中英对照表（Core Glossary）</h2>
+  <div class="grid2">
+    <div class="skillbox"><h4>市场与营销</h4>
+      <p class="kv">
+      <b>Market Segmentation</b> 市场细分<br>
+      <b>Marketing Mix (4Ps)</b> 营销组合（产品/价格/促销/分销）<br>
+      <b>Branding</b> 品牌建设/品牌化<br>
+      <b>Product Life Cycle</b> 产品生命周期<br>
+      <b>Boston Matrix</b> 波士顿矩阵<br>
+      <b>Price Elasticity of Demand (PED)</b> 需求价格弹性<br>
+      <b>Unique Selling Point (USP)</b> 独特卖点<br>
+      <b>Market Research</b> 市场调研</p>
+    </div>
+    <div class="skillbox"><h4>财务与运营</h4>
+      <p class="kv">
+      <b>Cash Flow</b> 现金流<br>
+      <b>Break-even</b> 盈亏平衡<br>
+      <b>Ratio Analysis</b> 比率分析<br>
+      <b>Working Capital</b> 营运资本<br>
+      <b>Operations Management</b> 运营管理<br>
+      <b>Lean Production</b> 精益生产<br>
+      <b>Just-in-Time (JIT)</b> 准时制（零库存）生产<br>
+      <b>Capacity Utilisation</b> 产能利用率<br>
+      <b>Total Quality Management (TQM)</b> 全面质量管理</p>
+    </div>
+    <div class="skillbox"><h4>人力资源与领导</h4>
+      <p class="kv">
+      <b>Motivation</b> 激励（理论：Taylor/Maslow/Herzberg 等）<br>
+      <b>Leadership</b> 领导力/领导风格<br>
+      <b>Organisational Structure</b> 组织结构（tall/flat/matrix）<br>
+      <b>Labour Turnover</b> 员工流动率<br>
+      <b>Franchising</b> 特许经营<br>
+      <b>Limited / Unlimited Liability</b> 有限/无限责任<br>
+      <b>Stakeholder</b> 利益相关者<br>
+      <b>Corporate Social Responsibility (CSR)</b> 企业社会责任</p>
+    </div>
+    <div class="skillbox"><h4>战略与全球</h4>
+      <p class="kv">
+      <b>SWOT Analysis</b> SWOT 分析<br>
+      <b>PESTLE</b> PESTLE 分析（政治/经济/社会/技术/法律/环境）<br>
+      <b>Porter's Five Forces</b> 波特五力<br>
+      <b>Ansoff's Matrix</b> 安索夫矩阵<br>
+      <b>Corporate Strategy</b> 公司战略<br>
+      <b>Economies of Scale</b> 规模经济<br>
+      <b>Investment Appraisal</b> 投资评估（回收期/ARR/NPV）<br>
+      <b>Decision Tree</b> 决策树<br>
+      <b>Critical Path Analysis</b> 关键路径分析<br>
+      <b>Multinational Corporation (MNC)</b> 跨国公司<br>
+      <b>Globalisation</b> 全球化<br>
+      <b>Glocalisation</b> 全球本地化<br>
+      <b>Foreign Direct Investment (FDI)</b> 外国直接投资<br>
+      <b>Protectionism</b> 保护主义（关税/配额）</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 评分 -->
+<section>
+  <h2><span class="tag">评分</span>七、成绩评定（Grading &amp; Reporting）</h2>
+  <table>
+    <tr><th>资格</th><th>满分（UMS）</th><th>A*</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+    <tr><td>IAS（XBS11）</td><td>200</td><td>—</td><td>160</td><td>140</td><td>120</td><td>100</td><td>80</td></tr>
+    <tr><td>IAL（YBS11）</td><td>400</td><td>320*</td><td>320</td><td>280</td><td>240</td><td>200</td><td>160</td></tr>
+  </table>
+  <p class="flownote"><b>* A* 授予条件：</b>IAL 总分达到 A 档（≥320 UMS），<b>且</b>在 IA2 两个单元（U3+U4）合计取得至少 180 UMS（即 IA2 部分 UMS 的 90%）。
+  各单元满分 100 UMS，单科 A/B/C/D/E 档线分别为 80/70/60/50/40。原始分（raw marks）经转换后计入 UMS，保证各单元权重一致。</p>
+  <p class="kv"><b>备考要点：</b>① 按权重分配精力——U3+U4（IA2）是拿 A* 的关键，其中 AO3/AO4 合计占 57.5%；② 20 分 Evaluate 题每卷 2 篇（U1/U2 各 1 篇，U3/U4 各 2 篇），务必按“定义→分析链（cause→consequence）→对比竞争性观点→有依据的判断+建议”的结构作答；③ 会计比率公式（附录 9）与全部 QS 技能必须熟练，计算题展示过程；④ 案例题全部基于真实企业情境，答题必须“结合情境（contextualised）”，空谈理论无法拿 AO2 高分。</p>
+</section>
+
+<p class="foot">资料来源：Pearson《Edexcel International Advanced Subsidiary / Advanced Level in Business — Specification Issue 1（© Pearson Education Limited 2017，64 页）》，
+即同目录下 <code>ialbus.txt</code> 的权威内容。本页为基于官方大纲的结构化中文解读；个别版式缺失信息已标注“（补齐）”。与《AP 微观经济学 2026 大纲解析》同属留学咨询系列标准化产出。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAL 化学（爱德思国际 A Level）大纲解析</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --accent:#2f6fed; --accent2:#7b3fe4; --accent3:#0f9d8c;
+    --warn:#b54708; --warnbg:#fff4ec;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#1a3a6c,#2f6fed);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(26,58,108,.18);}
+  header.hero h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.92;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#7a3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.04);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent2);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#eaf0fa;color:#1a3a6c;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#1a3a6c;} .p2{background:#2f6fed;} .p3{background:#0f9d8c;}
+  .p4{background:#7b3fe4;} .p5{background:#e8833a;} .p6{background:#d6336c;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;columns:2;column-gap:26px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;break-inside:avoid;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr;} ul.tops{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#f4f7fb;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#eef3ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+  .tagcode{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px;}
+  .cPHY{background:#1a3a6c;} .cINO{background:#0f9d8c;} .cORG{background:#7b3fe4;} .cPRA{background:#e8833a;}
+  .skillbox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdff;}
+  .skillbox h4{margin:0 0 6px;font-size:15px;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel IAL 化学 · 考试大纲详解</h1>
+  <p>依据 Pearson Edexcel 官方文件《International Advanced Subsidiary/Advanced Level in Chemistry — Specification（Issue 1, © 2017）》整理</p>
+  <p>适用：2018 年 9 月首教，2019 年 1 月起首考（IAS），2020 年 6 月起 IAL 首次授证；此后每年 1 月、6 月、10 月三次考试季</p>
+</header>
+
+<div class="note">
+  <b>📌 资料来源：</b>您引用的 <code>ialchem.txt</code> 即本解析的权威依据（Pearson Edexcel 官方 Specification，共 108 页）。
+  下方所有单元结构、AO 权重、核心实验清单均提取自该文件的 <i>Qualification at a glance</i>、<i>Assessment objectives and weightings</i> 与各单元 <i>Content</i> 章节，
+  与同目录下 <code>AP微观经济学2026大纲解析.html</code> 为同一留学咨询系列的标准化产出。
+</div>
+
+<!-- 1. 考试总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、考试形式与整体占比</h2>
+  <p class="big">IAL 化学采用<b>模块化（modular）</b>结构，共 <b>6 个外部考试单元</b>：Unit 1–3 构成<b>国际准高级（IAS）</b>，
+  占 IAL 总成绩的 <b>50%</b>；Unit 4–6 构成<b>国际 A2（IA2）</b>，亦占 <b>50%</b>。四个理论卷附带 Section A 选择题 + Section B/C 主观题，
+  两个实验卷（Unit 3/6）单独考查实验技能。全程至少 <b>20%</b> 的分数考查 Level 2 及以上数学技能。</p>
+
+  <table>
+    <tr><th>单元</th><th>单元代码</th><th>标题</th><th>时长</th><th>原始分</th><th>占 IAS</th><th>占 IAL</th><th>首次考试</th></tr>
+    <tr><td><b>Unit 1</b></td><td>WCH11/01</td><td>Structure, Bonding and Introduction to Organic Chemistry</td><td>1h30m</td><td>80</td><td>40%</td><td>20%</td><td>2019.01</td></tr>
+    <tr><td><b>Unit 2</b></td><td>WCH12/01</td><td>Energetics, Group Chemistry, Halogenoalkanes and Alcohols</td><td>1h30m</td><td>80</td><td>40%</td><td>20%</td><td>2019.06</td></tr>
+    <tr><td><b>Unit 3</b></td><td>WCH13/01</td><td>Practical Skills in Chemistry I</td><td>1h20m</td><td>50</td><td>20%</td><td>10%</td><td>2019.06</td></tr>
+    <tr><td><b>Unit 4</b></td><td>WCH14/01</td><td>Rates, Equilibria and Further Organic Chemistry</td><td>1h45m</td><td>90</td><td>40%（IA2）</td><td>20%</td><td>2020.01</td></tr>
+    <tr><td><b>Unit 5</b></td><td>WCH15/01</td><td>Transition Metals and Organic Nitrogen Chemistry</td><td>1h45m</td><td>90</td><td>40%（IA2）</td><td>20%</td><td>2020.06</td></tr>
+    <tr><td><b>Unit 6</b></td><td>WCH16/01</td><td>Practical Skills in Chemistry II</td><td>1h20m</td><td>50</td><td>20%（IA2）</td><td>10%</td><td>2020.06</td></tr>
+  </table>
+
+  <h3>各卷题型与结构</h3>
+  <table>
+    <tr><th>单元</th><th>Section A</th><th>Section B</th><th>Section C</th><th>数学最低分</th><th>跨单元题</th></tr>
+    <tr><td>Unit 1</td><td>选择题</td><td>短答 + 开放问答 + 计算</td><td>—</td><td>≥18 分</td><td>—</td></tr>
+    <tr><td>Unit 2</td><td>选择题</td><td>短答 + 开放问答 + 计算 + 拓展写作</td><td>当代情境题（contemporary context）</td><td>≥18 分</td><td>含 Unit 1</td></tr>
+    <tr><td>Unit 3</td><td colspan="2">短答 + 开放问答 + 计算（实验情境）</td><td>—</td><td>≥6 分</td><td>—</td></tr>
+    <tr><td>Unit 4</td><td>选择题</td><td>短答 + 开放问答 + 计算 + 拓展写作</td><td>数据/计算题</td><td>≥22 分</td><td>含 Unit 1、2</td></tr>
+    <tr><td>Unit 5</td><td>选择题</td><td>短答 + 开放问答 + 计算 + 拓展写作</td><td>当代情境题</td><td>≥18 分</td><td>含 Unit 1、2、4</td></tr>
+    <tr><td>Unit 6</td><td colspan="2">短答 + 开放问答 + 计算（实验情境）</td><td>—</td><td>≥6 分</td><td>含全规范</td></tr>
+  </table>
+  <p class="flownote"><b>关键说明：</b>Unit 2/4/5 的 Section C 为「当代情境题」或「数据/计算题」，考查真实情境下的综合应用；
+  理论卷之间有<b>跨单元综合题（synoptic questions）</b>，要求调用先前单元知识；考试可使用计算器（不得具有符号代数运算、符号微积分或联网功能）；
+  Unit 2/4/5 需使用官方 <b>Data Booklet</b>。考试语言为英语，建议学生达到 CEFR B2 水平。</p>
+</section>
+
+<!-- 2. 评分与等级 -->
+<section>
+  <h2><span class="tag">评分</span>二、等级与统一分数（UMS）换算</h2>
+  <p class="big">原始分（raw marks）通过统一分数尺度（UMS）换算后聚合。IAS 按 A–E 五级评级，IAL 按 A*–E 六级评级。</p>
+  <div class="grid2">
+    <div class="skillbox">
+      <h4>IAS（cash-in: XCH11）</h4>
+      <p class="kv">满分 <b>300 UMS</b>（Unit 1/2 各 120 + Unit 3 60）<br>
+      A = 240 · B = 210 · C = 180 · D = 150 · E = 120<br>
+      低于 120 为 Unclassified (U)</p>
+    </div>
+    <div class="skillbox">
+      <h4>IAL（cash-in: YCH11）</h4>
+      <p class="kv">满分 <b>600 UMS</b>（Unit 1/2/4/5 各 120 + Unit 3/6 各 60）<br>
+      A = 480 · B = 420 · C = 360 · D = 300 · E = 240<br>
+      <b>A*</b> 需先达 A（≥480）且 IA2 单元合计 ≥ <b>270 UMS</b>（IA2 满分 300 的 90%）</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>单元</th><th>UMS 满分</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+    <tr><td>Unit 1 / 2 / 4 / 5</td><td>120</td><td>96</td><td>84</td><td>72</td><td>60</td><td>48</td></tr>
+    <tr><td>Unit 3 / 6</td><td>60</td><td>48</td><td>42</td><td>36</td><td>30</td><td>24</td></tr>
+  </table>
+  <p class="flownote"><b>重考政策：</b>可重考任一单元；若重考超过一次，仅取<b>最近两次中较好的一次</b>计入聚合。单元可分阶段考（modular）或一次性考完（linear）。</p>
+</section>
+
+<!-- 3. 逐单元内容 -->
+<section>
+  <h2><span class="tag">内容</span>三、六大单元内容详解（Unit Content）</h2>
+  <p>以下按官方 Specification 的 Topic 编号梳理各单元核心知识点，括号内为核心实验编号。</p>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · 结构、化学键与有机化学导论</h3><span class="pill p1">IAS · 1h30m · 80 分</span></div>
+    <ul class="tops">
+      <li><span class="tagcode cPHY">物理</span>T1 化学式、方程与物质的量</li>
+      <li><span class="tagcode cPHY">物理</span>T2 原子结构与周期表</li>
+      <li><span class="tagcode cINO">无机</span>T3 化学键与结构（离子/共价/金属/分子形状）</li>
+      <li><span class="tagcode cORG">有机</span>T4 有机化学导论与烷烃</li>
+      <li><span class="tagcode cORG">有机</span>T5 烯烃</li>
+    </ul>
+    <p class="kv"><b>核心要点：</b>摩尔（mole）与阿伏伽德罗常数、经验式/分子式、理想气体方程 pV=nRT、产率与原子经济性；
+    同位素与质谱、逐级电离能、s/p/d 轨道与电子排布、周期性趋势；离子键与极化、共价键与电负性、电子对排斥理论（分子形状）、金属键；
+    IUPAC 命名、同系物与官能团、构造异构、烷烃燃烧与裂解、自由基取代机理；烯烃 E/Z 异构、亲电加成机理、聚合。
+    <b>CP1</b>：气体摩尔体积测定。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · 热化学、族化学、卤代烷与醇</h3><span class="pill p2">IAS · 1h30m · 80 分</span></div>
+    <ul class="tops">
+      <li><span class="tagcode cPHY">物理</span>T6 热化学（焓变）</li>
+      <li><span class="tagcode cPHY">物理</span>T7 分子间作用力</li>
+      <li><span class="tagcode cINO">无机</span>T8 氧化还原与第 1、2、7 族</li>
+      <li><span class="tagcode cPHY">物理</span>T9 动力学与平衡导论</li>
+      <li><span class="tagcode cORG">有机</span>T10 卤代烷、醇与光谱</li>
+    </ul>
+    <p class="kv"><b>核心要点：</b>标准焓变（生成/燃烧/中和/原子化）、盖斯定律、键焓；伦敦力、偶极-偶极、氢键及溶解性；
+    氧化数、歧化反应、第 1/2 族反应性与焰色、第 7 族氧化还原与沉淀反应；碰撞理论与麦克斯韦-玻尔兹曼分布、催化剂、动态平衡定性判断；
+    亲核取代（SN1/SN2 在 Unit 4 测试）与消除反应、醇的氧化（醛/酮/羧酸）、回流/蒸馏/分液操作、质谱与红外光谱。
+    <b>CP2–CP8</b>：盖斯定律测焓变、盐酸标定、标准溶液配制、卤代烷水解速率、2-甲基丙烷-2-醇氯化、丙醇氧化、无机与有机未知物分析。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · 化学实验技能 I</h3><span class="pill p3">IAS · 1h20m · 50 分</span></div>
+    <p class="kv"><b>考查形式：</b>书面实验考试，覆盖 Unit 1 与 Unit 2 中所发展的实验技能与技巧。<b>非纯回忆题</b>——可要求在新实验情境中应用知识。
+    考查维度包括：实验情境中的独立思考、科学方法运用（控制变量、数据处理、误差与结论评估）、数学应用（作图、有效数字、精度）、仪器选用与健康安全。
+    题型涵盖离子/气体检验、有机官能团检验、摩尔计算、滴定、热化学与动力学实验方法评价、无机/有机制备方法评价。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · 速率、平衡与进阶有机化学</h3><span class="pill p4">IA2 · 1h45m · 90 分</span></div>
+    <ul class="tops">
+      <li><span class="tagcode cPHY">物理</span>T11 动力学（定量）</li>
+      <li><span class="tagcode cPHY">物理</span>T12 熵与热化学</li>
+      <li><span class="tagcode cPHY">物理</span>T13 化学平衡（Kc / Kp）</li>
+      <li><span class="tagcode cPHY">物理</span>T14 酸碱平衡（pH / Ka / 缓冲）</li>
+      <li><span class="tagcode cORG">有机</span>T15 羰基化合物、羧酸与手性</li>
+    </ul>
+    <p class="kv"><b>核心要点：</b>速率方程 rate=k[A]<sup>m</sup>[B]<sup>n</sup>、级数、半衰期、速控步、阿伦尼乌斯方程与活化能测定；
+    熵（ΔS<sub>system</sub> / ΔS<sub>surroundings</sub> / ΔS<sub>total</sub>）、玻恩-哈伯循环、晶格能、溶解与水合焓；
+    Kc 与 Kp 的推导与计算、温度对平衡常数的影响（ΔS<sub>total</sub> = R ln K）；
+    布朗斯特-劳里酸碱、pH、K<sub>w</sub>、K<sub>a</sub>/pK<sub>a</sub>、缓冲溶液、滴定曲线与指示剂选择；
+    手性/对映异构体、醛酮的亲核加成（HCN）、羧酸与酰氯、酯化与缩聚、<sup>13</sup>C 与 <sup>1</sup>H NMR、色谱（TLC/HPLC/GC）。
+    <b>CP9a/b–CP11</b>：碘-丙酮反应速率（滴定法/钟表反应）、活化能测定、弱酸 K<sub>a</sub> 测定。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 5 · 过渡金属与有机氮化学</h3><span class="pill p5">IA2 · 1h45m · 90 分</span></div>
+    <ul class="tops">
+      <li><span class="tagcode cPHY">物理</span>T16 氧化还原平衡（电极电势）</li>
+      <li><span class="tagcode cINO">无机</span>T17 过渡金属及其化学</li>
+      <li><span class="tagcode cORG">有机</span>T18 芳烃（苯系）</li>
+      <li><span class="tagcode cORG">有机</span>T19 有机氮化合物（胺/酰胺/氨基酸/蛋白质）</li>
+      <li><span class="tagcode cORG">有机</span>T20 有机合成</li>
+    </ul>
+    <p class="kv"><b>核心要点：</b>标准电极电势 E<sup>θ</sup>、电化学电池、电化学序列、热力学可行性预测、燃料电池（H₂-O₂、甲醇）；
+    d 区电子排布、可变氧化态、配位键与配合物、配体（单/双/六齿）、配位数与几何（八面体/四面体/平面四边形）、d 轨道分裂与颜色、配体交换、V/Cr 氧化态、均相与多相催化（接触法、催化转化器、Fe²⁺/Mn²⁺ 自催化）；
+    苯的结构与离域模型、亲电取代（卤代/硝化/ Friedel-Crafts）、苯酚的反应性；
+    胺的制备与碱性、酰胺、重氮盐与偶氮染料、缩聚（尼龙/蛋白质）、氨基酸两性与肽键、格氏试剂；
+    有机合成四步路线规划、提纯技术（回流/重结晶/蒸馏/蒸汽蒸馏/熔沸点测定）。
+    <b>CP12–CP16</b>：电化学电池研究、氧化还原滴定（KMnO₄ 与碘-硫代硫酸盐）、过渡金属配合物制备、无机与有机未知物分析、阿司匹林制备。</p>
+  </div>
+
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 6 · 化学实验技能 II</h3><span class="pill p6">IA2 · 1h20m · 50 分</span></div>
+    <p class="kv"><b>考查形式：</b>书面实验考试，以 Unit 4 与 Unit 5 所发展的实验技能为主，<b>兼及全规范</b>（含 Unit 1/2 的离子/气体/官能团检验）。
+    考查维度与 Unit 3 一致：独立思考、科学方法、数学应用、仪器与安全。题型涵盖跨规范离子/气体检验、有机官能团检验、
+    滴定（含氧化还原滴定）、热化学、平衡体系与动力学实验的方法与数据处理、无机/有机制备方法评价。</p>
+  </div>
+</section>
+
+<!-- 4. AO 权重与核心实验 -->
+<section>
+  <h2><span class="tag">AO</span>四、评估目标（AO）权重与核心实验清单</h2>
+
+  <h3>4.1 评估目标权重</h3>
+  <table>
+    <tr><th>AO</th><th>含义</th><th>IAS</th><th>IA2</th><th>IAL</th></tr>
+    <tr><td><b>AO1</b></td><td>展示科学知识与理解（Demonstrate knowledge and understanding of science）</td><td>34–36%</td><td>29–31%</td><td>32–34%</td></tr>
+    <tr><td><b>AO2(a)</b></td><td>在熟悉与陌生情境中应用知识与理解</td><td>34–36%</td><td>33–36%</td><td>33–36%</td></tr>
+    <tr><td><b>AO2(b)</b></td><td>分析与评价科学信息以做出判断与得出结论</td><td>9–11%</td><td>14–16%</td><td>11–14%</td></tr>
+    <tr><td><b>AO3</b></td><td>科学实验技能，包括数据与方法的分析与评价</td><td>20%</td><td>20%</td><td>20%</td></tr>
+  </table>
+  <p class="flownote"><b>关键观察：</b>AO3（实验技能）<b>仅</b>在 Unit 3 与 Unit 6 考查，各占 IAL 的 10%，合计 20%。
+    AO2(b)（分析评价）在 IA2 阶段权重显著上升（14–16% vs IAS 的 9–11%），反映 A2 对高阶思维的更高要求。
+    理论卷（Unit 1/2/4/5）不考 AO3，但会在熟悉/陌生情境中考 AO1 + AO2(a) + AO2(b)。</p>
+
+  <h3>4.2 各单元 AO 分布（IAL）</h3>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2(a)</th><th>AO2(b)</th><th>AO3</th></tr>
+    <tr><td>Unit 1</td><td>8.5–9.0%</td><td>8.5–9.0%</td><td>2.2–2.8%</td><td>0</td></tr>
+    <tr><td>Unit 2</td><td>8.5–9.0%</td><td>8.5–9.0%</td><td>2.2–2.8%</td><td>0</td></tr>
+    <tr><td>Unit 3</td><td>0</td><td>0</td><td>0</td><td>10%</td></tr>
+    <tr><td>Unit 4</td><td>7.3–7.8%</td><td>8.4–8.9%</td><td>3.6–4.0%</td><td>0</td></tr>
+    <tr><td>Unit 5</td><td>7.3–7.8%</td><td>8.4–8.9%</td><td>3.6–4.0%</td><td>0</td></tr>
+    <tr><td>Unit 6</td><td>0</td><td>0</td><td>0</td><td>10%</td></tr>
+  </table>
+
+  <h3>4.3 核心实验（Core Practicals）清单——共 16 项</h3>
+  <table>
+    <tr><th>编号</th><th>所属单元</th><th>核心实验内容</th></tr>
+    <tr><td><b>CP1</b></td><td>Unit 1</td><td>气体摩尔体积的测定（Measurement of the molar volume of a gas）</td></tr>
+    <tr><td><b>CP2</b></td><td>Unit 2</td><td>用盖斯定律测定反应焓变（Determination of the enthalpy change of a reaction using Hess's Law）</td></tr>
+    <tr><td><b>CP3</b></td><td>Unit 2</td><td>测定盐酸溶液浓度（Finding the concentration of a solution of HCl）</td></tr>
+    <tr><td><b>CP4</b></td><td>Unit 2</td><td>由固体酸配制标准溶液并标定 NaOH 浓度</td></tr>
+    <tr><td><b>CP5</b></td><td>Unit 2</td><td>若干卤代烷水解速率的研究（Rates of hydrolysis of some halogenoalkanes）</td></tr>
+    <tr><td><b>CP6</b></td><td>Unit 2</td><td>2-甲基丙烷-2-醇与浓盐酸的氯化反应</td></tr>
+    <tr><td><b>CP7</b></td><td>Unit 2</td><td>丙-1-醇氧化制备丙醛与丙酸</td></tr>
+    <tr><td><b>CP8</b></td><td>Unit 2</td><td>无机与有机未知物的分析</td></tr>
+    <tr><td><b>CP9a/b</b></td><td>Unit 4</td><td>滴定法跟踪碘-丙酮反应速率 + 钟表反应（Harcourt-Esson 碘钟）</td></tr>
+    <tr><td><b>CP10</b></td><td>Unit 4</td><td>测定反应的活化能（Finding the activation energy of a reaction）</td></tr>
+    <tr><td><b>CP11</b></td><td>Unit 4</td><td>测定弱酸的 K<sub>a</sub> 值（Finding the K<sub>a</sub> value for a weak acid）</td></tr>
+    <tr><td><b>CP12</b></td><td>Unit 5</td><td>研究若干电化学电池（Investigating some electrochemical cells）</td></tr>
+    <tr><td><b>CP13a/b</b></td><td>Unit 5</td><td>氧化还原滴定：(i) Fe²⁺ 与 KMnO₄；(ii) Na₂S₂O₃ 与 I₂</td></tr>
+    <tr><td><b>CP14</b></td><td>Unit 5</td><td>过渡金属配合物的制备（Preparation of a transition metal complex）</td></tr>
+    <tr><td><b>CP15</b></td><td>Unit 5</td><td>无机与有机未知物的分析（Analysis of some inorganic and organic unknowns）</td></tr>
+    <tr><td><b>CP16</b></td><td>Unit 5</td><td>阿司匹林的制备（The preparation of aspirin）</td></tr>
+  </table>
+  <p class="flownote"><b>说明：</b>16 项核心实验为最低要求；考试<b>不限于回忆这些实验</b>，可在新实验情境中考查应用。建议教师补充额外实验以全面发展学生技能。
+  Unit 3 考查 Unit 1/2 的 8 项（CP1–CP8）；Unit 6 考查 Unit 4/5 的 8 项（CP9–CP16）并兼及全规范的检验反应。</p>
+</section>
+
+<!-- 5. 内在逻辑 SVG -->
+<section>
+  <h2><span class="tag">逻辑</span>五、三主线的螺旋递进——内在逻辑脉络</h2>
+  <p class="big">IAL 化学的内容编排呈现<b>三条主线螺旋递进</b>的特征：<b>物理化学</b>（热化学→动力学→平衡→熵→电极电势）、
+  <b>无机化学</b>（原子结构→族化学→过渡金属）、<b>有机化学</b>（烷烯→卤代烷/醇→羰基/酸→芳烃/含氮/合成），
+  并由 <b>Unit 3/6 实验卷并行贯穿</b>。下图概括其递进结构：</p>
+
+  <svg viewBox="0 0 680 470" role="img" aria-label="IAL化学三主线螺旋递进逻辑结构图">
+    <defs>
+      <marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#5b6770"/>
+      </marker>
+      <marker id="arP" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1a3a6c"/>
+      </marker>
+      <marker id="arI" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#0f9d8c"/>
+      </marker>
+      <marker id="arO" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#7b3fe4"/>
+      </marker>
+    </defs>
+
+    <!-- 顶部说明 -->
+    <text x="340" y="24" text-anchor="middle" font-size="13" fill="#5b6770" font-weight="700">三主线螺旋递进：物理化学(深蓝) · 无机化学(青绿) · 有机化学(紫) — 实验并行(橙)</text>
+    <line x1="30" y1="36" x2="650" y2="36" stroke="#cbd5e0" stroke-width="2" stroke-dasharray="6 5"/>
+
+    <!-- IAS / IA2 分隔 -->
+    <rect x="20" y="50" width="300" height="22" rx="6" fill="#eaf0fa" stroke="#c8d6f5"/>
+    <text x="170" y="65" text-anchor="middle" font-size="12" fill="#1a3a6c" font-weight="700">IAS（Unit 1–3，占 IAL 50%）</text>
+    <rect x="360" y="50" width="300" height="22" rx="6" fill="#fef3ec" stroke="#f5d8b5"/>
+    <text x="510" y="65" text-anchor="middle" font-size="12" fill="#7a3209" font-weight="700">IA2（Unit 4–6，占 IAL 50%）</text>
+
+    <!-- 三条主线行标签 -->
+    <text x="18" y="108" font-size="12" fill="#1a3a6c" font-weight="700">物理化学</text>
+    <text x="18" y="208" font-size="12" fill="#0f9d8c" font-weight="700">无机化学</text>
+    <text x="18" y="308" font-size="12" fill="#7b3fe4" font-weight="700">有机化学</text>
+    <text x="18" y="408" font-size="12" fill="#e8833a" font-weight="700">实验技能</text>
+
+    <!-- 物理化学主线 -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="40"  y="88" width="120" height="40" rx="8" fill="#1a3a6c"/><text x="100" y="106" fill="#fff" font-weight="700">U1 化学计量</text><text x="100" y="121" fill="#d0dcec" font-size="10">摩尔·方程·pV=nRT</text>
+      <rect x="180" y="88" width="120" height="40" rx="8" fill="#2f6fed"/><text x="240" y="106" fill="#fff" font-weight="700">U2 热化学·动力学</text><text x="240" y="121" fill="#e0e8fa" font-size="10">焓变·碰撞理论·平衡定性</text>
+      <rect x="360" y="88" width="120" height="40" rx="8" fill="#1a3a6c"/><text x="420" y="106" fill="#fff" font-weight="700">U4 动力学定量·平衡</text><text x="420" y="121" fill="#d0dcec" font-size="10">速率方程·Kc/Kp·熵·pH</text>
+      <rect x="500" y="88" width="140" height="40" rx="8" fill="#1a3a6c"/><text x="570" y="106" fill="#fff" font-weight="700">U5 氧化还原平衡</text><text x="570" y="121" fill="#d0dcec" font-size="10">电极电势·电化学·燃料电池</text>
+    </g>
+    <g stroke="#1a3a6c" stroke-width="2" marker-end="url(#arP)">
+      <line x1="160" y1="108" x2="178" y2="108"/>
+      <line x1="300" y1="108" x2="358" y2="108"/>
+      <line x1="480" y1="108" x2="498" y2="108"/>
+    </g>
+
+    <!-- 无机化学主线 -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="40"  y="188" width="120" height="40" rx="8" fill="#0f9d8c"/><text x="100" y="206" fill="#fff" font-weight="700">U1 原子结构</text><text x="100" y="221" fill="#d0f0ec" font-size="10">s/p/d 轨道·周期表</text>
+      <rect x="180" y="188" width="120" height="40" rx="8" fill="#0f9d8c"/><text x="240" y="206" fill="#fff" font-weight="700">U2 族化学</text><text x="240" y="221" fill="#d0f0ec" font-size="10">第 1/2/7 族·氧化还原</text>
+      <rect x="500" y="188" width="140" height="40" rx="8" fill="#0f9d8c"/><text x="570" y="206" fill="#fff" font-weight="700">U5 过渡金属</text><text x="570" y="221" fill="#d0f0ec" font-size="10">配合物·配体·颜色·催化</text>
+    </g>
+    <g stroke="#0f9d8c" stroke-width="2" marker-end="url(#arI)">
+      <line x1="160" y1="208" x2="178" y2="208"/>
+      <line x1="300" y1="208" x2="498" y2="208" stroke-dasharray="5 4"/>
+    </g>
+    <text x="400" y="200" text-anchor="middle" font-size="10" fill="#0f9d8c">U2→U5：由主族跳跃至 d 区</text>
+
+    <!-- 有机化学主线 -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="40"  y="288" width="120" height="40" rx="8" fill="#7b3fe4"/><text x="100" y="306" fill="#fff" font-weight="700">U1 烷烃·烯烃</text><text x="100" y="321" fill="#ece4f7" font-size="10">命名·自由基取代·亲电加成</text>
+      <rect x="180" y="288" width="120" height="40" rx="8" fill="#7b3fe4"/><text x="240" y="306" fill="#fff" font-weight="700">U2 卤代烷·醇·光谱</text><text x="240" y="321" fill="#ece4f7" font-size="10">亲核取代·消除·氧化·MS/IR</text>
+      <rect x="360" y="288" width="120" height="40" rx="8" fill="#7b3fe4"/><text x="420" y="306" fill="#fff" font-weight="700">U4 羰基·羧酸·手性</text><text x="420" y="321" fill="#ece4f7" font-size="10">亲核加成·酰氯·酯·NMR</text>
+      <rect x="500" y="288" width="140" height="40" rx="8" fill="#7b3fe4"/><text x="570" y="306" fill="#fff" font-weight="700">U5 芳烃·含氮·合成</text><text x="570" y="321" fill="#ece4f7" font-size="10">苯·胺·氨基酸·格氏·多步合成</text>
+    </g>
+    <g stroke="#7b3fe4" stroke-width="2" marker-end="url(#arO)">
+      <line x1="160" y1="308" x2="178" y2="308"/>
+      <line x1="300" y1="308" x2="358" y2="308"/>
+      <line x1="480" y1="308" x2="498" y2="308"/>
+    </g>
+
+    <!-- 实验并行线 -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="100" y="388" width="140" height="40" rx="8" fill="#e8833a"/><text x="170" y="406" fill="#fff" font-weight="700">U3 实验技能 I</text><text x="170" y="421" fill="#fff1e6" font-size="10">CP1–CP8 · 覆盖 U1+U2</text>
+      <rect x="440" y="388" width="140" height="40" rx="8" fill="#e8833a"/><text x="510" y="406" fill="#fff" font-weight="700">U6 实验技能 II</text><text x="510" y="421" fill="#fff1e6" font-size="10">CP9–CP16 · 覆盖 U4+U5+全规范</text>
+    </g>
+    <line x1="240" y1="408" x2="438" y2="408" stroke="#e8833a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <text x="339" y="400" text-anchor="middle" font-size="10" fill="#e8833a">实验技能随理论螺旋并进</text>
+
+    <!-- 跨单元连接：物理化学→有机（机理依赖） -->
+    <path d="M240,128 C240,170 420,250 420,288" fill="none" stroke="#5b6770" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+    <text x="350" y="255" text-anchor="middle" font-size="10" fill="#5b6770">物理化学（动力学/热力学）→解释有机反应机理与可行性</text>
+
+    <!-- 跨单元连接：无机→有机（催化剂/氧化还原） -->
+    <path d="M570,228 C570,260 570,275 570,288" fill="none" stroke="#5b6770" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+    <text x="610" y="262" font-size="10" fill="#5b6770">过渡金属催化</text>
+
+    <!-- 底部总结 -->
+    <rect x="80" y="438" width="520" height="24" rx="8" fill="#eef3ff" stroke="#c8d6f5"/>
+    <text x="340" y="454" text-anchor="middle" font-size="12" fill="#1a3a6c" font-weight="700">认知进阶：定性→定量 · 描述→预测 · 单步→多步合成 · 单元→跨规范综合</text>
+  </svg>
+
+  <h3>逐层递进关系（为什么是这个顺序）</h3>
+  <ul class="big">
+    <li><b>U1 是「语言与方法」地基：</b>化学计量学（摩尔、方程、pV=nRT）是后续所有定量计算的词汇；
+      原子结构（s/p/d 轨道、电离能）为周期表与化学键提供解释框架；有机导论（命名、同系物、官能团、异构）为后续有机化学奠基。
+      自由基取代与亲电加成机理首次引入 curly arrow 表示电子运动的方法论。</li>
+    <li><b>U2 让三大主线「第一次交汇」：</b>热化学用焓变定量描述反应能量；分子间作用力扩展了化学键的连续谱；
+      族化学把原子结构（电负性、电离能趋势）落地为第 1/2/7 族的氧化还原反应性；动力学与平衡给出速率与方向的控制因素；
+      有机部分引入亲核取代（SN1/SN2 雏形）与醇的氧化——这直接为 U4 的羰基化学铺路。</li>
+    <li><b>U3 并行检验 U1+U2 的实验能力：</b>8 项核心实验（CP1–CP8）覆盖摩尔体积、盖斯定律、滴定、卤代烷水解、醇氧化、未知物分析，
+      把理论落地为可操作的实验技能与数据处理能力。</li>
+    <li><b>U4 把「定性」升级为「定量」：</b>U2 的动力学定性描述升级为速率方程与级数、半衰期与阿伦尼乌斯方程；
+      U2 的平衡定性判断升级为 Kc/Kp 的定量计算与温度对 K 的影响（通过 ΔS<sub>total</sub> = R ln K）；
+      熵把热力学与平衡在更深层次统一；酸碱平衡把 K 应用到 pH、缓冲与滴定曲线；
+      有机部分从卤代烷/醇延伸到羰基/羧酸/酰氯/酯，并引入手性与 NMR 这一高级分析工具。</li>
+    <li><b>U5 是「综合收口与高阶应用」：</b>电极电势把 U2 的氧化还原升级为可定量预测的电化学系列，并与熵和平衡常数形成闭环；
+      过渡金属把无机化学从主族扩展到 d 区，引入配合物几何、颜色与催化——串联无机与有机（催化反应）；
+      芳烃与含氮化合物是有机主线的最后延伸；有机合成要求调用全规范的有机知识做多步路线规划与提纯。</li>
+    <li><b>U6 并行检验 U4+U5 并兼及全规范：</b>CP9–CP16 覆盖动力学定量、活化能、弱酸 K<sub>a</sub>、电化学电池、氧化还原滴定、过渡金属配合物、未知物分析、阿司匹林合成，
+      把 A2 阶段的实验技能与跨规范检验能力一并考查。</li>
+  </ul>
+
+  <h3>贯穿全程的三条暗线</h3>
+  <ul class="big">
+    <li><b>热力学/熵暗线（物理化学主线）：</b>U1 化学计量→U2 焓变→U4 熵与 ΔS<sub>total</sub>→U5 电极电势与 ΔG。
+      一条「能量守恒→反应方向判据→可行性预测」的主线贯穿，最终在 U5 汇聚为 E<sup>θ</sup> ∝ ΔS<sub>total</sub> ∝ ln K 的统一关系。</li>
+    <li><b>有机机理暗线（有机主线）：</b>U1 自由基取代 + 亲电加成→U2 亲核取代/消除→U4 亲核加成（羰基）→U5 亲电取代（苯）+ 多步合成。
+      curly arrow 表示电子运动的方法论从 U1 起贯穿全程，反应类型从单一机理扩展到多步路线规划。</li>
+    <li><b>实验技能暗线（并行线）：</b>16 项核心实验分布在 U1/2（CP1–8）与 U4/5（CP9–16），由 U3/U6 两份实验卷单独考查（AO3 合计 20%）。
+      理论卷也会在熟悉/陌生实验情境中考查 AO1/AO2——实验与理论<b>双轨并行</b>，不可偏废。</li>
+  </ul>
+</section>
+
+<!-- 6. 核心术语中英对照 -->
+<section>
+  <h2><span class="tag">术语</span>六、核心术语中英对照表</h2>
+  <div class="grid2">
+    <table>
+      <tr><th>英文</th><th>中文</th><th>所属领域</th></tr>
+      <tr><td>Atomic Structure</td><td>原子结构</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Chemical Bonding</td><td>化学键</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Electronegativity</td><td>电负性</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Mole / Amount of Substance</td><td>摩尔 / 物质的量</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Energetics / Enthalpy</td><td>热化学 / 焓</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Chemical Kinetics</td><td>化学动力学</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Rate Equation</td><td>速率方程</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Chemical Equilibrium</td><td>化学平衡</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Le Chatelier's Principle</td><td>勒夏特列原理</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Acid-Base (Brønsted-Lowry)</td><td>酸碱（布朗斯特-劳里）</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Buffer Solution</td><td>缓冲溶液</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Redox / Oxidation Number</td><td>氧化还原 / 氧化数</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Electrochemistry / Electrode Potential</td><td>电化学 / 电极电势</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Entropy (ΔS)</td><td>熵</td><td><span class="tagcode cPHY">物理</span></td></tr>
+      <tr><td>Lattice Energy</td><td>晶格能</td><td><span class="tagcode cPHY">物理</span></td></tr>
+    </table>
+    <table>
+      <tr><th>英文</th><th>中文</th><th>所属领域</th></tr>
+      <tr><td>Organic Mechanism</td><td>有机反应机理</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Nucleophilic Substitution (SN1/SN2)</td><td>亲核取代</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Electrophilic Addition / Substitution</td><td>亲电加成 / 亲电取代</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Isomerism (Structural / Stereo / Optical)</td><td>异构（构造/立体/旋光）</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Functional Group</td><td>官能团</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Homologous Series</td><td>同系物</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Transition Metals</td><td>过渡金属</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Ligand / Complex Ion</td><td>配体 / 配离子</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Coordination Number</td><td>配位数</td><td><span class="tagcode cINO">无机</span></td></tr>
+      <tr><td>Titration (Acid-Base / Redox)</td><td>滴定（酸碱/氧化还原）</td><td><span class="tagcode cPRA">实验</span></td></tr>
+      <tr><td>Spectroscopy (MS / IR / NMR)</td><td>光谱（质谱/红外/核磁）</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Chromatography (TLC / HPLC / GC)</td><td>色谱（薄层/高效液相/气相）</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Grignard Reagent</td><td>格氏试剂</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Condensation Polymerisation</td><td>缩聚</td><td><span class="tagcode cORG">有机</span></td></tr>
+      <tr><td>Atom Economy</td><td>原子经济性</td><td><span class="tagcode cPHY">物理</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 7. 备考建议 -->
+<section>
+  <h2><span class="tag">策略</span>七、备考要点与学习路线建议</h2>
+  <ul class="big">
+    <li><b>权重决定时间分配：</b>Unit 1+2+4+5 各占 IAL 20%，合计 80%——理论卷是主战场；Unit 3+6 各占 10%，合计 20%，但 AO3 独立考查不可忽视。
+      IA2 的 AO2(b)（分析评价）权重升至 14–16%，对高阶思维要求更高。</li>
+    <li><b>数学技能贯穿全程：</b>至少 20% 分数考 Level 2 及以上数学——Unit 4 单卷就要求 ≥22 分数学。重点练熟：摩尔计算、焓变/盖斯定律、
+      速率方程/阿伦尼乌斯、Kc/Kp、pH/K<sub>a</sub>、有效数字与不确定度、对数运算、作图与切线。</li>
+    <li><b>抓「机理链」而非死记：</b>有机化学从 U1 自由基取代→U2 亲核取代/消除→U4 亲核加成→U5 亲电取代与多步合成是一条机理主线；
+      理解 curly arrow 表示电子运动的方法论，比逐条背诵反应更有迁移力。</li>
+    <li><b>实验卷（U3/U6）不是回忆题：</b>考查在新实验情境中应用知识的能力——务必亲手做完 16 项核心实验，理解每一步操作的理由（控制变量、误差来源、仪器选用），
+      而非仅背诵步骤。</li>
+    <li><b>善用 Data Booklet 与命令词（command words）：</b>Unit 2/4/5 需查 Data Booklet 数据；附录 7 Taxonomy 列出了全部命令词
+     （Calculate / Deduce / Explain / Evaluate / Suggest / Justify 等），熟悉其差异化要求可显著减少失分。</li>
+    <li><b>跨单元综合题（synoptic）：</b>U2 考 U1 知识、U4 考 U1/2、U5 考 U1/2/4、U6 考全规范——复习后期务必做跨单元综合训练，
+      特别是把热力学（焓→熵→电极电势）与有机机理两条暗线串联起来。</li>
+    <li><b>考试季灵活性：</b>自 2020 年 6 月起，所有 6 单元每年 1 月、6 月、10 月均可考，IAS 与 IAL 均在这三个季授证——
+      可按学校进度分阶段考（modular）或一次性考完（linear）。</li>
+  </ul>
+</section>
+
+<!-- 数据说明 -->
+<div class="note">
+  <b>📋 数据说明：</b>本页所有单元代码（WCH11–WCH16）、时长、原始分、UMS 换算、AO 权重区间、核心实验编号与内容、首次考试时间、考试季 availability 等，
+  均严格提取自 Pearson Edexcel 官方 Specification（Issue 1, September 2017, ISBN 978-1-446-94996-2, © Pearson Education Limited 2017）。
+  AO 权重为区间值，体现命题灵活平衡；UMS 换算与 A* 规则以官方 Awarding and reporting 章节为准。
+  命令词定义见附录 7 Taxonomy；数学技能清单见附录 6；计算器政策见附录 8。
+  具体考题分布与历年边界以当年真题与 mark scheme 为准。本页与《AP 微观经济学 2026 大纲解析》同属「锦途远景留学 · 申学大全」标准化产出系列。
+</div>
+
+<p class="foot">资料来源：Pearson Edexcel《International Advanced Subsidiary/Advanced Level in Chemistry — Specification》（Issue 1, © 2017, 108 页）。
+本页为基于官方大纲的结构化解读，不代表 Pearson 官方立场。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>

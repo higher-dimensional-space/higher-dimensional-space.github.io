@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Edexcel IAL 经济学 大纲解析</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#1a2233; --muted:#5b6770;
+    --line:#e1e8f0; --accent:#1a4fa0; --accent2:#2f6fed; --accent3:#0b3d8c;
+    --warn:#9a4a08; --warnbg:#fff4ec; --deep:#0a2a5e;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 60px;}
+  header.hero{background:linear-gradient(135deg,#0a2a5e,#1a4fa0 55%,#2f6fed);color:#fff;border-radius:16px;
+    padding:30px 32px;box-shadow:0 8px 24px rgba(10,42,94,.22);}
+  header.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px;}
+  header.hero p{margin:4px 0;opacity:.94;font-size:14.5px;}
+  .note{margin:18px 0;padding:14px 16px;border-left:4px solid var(--warn);background:var(--warnbg);
+    border-radius:8px;font-size:14px;color:#6e3209;}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+    margin:20px 0;box-shadow:0 2px 8px rgba(20,30,50,.05);}
+  h2{font-size:20px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+  h2 .tag{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border-radius:6px;
+    padding:2px 9px;margin-right:9px;vertical-align:middle;}
+  h3{font-size:16px;margin:20px 0 8px;color:var(--accent3);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;}
+  th{background:#eaf1fb;color:#0a2a5e;font-weight:700;}
+  tr:nth-child(even) td{background:#fafbfd;}
+  .unit-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;
+    background:#fcfdff;}
+  .unit-card .uh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .unit-card h3{margin:0;font-size:17px;color:var(--ink);}
+  .pill{font-size:12.5px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+  .p1{background:#1a4fa0;} .p2{background:#0b3d8c;} .p3{background:#2f6fed;} .p4{background:#0a6cae;}
+  ul.tops{margin:10px 0 4px;padding-left:20px;columns:2;column-gap:26px;font-size:13.6px;}
+  ul.tops li{margin:4px 0;break-inside:avoid;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr;} ul.tops{columns:1;}}
+  .kv{font-size:14px;}
+  .kv b{color:var(--ink);}
+  .flownote{font-size:14px;color:var(--muted);background:#eef3ff;border-radius:10px;padding:14px 16px;margin:14px 0;}
+  svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;}
+  .big{font-size:15px;}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:24px;}
+  code{background:#e8f0ff;padding:1px 6px;border-radius:5px;font-size:13px;}
+</style>
+<style>
+  /* === 大维空间 · Higher-Dimensional Space 标志 (低调/优雅) === */
+  .hds-logo{position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;
+    gap:9px;padding:7px 13px 7px 9px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    box-shadow:0 2px 12px rgba(20,30,60,.12);border:1px solid rgba(30,58,138,.14);
+    font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    transition:opacity .2s ease;}
+  .hds-logo:hover{opacity:.82;}
+  .hds-mark{flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,#1e3a8a,#2f6df6);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;}
+  .hds-text{display:flex;flex-direction:column;line-height:1.15;}
+  .hds-cn{font-size:12.5px;font-weight:700;color:#1e293b;letter-spacing:1px;}
+  .hds-en{font-size:8.5px;font-weight:500;color:#5b6770;letter-spacing:.6px;
+    text-transform:uppercase;white-space:nowrap;}
+  @media(max-width:560px){.hds-en{display:none;}.hds-logo{padding:6px 9px 6px 7px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Pearson Edexcel IAL 经济学 · 考试大纲解析</h1>
+  <p>依据 Pearson 官方《International Advanced Subsidiary/Advanced Level in Economics – Specification (Issue 2, © 2018)》整理</p>
+  <p>资格代码：IAS XEC11 / IAL YEC11 ｜ 首次教学 2018 年 9 月 ｜ 首次评估 2019 年 1 月（IAS）、2020 年 6 月（IAL）</p>
+</header>
+
+<div class="note">
+  <b>资料来源：</b>本解析的权威依据为 Pearson Edexcel 官方规范文本（共 76 页），
+  覆盖 <i>Qualification at a glance</i>、<i>Unit content</i>、<i>Assessment objectives and weightings</i>、
+  <i>Command word taxonomy</i> 与 <i>Quantitative skills</i> 等章节。所有单元占比、AO 权重、题型分值均提取自该文件。
+</div>
+
+<!-- 1. 考试总览 -->
+<section>
+  <h2><span class="tag">总览</span>一、资格结构与考试形式</h2>
+  <p class="big">IAL 经济学为<b>模块化资格</b>，共 <b>4 个外部考试单元</b>。IAS（国际准高级程度）由 Unit 1–2 构成，占 IAL 总成绩的 <b>50%</b>；
+    IA2（A2 阶段）由 Unit 3–4 构成，占另外 <b>50%</b>。可按模块分阶段考试，也可在课程结束时整体线性考试。</p>
+  <table>
+    <tr><th>项目</th><th>IAS（Unit 1–2）</th><th>IA2（Unit 3–4）</th></tr>
+    <tr><td><b>占 IAL 总成绩</b></td><td>50%（每单元 25%）</td><td>50%（每单元 25%）</td></tr>
+    <tr><td><b>考试时长</b></td><td>每卷 1 小时 45 分钟</td><td>每卷 2 小时</td></tr>
+    <tr><td><b>每卷满分</b></td><td>80 分</td><td>80 分</td></tr>
+    <tr><td><b>考试 availability</b></td><td colspan="2">每年 1 月、6 月、10 月（自 2020 年 6 月起四单元均开放）</td></tr>
+    <tr><td><b>计算器</b></td><td colspan="2">允许使用；不得具备代数运算、符号微分/积分、联网或存储文字功能（见 Appendix 8）</td></tr>
+    <tr><td><b>量化技能</b></td><td colspan="2">QS1–QS9 合计占试卷分数的<b>至少 20%</b>；另有 QS10–QS12 可能考查但不计入 20% 指标</td></tr>
+    <tr><td><b>评级</b></td><td>五级 A–E</td><td>六级 A*–E（A* 须 IAL 达 A 且 IA2 合计 ≥90%）</td></tr>
+  </table>
+  <p class="flownote"><b>评分体系：</b>原始分（raw marks）通过统一分数标尺（UMS）换算——每单元满分 UMS 为 100，A=80、B=70、C=60、D=50、E=40。
+    IAS 满分 200（A=160），IAL 满分 400（A*=需 A 且 IA2≥180、A=320、B=280、C=240、D=200、E=160）。未达标为 U（Unclassified）。</p>
+</section>
+
+<!-- 2. 试卷结构 -->
+<section>
+  <h2><span class="tag">题型</span>二、各单元试卷结构（Section A–D）</h2>
+  <table>
+    <tr><th>单元</th><th>Section A</th><th>Section B</th><th>Section C</th><th>Section D</th></tr>
+    <tr>
+      <td><b>Unit 1 / 2</b><br>（IAS，1h45m）</td>
+      <td>6 道选择题<br>（6 分）</td>
+      <td>5 道简答题<br>（20 分）</td>
+      <td>基于 Source Booklet 数据的 5 小问<br>（34 分）</td>
+      <td>2 选 1 论述题<br>（20 分）</td>
+    </tr>
+    <tr>
+      <td><b>Unit 3 / 4</b><br>（IA2，2h）</td>
+      <td>6 道选择题<br>（6 分）</td>
+      <td>—</td>
+      <td>基于 Source Booklet 数据的 5 小问<br>（34 分）</td>
+      <td>3 选 2 论述题<br>（40 分）</td>
+    </tr>
+  </table>
+  <p class="flownote"><b>题型与指令词（Command Words）：</b>Define（2 分，知识）/ Calculate（2 或 4 分，量化，须展示过程）/ Draw（4 分，规范作图）
+    / Explain（4 分，含两步推理链）/ Analyse（6 分，含推理链与图形，侧重深度而非广度，不含评价）
+    / Examine（8 分，含分析+简短评价）/ Discuss（14 分，多视角+批判评估）/ Evaluate 或 To what extent（20 分，多阶段推理+有根据的判断）。
+    试卷采用<b>难度递进（ramping）</b>设计，由低分题起步逐步加难，帮助考生建立信心。</p>
+</section>
+
+<!-- 3. 四大单元详解 -->
+<section>
+  <h2><span class="tag">内容</span>三、四大单元内容详解（Unit 1–4）</h2>
+  <p>下文逐单元梳理规范文本列出的<b>必教要点</b>（bullet points 为最低覆盖范围），并标注其在微观/宏观主线中的定位。</p>
+
+  <!-- Unit 1 -->
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 1 · Markets in action（市场运行）</h3><span class="pill p1">IAS · 25% IAL · 1h45m · 80 分</span></div>
+    <p class="kv"><b>单元代码：</b>WEC11/01 ｜ <b>首次评估：</b>2019 年 1 月 ｜ <b>定位：</b>微观入门——价格机制如何在本地、全国与全球市场配置资源。</p>
+    <ul class="tops">
+      <li><b>1.3.1 基础概念</b>：经济学作为社会科学、模型与假设、ceteris paribus；实证与规范；稀缺性与机会成本；可再生/不可再生资源；PPF（生产可能性前沿）；专业化与分工（Adam Smith）；货币职能；金融市场职能；自由市场/混合/指令经济</li>
+      <li><b>1.3.2 消费者行为与需求</b>：理性决策与效用最大化假设；非理性原因（从众、习惯、惯性、计算能力不足、被重视需求、框架与偏差）；需求曲线与边际效用递减；需求曲线移动与沿曲线移动；PED / YED / XED 的计算与解释；总收益与 PED 的关系</li>
+      <li><b>1.3.3 供给</b>：供给概念；供给曲线移动与沿曲线移动；PES 的计算与解释；影响 PES 的因素（时间、库存/易腐性、要素流动性、法律约束、产能）；短期与长期</li>
+      <li><b>1.3.4 价格决定</b>：均衡价格与数量；市场力量消除超额需求/供给；消费者剩余与生产者剩余；价格机制功能（配给、激励、信号）；间接税（从量与从价）与补贴的影响与归宿</li>
+      <li><b>1.3.5 市场失灵</b>：失灵来源（外部性、搭便车/公共品不提供、信息不完全、道德风险、投机与泡沫）；正负外部性——私人/外部/社会收益与成本的区分及边际分析图示；公共品 vs 私人品（竞争性与排他性）；对称/不对称信息；道德风险（保险、银行）；市场泡沫（房地产、股票）</li>
+      <li><b>1.3.6 政府干预</b>：干预目的与方法（间接税、补贴、最高/最低限价、可交易污染许可证、产权扩展、国家供给、管制、信息供给）；干预情境；<b>政府失灵</b>——信息缺口、激励缺失、意外后果、行政成本过高、道德风险</li>
+    </ul>
+    <p class="kv"><b>主线角色：</b>本单元建立「需求—供给—价格—剩余—失灵—干预」的完整微观闭环，是 Unit 3 企业行为与市场结构的基石。</p>
+  </div>
+
+  <!-- Unit 2 -->
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 2 · Macroeconomic performance and policy（宏观经济表现与政策）</h3><span class="pill p2">IAS · 25% IAL · 1h45m · 80 分</span></div>
+    <p class="kv"><b>单元代码：</b>WEC12/01 ｜ <b>首次评估：</b>2019 年 6 月 ｜ <b>定位：</b>宏观入门——关键经济指标、AD/AS 模型与宏观政策工具。</p>
+    <ul class="tops">
+      <li><b>2.3.1 经济表现指标</b>：经济增长（实际 GDP 增长率、GNI、实际 vs 名义、总量 vs 人均、价值 vs 体积、PPP 比较、衰退定义=连续两季负增长、GDP 局限性、国民幸福与福祉）；通胀（通胀/通缩/反通胀、CPI 与加权篮子、CPI 局限、批发价格指数、需求拉动/成本推动/货币供给过快增长、通缩成因）；就业与失业（ILO 定义、摩擦性/季节性/结构性/需求不足/实际工资刚性、失业影响、失业与就业不足、净移民影响）；国际收支（经常账户构成、贸易顺差/逆差）</li>
+      <li><b>2.3.2 总需求 AD</b>：AD = C + I + G + (X−M)；AD 曲线移动与沿曲线移动；消费（可支配收入、利率、消费者信心、福利支付、财富效应、信贷可得性、储蓄与储蓄率）；投资（总投资 vs 净投资、经济增长率、利率、企业信心、信贷、公司税；政府促进投资政策）；政府支出；净贸易（实际收入、汇率、全球经济状况、保护主义、非价格因素）</li>
+      <li><b>2.3.3 总供给 AS</b>：AS 概念与曲线；SRAS（原材料与能源成本、汇率、税率）；LRAS 形状（凯恩斯 vs 古典）；LRAS 影响因素（技术、生产率、教育与技能、政府管制与税收、人口与净移民、竞争政策）</li>
+      <li><b>2.3.4 国民收入</b>：收入循环流；收入与财富区分；注入（I、G、X）与漏出（S、T、M）；实际产出均衡；AD/AS 移动对均衡的影响；<b>乘数</b>——MPC、MPS、MPT、MPM；公式 1/(1−MPC) 与 1/MPW</li>
+      <li><b>2.3.5 经济增长</b>：实际增长 vs 潜在增长；出口导向型增长；FDI、创新、劳动力增长、竞争程度；增长收益（生活水平、就业、利润、投资、税收、公共服务）；增长成本（机会成本、环境、贸易逆差、不平等、通胀）；产出缺口（正/负缺口及特征、测量困难）</li>
+      <li><b>2.3.6 宏观目标与政策</b>：目标（增长、低稳通胀、低失业、经常账户均衡、平衡预算、更大收入平等）；目标冲突（短期菲利普斯曲线、增长 vs 环境、通胀 vs 经常账户、增长 vs 平等）；<b>供给侧政策</b>——自由市场（放松管制、私有化、减税、调整福利、削减官僚成本）与干预主义（教育投资、税收激励/补贴、基础设施、创业融资、区域政策）；<b>需求侧政策</b>——财政 vs 货币、扩张性 vs 紧缩性；财政工具（政府支出与税收）；货币工具（利率、资产购买/量化宽松、放贷标准、准备金要求）；央行角色（货币政策执行、通胀目标、政府银行、最后贷款人）</li>
+    </ul>
+    <p class="kv"><b>主线角色：</b>构建 AD/AS 框架与宏观政策工具箱，为 Unit 4 全球经济（汇率、国际收支、发展）提供宏观模型基础。</p>
+  </div>
+
+  <!-- Unit 3 -->
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 3 · Business behaviour（企业行为）</h3><span class="pill p3">IA2 · 25% IAL · 2h · 80 分</span></div>
+    <p class="kv"><b>单元代码：</b>WEC13/01 ｜ <b>首次评估：</b>2020 年 1 月 ｜ <b>定位：</b>承接 Unit 1——定价与竞争如何受市场参与者数量与规模影响；可引用 Unit 1–2 内容。</p>
+    <ul class="tops">
+      <li><b>3.3.1 企业类型与规模</b>：私营、国有、营利/非营利、合作社、合资；SME vs 大企业；增长方式（有机增长、并购——前向/后向/横向/混合纵向一体化）；并购优劣；增长约束（市场规模、融资、所有者目标、政府管制）；企业保持小的原因；分拆（demerger）原因与影响；<b>企业目标</b>——利润最大化、收益最大化、销售量最大化、满意化（satisficing）；所有权与控制权分离——委托代理问题；各目标公式</li>
+      <li><b>3.3.2 收益、成本与利润</b>：TR/AR/MR 公式与关系；PED 与收益概念；短期成本曲线推导（边际产出递减假设、收益递减规律）；TC/TFC/TVC/AC/AFC/AVC/MC 公式与关系；MP 与 MC、AP 与 AC、TP 与 TC、短期与长期成本关系；<b>规模经济与不经济</b>——最低有效规模、内部/外部规模经济（金融、技术、管理、营销、采购、风险承担；熟练劳动力、交通、知识共享）；不经济来源（沟通、协调、X-非效率）；正常利润、超额利润与亏损；短期与长期停产点</li>
+      <li><b>3.3.3 市场结构与可竞争性</b>：效率类型（配置、生产、动态、X-非效率）；n 企业集中度比；<b>完全竞争</b>（假设、短期/长期均衡、停产点、效率）；<b>垄断竞争</b>（假设、产品差异化——物理/营销/分销、短期/长期均衡、效率）；<b>寡头</b>（假设、进入壁垒——规模经济、限制定价、专利、品牌、沉没成本、法律；企业相互依存——简单博弈论双企业双结果模型、合谋与非合谋原因、卡特尔、价格领导、价格战；价格竞争——价格战、掠夺性定价、限制定价；非价格竞争——广告品牌、质量、代言、植入、售后服务；合谋与竞争的成本收益）；<b>垄断</b>（假设、壁垒、均衡、成本收益、自然垄断、三级价格歧视条件与影响、效率）；<b>买方垄断（Monopsony）</b>；<b>可竞争市场</b>（特征、对盈利与定价的影响——限制定价、沉没成本意义）</li>
+      <li><b>3.3.4 劳动市场</b>：劳动需求（最终产品需求=派生需求、劳动生产率、产品价格、工资相对资本价格、需求弹性）；劳动供给（人口、净移民、所得税、福利、政府管制、工会、供给弹性）；竞争性与非竞争性市场工资决定；公共部门/国企工资设定；劳动市场失灵——地理流动性不足与职业流动性不足的原因与后果</li>
+      <li><b>3.3.5 政府干预</b>：<b>产品市场</b>——控制垄断与并购（价格管制、利润管制、质量标准、绩效目标、监管机构、并购立法）；促进竞争与可竞争性（税收激励与补贴、放松管制、私有化、公共合同竞标、贸易自由化）；保护供应商与雇员（本地采购、就业立法、外资进入壁垒、限制买方垄断、国有化）；干预影响（价格、利润、效率、质量、选择）；干预局限（监管俘获、不对称信息、资源不足、监管权力不足）；<b>劳动市场</b>——最高/最低工资、直接税（国民保险、公司税）、减少流动性的措施、反歧视与反剥削</li>
+    </ul>
+    <p class="kv"><b>主线角色：</b>微观主线的纵深——从 Unit 1 的「市场」深入到「企业内部与市场结构」，把成本曲线、市场结构谱系与政府干预串联起来。</p>
+  </div>
+
+  <!-- Unit 4 -->
+  <div class="unit-card">
+    <div class="uh"><h3>Unit 4 · Developments in the global economy（全球经济中的发展）</h3><span class="pill p4">IA2 · 25% IAL · 2h · 80 分</span></div>
+    <p class="kv"><b>单元代码：</b>WEC14/01 ｜ <b>首次评估：</b>2020 年 6 月 ｜ <b>定位：</b>承接 Unit 2——将宏观模型拓展到国际贸易、汇率、发展与全球治理；可引用 Unit 1–3 内容。</p>
+    <ul class="tops">
+      <li><b>4.3.1 全球化的原因与影响</b>：特征（贸易占 GDP 比重上升、TNC 与 FDI 重要性上升、移民增加）；成因（贸易自由化、贸易集团增多变大、政治变化——苏联解体与中国开放、交通通讯成本下降、TNC 重要性上升）；FDI 原因与对东道国影响；全球化收益（增长、税收、规模经济、低价与消费者剩余、选择、生活水平）与成本（失业工人、剥削、环境、转移定价税损、国内不平等、TNC 影响国内政策）</li>
+      <li><b>4.3.2 贸易与全球经济</b>：专业化与比较优势（绝对 vs 比较优势、假设、局限性）；贸易格局与体量（新兴经济体、比较优势变化、贸易集团、汇率、保护主义）；<b>贸易条件</b>（理解与计算、影响因素——相对通胀/生产率/劳动成本/汇率/进出口价格、对出口收入与生活标准的影响）；WTO 与贸易自由化；贸易集团类型（自由贸易区、关税同盟、共同市场、经济与货币联盟）；成员成本收益（贸易创造、贸易转移、成本与价格、规模经济、交易成本、要素流动）；贸易集团与 WTO 冲突；<b>自由贸易限制</b>（保护幼稚/夕阳产业、保护国内产业与就业、国家安全、反倾销、纠正经常账户赤字、增收）——关税、配额、非关税壁垒、补贴；保护主义对消费者/生产者/政府/生活标准/平等的影响</li>
+      <li><b>4.3.3 国际收支、汇率与国际竞争力</b>：国际收支构成（经常账户、资本与金融账户）；经常账户赤字/顺差成因与纠正措施；全球贸易失衡意义；<b>汇率</b>——固定/管理/浮动；政府干预（外汇交易、利率、量化宽松）；浮动汇率影响因素（相对利率、相对通胀——购买力平价、经常账户、经济强度、资本外逃、预期与投机、大宗商品价格）；重估 vs 升值、贬值 vs 贬值；汇率变化影响（经常账户——马歇尔-勒纳条件与 J 曲线、资本与金融账户、增长、就业、通胀、FDI）；竞争性贬值/贬值及后果；<b>国际竞争力</b>指标（相对生产率、单位劳动成本、出口价格）；影响因素（生产率、人力资本质量、汇率、工资与非工资成本、管制、基础设施质量、非价格因素）；提升竞争力的措施（教育培训、投资激励、私有化与放松管制、压低汇率、贸易自由化）；竞争力强/弱的意义</li>
+      <li><b>4.3.4 贫困与不平等</b>：绝对贫困 vs 相对贫困；测量；成因（增长、教育培训、福利、税制变化、经济结构变化、援助、内战与冲突）；财富不平等 vs 收入不平等；<b>洛伦兹曲线与基尼系数</b>；国内外不平等成因；不平等影响（企业精神、激励、储蓄、教育、移民、预期寿命）；经济变化与发展对不平等的影响；自由市场经济（资本主义）对不平等的意义</li>
+      <li><b>4.3.5 国家在宏观经济中的角色</b>：公共支出（资本支出/经常支出/转移支付；规模与结构变化——收入、年龄分布、预期；公共支出占 GDP 比例的意义——生产率与增长、挤出效应、税收水平）；<b>税收</b>——直接 vs 间接、累进/比例/累退；直接与间接税率变化的经济影响（工作激励、税收收入——拉弗曲线、收入分配、实际产出与就业、价格水平、贸易余额、FDI）；<b>公共部门借款与国债</b>——财政赤字 vs 顺差、自动稳定器 vs 裁量财政、赤字 vs 国债、结构性 vs 周期性赤字；赤字与国债规模的意义（利率、债务偿还、代际公平）；<b>宏观政策</b>——财政、货币、汇率、供给侧、直接管制如何用于减少赤字与国债、控制通胀、应对全球外部冲击、减少贫困与不平等；2008 全球金融危机中的需求侧政策；控制 TNC（反避税、转移定价管制、政府能力局限）；政策影响地方/国家/全球经济；决策者困难（信息不准、风险与不确定性、无法控制外部冲击）</li>
+      <li><b>4.3.6 发展中、新兴与发达经济体的增长与发展</b>：<b>HDI</b>（教育、健康、收入三成分及测量；优劣）；其他发展指标（农业男性劳动力比例、清洁水、人均能源、互联网/手机/医生每千人普及）；增长与发展的约束——经济因素（大宗商品价格波动、初级产品依赖——普雷维什-辛格假说、储蓄缺口——哈罗德-多马模型、外汇缺口、资本外逃、人口、债务、信贷与银行、基础设施、教育与技能）与非经济因素（腐败、治理不善、内战、移民、恐怖主义）；<b>促进增长与发展的措施</b>——市场导向（贸易自由化、促进 FDI、取消补贴、私有化、浮动汇率、小额信贷）；干预主义（人力资本发展、保护主义、管理汇率、基础设施、与 TNC 合资、缓冲库存）；其他（工业化——刘易斯二元结构模型、旅游业、初级产业、债务减免、援助）；国际机构（世界银行、IMF、NGO）</li>
+    </ul>
+    <p class="kv"><b>主线角色：</b>宏观主线的全球延展——把 Unit 2 的 AD/AS 与政策框架应用到开放经济，并引入发展经济学与全球治理议题。</p>
+  </div>
+</section>
+
+<!-- 4. AO 权重 -->
+<section>
+  <h2><span class="tag">AO</span>四、评估目标（AO1–AO4）及权重</h2>
+  <p class="big">IAL 经济学设四个评估目标，分别对应<b>知识—应用—分析—评价</b>的认知层级。
+    IAS 更侧重 AO1+AO2（合计 57.5%），IA2 更侧重 AO3+AO4（合计 58.8%），体现由「知道—会用」到「分析—评价」的能力进阶。</p>
+  <table>
+    <tr><th>AO</th><th>内涵</th><th>IAS 权重</th><th>IA2 权重</th><th>IAL 总权重</th></tr>
+    <tr><td><b>AO1</b></td><td>展示术语、概念、理论与模型的知识，理解经济主体行为</td><td>27.5%</td><td>18.8%</td><td>23.1%</td></tr>
+    <tr><td><b>AO2</b></td><td>将知识与理解应用于各种经济情境</td><td>30.0%</td><td>22.5%</td><td>26.3%</td></tr>
+    <tr><td><b>AO3</b></td><td>分析问题与证据，理解其对经济主体的影响</td><td>22.5%</td><td>28.8%</td><td>25.6%</td></tr>
+    <tr><td><b>AO4</b></td><td>评价经济论点，并使用恰当证据支持有根据的判断</td><td>20.0%</td><td>30.0%</td><td>25.0%</td></tr>
+  </table>
+  <p class="flownote">注：百分比之和可能因四舍五入不等于 100%。AO 权重在 IAS→IA2 的转移清晰可见：AO1 从 27.5% 降至 18.8%，AO4 从 20% 升至 30%——这正是「分析—评价」技能层级的逐级抬升。</p>
+
+  <h3>各单元对 IAL 总成绩的 AO 贡献</h3>
+  <table>
+    <tr><th>单元</th><th>AO1</th><th>AO2</th><th>AO3</th><th>AO4</th><th>合计</th></tr>
+    <tr><td><b>Unit 1</b>（IAS）</td><td>6.9%</td><td>7.5%</td><td>5.6%</td><td>5.0%</td><td>25.0%</td></tr>
+    <tr><td><b>Unit 2</b>（IAS）</td><td>6.9%</td><td>7.5%</td><td>5.6%</td><td>5.0%</td><td>25.0%</td></tr>
+    <tr><td><b>Unit 3</b>（IA2）</td><td>4.7%</td><td>5.6%</td><td>7.2%</td><td>7.5%</td><td>25.0%</td></tr>
+    <tr><td><b>Unit 4</b>（IA2）</td><td>4.7%</td><td>5.6%</td><td>7.2%</td><td>7.5%</td><td>25.0%</td></tr>
+  </table>
+  <p class="flownote"><b>解读：</b>Unit 1–2 的 AO1+AO2 占比明显高于 Unit 3–4，而 Unit 3–4 的 AO3+AO4 占比明显更高——这与试卷结构一致：IAS 卷有 Section B 简答题（重知识应用），IA2 卷以两道 20 分论述题收尾（重分析评价）。</p>
+</section>
+
+<!-- 5. 内在逻辑 SVG -->
+<section>
+  <h2><span class="tag">逻辑</span>五、单元内在逻辑脉络（微观 / 宏观双主线 AS→A2 递进）</h2>
+  <p class="big">IAL 经济学并非四单元的简单并列，而是沿着<b>微观（U1→U3）</b>与<b>宏观（U2→U4）</b>两条主线由 IAS 向 IA2 递进，
+    并在能力维度上呈现「知识—应用—分析—评价」的层级抬升。</p>
+
+  <svg viewBox="0 0 680 470" role="img" aria-label="IAL 经济学单元内在逻辑结构图">
+    <defs>
+      <marker id="ar" markerWidth="11" markerHeight="11" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#3a4b66"/>
+      </marker>
+    </defs>
+
+    <!-- 顶部 AO 技能层级横切条 -->
+    <text x="340" y="24" text-anchor="middle" font-size="12.5" fill="#5b6770" font-weight="700">AO 技能层级：AO1 知识 → AO2 应用 → AO3 分析 → AO4 评价（IAS→IA2 逐级抬升）</text>
+    <line x1="40" y1="38" x2="640" y2="38" stroke="#c2cfdf" stroke-width="2" stroke-dasharray="6 5"/>
+
+    <!-- IAS / IA2 分段标识 -->
+    <text x="180" y="62" text-anchor="middle" font-size="13" fill="#0a2a5e" font-weight="700">IAS 阶段（U1 + U2 · 50%）</text>
+    <text x="500" y="62" text-anchor="middle" font-size="13" fill="#0a2a5e" font-weight="700">IA2 阶段（U3 + U4 · 50%）</text>
+    <line x1="340" y1="50" x2="340" y2="420" stroke="#c2cfdf" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- 微观主线（上行）：U1 → U3 -->
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="60"  y="84" width="200" height="64" rx="10" fill="#1a4fa0"/>
+      <text x="160" y="110" fill="#fff" font-weight="700">Unit 1 · Markets in action</text>
+      <text x="160" y="130" fill="#e8f0ff" font-size="10.5">需求·供给·弹性·市场失灵·政府干预</text>
+
+      <rect x="420" y="84" width="200" height="64" rx="10" fill="#2f6fed"/>
+      <text x="520" y="110" fill="#fff" font-weight="700">Unit 3 · Business behaviour</text>
+      <text x="520" y="130" fill="#eaf1ff" font-size="10.5">企业目标·成本·市场结构·劳动市场</text>
+    </g>
+    <line x1="262" y1="116" x2="418" y2="116" stroke="#3a4b66" stroke-width="2.2" marker-end="url(#ar)"/>
+    <text x="340" y="108" text-anchor="middle" font-size="10.5" fill="#1a4fa0" font-weight="700">微观纵深</text>
+    <text x="340" y="144" text-anchor="middle" font-size="10" fill="#5b6770">从「市场」深入到「企业内部与结构」</text>
+
+    <!-- 宏观主线（下行）：U2 → U4 -->
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="60"  y="194" width="200" height="64" rx="10" fill="#0b3d8c"/>
+      <text x="160" y="220" fill="#fff" font-weight="700">Unit 2 · Macro performance &amp; policy</text>
+      <text x="160" y="240" fill="#dce8f7" font-size="10.5">AD/AS·增长·通胀失业·财政货币供给</text>
+
+      <rect x="420" y="194" width="200" height="64" rx="10" fill="#0a6cae"/>
+      <text x="520" y="220" fill="#fff" font-weight="700">Unit 4 · Global economy</text>
+      <text x="520" y="240" fill="#dcf0f7" font-size="10.5">全球化·贸易·汇率·发展·国家角色</text>
+    </g>
+    <line x1="262" y1="226" x2="418" y2="226" stroke="#3a4b66" stroke-width="2.2" marker-end="url(#ar)"/>
+    <text x="340" y="218" text-anchor="middle" font-size="10.5" fill="#0b3d8c" font-weight="700">宏观延展</text>
+    <text x="340" y="254" text-anchor="middle" font-size="10" fill="#5b6770">把 AD/AS 与政策拓展到开放经济</text>
+
+    <!-- U1 → U2（微观到宏观的桥梁：市场均衡 ↔ 宏观均衡） -->
+    <path d="M160,148 C160,175 160,180 160,192" fill="none" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <text x="40" y="172" font-size="10" fill="#5b6770">价格机制 ↔ 宏观均衡</text>
+
+    <!-- U3 → U4（企业微观到全球宏观：竞争力、劳动、FDI） -->
+    <path d="M520,148 C520,175 520,180 520,192" fill="none" stroke="#7b8794" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <text x="540" y="172" font-size="10" fill="#5b6770">企业→全球：竞争力·FDI·劳动</text>
+
+    <!-- AO 层级阶梯（底部） -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="60"  y="300" width="120" height="40" rx="8" fill="#e8f0ff" stroke="#1a4fa0"/>
+      <text x="120" y="324" fill="#0a2a5e" font-weight="700">AO1 知识</text>
+      <rect x="200" y="300" width="120" height="40" rx="8" fill="#d6e4fb" stroke="#1a4fa0"/>
+      <text x="260" y="324" fill="#0a2a5e" font-weight="700">AO2 应用</text>
+      <rect x="340" y="300" width="120" height="40" rx="8" fill="#c4d8f5" stroke="#0b3d8c"/>
+      <text x="400" y="324" fill="#0a2a5e" font-weight="700">AO3 分析</text>
+      <rect x="480" y="300" width="120" height="40" rx="8" fill="#b2ccf0" stroke="#0b3d8c"/>
+      <text x="540" y="324" fill="#0a2a5e" font-weight="700">AO4 评价</text>
+    </g>
+    <line x1="180" y1="320" x2="200" y2="320" stroke="#3a4b66" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="320" y1="320" x2="340" y2="320" stroke="#3a4b66" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="460" y1="320" x2="480" y2="320" stroke="#3a4b66" stroke-width="1.6" marker-end="url(#ar)"/>
+
+    <text x="340" y="362" text-anchor="middle" font-size="11" fill="#5b6770">IAS 卷（U1–2）：AO1+AO2 合计 57.5%，侧重知识与应用</text>
+    <text x="340" y="380" text-anchor="middle" font-size="11" fill="#5b6770">IA2 卷（U3–4）：AO3+AO4 合计 58.8%，侧重分析与评价</text>
+
+    <!-- 底部总结 -->
+    <rect x="60" y="404" width="560" height="50" rx="12" fill="#eef3ff" stroke="#c8d6f5"/>
+    <text x="340" y="426" text-anchor="middle" font-size="12.5" fill="#0a2a5e" font-weight="700">认知进阶：微观市场 → 企业结构与行为 ｜ 宏观均衡 → 全球经济与发展</text>
+    <text x="340" y="444" text-anchor="middle" font-size="12.5" fill="#0a2a5e" font-weight="700">能力进阶：知识应用（IAS） → 分析评价（IA2）</text>
+  </svg>
+
+  <h3>逐层递进关系</h3>
+  <ul class="big">
+    <li><b>微观主线 U1→U3：</b>Unit 1 用供需—弹性—剩余—失灵—干预建立「市场价格如何形成、何时失灵、如何纠偏」的完整闭环；
+      Unit 3 则把镜头从「市场」推进到「企业内部」——成本曲线、企业目标、市场结构谱系（完全竞争→垄断竞争→寡头→垄断→买方垄断）、可竞争性与劳动市场，
+      并评估政府如何干预以促进竞争。是「市场 → 企业 + 结构」的纵深推进。</li>
+    <li><b>宏观主线 U2→U4：</b>Unit 2 用 AD/AS 模型、国民收入循环流与乘数建立「封闭宏观」框架，并配备财政/货币/供给侧政策工具箱；
+      Unit 4 则把这一框架<b>开放化</b>——全球化、比较优势与贸易、汇率与国际收支、贫困与不平等、国家角色与发展经济学，
+      并把宏观政策用于应对全球外部冲击。是「封闭宏观 → 开放宏观 + 发展」的延展。</li>
+    <li><b>两条主线的交叉：</b>U1 的价格机制与 U2 的宏观均衡通过「市场均衡 ↔ 宏观均衡」桥接；
+      U3 的企业行为与 U4 的全球经济通过「国际竞争力、FDI、劳动市场」串联——企业的成本结构与市场结构直接影响一国的国际竞争力与贸易格局。</li>
+    <li><b>AO 能力层级的阶梯抬升：</b>IAS 阶段（U1–2）AO1+AO2 合计 57.5%，试卷以简答题与数据分析为主，侧重「知道—会用」；
+      IA2 阶段（U3–4）AO3+AO4 合计 58.8%，试卷以两道 20 分论述题收尾，侧重「分析—评价」。考生需在 IA2 阶段显著强化多阶段推理与有根据的判断能力。</li>
+  </ul>
+</section>
+
+<!-- 6. 核心术语对照 -->
+<section>
+  <h2><span class="tag">术语</span>六、核心术语中英对照表</h2>
+  <p class="big">以下术语均出自规范文本各单元内容，是理解 IAL 经济学命题与作答的基础词汇。</p>
+  <div class="grid2">
+    <table>
+      <tr><th>英文</th><th>中文</th><th>所属单元</th></tr>
+      <tr><td>Supply and Demand</td><td>供给与需求</td><td>U1</td></tr>
+      <tr><td>Price Elasticity of Demand (PED)</td><td>需求价格弹性</td><td>U1</td></tr>
+      <tr><td>Price Elasticity of Supply (PES)</td><td>供给价格弹性</td><td>U1</td></tr>
+      <tr><td>Consumer / Producer Surplus</td><td>消费者 / 生产者剩余</td><td>U1</td></tr>
+      <tr><td>Market Failure</td><td>市场失灵</td><td>U1</td></tr>
+      <tr><td>Externality</td><td>外部性</td><td>U1</td></tr>
+      <tr><td>Public Goods</td><td>公共品</td><td>U1</td></tr>
+      <tr><td>Government Failure</td><td>政府失灵</td><td>U1</td></tr>
+      <tr><td>Marginal Utility</td><td>边际效用</td><td>U1</td></tr>
+      <tr><td>Aggregate Demand (AD)</td><td>总需求</td><td>U2</td></tr>
+      <tr><td>Aggregate Supply (AS)</td><td>总供给</td><td>U2</td></tr>
+      <tr><td>Inflation / Deflation</td><td>通胀 / 通缩</td><td>U2</td></tr>
+      <tr><td>Unemployment</td><td>失业</td><td>U2</td></tr>
+      <tr><td>Fiscal Policy</td><td>财政政策</td><td>U2 / U4</td></tr>
+      <tr><td>Monetary Policy</td><td>货币政策</td><td>U2 / U4</td></tr>
+      <tr><td>Supply-side Policy</td><td>供给侧政策</td><td>U2 / U4</td></tr>
+      <tr><td>Multiplier</td><td>乘数</td><td>U2</td></tr>
+      <tr><td>Phillips Curve</td><td>菲利普斯曲线</td><td>U2</td></tr>
+      <tr><td>Market Structure</td><td>市场结构</td><td>U3</td></tr>
+      <tr><td>Perfect Competition</td><td>完全竞争</td><td>U3</td></tr>
+      <tr><td>Monopoly / Oligopoly</td><td>垄断 / 寡头</td><td>U3</td></tr>
+      <tr><td>Monopsony</td><td>买方垄断</td><td>U3</td></tr>
+      <tr><td>Economies of Scale</td><td>规模经济</td><td>U3</td></tr>
+      <tr><td>Contestable Markets</td><td>可竞争市场</td><td>U3</td></tr>
+      <tr><td>Comparative Advantage</td><td>比较优势</td><td>U4</td></tr>
+      <tr><td>Exchange Rate</td><td>汇率</td><td>U4</td></tr>
+      <tr><td>Balance of Payments</td><td>国际收支</td><td>U2 / U4</td></tr>
+      <tr><td>Terms of Trade</td><td>贸易条件</td><td>U4</td></tr>
+      <tr><td>Globalisation</td><td>全球化</td><td>U4</td></tr>
+      <tr><td>Economic Development</td><td>经济发展</td><td>U4</td></tr>
+      <tr><td>Gini Coefficient</td><td>基尼系数</td><td>U4</td></tr>
+      <tr><td>Human Development Index (HDI)</td><td>人类发展指数</td><td>U4</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 7. 数据说明 -->
+<section>
+  <h2><span class="tag">说明</span>七、数据说明与备考要点</h2>
+  <div class="flownote">
+    <b>数据来源：</b>本页所有单元占比、AO 权重、题型分值、指令词分值、量化技能占比均提取自 Pearson Edexcel 官方规范文本
+    <i>Specification – Issue 2 – June 2018</i>（共 76 页），对应章节为 <i>Content and assessment overview</i>、
+    <i>Assessment objectives and weightings</i>、<i>Appendix 6: Command word taxonomy</i>、<i>Appendix 7: Quantitative skills</i>。
+  </div>
+  <ul class="big">
+    <li><b>量化技能至少占 20%：</b>QS1–QS9 涵盖比率/分数、百分比与百分点变化、均值/中位数/分位数、标准图形、指数、成本收益利润、货币转实际、弹性计算与解释、多形式信息分析。务必在 <code>Calculate</code> / <code>Draw</code> 类题目中展示过程。</li>
+    <li><b>论述题是分水岭：</b>IAS 卷 Section D 为 2 选 1（20 分），IA2 卷 Section C 为 3 选 2（40 分，合计占卷面 50%）。高分需呈现 AO3 多阶段推理链与 AO4 有根据的判断，仅罗列知识（AO1）难以超过 10 分。</li>
+    <li><b>能力层级的转移：</b>从 IAS 到 IA2，AO1 由 27.5% 降至 18.8%，AO4 由 20% 升至 30%。复习 IA2 时应显著增加「评价类」训练——比较不同政策优劣、判断证据有效性、提出有条件结论。</li>
+    <li><b>跨单元联动：</b>Unit 3 可引用 Unit 1–2 内容，Unit 4 可引用 Unit 1–3 内容。论述题常以真实经济情境（如 2008 金融危机、贸易战、新兴经济体）为切入，需整合多单元知识作答。</li>
+    <li><b>作图规范：</b><code>Draw</code> 类题（4 分）要求「准确标注」——轴、曲线、均衡点、方向变化均须清晰。微观卷重点：供需曲线、弹性、剩余、外部性、成本曲线、市场结构图；宏观卷重点：AD/AS、乘数、菲利普斯曲线、汇率决定。</li>
+    <li><b>计算器政策：</b>允许使用，但不得具备代数运算、符号微分/积分、联网或存储文字功能；考前须清空存储内容。</li>
+  </ul>
+  <p class="flownote"><b>缺失处补全说明：</b>规范文本未单独列出各单元「建议课时」，本解析未编造；如需教学规划参考，可结合各单元 AO 权重与卷面分值自行分配。
+    本页与同目录下 <code>AP微观经济学2026大纲解析.html</code> 等同属留学咨询系列的标准化产出。</p>
+</section>
+
+<p class="foot">资料来源：Pearson Edexcel《International Advanced Subsidiary/Advanced Level in Economics – Specification (Issue 2, © Pearson Education Limited 2018)》。
+本页为基于官方大纲的结构化解读，具体考题分布以当年真题为准。</p>
+
+</div>
+<a class="hds-logo" href="index.html" title="大维空间 · Higher-Dimensional Space">
+  <span class="hds-mark">H</span>
+  <span class="hds-text">
+    <span class="hds-cn">大维空间</span>
+    <span class="hds-en">Higher-Dimensional Space</span>
+  </span>
+</a>
+</body>
+</html>
