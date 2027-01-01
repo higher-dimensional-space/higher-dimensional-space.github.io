@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AP 微观经济学 2026 · 逐章详解与核心术语中英对照</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="brand-inner">
+    <svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".55" r="56" stroke="#9A7B4F" stroke-width="1.2"/>
+      <circle cx="60" cy="60" fill="none" opacity=".4" r="42" stroke="#0F9D8C" stroke-width="0.9"/>
+      <path d="M60 18 L96 78 L60 102 L24 78 Z" fill="none" opacity=".6" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 18 L96 78 M60 18 L24 78 M24 78 L96 78" opacity=".45" stroke="#9A7B4F" stroke-width="0.7"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".45" rx="46" ry="18" stroke="#2F6FED" stroke-width="0.9" transform="rotate(-24 60 60)"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".3" rx="46" ry="18" stroke="#2F6FED" stroke-width="0.9" transform="rotate(32 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="6"/>
+      <circle cx="60" cy="18" fill="#C2255C" opacity=".75" r="3.2"/>
+      <circle cx="96" cy="78" fill="#0F9D8C" opacity=".7" r="2.6"/>
+      <circle cx="24" cy="78" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Microeconomics 2026 · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">
+      依据 College Board《AP® Microeconomics<br>Course and Exam Description》V.1（© 2026）整理<br>共 6 个单元 · 36 个 Topic
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <h4>目 录</h4>
+  <div class="grp"><a href="#intro">导读 · 课程与考试结构</a>
+    <a class="sub" href="#format">考试形式与分值</a>
+    <a class="sub" href="#bigideas">四大 Big Ideas</a>
+    <a class="sub" href="#skills">四大技能类别</a>
+    <a class="sub" href="#unitmap">六单元权重地图</a>
+    <a class="sub" href="#logic">单元逻辑脉络</a>
+    <a class="sub" href="#frq">FRQ 任务类型</a>
+  </div>
+  <div class="grp">
+    <a href="#u1">Unit 1 · 基础经济概念</a>
+    <a href="#u2">Unit 2 · 供给与需求</a>
+    <a href="#u3">Unit 3 · 生产、成本与完全竞争</a>
+    <a href="#u4">Unit 4 · 不完全竞争</a>
+    <a href="#u5">Unit 5 · 生产要素市场</a>
+    <a href="#u6">Unit 6 · 市场失灵与政府角色</a>
+  </div>
+  <div class="grp"><a href="#appendix">附录 · 使用方法与缺口说明</a></div>
+</nav>
+
+<main>
+
+<h2 class="sec" id="intro">导读 · 课程与考试结构</h2>
+<div class="card">
+<p>AP 微观经济学（<span class="en">AP Microeconomics</span>）研究<strong>个体决策单位</strong>——消费者、企业、要素所有者——如何在稀缺条件下做选择，以及这些选择如何通过市场汇聚成价格与产量。课程围绕 <strong>4 个 Big Ideas（大概念）</strong> 与 <strong>4 类经济学技能</strong> 组织，内容分布在 <strong>6 个单元</strong> 中。</p>
+
+<p>考试的本质，是在考查「<strong>像经济学家一样建模、读图、解释与运算</strong>」的能力。其中<strong>作图（Skill 4）只在自由作答中考查</strong>，且占 FRQ 总分的 30–50%——这是 AP 微观经济学最鲜明的特征，也是中国学生最容易失分之处。</p>
+
+<h3 class="subsec" id="format">一、考试形式与整体占比</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:26%">项目</th><th>内容</th></tr></thead><tbody>
+<tr><td>考试总时长</td><td>2 小时 10 分钟</td></tr>
+<tr><td>Section I 单选题</td><td>60 题 · 占 <strong>66.65%</strong> · 70 分钟</td></tr>
+<tr><td>Section II 自由作答</td><td>3 题 · 占 <strong>33.35%</strong> · 60 分钟（含 10 分钟阅读时段）</td></tr>
+<tr><td>FRQ 构成</td><td>第 1 题长答题（Long，10 分）；第 2、3 题短答题（Short，各 5 分）</td></tr>
+<tr><td>计算器政策</td><td>自 2022–23 学年起（2023 春季考试），<strong>四则运算计算器（four-function）</strong>在两部分均允许使用</td></tr>
+<tr><td>评分方式</td><td>标准参照（criterion-referenced），非曲线排名；原始分换算为 1–5 分</td></tr>
+</tbody></table></div>
+
+<h3 class="subsec" id="bigideas">二、四大 Big Ideas（课程大概念，全程螺旋贯穿）</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:64px">缩写</th><th style="width:22%">English</th><th style="width:20%">中文</th><th>主题焦点（要点）</th></tr></thead><tbody>
+<tr><td><span class="pill pMKT">MKT</span></td><td class="en">Scarcity and Markets</td><td>稀缺性与市场</td><td>资源有限而欲望无限，故必须选择；市场经济中买卖双方共同决定价格与资源配置。</td></tr>
+<tr><td><span class="pill pCBA">CBA</span></td><td class="en">Costs, Benefits, and Marginal Analysis</td><td>成本、收益与边际分析</td><td>任何决策都有权衡；最优决策需比较各可行方案的<strong>额外（边际）</strong>成本与收益。</td></tr>
+<tr><td><span class="pill pPRD">PRD</span></td><td class="en">Production Choices and Behavior</td><td>生产选择与行为</td><td>企业追求成本最小化与利润最大化，这决定了短期与长期的生产决策。</td></tr>
+<tr><td><span class="pill pPOL">POL</span></td><td class="en">Market Failure and Public Policy</td><td>市场失灵与公共政策</td><td>私人市场未必有效配置资源；设计良好的公共政策力求提升效率与公平。</td></tr>
+</tbody></table></div>
+
+<h3 class="subsec" id="skills">三、四大技能类别（Skill Categories）及考查权重</h3>
+<p>4 类技能是考试的「任务底座」，交叉渗透于各单元。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:16%">技能类别</th><th>核心能力（子项）</th><th style="width:12%">单选题占比</th><th style="width:12%">自由作答占比</th></tr></thead><tbody>
+<tr><td><strong>1. 原理与模型</strong><br><span class="en small">Principles &amp; Models</span></td><td>1.A 描述概念／原理／模型；1.B 识别实例中的概念；1.C 用量化数据／计算进行识别；1.D 描述相似、差异与局限</td><td>30–42%</td><td>—</td></tr>
+<tr><td><strong>2. 解释</strong><br><span class="en small">Interpretation</span></td><td>2.A 解释某结果如何／为何发生；2.B 多变量下解释结果；2.C 用量化数据解释结果</td><td>37–47%</td><td>—</td></tr>
+<tr><td><strong>3. 推演</strong><br><span class="en small">Manipulation</span></td><td>3.A 判定某情境的结果；3.B 判定变化对其他市场的影响；3.C 用量化数据／计算判定变化的影响</td><td>16–25%</td><td>—</td></tr>
+<tr><td><strong>4. 作图与可视化</strong><br><span class="en small">Graphing &amp; Visuals</span></td><td>4.A 画准确标注的图；4.B 在图上展示对某情境的理解；4.C 在图上展示变化的影响</td><td>不在 MC 考查</td><td>30–50%</td></tr>
+</tbody></table></div>
+<p class="small"><strong>关键提示：</strong>技能 1+2+3 合计覆盖约 83–114%（区间有重叠，因题目常同时测多项）的单选题；技能 4（作图）是自由作答的「分水岭」——占 FRQ 总分的 30–50%。微观经济学对图形建模的要求远高于宏观，务必练熟 D/S 曲线、成本曲线、MC=MR、各类市场结构图的规范画法（轴、曲线、方向变化均须标注）。</p>
+
+<h3 class="subsec" id="unitmap">四、六大单元权重地图</h3>
+<p class="small">下表为各单元在<strong>单选题部分</strong>的考查权重与建议课时（按 45 分钟/节、每周 5 天、约 70 个教学日的一学期计）。权重为区间值，体现命题的灵活平衡；括号内标号（如 <span class="badge">MKT 1.1</span>）前段为所属 Big Idea。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:9%">单元</th><th style="width:28%">主题</th><th style="width:13%">单选题权重</th><th style="width:12%">建议课时</th><th>核心 Big Idea</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td>基础经济概念 Basic Economic Concepts</td><td>12–15%</td><td>~9–11 节</td><td><span class="pill pMKT">MKT</span> <span class="pill pCBA">CBA</span></td></tr>
+<tr><td>Unit 2</td><td>供给与需求 Supply and Demand</td><td>20–25%</td><td>~13–15 节</td><td><span class="pill pMKT">MKT</span> <span class="pill pPOL">POL</span></td></tr>
+<tr><td>Unit 3</td><td>生产、成本与完全竞争 Production, Cost &amp; Perfect Competition</td><td>22–25%</td><td>~11–13 节</td><td><span class="pill pCBA">CBA</span> <span class="pill pPRD">PRD</span></td></tr>
+<tr><td>Unit 4</td><td>不完全竞争 Imperfect Competition</td><td>15–22%</td><td>~8–10 节</td><td><span class="pill pPRD">PRD</span></td></tr>
+<tr><td>Unit 5</td><td>生产要素市场 Factor Markets</td><td>10–13%</td><td>~6–8 节</td><td><span class="pill pPRD">PRD</span></td></tr>
+<tr><td>Unit 6</td><td>市场失灵与政府角色 Market Failure &amp; Gov't Role</td><td>8–13%</td><td>~9–11 节</td><td><span class="pill pPOL">POL</span></td></tr>
+</tbody></table></div>
+
+<h3 class="subsec" id="frq">五、自由作答题（Section II，60 分钟，33.35%）</h3>
+<p>共 3 题：1 道长答题（10 分）＋ 2 道短答题（各 5 分），含 10 分钟阅读时段。四类任务及其在 FRQ 总分中的占比：</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:20%">任务类型</th><th style="width:14%">考查技能</th><th style="width:14%">FRQ 分值占比</th><th>说明</th></tr></thead><tbody>
+<tr><td>提出主张 Make assertions</td><td>1, 2, 3</td><td>10–20%</td><td>对经济概念、模型、结果或影响做出判断性陈述</td></tr>
+<tr><td>解释概念 Explain</td><td>1, 2, 3</td><td>25–35%</td><td>用证据／推理解释关系、模式、结果如何或为何发生</td></tr>
+<tr><td>数值分析 Numerical analysis</td><td>1, 2, 3</td><td>15–30%</td><td>进行计算或做需数值分析的主张（须展示过程）</td></tr>
+<tr><td>作图／可视化 Create graphs</td><td>4</td><td>30–50%</td><td>画准确标注的图，并在图上展示情境与变化（占大头）</td></tr>
+</tbody></table></div>
+<p class="small"><strong>常用指令动词：</strong><span class="badge">Identify</span>指出，无需展开；<span class="badge">Explain</span>解释如何／为何；<span class="badge">Calculate</span>计算，须展示步骤；<span class="badge">Draw a correctly labeled</span>画图并标注；<span class="badge">Show / Label / Plot / Indicate</span>在图上标明轴、曲线与方向变化。</p>
+</div>
+
+<h2 class="sec" id="logic">六、六大单元的内在逻辑脉络</h2>
+<div class="card">
+<p>CED 对单元顺序做了精心编排，呈现一条「<strong>从个体决策 → 市场运行 → 企业行为 → 结构对比 → 要素市场 → 政府纠偏</strong>」的递进路线，而 4 个 Big Idea 像经线一样贯穿全程。</p>
+
+<div class="figure">
+<b>结构图（自上而下）：</b>
+<ul class="tight ex">
+<li><span class="pill pMKT">MKT</span> <span class="pill pCBA">CBA</span> <span class="pill pPRD">PRD</span> <span class="pill pPOL">POL</span> 四大 Big Idea 螺旋贯穿全程</li>
+<li><strong>U1 基础概念</strong>：稀缺 · 机会成本 · 边际</li>
+<li><strong>U2 供需</strong>：价格机制 · 弹性 · 剩余</li>
+<li><strong>U3 生产与完全竞争</strong>：成本曲线 · MC = MR</li>
+<li><strong>U4 不完全竞争</strong>：垄断 · 垄断竞争 · 寡头</li>
+<li><strong>U5 要素市场</strong>：MRP = MRC · 买方垄断</li>
+<li><strong>U6 市场失灵</strong>：外部性 · 公共品 · 政府</li>
+</ul>
+</div>
+
+<h3 class="subsec">逐层递进关系（为什么是这个顺序）</h3>
+<ul class="tight">
+<li><strong>U1 是基础「语言与方法」：</strong>稀缺、机会成本、PPC、比较优势、成本—收益、边际分析——这些是后续所有推理的词汇与思维工具。没有 U1，U2 的需求／供给、U3 的边际成本都无从定义。图形建模也在此首次登场。</li>
+<li><strong>U2 让市场「动起来」：</strong>在 U1 的稀缺与边际框架下，用 D/S 曲线解释价格如何由买卖双方的边际收益／边际成本（即消费者／生产者剩余）共同决定。U2 把抽象概念变成可计算、可画图的均衡模型，并为 U3 埋下「供给从何而来」的伏笔。</li>
+<li><strong>U3 回答「供给曲线到底从哪来」：</strong>U2 把供给当作给定，U3 用生产函数与成本曲线（尤其是 MC）<strong>从企业内部推导出供给曲线</strong>，并给出 MC = MR 的利润最大化规则。完全竞争在此成为衡量「效率」的基准（长期无超额利润、配置＋生产均有效）。</li>
+<li><strong>U4 以 U3 为基准做「结构对比」：</strong>当市场偏离完全竞争（垄断、垄断竞争、寡头），价格更高、产量更低、产生<strong>无谓损失（DWL）</strong>。这正是用 U3 的基准来量化「偏离效率」的程度；博弈论处理寡头间的策略互动。</li>
+<li><strong>U5 把 U3 逻辑「换一个市场重演」：</strong>把利润最大化从产品市场平移到<strong>要素（投入）市场</strong>——企业按 MRP = MRC 决定雇佣量，并考察买方垄断这一与卖方垄断对称的特殊结构。它与 U3 是同一套最优化逻辑的两个侧面。</li>
+<li><strong>U6 是「综合收口与价值归宿」：</strong>用前文的剩余（U2）、效率与基准（U3/U4）、市场结构（U4）、要素（U5）来判定<strong>市场何时失灵</strong>（外部性使私人≠社会成本／收益、公共品供给不足、不平等），并评估税／补贴／管制等政府干预能否增进效率与公平。</li>
+</ul>
+
+<h3 class="subsec">贯穿全程的两条暗线</h3>
+<ul class="tight">
+<li><strong>效率暗线（纵向闭环）：</strong>U2 均衡＝边际社会收益＝边际社会成本（有效）；U3 完全竞争长期实现双重效率；U4 不完全竞争制造 DWL；U6 外部性／公共品是更根本的失灵。一条「有效 → 偏离 → 纠偏」的效率主线清晰贯穿。</li>
+<li><strong>技能螺旋暗线（横向穿插）：</strong>4 类技能并非独立单元，而是从 U1 起就嵌入每个单元——「作图（Skill 4）」在 U1 引入、U2/U3 强化、U4/U6 综合，最终在 FRQ 中占 30–50% 分值。</li>
+</ul>
+</div>
+
+<h2 class="sec" id="strategy">七、备考要点与学习路线建议</h2>
+<div class="card">
+<ul class="tight">
+<li><strong>权重决定时间分配：</strong>U2（20–25%）＋ U3（22–25%）合计近半壁江山，应投入最多精力；U1、U4 次之；U5、U6 占比相对小但不可裸考。</li>
+<li><strong>主攻技能 1＋2（合计约 67–89% 单选题）：</strong>单选题大头是「定义／描述模型」与「解释结果为何发生」，大量刷情境化 MC 题是关键。</li>
+<li><strong>作图是微观的「胜负手」：</strong>Skill 4 不在 MC 出现，却占 FRQ 30–50%。务必规范画好 D/S、成本曲线、MC=MR、各市场结构图，做到轴、曲线、均衡点、方向变化全部清晰标注。</li>
+<li><strong>抓住「推导链」而非死记：</strong>理解 U3 成本曲线→供给曲线、U5 的 MRP=MRC 是 U3 逻辑的延伸、U4 的 DWL 是 U3 基准的偏离——顺着第六章的逻辑图复习，比逐条背诵更牢。</li>
+<li><strong>善用官方 Progress Check：</strong>每个单元配套约 10–25 道 MC 与 1–2 道 FRQ 的形成性测评，可用于定位薄弱点。</li>
+<li><strong>计算器与运算：</strong>四则运算计算器两部分均可使用；数值分析类题目（弹性、税收分担、利润）注意展示计算过程。</li>
+</ul>
+</div>
+
+<!--UNIT1-->
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 1</span>
+    <h2>Basic Economic Concepts<span class="cn">基础经济概念</span></h2>
+    <p class="unit-meta">单选题权重：<strong>12–15%</strong>｜建议课时：<strong>~9–11 节</strong>（45 分钟/节）｜核心 Big Idea：<span class="pill pMKT">MKT</span> <span class="pill pCBA">CBA</span></p>
+    <p class="unit-intro">本单元是全课程的「语言与方法论」地基。它要解决的不是某个具体市场，而是一组贯穿始终的思维工具：<strong>稀缺（scarcity）→ 选择（choice）→ 机会成本（opportunity cost）→ 权衡（trade-off）→ 边际决策（marginal decision）</strong>。图形建模也在此首次登场——生产可能性曲线（PPC）是学生接触的第一个经济学模型。没有 Unit 1，Unit 2 的需求与供给、Unit 3 的边际成本都无从定义。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:14%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>1.1 稀缺性</td><td><span class="pill pMKT">MKT</span></td><td>稀缺性、生产要素、机会成本与边际推理</td><td>PPC</td></tr>
+  <tr><td>1.2 资源配置与经济制度</td><td><span class="pill pMKT">MKT</span></td><td>生产什么／如何／为谁；传统、指令、市场经济</td><td>循环流向图</td></tr>
+  <tr><td>1.3 生产可能性曲线</td><td><span class="pill pMKT">MKT</span></td><td>效率、未充分利用、不可达、增长、机会成本计算</td><td>PPC（内凹/线性）</td></tr>
+  <tr><td>1.4 比较优势与贸易利得</td><td><span class="pill pMKT">MKT</span></td><td>绝对优势 vs 比较优势、贸易条件、专业化与贸易收益</td><td>PPC + 贸易线</td></tr>
+  <tr><td>1.5 成本—收益分析</td><td><span class="pill pCBA">CBA</span></td><td>边际收益与边际成本、MB=MC、沉没成本</td><td>MB/MC 图</td></tr>
+  <tr><td>1.6 边际分析与边际思维</td><td><span class="pill pCBA">CBA</span></td><td>边际效用递减、效用最大化、消费者选择</td><td>MU/P 图</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t1-1">
+    <header><span class="tno">Topic 1.1</span><h3>Scarcity<span class="cn">稀缺性</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点 Thematic Focus</span><p><strong>稀缺性与市场（MKT）</strong>：资源有限而欲望无限，必须做出选择。</p></div>
+        <div><span class="kLab">建议技能 Suggested Skill</span><p>1.A 描述经济概念／原理／模型；1.B 识别给定实例中的概念。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how scarcity influences choices and the functioning of markets.</p>
+        <p class="cnline">解释稀缺性如何影响选择以及市场的运作。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4>
+        <div class="kcwrap">
+          <p class="kcid">EK 1.1.1</p>
+          <p class="cnline"><strong>稀缺性（scarcity）</strong>：可用于生产商品与服务的资源是有限的，而人类的欲望是无限的，因此必须做出选择。</p>
+        </div>
+        <div class="kcwrap">
+          <p class="kcid">EK 1.1.2</p>
+          <p class="cnline"><strong>生产要素（factors of production）</strong>：土地（land）、劳动（labor）、资本（capital）、企业家才能（entrepreneurship）。</p>
+        </div>
+        <div class="kcwrap">
+          <p class="kcid">EK 1.1.3</p>
+          <p class="cnline"><strong>机会成本（opportunity cost）</strong>：为得到某物而放弃的<strong>次优替代方案</strong>的价值。</p>
+        </div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>稀缺 ≠ 贫穷。</strong>即使最富裕的社会也面临稀缺，因为人的欲望无限。这是经济学存在的前提。</li>
+          <li><strong>机会成本不是"所有放弃的东西之和"</strong>，而是其中<strong>价值最高的那一个</strong>。考试常在此设陷阱。</li>
+          <li><strong>边际推理（marginal reasoning）</strong>：理性人比较"再多一单位"的收益与成本，即比较 MB 与 MC，而非比较总量。</li>
+          <li><strong>生产要素的记忆法：</strong>Land（土地／自然资源）、Labor（劳动）、Capital（资本品／机器设备）、Entrepreneurship（企业家才能，承担风险与组织生产）。</li>
+        </ul>
+      </div>
+      <div class="figure"><b>常见陷阱：</b>把"资本"理解为"钱"。在经济学中，资本指<strong>用于生产的制成品</strong>（机器、厂房、工具），而非金融资本。</div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-2">
+    <header><span class="tno">Topic 1.2</span><h3>Resource Allocation and Economic Systems<span class="cn">资源配置与经济制度</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：社会决定生产什么、如何生产、为谁生产。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述；1.D 描述相似、差异与局限。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how economic systems differ in how they allocate scarce resources.</p>
+        <p class="cnline">解释不同经济制度在配置稀缺资源方式上的差异。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.2.1</p><p class="cnline">每个社会都必须回答三个问题：<strong>生产什么（what）、如何生产（how）、为谁生产（for whom）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.2</p><p class="cnline"><strong>传统经济（traditional economy）</strong>：由习俗、惯例与历史决定资源配置。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.3</p><p class="cnline"><strong>指令经济（command／centrally planned economy）</strong>：由政府或中央计划者决定资源配置。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.4</p><p class="cnline"><strong>市场经济（market economy）</strong>：由分散的买者与卖者通过价格与自由市场相互作用决定资源配置。</p></div>
+      <div class="kcwrap"><p class="kcid">EK 1.2.5</p><p class="cnline">现实中的经济制度多为<strong>混合经济（mixed economy）</strong>，位于纯指令与纯市场之间。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>核心机制是价格信号：</strong>亚当·斯密的「看不见的手（invisible hand）」指个体追求自身利益的行为，经由价格引导，无意间促进了社会福利。</li>
+          <li><strong>循环流向图（circular flow diagram）</strong>：家庭在<strong>要素市场（factor market）</strong>提供要素换取收入，再到<strong>产品市场（product market）</strong>支出；企业在产品市场销售、在要素市场购买投入。</li>
+          <li><strong>考试角度：</strong>常要求判断某情境属于哪种经济制度，或指出价格在其中扮演的角色（「rationing function of prices」——价格的配给功能）。</li>
+        </ul>
+      </div>
+      <div class="figure"><b>关键术语：</b>scarcity 稀缺 · factors of production 生产要素 · land/labor/capital/entrepreneurship 土地/劳动/资本/企业家才能 · opportunity cost 机会成本 · trade-off 权衡 · marginal analysis 边际分析 · circular flow diagram 循环流向图 · mixed economy 混合经济</div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-3">
+    <header><span class="tno">Topic 1.3</span><h3>Production Possibilities Curve<span class="cn">生产可能性曲线</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：稀缺迫使社会在两种物品之间取舍。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A 画准确标注的图；1.C 用量化数据识别。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Use a production possibilities curve to explain the concepts of scarcity, opportunity cost, efficiency, underutilization, economic growth, and technological change.</p>
+        <p class="cnline">运用生产可能性曲线解释稀缺性、机会成本、效率、未充分利用、经济增长与技术变革。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.3.1</p><p class="cnline">PPC 表示在<strong>固定资源与技术</strong>下，一个经济体能够生产的两种物品的各种组合。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.3.2</p><p class="cnline"><strong>曲线上的点</strong>＝生产效率（productive efficiency）；<strong>曲线内的点</strong>＝资源未充分利用或配置低效；<strong>曲线外的点</strong>＝当前不可达。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.3.3</p><p class="cnline">PPC 上两点间的<strong>机会成本</strong>＝沿曲线从一点移动到另一点时，一种物品的增加量所对应的另一种物品的减少量。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.3.4</p><p class="cnline">当机会成本<strong>恒定</strong>时，PPC 为<strong>直线</strong>；当机会成本<strong>递增</strong>时，PPC 呈<strong>向外弯曲（bowed-out / concave）</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>为什么 PPC 通常是外凸的？</strong>因为资源并非完全通用——生产更多 A 时，最先被转移的是最适合生产 A 的资源，代价低；越往后需要转移越不适合的资源，代价越高，于是机会成本递增。</li>
+          <li><strong>经济增长</strong>表现为 PPC <strong>整体向外移动</strong>（资源增加或技术进步）；若只有某一物品的技术进步，则 PPC <strong>沿该轴方向外移</strong>（单侧偏转）。</li>
+          <li><strong>考试陷阱：</strong>把"PPC 向外移动"与"从曲线内的点移动到曲线上"混为一谈——前者是增长，后者是消除失业/闲置，两者图形不同。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-4">
+    <header><span class="tno">Topic 1.4</span><h3>Comparative Advantage and Trade<span class="cn">比较优势与贸易</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：专业化与贸易能带来互利。</p></div>
+      <div><span class="kLab">建议技能</span><p>1.C 计算识别；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how specialization and trade according to comparative advantage can benefit individuals, businesses, and nations.</p>
+        <p class="cnline">解释依据比较优势进行的专业化与贸易如何使个人、企业与国家获益。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.4.1</p><p class="cnline"><strong>绝对优势（absolute advantage）</strong>：单位投入能生产更多某物品；<strong>比较优势（comparative advantage）</strong>：生产某物品的<strong>机会成本更低</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.4.2</p><p class="cnline">只要两方的机会成本不同，双方都至少在一种物品上拥有比较优势，因而都能从贸易中获益。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.4.3</p><p class="cnline"><strong>贸易条件（terms of trade）</strong>落在两方机会成本之间时，双方均可获得比自给自足更高的消费组合。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.4.4</p><p class="cnline"><strong>贸易利得（gains from trade）</strong>表现为消费可能性超出了本国 PPC。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>区分两个易混概念：</strong>绝对优势看"产量"，比较优势看"机会成本"。一国可能在两种物品上都没有绝对优势，但必然在其中一种上有比较优势。</li>
+          <li><strong>专业化是有边界的：</strong>机会成本递增意味着完全专业化未必最优；运输成本、国家安全与就业结构也会限制专业化程度。</li>
+          <li><strong>与 Unit 2.9 的衔接：</strong>比较优势理论是国际贸易公共政策（关税、配额）分析的理论起点。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-5">
+    <header><span class="tno">Topic 1.5</span><h3>Cost-Benefit Analysis<span class="cn">成本—收益分析</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>成本、收益与边际分析（CBA）</strong>：最优决策须比较额外成本与额外收益。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 计算识别；2.A 解释结果为何发生。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how marginal analysis informs cost–benefit decisions.</p>
+        <p class="cnline">解释边际分析如何为成本—收益决策提供依据。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.5.1</p><p class="cnline">理性决策者会比较<strong>边际收益（marginal benefit, MB）</strong>与<strong>边际成本（marginal cost, MC）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.5.2</p><p class="cnline">当 <strong>MB &gt; MC</strong> 时，应增加该活动；当 MB &lt; MC 时应减少；最优量满足 <strong>MB = MC</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.5.3</p><p class="cnline"><strong>沉没成本（sunk cost）</strong>是已经发生且不可收回的支出，理性决策<strong>不应</strong>考虑它。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>"边际"是 AP 微观最高频的词。</strong>凡遇"应该多做还是少做"的问题，一律走 MB vs MC 的框架。</li>
+          <li><strong>沉没成本谬误</strong>：如"票已买了所以必须看完烂片"。理性决策只看未来的 MB 与 MC。</li>
+          <li><strong>与 Unit 3.5 的关系：</strong>企业利润最大化的 MR=MC，正是 MB=MC 在产出决策上的具体应用。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-6">
+    <header><span class="tno">Topic 1.6</span><h3>Marginal Analysis and Consumer Choice<span class="cn">边际分析与消费选择</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>成本、收益与边际分析（CBA）</strong>：消费者在预算约束下追求效用最大化。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.C 用量化数据判定影响；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how consumers maximize utility given a budget constraint.</p>
+        <p class="cnline">解释消费者如何在预算约束下实现效用最大化。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.6.1</p><p class="cnline"><strong>边际效用递减规律（law of diminishing marginal utility）</strong>：随着某物品消费量增加，每新增一单位带来的额外效用趋于下降。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.6.2</p><p class="cnline">效用最大化条件：<strong>MU<sub>X</sub>/P<sub>X</sub> = MU<sub>Y</sub>/P<sub>Y</sub></strong>，即每一元钱花在不同物品上带来的边际效用相等。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.6.3</p><p class="cnline">若 <strong>MU<sub>X</sub>/P<sub>X</sub> &gt; MU<sub>Y</sub>/P<sub>Y</sub></strong>，应增加 X 的购买；反之亦然。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.6.4</p><p class="cnline"><strong>总效用（total utility）</strong>最大化时，<strong>边际效用（marginal utility）</strong>为零；之后继续消费会使总效用下降。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>为什么需求曲线向右下倾斜？</strong>边际效用递减是一个解释：消费越多，愿意为额外一单位支付的价格越低。</li>
+          <li><strong>计算模板：</strong>先算每种物品的 MU/P，比较大小；把钱从 MU/P 小的物品转到 MU/P 大的物品，直到两者相等。</li>
+          <li><strong>考试陷阱：</strong>不要说"效用最大化时各物品边际效用相等"——必须<strong>除以价格</strong>后相等。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 1 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:32%">English</th><th style="width:24%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">scarcity</td><td>稀缺性</td><td>资源有限而欲望无限，是一切经济问题与"选择"的根源。</td></tr>
+    <tr><td class="en">factors of production</td><td>生产要素</td><td>生产投入的四分法：土地、劳动、资本、企业家才能。</td></tr>
+    <tr><td class="en">land / labor / capital / entrepreneurship</td><td>土地／劳动／资本／企业家才能</td><td>分别对应自然资源、人力投入、制成品投入与组织创新。</td></tr>
+    <tr><td class="en">opportunity cost</td><td>机会成本</td><td>放弃的次优方案的价值；AP 高频计算点。</td></tr>
+    <tr><td class="en">trade-off</td><td>权衡</td><td>为获得某物而不得不放弃他物的处境。</td></tr>
+    <tr><td class="en">marginal analysis</td><td>边际分析</td><td>比较"额外一单位"的收益与成本来决策。</td></tr>
+    <tr><td class="en">marginal benefit (MB)</td><td>边际收益</td><td>多消费/生产一单位带来的额外收益。</td></tr>
+    <tr><td class="en">marginal cost (MC)</td><td>边际成本</td><td>多生产一单位所增加的额外成本。</td></tr>
+    <tr><td class="en">sunk cost</td><td>沉没成本</td><td>已发生且不可收回，理性决策中应忽略。</td></tr>
+    <tr><td class="en">production possibilities curve (PPC)</td><td>生产可能性曲线</td><td>固定资源与技术下两种物品可生产组合的边界。</td></tr>
+    <tr><td class="en">productive efficiency</td><td>生产效率</td><td>以最低成本生产，即 PPC 上的点。</td></tr>
+    <tr><td class="en">allocative efficiency</td><td>配置效率</td><td>生产社会最需要的组合（MSB=MSC）。</td></tr>
+    <tr><td class="en">underutilization</td><td>资源未充分利用</td><td>PPC 以内的点，代表失业或闲置。</td></tr>
+    <tr><td class="en">economic growth</td><td>经济增长</td><td>PPC 向外移动，来自资源增加或技术进步。</td></tr>
+    <tr><td class="en">circular flow diagram</td><td>循环流向图</td><td>展示家庭与企业间产品与要素的双向流动。</td></tr>
+    <tr><td class="en">absolute advantage</td><td>绝对优势</td><td>单位投入产量更高者。</td></tr>
+    <tr><td class="en">comparative advantage</td><td>比较优势</td><td>机会成本更低者，决定贸易模式。</td></tr>
+    <tr><td class="en">terms of trade</td><td>贸易条件</td><td>两国交换比率，须介于双方机会成本之间。</td></tr>
+    <tr><td class="en">utility</td><td>效用</td><td>消费带来的满足感，用于分析消费者选择。</td></tr>
+    <tr><td class="en">total utility / marginal utility</td><td>总效用／边际效用</td><td>累计满足感 vs 新增一单位带来的增量满足感。</td></tr>
+    <tr><td class="en">budget constraint</td><td>预算约束</td><td>收入与价格限定的可购买组合集合。</td></tr>
+    <tr><td class="en">traditional / command / market economy</td><td>传统／指令／市场经济</td><td>由习俗、政府计划、价格机制分别决定资源配置。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT2-->
+<section class="unit" id="u2">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 2</span>
+    <h2>Supply and Demand<span class="cn">供给与需求</span></h2>
+    <p class="unit-meta">单选题权重：<strong>20–25%</strong>｜建议课时：<strong>~13–15 节</strong>｜核心 Big Idea：<span class="pill pMKT">MKT</span> <span class="pill pPOL">POL</span></p>
+    <p class="unit-intro">这是 AP 微观中<strong>权重最高、图形最密集</strong>的单元。Unit 1 给了你"稀缺与边际"的语言，Unit 2 就用这套语言建立第一个完整的市场模型：<strong>需求曲线</strong>来自消费者的边际收益，<strong>供给曲线</strong>来自企业的边际成本，二者相交决定<strong>均衡价格与产量</strong>；<strong>弹性</strong>把"变化多少"精确化；<strong>消费者剩余与生产者剩余</strong>把"谁得利、得多少"量化；最后引入<strong>政府干预（价格管制、税收、配额）与国际贸易</strong>，考察市场偏离均衡时的福利后果。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:16%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>2.1 需求</td><td><span class="pill pMKT">MKT</span></td><td>需求定律、需求表/曲线、点移动与线移动、正常品与低档品</td><td>D 曲线</td></tr>
+  <tr><td>2.2 供给</td><td><span class="pill pMKT">MKT</span></td><td>供给定律、供给表/曲线、投入价格与技术等决定因素</td><td>S 曲线</td></tr>
+  <tr><td>2.3 需求价格弹性</td><td><span class="pill pMKT">MKT</span></td><td>中点法计算、富有/缺乏/单位弹性、决定因素、总收益检验</td><td>弹性与 TR</td></tr>
+  <tr><td>2.4 供给价格弹性</td><td><span class="pill pMKT">MKT</span></td><td>时间跨度与投入可得性、公式与图形</td><td>S 弹性</td></tr>
+  <tr><td>2.5 其他弹性</td><td><span class="pill pMKT">MKT</span></td><td>交叉价格弹性（替代品/互补品）、收入弹性（正常/低档、必需/奢侈）</td><td>—</td></tr>
+  <tr><td>2.6 均衡与剩余</td><td><span class="pill pMKT">MKT</span></td><td>均衡价格/产量、消费者剩余、生产者剩余、总剩余、配置效率</td><td>D/S + CS/PS</td></tr>
+  <tr><td>2.7 失衡与均衡变动</td><td><span class="pill pMKT">MKT</span></td><td>过剩/短缺、价格自动恢复均衡、单线移动与双线移动</td><td>D/S 变动</td></tr>
+  <tr><td>2.8 政府干预</td><td><span class="pill pPOL">POL</span></td><td>价格上限/下限、消费税与税收归宿、补贴、配额、无谓损失</td><td>税收楔子</td></tr>
+  <tr><td>2.9 国际贸易与公共政策</td><td><span class="pill pPOL">POL</span></td><td>比较优势与贸易、赢家与输家、关税、配额、倾销、贸易协定</td><td>关税图</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t2-1">
+    <header><span class="tno">Topic 2.1</span><h3>Demand<span class="cn">需求</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：买者的边际收益决定支付意愿。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A 画准确标注的图；1.B 识别概念。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how changes in the determinants of demand affect quantity demanded and result in a change in demand or movement along the demand curve.</p>
+        <p class="cnline">解释需求决定因素的变化如何影响需求量，并导致需求曲线移动或沿需求曲线移动。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.1.1</p><p class="cnline"><strong>需求定律（law of demand）</strong>：其他条件不变时，价格上升，需求量下降；价格下降，需求量上升。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.2</p><p class="cnline">需求曲线向右下方倾斜，反映<strong>边际收益递减</strong>带来的支付意愿递减。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.3</p><p class="cnline"><strong>需求变动（shift）vs. 需求量变动（movement along）</strong>：只有自身价格变化导致沿线移动；其他因素导致整条线移动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.4</p><p class="cnline">需求变动的决定因素：<strong>收入</strong>、<strong>相关商品价格</strong>（替代品 substitutes／互补品 complements）、<strong>偏好</strong>、<strong>预期</strong>、<strong>买者数量</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.5</p><p class="cnline"><strong>正常品（normal good）</strong>：收入上升需求增加；<strong>低档品（inferior good）</strong>：收入上升需求减少。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>需求曲线（D）</strong>：横轴＝数量 Q，纵轴＝价格 P，向右下倾斜。</li>
+          <li><strong>替代品</strong>：A 价格↑ → B 需求↑（右移）。<strong>互补品</strong>：A 价格↑ → B 需求↓（左移）。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>"其他条件不变"（ceteris paribus）是需求定律成立的前提。</strong>考试常问"下列哪项会使需求曲线移动"——答案必须<em>不是</em>该商品自身价格。</li>
+          <li><strong>收入效应的方向取决于商品类型：</strong>收入上升时，正常品右移、低档品左移。吉芬商品（Giffen good）是低档品的极端情形，AP 微观不要求掌握。</li>
+          <li><strong>需求曲线移动 vs. 供给量变化：</strong>题目若给"收入上升"，先判定是正常品还是低档品，再决定 D 右移或左移。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-2">
+    <header><span class="tno">Topic 2.2</span><h3>Supply<span class="cn">供给</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：卖者的边际成本决定供给意愿。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A 画图；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how changes in the determinants of supply affect quantity supplied and result in a change in supply or movement along the supply curve.</p>
+        <p class="cnline">解释供给决定因素的变化如何影响供给量，并导致供给曲线移动或沿供给曲线移动。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.2.1</p><p class="cnline"><strong>供给定律（law of supply）</strong>：其他条件不变时，价格上升，供给量增加。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.2.2</p><p class="cnline">供给曲线向右上方倾斜，反映<strong>边际成本递增</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.2.3</p><p class="cnline">供给变动的决定因素：<strong>投入品价格</strong>、<strong>技术</strong>、<strong>预期</strong>、<strong>卖者数量</strong>、相关商品价格。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>供给曲线本质上是企业的边际成本曲线</strong>——这一点在 Unit 3.6 会正式推导出来。此处先建立直觉：价格必须至少覆盖多生产一单位的成本，企业才愿意供给。</li>
+          <li><strong>技术改进的图形效果：</strong>生产成本下降 → S 右移 → 均衡价格下降、均衡数量上升。</li>
+          <li><strong>预期的影响：</strong>若预期未来价格上升，当前供给可能减少（囤货待涨）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-3">
+    <header><span class="tno">Topic 2.3</span><h3>Price Elasticity of Demand<span class="cn">需求价格弹性</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：弹性量化"反应程度"。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 计算识别；3.C 量化判定。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how the price elasticity of demand affects total revenue and market outcomes.</p>
+        <p class="cnline">解释需求价格弹性如何影响总收益与市场结果。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.3.1</p><p class="cnline"><strong>需求价格弹性（price elasticity of demand, PED）</strong>＝ 需求量变动百分比 ÷ 价格变动百分比。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.2</p><p class="cnline">取<strong>绝对值</strong>判断：|PED| &gt; 1＝富有弹性（elastic）；|PED| &lt; 1＝缺乏弹性（inelastic）；|PED| ＝ 1＝单位弹性（unit elastic）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.3</p><p class="cnline"><strong>中点法（midpoint method）</strong>：
+      PED = [(Q<sub>2</sub>−Q<sub>1</sub>) ÷ ((Q<sub>1</sub>+Q<sub>2</sub>)/2)] ÷ [(P<sub>2</sub>−P<sub>1</sub>) ÷ ((P<sub>1</sub>+P<sub>2</sub>)/2]。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.4</p><p class="cnline">决定因素：<strong>替代品的可获得性</strong>、<strong>预算占比</strong>、<strong>必需品 vs. 奢侈品</strong>、<strong>时间跨度</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.5</p><p class="cnline"><strong>总收益检验（total revenue test）</strong>：需求缺乏弹性时，涨价使 TR 上升；需求富有弹性时，涨价使 TR 下降；单位弹性时 TR 不变。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>为什么 PED 常取绝对值？</strong>需求定律决定了 PED 为负，但习惯上用绝对值描述"弹性大小"。</li>
+          <li><strong>时间维度的关键性：</strong>短期内汽油需求高度缺乏弹性（无法立刻换车），长期则变得富有弹性（可换小排量车、搬近公司）。这是 AP 最爱考的推理之一。</li>
+          <li><strong>与税收归宿的联系：</strong>弹性较小的一方承担更多税收负担——这一结论在 Unit 2.8 与 Unit 6.4 都会用到。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-4">
+    <header><span class="tno">Topic 2.4</span><h3>Price Elasticity of Supply<span class="cn">供给价格弹性</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：生产者的调整能力决定供给弹性。</p></div>
+      <div><span class="kLab">建议技能</span><p>1.C 计算识别；3.C 量化判定。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how the determinants of price elasticity of supply affect the ability of producers to respond to price changes.</p>
+        <p class="cnline">解释供给价格弹性的决定因素如何影响生产者对价格变化的反应能力。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.4.1</p><p class="cnline"><strong>供给价格弹性（price elasticity of supply, PES）</strong>＝ 供给量变动百分比 ÷ 价格变动百分比。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.4.2</p><p class="cnline">主要决定因素：<strong>时间跨度</strong>（越久越有弹性）、<strong>投入品可得性</strong>、<strong>产能闲置程度</strong>、<strong>库存</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>即期供给（momentary supply）几乎完全无弹性</strong>；短期供给弹性有限；长期供给最富有弹性——这是"时间"变量的经典三段式。</li>
+          <li><strong>完全无弹性的供给</strong>（如固定数量的土地、梵高原作）图形为垂直线；<strong>完全有弹性</strong>为水平线。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-5">
+    <header><span class="tno">Topic 2.5</span><h3>Other Elasticities<span class="cn">其他弹性</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：除价格外，收入与相关商品价格也影响需求。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 计算识别；2.B 多变量解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain the relationship between income and a good's demand, and the relationship between goods' prices and consumer choices, using concepts of income and cross-price elasticity.</p>
+        <p class="cnline">运用收入弹性与交叉价格弹性的概念，解释收入与商品需求之间的关系，以及商品价格与消费者选择之间的关系。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.5.1</p><p class="cnline"><strong>交叉价格弹性（cross-price elasticity）</strong>：为正＝替代品；为负＝互补品。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.5.2</p><p class="cnline"><strong>收入弹性（income elasticity）</strong>：为正＝正常品；为负＝低档品；大于 1＝奢侈品；介于 0 与 1 之间＝必需品。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>替代与互补的判据是符号，不是大小。</strong>题目常给出两类商品的价格—需求数据，只要能判断正负号即可定性。</li>
+          <li><strong>收入弹性在 Unit 6.5「不平等」中的应用：</strong>低收入群体对必需品支出占比高，通胀对其实际收入的侵蚀更重。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-6">
+    <header><span class="tno">Topic 2.6</span><h3>Market Equilibrium, Consumer and Producer Surplus<span class="cn">市场均衡与消费者／生产者剩余</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：均衡价格与剩余度量市场绩效。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A／4.B／4.C 作图与展示；2.C 量化解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how markets allocate resources, and how consumer and producer surplus measure the benefits from market participation.</p>
+        <p class="cnline">解释市场如何配置资源，以及消费者剩余与生产者剩余如何度量市场参与带来的收益。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.6.1</p><p class="cnline"><strong>市场均衡（market equilibrium）</strong>：在均衡价格处，需求量等于供给量，市场出清。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.6.2</p><p class="cnline"><strong>消费者剩余（consumer surplus, CS）</strong>＝支付意愿 − 实际支付，图形上是<strong>需求曲线以下、价格以上</strong>的三角形面积。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.6.3</p><p class="cnline"><strong>生产者剩余（producer surplus, PS）</strong>＝实际收到 − 愿意接受的最低价格，图形上是<strong>价格以下、供给曲线以上</strong>的三角形面积。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.6.4</p><p class="cnline"><strong>总剩余（total／social surplus）</strong>＝ CS + PS；在竞争市场均衡处达到最大，即<strong>配置效率（allocative efficiency）</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>三角形面积公式常考：</strong>CS = ½ × (均衡数量) × (最高支付意愿 − 均衡价格)。</li>
+          <li><strong>为什么均衡处总剩余最大？</strong>因为在低于均衡的产量处，仍存在 MB &gt; MC 的单位值得生产；在高于均衡处，MC &gt; MB，生产是浪费。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-7">
+    <header><span class="tno">Topic 2.7</span><h3>Market Disequilibrium and Changes in Equilibrium<span class="cn">市场失衡与均衡变动</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>稀缺性与市场（MKT）</strong>：失衡通过价格机制自我纠正。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A 判定结果；4.C 展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how markets respond to disequilibrium and how changes in the determinants of demand and supply change market equilibrium.</p>
+        <p class="cnline">解释市场如何应对失衡，以及需求与供给决定因素的变化如何改变市场均衡。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.7.1</p><p class="cnline">价格<strong>高于</strong>均衡 → <strong>过剩（surplus）</strong>，卖者降价压力 → 价格回落。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.7.2</p><p class="cnline">价格<strong>低于</strong>均衡 → <strong>短缺（shortage）</strong>，买者竞价 → 价格上升。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.7.3</p><p class="cnline">单线移动：D 增加 → P↑、Q↑；S 增加 → P↓、Q↑。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.7.4</p><p class="cnline">双线移动：若 D 与 S 同向移动，则数量确定、价格<strong>不确定</strong>（取决于相对幅度）；反向移动则价格确定、数量不确定。这是 FRQ 高频考点。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>"不确定"必须写明理由。</strong>仅写"不确定"不足以得分，需说明"取决于需求与供给移动的相对幅度"。</li>
+          <li><strong>记忆口诀：</strong>同向变（都增或都减）→ 量定、价不定；反向变 → 价定、量不定。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-8">
+    <header><span class="tno">Topic 2.8</span><h3>The Effects of Government Intervention in Markets<span class="cn">政府干预市场的影响</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场失灵与公共政策（POL）</strong>：干预改变均衡与福利分配。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.C 展示变化；2.A 解释结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how government policies such as price controls, taxes, subsidies, and quotas affect market outcomes and economic welfare.</p>
+        <p class="cnline">解释价格管制、税收、补贴与配额等政府政策如何影响市场结果与经济福利。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.8.1</p><p class="cnline"><strong>价格上限（price ceiling）</strong>：低于均衡价格时产生<strong>持续短缺</strong>、排队、配给与黑市。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.8.2</p><p class="cnline"><strong>价格下限（price floor）</strong>：高于均衡价格时产生<strong>持续过剩</strong>（如最低工资造成失业、农产品过剩）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.8.3</p><p class="cnline"><strong>消费税（excise tax／per-unit tax）</strong>在买卖价之间打入<strong>税收楔子（tax wedge）</strong>，均衡数量下降，产生<strong>无谓损失（deadweight loss, DWL）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.8.4</p><p class="cnline"><strong>税收归宿（tax incidence）</strong>取决于<strong>相对弹性</strong>：弹性较小（更缺乏弹性）的一方承担更大税负，与法定归宿无关。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.8.5</p><p class="cnline"><strong>补贴（subsidy）</strong>降低有效成本，使数量上升到超过社会最优水平，同样产生无谓损失。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>弹性与归宿的定量直觉：</strong>需求完全无弹性（垂直 D）时，消费者承担全部税收；供给完全无弹性（垂直 S）时，生产者承担全部税收。</li>
+          <li><strong>价格上限的典型案例：</strong>房租管制（rent control）——短期利好现有租户，长期减少供给与房屋维护质量。</li>
+          <li><strong>与 Unit 2.9 的衔接：</strong>关税本质上是对进口品征收的税，其福利分析（消费者剩余↓、生产者剩余↑、政府收入↑、DWL）与国内消费税同构。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-9">
+    <header><span class="tno">Topic 2.9</span><h3>International Trade and Public Policy<span class="cn">国际贸易与公共政策</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场失灵与公共政策（POL）</strong>：贸易政策重新分配福利。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.B 判定对其他市场的影响；4.C 展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain the effects of trade barriers and trade agreements on domestic markets and economic welfare.</p>
+        <p class="cnline">解释贸易壁垒与贸易协定对国内市场与经济福利的影响。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.9.1</p><p class="cnline">自由贸易下，世界价格决定国内消费、生产与进出口量；出口国获得 PS 增加，进口国获得 CS 增加。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.9.2</p><p class="cnline"><strong>关税（tariff）</strong>抬高进口品价格：国内消费者剩余减少，国内生产者剩余增加，政府获得关税收入，社会总福利因 DWL 而净损失。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.9.3</p><p class="cnline"><strong>配额（quota）</strong>限制进口数量，效果类似关税，但<strong>配额租金</strong>归属取决于许可发放方式（政府拍卖则归政府）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.9.4</p><p class="cnline"><strong>倾销（dumping）</strong>指控与反倾销措施，是贸易争端的常见形式。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.9.5</p><p class="cnline"><strong>贸易协定（如 WTO）</strong>旨在削减关税与非关税壁垒；区域一体化另有 NAFTA、ASEAN 等形式。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>标准关税图的四个区域：</strong>必须能标出国内供给量、国内需求量、进口量、世界价格线、税后世界价格线，以及 CS、PS、政府收入与两块 DWL 三角形。</li>
+          <li><strong>贸易的赢家与输家：</strong>进口国消费者受益、进口竞争行业生产者受损；这是 Unit 6.5 不平等议题的国际延伸。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 2 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:30%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">demand / quantity demanded</td><td>需求／需求量</td><td>整条曲线 vs. 某一价格下的具体数量，两者变动原因不同。</td></tr>
+    <tr><td class="en">law of demand</td><td>需求定律</td><td>价格与需求量反向变动的关系。</td></tr>
+    <tr><td class="en">substitutes / complements</td><td>替代品／互补品</td><td>交叉价格弹性符号为正／为负。</td></tr>
+    <tr><td class="en">normal good / inferior good</td><td>正常品／低档品</td><td>收入上升时需求增加／减少。</td></tr>
+    <tr><td class="en">supply / quantity supplied</td><td>供给／供给量</td><td>价格与供给量同向变动。</td></tr>
+    <tr><td class="en">law of supply</td><td>供给定律</td><td>价格与供给量正向变动的关系。</td></tr>
+    <tr><td class="en">input prices</td><td>投入品价格</td><td>上升则供给减少（左移）。</td></tr>
+    <tr><td class="en">price elasticity of demand (PED)</td><td>需求价格弹性</td><td>需求量变动%÷价格变动%，取绝对值判断。</td></tr>
+    <tr><td class="en">elastic / inelastic / unit elastic</td><td>富有弹性／缺乏弹性／单位弹性</td><td>|PED| 分别大于、小于、等于 1。</td></tr>
+    <tr><td class="en">midpoint method</td><td>中点法</td><td>用平均值作分母，避免方向不同导致数值不同。</td></tr>
+    <tr><td class="en">total revenue test</td><td>总收益检验</td><td>由弹性推论"涨价是否增收"。</td></tr>
+    <tr><td class="en">price elasticity of supply (PES)</td><td>供给价格弹性</td><td>供给量变动%÷价格变动%。</td></tr>
+    <tr><td class="en">cross-price elasticity</td><td>交叉价格弹性</td><td>正＝替代品，负＝互补品。</td></tr>
+    <tr><td class="en">income elasticity</td><td>收入弹性</td><td>正＝正常品，负＝低档品；&gt;1 奢侈品，0–1 必需品。</td></tr>
+    <tr><td class="en">consumer / producer surplus</td><td>消费者／生产者剩余</td><td>支付意愿−实付；实收−最低接受价。</td></tr>
+    <tr><td class="en">total (social) surplus</td><td>总（社会）剩余</td><td>CS+PS，在竞争均衡处最大。</td></tr>
+    <tr><td class="en">equilibrium price / quantity</td><td>均衡价格／数量</td><td>需求与供给相等处。</td></tr>
+    <tr><td class="en">surplus / shortage</td><td>过剩／短缺</td><td>价格高于／低于均衡时的状态。</td></tr>
+    <tr><td class="en">price ceiling / price floor</td><td>价格上限／下限</td><td>具约束力的上限→短缺；下限→过剩。</td></tr>
+    <tr><td class="en">excise (per-unit) tax / tax wedge</td><td>消费税／税收楔子</td><td>买卖价差＝单位税额，使数量收缩。</td></tr>
+    <tr><td class="en">tax incidence</td><td>税收归宿</td><td>税负实际分摊，由相对弹性决定。</td></tr>
+    <tr><td class="en">tariff / quota / dumping</td><td>关税／配额／倾销</td><td>国际贸易政策的三类主要工具/议题。</td></tr>
+    <tr><td class="en">WTO / NAFTA / ASEAN</td><td>世界贸易组织／北美自贸协定／东盟</td><td>多边与区域贸易/经济合作机制。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT3-->
+<section class="unit" id="u3">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 3</span>
+    <h2>Production, Cost, and Perfect Competition<span class="cn">生产、成本与完全竞争模型</span></h2>
+    <p class="unit-meta">单选题权重：<strong>22–25%</strong>｜建议课时：<strong>~11–13 节</strong>｜核心 Big Idea：<span class="pill pCBA">CBA</span> <span class="pill pPRD">PRD</span></p>
+    <p class="unit-intro">本单元回答 Unit 2 留下的悬念：<strong>供给曲线到底从哪来？</strong> 答案是——从企业内部的<strong>生产函数</strong>与<strong>成本曲线</strong>推导出来。核心链条是：<strong>边际产量（MP）递减 → 边际成本（MC）递增 → MC 曲线在 AVC/ATC 最低点处穿过它们 → MC 高于 AVC 的部分即企业的短期供给曲线</strong>。再结合 <strong>MR = MC</strong> 的利润最大化规则，并引入<strong>完全竞争</strong>作为衡量"效率"的基准模型。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:16%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>3.1 生产函数</td><td><span class="pill pPRD">PRD</span></td><td>短期/长期、固定/可变投入、总产量、边际产量、平均产量、边际报酬递减</td><td>TP/MP/AP</td></tr>
+  <tr><td>3.2 短期生产成本</td><td><span class="pill pPRD">PRD</span></td><td>FC/VC/TC、AFC/AVC/ATC/MC、U 形成本曲线、MP 与 MC 的镜像关系</td><td>成本曲线族</td></tr>
+  <tr><td>3.3 长期生产成本</td><td><span class="pill pPRD">PRD</span></td><td>规模经济/不经济/规模报酬不变、LRATC、最小有效规模</td><td>LRATC</td></tr>
+  <tr><td>3.4 利润的类型</td><td><span class="pill pPRD">PRD</span></td><td>会计利润、经济利润、正常利润、显性与隐性成本</td><td>—</td></tr>
+  <tr><td>3.5 利润最大化</td><td><span class="pill pCBA">CBA</span></td><td>MR=MC 规则、TR−TC 法、边际分析</td><td>MR/MC 图</td></tr>
+  <tr><td>3.6 短期与长期决策</td><td><span class="pill pCBA">CBA</span></td><td>停业规则 P&lt;AVC、短期供给=MC 高于 AVC、长期进出 P vs ATC</td><td>停业图</td></tr>
+  <tr><td>3.7 完全竞争</td><td><span class="pill pPRD">PRD</span></td><td>四大特征、厂商需求=完全弹性=P=MR、长期零经济利润、双重效率</td><td>PC 均衡图</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t3-1">
+    <header><span class="tno">Topic 3.1</span><h3>The Production Function<span class="cn">生产函数</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：投入与产出的技术关系。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 量化识别；4.C 展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain how firms determine the profit-maximizing quantity of output in the short run and long run.</p>
+        <p class="cnline">解释企业如何在短期与长期确定利润最大化的产出量。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.1.1</p><p class="cnline"><strong>短期（short run）</strong>：至少一种投入固定；<strong>长期（long run）</strong>：所有投入可变。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.2</p><p class="cnline"><strong>生产函数（production function）</strong>：表示在给定技术下，投入组合与最大产出之间的对应关系。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.3</p><p class="cnline"><strong>边际产量（marginal product, MP）</strong>＝增加一单位可变投入所带来的总产量增量；<strong>平均产量（AP）</strong>＝总产量 ÷ 可变投入量。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.4</p><p class="cnline"><strong>边际报酬递减规律（law of diminishing marginal returns）</strong>：在其他投入固定时，连续增加某一种可变投入，其边际产量最终会下降。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>MP 与 AP 的交点：</strong>当 MP &gt; AP 时 AP 上升；MP &lt; AP 时 AP 下降；因此 <strong>MP 曲线从上方穿过 AP 的最高点</strong>。这一几何关系在成本侧会镜像出现。</li>
+          <li><strong>为什么是"最终"递减？</strong>初期可能因分工与专业化出现 MP 递增，但固定要素（如厂房面积）迟早成为瓶颈。</li>
+          <li><strong>考试常见问法：</strong>"当边际产量为负时，总产量如何变化？"——总产量下降。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-2">
+    <header><span class="tno">Topic 3.2</span><h3>Short-Run Production Costs<span class="cn">短期生产成本</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：成本结构决定短期行为。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C／3.C 量化；4.A 作图。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain how the costs of production affect a firm's output decisions in the short run.</p>
+        <p class="cnline">解释生产成本如何影响企业的短期产出决策。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.2.1</p><p class="cnline"><strong>固定成本（FC）</strong>：不随产量变化的成本；<strong>可变成本（VC）</strong>：随产量变化的成本；<strong>总成本 TC = FC + VC</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.2</p><p class="cnline"><strong>边际成本 MC</strong>＝每多生产一单位所增加的成本。MC 先降后升，呈"U 形"或"勾形"。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.3</p><p class="cnline"><strong>平均总成本 ATC = TC/Q</strong>；<strong>平均可变成本 AVC = VC/Q</strong>；<strong>平均固定成本 AFC = FC/Q</strong>，随产量上升而持续下降。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.4</p><p class="cnline"><strong>MC 与 ATC 的关系：</strong>MC &lt; ATC 时 ATC 下降；MC &gt; ATC 时 ATC 上升；故 <strong>MC 从下方穿过 ATC 的最低点</strong>（AVC 同理）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.5</p><p class="cnline"><strong>生产率与成本的镜像：</strong>MP 上升则 MC 下降，MP 达到最大时 MC 最小，MP 递减则 MC 递增。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>成本曲线族</strong>：MC 呈勾形，AVC 与 ATC 均呈 U 形；MC 依次穿过 AVC、ATC 的最低点；ATC 与 AVC 之间的垂直距离随产量增大而缩小（因 AFC 递减）。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>MP 与 MC 的镜像是整个微观最难也最常考的图形关系。</strong>记忆法：MP 是"产出效率"，MC 是"成本代价"；效率高则代价低，两者严格反向。</li>
+          <li><strong>为什么 ATC 最低点高于 AVC 最低点？</strong>因为 ATC = AVC + AFC，AFC &gt; 0，且 ATC 的最低点位于 AVC 最低点的右侧。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-3">
+    <header><span class="tno">Topic 3.3</span><h3>Long-Run Production Costs<span class="cn">长期生产成本</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：长期所有投入可变，规模决定成本。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.D 描述相似与差异；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the production function and costs of production differ in the short run and long run, and how economies and diseconomies of scale affect firms' long-run production choices.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.3.1</p><p class="cnline">长期没有固定投入，因此没有固定成本；<strong>长期平均总成本曲线 LRATC</strong> 由各条短期 ATC 曲线的<strong>包络线</strong>构成。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.2</p><p class="cnline"><strong>规模经济（economies of scale）</strong>：长期平均成本随产量增加而下降（如专业化、批量采购、大型设备）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.3</p><p class="cnline"><strong>规模不经济（diseconomies of scale）</strong>：长期平均成本随产量增加而上升（如管理层级臃肿、协调困难）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.4</p><p class="cnline"><strong>规模报酬不变（constant returns to scale）</strong>：LRATC 在该区间平坦。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.5</p><p class="cnline"><strong>最小有效规模（minimum efficient scale）</strong>：LRATC 首次达到最低点的产量。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>LRATC 呈 U 形的原因：</strong>左侧规模经济（分工与不可分割设备的摊薄），右侧规模不经济（管理协调成本上升）。</li>
+          <li><strong>"规模报酬"是长期概念</strong>，与短期的"边际报酬递减"不可混淆：前者所有投入同比例变动，后者只有一种变动。</li>
+          <li><strong>考试角度：</strong>常给 LRATC 曲线，问企业处于哪一段，或要求指出最小有效规模。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-4">
+    <header><span class="tno">Topic 3.4</span><h3>Types of Profit<span class="cn">利润的类型</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：会计口径与经济口径不同。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 计算；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain the distinction between accounting and economic profit, and the role of implicit and explicit costs.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.4.1</p><p class="cnline"><strong>显性成本（explicit costs）</strong>：实际货币支出（工资、原料、租金）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.4.2</p><p class="cnline"><strong>隐性成本（implicit costs）</strong>：自有资源的机会成本（自有资本的利息、自有劳动的工资、创业者放弃的薪水）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.4.3</p><p class="cnline"><strong>会计利润</strong>＝总收益 − 显性成本；<strong>经济利润</strong>＝总收益 −（显性成本 + 隐性成本）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.4.4</p><p class="cnline"><strong>正常利润（normal profit）</strong>：经济利润为零时的状态，即刚好覆盖了所有显性成本与隐性成本，企业没有转行的动力。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>核心区分：</strong>会计利润只看"账上花的钱"，经济利润还要扣"本可以赚到但放弃了的钱"。</li>
+          <li><strong>考试陷阱：</strong>题目给出创业者放弃的年薪 60,000 与自有厂房的机会租金 20,000，要求把这两项计入隐性成本——若忽略，经济利润会被高估。</li>
+          <li><strong>与 Unit 3.7 的联系：</strong>完全竞争长期均衡时经济利润为零，企业只获得<strong>正常利润</strong>。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-5">
+    <header><span class="tno">Topic 3.5</span><h3>Profit Maximization<span class="cn">利润最大化</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>成本、收益与边际分析（CBA）</strong>：MR=MC 是通用规则。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A 判定结果；3.C 量化计算。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain the relationship between marginal revenue and marginal cost, and how firms apply the profit-maximizing rule.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.5.1</p><p class="cnline"><strong>边际收益 MR</strong>＝多卖一单位所增加的总收益。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.5.2</p><p class="cnline"><strong>利润最大化规则：</strong>当 <strong>MR = MC</strong> 时利润最大。若 MR &gt; MC，应增加产量；若 MR &lt; MC，应减少产量。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.5.3</p><p class="cnline"><strong>利润</strong>＝(P − ATC) × Q；当 P &gt; ATC 时经济利润为正，P = ATC 时为正常利润，P &lt; ATC 时为亏损。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>MR=MC 对所有市场结构都成立</strong>（完全竞争、垄断、垄断竞争、寡头），区别只在于 MR 曲线的形状——这是把 Unit 3 与 Unit 4 串起来的钥匙。</li>
+          <li><strong>与 Unit 1.5 的关系：</strong>MR=MC 就是"边际收益=边际成本"的 MB=MC 版本。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-6">
+    <header><span class="tno">Topic 3.6</span><h3>Firms' Short-Run and Long-Run Decisions<span class="cn">企业的短期生产决策与长期进出决策</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>成本、收益与边际分析（CBA）</strong>：不同时限下的不同决策。</p></div>
+      <div><span class="kLab">建议技能</span><p>3.A／4.C 推演与作图；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain how firms decide how much to produce in the short run and whether to enter or exit the market in the long run.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.6.1</p><p class="cnline">完全竞争厂商是<strong>价格接受者（price taker）</strong>：其需求曲线是位于市场价格处的<strong>水平线</strong>，因此 <strong>P = MR = AR = D</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.2</p><p class="cnline"><strong>短期生产规则：</strong>若 <strong>P ≥ AVC</strong>，则按 <strong>P = MC</strong>（即 MR = MC）生产；若 <strong>P &lt; AVC</strong>，则应<strong>停业（shutdown）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.3</p><p class="cnline"><strong>短期供给曲线</strong>＝厂商 MC 曲线位于 AVC 最低点以上的部分。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.4</p><p class="cnline"><strong>长期进出规则：</strong>若 <strong>P &gt; ATC</strong>，有经济利润 → 新企业<strong>进入</strong>；若 <strong>P &lt; ATC</strong>，亏损 → 企业<strong>退出</strong>；若 <strong>P = ATC</strong>，零经济利润 → 长期均衡。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.5</p><p class="cnline">长期中，进入与退出使经济利润趋于零；<strong>会计利润＞0 而经济利润＝0</strong> 是完全竞争长期均衡的标志。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>短期停业图</strong>：MC 与 AVC 的交点即<strong>停业点</strong>；MC 与 ATC 的交点即<strong>盈亏平衡点</strong>。</li>
+          <li><strong>长期均衡图</strong>：P = MC = ATC 最低点，厂商无经济利润。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>停业不等于退出。</strong>停业是短期停止生产（仍承担固定成本），退出是长期离开行业（不再承担任何成本）。</li>
+          <li><strong>长期市场供给曲线的形状</strong>取决于成本行业类型：成本递增行业向上倾斜、成本不变行业水平、成本递减行业向下倾斜。</li>
+          <li><strong>考试常考：</strong>给出 P、ATC、AVC 的数值，判断厂商在短期应生产、停业还是长期退出。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-7">
+    <header><span class="tno">Topic 3.7</span><h3>Perfect Competition<span class="cn">完全竞争</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：完全竞争是效率基准。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A／4.B／4.C 作图；1.D 描述局限。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain why perfectly competitive markets are allocatively and productively efficient.</p>
+        <p class="cnline">解释为何完全竞争市场同时实现配置效率与生产效率。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.7.1</p><p class="cnline">完全竞争的四大特征：<strong>大量买者与卖者、同质产品、自由进出、信息充分</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.7.2</p><p class="cnline">单个厂商面临的需求曲线<strong>完全富有弹性（水平）</strong>，故 <strong>P = MR = AR</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.7.3</p><p class="cnline">短期利润最大化：在 <strong>P = MC</strong> 处生产（前提是 P ≥ AVC）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.7.4</p><p class="cnline">长期均衡：经济利润为零，产量位于 <strong>ATC 最低点</strong>，故实现<strong>生产效率</strong>；且 <strong>P = MC</strong>，故实现<strong>配置效率</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>"长期零经济利润"不意味着企业活不下去</strong>——它意味着企业赚到的刚好等于把所有自有资源投入次优用途能赚到的钱，即正常利润。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 3 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:30%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">production function</td><td>生产函数</td><td>投入与最大产出之间的技术关系。</td></tr>
+    <tr><td class="en">short run / long run</td><td>短期／长期</td><td>是否有固定投入；长期所有投入可变。</td></tr>
+    <tr><td class="en">fixed / variable input</td><td>固定投入／可变投入</td><td>短期内不可调整／可调整的投入。</td></tr>
+    <tr><td class="en">total product (TP)</td><td>总产量</td><td>一定投入下的总产出。</td></tr>
+    <tr><td class="en">marginal product (MP)</td><td>边际产量</td><td>增加一单位可变投入带来的产出增量。</td></tr>
+    <tr><td class="en">average product (AP)</td><td>平均产量</td><td>总产量 ÷ 可变投入量。</td></tr>
+    <tr><td class="en">law of diminishing marginal returns</td><td>边际报酬递减规律</td><td>固定投入不变时，可变投入的 MP 最终下降。</td></tr>
+    <tr><td class="en">fixed cost (FC) / variable cost (VC)</td><td>固定成本／可变成本</td><td>不随产量变／随产量变的成本。</td></tr>
+    <tr><td class="en">total cost (TC)</td><td>总成本</td><td>TC = FC + VC。</td></tr>
+    <tr><td class="en">average total cost (ATC)</td><td>平均总成本</td><td>ATC = TC ÷ Q。</td></tr>
+    <tr><td class="en">average variable cost (AVC)</td><td>平均可变成本</td><td>AVC = VC ÷ Q。</td></tr>
+    <tr><td class="en">average fixed cost (AFC)</td><td>平均固定成本</td><td>AFC = FC ÷ Q，随 Q 增大而持续下降。</td></tr>
+    <tr><td class="en">marginal cost (MC)</td><td>边际成本</td><td>多生产一单位所增加的成本，呈勾形。</td></tr>
+    <tr><td class="en">diminishing marginal returns</td><td>边际报酬递减</td><td>导致 MC 递增的技术原因。</td></tr>
+    <tr><td class="en">marginal revenue (MR)</td><td>边际收益</td><td>多卖一单位带来的收益增量。</td></tr>
+    <tr><td class="en">profit maximization rule (MR = MC)</td><td>利润最大化规则</td><td>所有市场结构通用的最优化条件。</td></tr>
+    <tr><td class="en">explicit / implicit costs</td><td>显性／隐性成本</td><td>实际支出 vs 自有资源的机会成本。</td></tr>
+    <tr><td class="en">accounting / economic profit</td><td>会计／经济利润</td><td>前者减显性成本，后者再减隐性成本。</td></tr>
+    <tr><td class="en">normal profit</td><td>正常利润</td><td>经济利润为零时的状态。</td></tr>
+    <tr><td class="en">shutdown rule (P &lt; AVC)</td><td>停业规则</td><td>短期价格低于平均可变成本即停产。</td></tr>
+    <tr><td class="en">short-run supply curve</td><td>短期供给曲线</td><td>MC 曲线在 AVC 最低点以上的部分。</td></tr>
+    <tr><td class="en">long-run market supply</td><td>长期市场供给</td><td>由企业进出驱动，形状取决于成本行业类型。</td></tr>
+    <tr><td class="en">productive / allocative efficiency</td><td>生产／配置效率</td><td>P = ATC 最低点；P = MSC。</td></tr>
+    <tr><td class="en">perfect competition</td><td>完全竞争</td><td>四大市场结构的一端，作为效率基准。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT4-->
+<section class="unit" id="u4">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 4</span>
+    <h2>Imperfect Competition<span class="cn">不完全竞争</span></h2>
+    <p class="unit-meta">单选题权重：<strong>15–22%</strong>｜建议课时：<strong>~8–10 节</strong>｜核心 Big Idea：<span class="pill pPRD">PRD</span></p>
+    <p class="unit-intro">Unit 3 建立的完全竞争是一个<strong>理想基准</strong>，而 Unit 4 把这个基准当作标尺，逐一考察偏离它的三种现实结构：<strong>垄断（monopoly）→ 垄断竞争（monopolistic competition）→ 寡头（oligopoly）</strong>。共同的分析套路是：先看需求曲线形状与 MR 的位置，再用 MR=MC 求产量，最后比较 P、MC、ATC 来判断效率与社会福利损失（DWL）。博弈论则专门用来处理寡头之间的<strong>策略互动</strong>。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:16%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>4.1 不完全竞争市场导论</td><td><span class="pill pPRD">PRD</span></td><td>市场力量、进入壁垒、MR 与 P 的分离</td><td>MR vs D</td></tr>
+  <tr><td>4.2 垄断</td><td><span class="pill pPRD">PRD</span></td><td>单一卖方、无相近替代品、价格 &gt; MC、效率损失、管制</td><td>垄断均衡图</td></tr>
+  <tr><td>4.3 价格歧视</td><td><span class="pill pPRD">PRD</span></td><td>按不同消费者收取不同价格、前提条件与福利效果</td><td>歧视定价图</td></tr>
+  <tr><td>4.4 垄断竞争</td><td><span class="pill pPRD">PRD</span></td><td>产品差异化、自由进出、长期零利润、过剩产能</td><td>垄断竞争图</td></tr>
+  <tr><td>4.5 寡头与博弈论</td><td><span class="pill pPRD">PRD</span></td><td>少数厂商、相互依存、合谋／卡特尔、纳什均衡</td><td>博弈矩阵</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t4-1">
+    <header><span class="tno">Topic 4.1</span><h3>Introduction to Imperfectly Competitive Markets<span class="cn">不完全竞争市场导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：有市场力量的企业决策不同于价格接受者。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.D 描述相似、差异与局限；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how market power, imperfect competition, and barriers to entry affect firms' production and pricing decisions.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.1.1</p><p class="cnline"><strong>市场力量（market power）</strong>：企业把价格定在高于边际成本水平的能力。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.1.2</p><p class="cnline">不完全竞争厂商面临<strong>向右下倾斜的需求曲线</strong>，因此 <strong>MR &lt; P</strong>（为多卖一单位必须降价，且降价适用于之前所有单位）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.1.3</p><p class="cnline">在线性需求下，<strong>MR 曲线的斜率是需求曲线的两倍</strong>（同一纵截距、横截距减半）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.1.4</p><p class="cnline"><strong>进入壁垒（barriers to entry）</strong>：政府特许与专利、关键资源控制、规模经济（自然垄断）、高额沉没成本等。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>"MR 在 D 下方"是所有不完全竞争图形的起点</strong>——抓住这一点，垄断、垄断竞争的图形都能画对。</li>
+          <li><strong>完全竞争是唯一 P = MR 的结构</strong>，因为厂商需求完全弹性。</li>
+          <li><strong>考试陷阱：</strong>把"垄断"与"追求利润最大化"对立起来；实际上垄断者的目标是 MR=MC，而非"价格越高越好"。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-2">
+    <header><span class="tno">Topic 4.2</span><h3>Monopoly<span class="cn">垄断</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：单一卖方如何定价与产出。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A／4.B 作图；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how a monopoly determines its profit-maximizing output and price, and the resulting efficiency outcomes.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.2.1</p><p class="cnline">垄断者的需求曲线即<strong>市场需求曲线</strong>，向右下倾斜；MR 曲线位于其下方。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.2</p><p class="cnline">利润最大化产量由 <strong>MR = MC</strong> 决定；价格由需求曲线上该产量对应的点决定。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.3</p><p class="cnline">结果：<strong>P &gt; MC</strong>，产量低于社会最优，产生<strong>无谓损失（deadweight loss）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.4</p><p class="cnline">垄断者<strong>没有供给曲线</strong>（价格与产量之间不存在独立于需求的一一对应关系）。这是 AP 的经典判断题。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.5</p><p class="cnline"><strong>自然垄断（natural monopoly）</strong>：由于巨大的规模经济，单个企业供应整个市场的成本最低。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.6</p><p class="cnline">管制方式：<strong>边际成本定价（P = MC，社会最优但可能亏损）</strong>与<strong>平均成本定价（P = ATC，零经济利润）</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>图形要点：</strong>垄断图上必须画出 D、MR、MC、ATC；先由 MR=MC 得到 Q<sub>M</sub>，再向上到 D 得到 P<sub>M</sub>，最后标出 DWL 三角形（位于社会最优产量 Q<sub>S</sub>（D=MC）与 Q<sub>M</sub> 之间）。</li>
+          <li><strong>效率结论：</strong>垄断导致 P &gt; MC（配置无效率），且通常不在 ATC 最低点生产（缺乏生产效率）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-3">
+    <header><span class="tno">Topic 4.3</span><h3>Price Discrimination<span class="cn">价格歧视</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：把消费者剩余转化为利润。</p></div>
+      <div><span class="kLab">建议技能</span><p>4.B 图上展示理解；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how a firm can increase profits by charging different prices to different consumers.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.3.1</p><p class="cnline"><strong>价格歧视（price discrimination）</strong>：对相同商品向不同消费者收取不同价格，而成本并无差异。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.3.2</p><p class="cnline">实施前提：①企业拥有<strong>市场力量</strong>；②能识别并<strong>分割市场</strong>（按支付意愿区分）；③能<strong>阻止转售（arbitrage）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.3.3</p><p class="cnline"><strong>完全价格歧视（perfect／first-degree price discrimination）</strong>：对每个消费者按其最高支付意愿定价，此时<strong>产量等于社会最优产量</strong>（P = MC），无谓损失为零，但<strong>全部消费者剩余被转化为生产者剩余</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.3.4</p><p class="cnline">与单一价格垄断相比，完全价格歧视<strong>消除无谓损失但消灭消费者剩余</strong>——这是 FRQ 常见的"比较"题型。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>现实案例：</strong>学生折扣、老年票、软件的企业版／个人版、机票的提前预订价、景区本地居民优惠。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-4">
+    <header><span class="tno">Topic 4.4</span><h3>Monopolistic Competition<span class="cn">垄断竞争</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：差异化与自由进出的组合。</p></div>
+      <div><span class="kLab">建议技能</span><p>4.A／4.C 作图与变化；3.A 判定。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how monopolistically competitive firms determine profit-maximizing output and price, and the implications for efficiency.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.4.1</p><p class="cnline">垄断竞争的特征：<strong>许多厂商、差异化产品、自由进出</strong>；厂商有一定市场力量，需求曲线向右下倾斜但较平坦。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.2</p><p class="cnline">短期可能获得经济利润或亏损；长期因自由进出，<strong>经济利润归零</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.3</p><p class="cnline">长期均衡时 <strong>P &gt; MC</strong>（存在加成 markup），且产量低于 ATC 最低点，形成<strong>过剩产能（excess capacity）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.4</p><p class="cnline">广告与品牌建设的双重评价：既提供信息与促进竞争，也可能强化市场力量与进入壁垒。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与垄断的关键区别：</strong>垄断有高进入壁垒，可长期维持经济利润；垄断竞争无进入壁垒，长期经济利润为零。</li>
+          <li><strong>效率结论：</strong>垄断竞争既未实现配置效率（P &gt; MC），也未实现生产效率（不在 ATC 最低点）。但这被视为换取<strong>产品多样性</strong>的代价。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-5">
+    <header><span class="tno">Topic 4.5</span><h3>Oligopoly and Game Theory<span class="cn">寡头与博弈论</span></h3></header>
+    <div class="tbody">
+      <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：少数厂商间的策略依存。</p></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how firms behave in oligopolistic markets, including the role of interdependence, collusion, and game theory.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.5.1</p><p class="cnline"><strong>寡头（oligopoly）</strong>：少数几家厂商主导市场，彼此<strong>策略依存（interdependence）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.2</p><p class="cnline"><strong>合谋／卡特尔（collusion／cartel）</strong>：厂商协议限制产量或抬高价格，以共同获取垄断利润。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.3</p><p class="cnline"><strong>博弈论（game theory）</strong>：用<strong>收益矩阵（payoff matrix）</strong>分析各方的策略选择与结果。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.4</p><p class="cnline"><strong>占优策略（dominant strategy）</strong>：无论对方怎么做都最优的策略；<strong>纳什均衡（Nash equilibrium）</strong>：给定对方策略，任一方单独改变都不再改善的状态。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.5</p><p class="cnline"><strong>囚徒困境（prisoner's dilemma）</strong>：个体理性导致集体次优，用以解释寡头难以维持合谋。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>FRQ 常见问法：</strong>给出 2×2 收益矩阵，要求判定是否存在占优策略、指出纳什均衡、并解释为何卡特尔不稳定。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 4 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:30%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">market power</td><td>市场力量</td><td>把价格定在 MC 之上的能力。</td></tr>
+    <tr><td class="en">barriers to entry</td><td>进入壁垒</td><td>阻止新企业进入、维持超额利润的因素。</td></tr>
+    <tr><td class="en">imperfect competition</td><td>不完全竞争</td><td>介于完全竞争与完全垄断之间的市场结构总称。</td></tr>
+    <tr><td class="en">monopoly</td><td>垄断</td><td>单一卖方、无相近替代品、高进入壁垒。</td></tr>
+    <tr><td class="en">natural monopoly</td><td>自然垄断</td><td>因规模经济使单一企业供应成本最低。</td></tr>
+    <tr><td class="en">marginal revenue (MR)</td><td>边际收益</td><td>在不完全竞争中 MR &lt; P。</td></tr>
+    <tr><td class="en">profit-maximizing quantity</td><td>利润最大化产量</td><td>MR = MC 处的产量。</td></tr>
+    <tr><td class="en">price discrimination</td><td>价格歧视</td><td>对相同或相近成本的商品向不同消费者收取不同价格。</td></tr>
+    <tr><td class="en">perfect (first-degree) price discrimination</td><td>完全（一级）价格歧视</td><td>按每个人的最高支付意愿定价，消除 DWL 但消灭 CS。</td></tr>
+    <tr><td class="en">arbitrage</td><td>套利／转售</td><td>价格歧视得以维持的前提是能阻止转售。</td></tr>
+    <tr><td class="en">monopolistic competition</td><td>垄断竞争</td><td>多厂商＋差异化＋自由进出。</td></tr>
+    <tr><td class="en">excess capacity</td><td>过剩产能</td><td>长期产量低于 ATC 最低点对应的产量。</td></tr>
+    <tr><td class="en">markup</td><td>加成</td><td>P 高于 MC 的差额。</td></tr>
+    <tr><td class="en">oligopoly</td><td>寡头</td><td>少数厂商主导、策略依存。</td></tr>
+    <tr><td class="en">interdependence</td><td>策略依存</td><td>寡头决策须考虑对手反应。</td></tr>
+    <tr><td class="en">collusion / cartel</td><td>合谋／卡特尔</td><td>联合限产抬价以获垄断利润。</td></tr>
+    <tr><td class="en">game theory / payoff matrix</td><td>博弈论／收益矩阵</td><td>分析策略互动的标准工具。</td></tr>
+    <tr><td class="en">dominant strategy</td><td>占优策略</td><td>无论对手如何都最优。</td></tr>
+    <tr><td class="en">Nash equilibrium</td><td>纳什均衡</td><td>各方均无单方改变动机。</td></tr>
+    <tr><td class="en">prisoner's dilemma</td><td>囚徒困境</td><td>个体理性导致集体次优。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT5-->
+<section class="unit" id="u5">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 5</span>
+    <h2>Factor Markets<span class="cn">生产要素市场</span></h2>
+    <p class="unit-meta">单选题权重：<strong>10–13%</strong>｜建议课时：<strong>~6–8 节</strong>｜核心 Big Idea：<span class="pill pPRD">PRD</span></p>
+    <p class="unit-intro">Unit 3 讲的是「企业如何决定<em>卖多少产品</em>」；Unit 5 把同一套最优化逻辑平移到另一个市场：<strong>企业如何决定<em>买多少投入</em></strong>。核心规则从 MR = MC 变成 <strong>MRP = MRC</strong>（边际收益产品＝边际资源成本）。单元还考察<strong>买方垄断（monopsony）</strong>——与卖方垄断对称的另一种市场失灵结构。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:16%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>5.1 要素市场导论</td><td><span class="pill pPRD">PRD</span></td><td>派生需求、要素市场与产品市场的联动</td><td>要素 D/S</td></tr>
+  <tr><td>5.2 要素需求与供给的变动</td><td><span class="pill pPRD">PRD</span></td><td>要素需求/供给的决定因素与移动</td><td>D/S 移动</td></tr>
+  <tr><td>5.3 完全竞争要素市场的利润最大化</td><td><span class="pill pPRD">PRD</span></td><td>MRP = MRC，劳动需求曲线＝MRP</td><td>劳动市场图</td></tr>
+  <tr><td>5.4 买方垄断市场</td><td><span class="pill pPRD">PRD</span></td><td>单一买方、MRC &gt; 工资、雇佣量偏低</td><td>Monopsony 图</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t5-1">
+    <header><span class="tno">Topic 5.1</span><h3>Introduction to Factor Markets<span class="cn">要素市场导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>生产选择与行为（PRD）</strong>：要素需求是"派生"的。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how firms choose the profit-maximizing quantities of each factor of production.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.1.1</p><p class="cnline"><strong>派生需求（derived demand）</strong>：对生产要素的需求来自对它所生产的最终产品的需求。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.1.2</p><p class="cnline">在完全竞争的要素市场中，厂商是<strong>工资接受者（wage taker）</strong>，劳动的边际资源成本 MRC 等于工资率。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.1.3</p><p class="cnline"><strong>边际收益产品 MRP = MP × MR</strong>；在完全竞争产品市场中 <strong>MR = P</strong>，故 MRP = MP × P，又称<strong>边际产品价值（value of marginal product, VMP）</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>MRP 曲线就是劳动需求曲线。</strong>因为 MRP 随雇佣量增加而递减（源于 MP 递减），厂商按 MRP = 工资 决定雇佣量，所以工资—雇佣量的组合轨迹即 MRP 曲线。</li>
+          <li><strong>考试陷阱：</strong>混淆 MRP（劳动需求）与劳动供给；记住——需求来自 MRP，供给来自工人的劳动—闲暇权衡。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-2">
+    <header><span class="tno">Topic 5.2</span><h3>Changes in Factor Demand and Supply<span class="cn">要素需求与供给的变动</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how changes in factors affecting demand or supply in a factor market affect the equilibrium price and quantity.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.2.1</p><p class="cnline">要素需求变动的决定因素：<strong>最终产品的需求、生产率、技术、其他投入品价格、厂商数量</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.2.2</p><p class="cnline">要素供给变动的决定因素：<strong>人口与劳动参与、教育与技术培训、其他职业的工资、非货币工作条件</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>联动性是关键：</strong>产品市场需求上升 → 产品价格上升 → 该要素的 MRP 上升 → 要素需求右移。这一连锁推理是 Unit 5 的核心考点。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-3">
+    <header><span class="tno">Topic 5.3</span><h3>Profit-Maximizing Behavior in Perfectly Competitive Factor Markets<span class="cn">完全竞争要素市场的利润最大化行为</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how a firm in a perfectly competitive factor market determines its profit-maximizing quantity of a factor.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.3.1</p><p class="cnline">利润最大化雇佣量满足 <strong>MRP = MRC</strong>；在完全竞争要素市场，<strong>MRC = 工资率 W</strong>，故条件为 <strong>MRP = W</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.3.2</p><p class="cnline">若 <strong>MRP &gt; W</strong>，多雇一人可增加利润；若 MRP &lt; W，应减少雇佣。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.3.3</p><p class="cnline">完全竞争<strong>劳动市场</strong>均衡：市场劳动需求（各厂商 MRP 水平加总）与市场劳动供给相交决定均衡工资与就业量。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 3.5 的对称结构：</strong>产品市场是 MR = MC；要素市场是 MRP = MRC。两套规则同源，都是"边际收益＝边际成本"。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-4">
+    <header><span class="tno">Topic 5.4</span><h3>Monopsony<span class="cn">买方垄断</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how monopsony in a factor market affects the quantity of the factor hired and the wage paid.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.4.1</p><p class="cnline"><strong>买方垄断（monopsony）</strong>：要素市场上只有<strong>单一买方</strong>；它面临向上倾斜的要素供给曲线，故<strong>MRC &gt; 工资</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.4.2</p><p class="cnline">雇佣量由 <strong>MRP = MRC</strong> 决定，工资则由供给曲线上该雇佣量对应的点给出。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.4.3</p><p class="cnline">与完全竞争要素市场相比，买方垄断的<strong>雇佣量更少、工资更低</strong>，并造成福利损失。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>Monopsony 图</strong>：劳动供给 S（＝平均要素成本 AFC），位于其上方的是 MRC（斜率两倍）；MRP 与 MRC 交点决定雇佣量 Q<sub>M</sub>，对应的工资 W<sub>M</sub> 低于竞争性均衡工资 W<sub>C</sub>。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>现实案例：</strong>单一雇主占主导的"公司镇"（company town）、大型医院对本地护士的雇佣、军队作为某些专业人才的唯一买方。</li>
+          <li><strong>政策含义：</strong>最低工资法在买方垄断市场中可能<strong>同时提高工资与就业</strong>——这是 AP 常考的"反直觉"结论，与完全竞争市场中的结论相反。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 5 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">factor market</td><td>要素市场</td><td>企业购买生产投入（劳动、资本、土地）的市场。</td></tr>
+    <tr><td class="en">derived demand</td><td>派生需求</td><td>对要素的需求派生自对其所产产品的需求。</td></tr>
+    <tr><td class="en">marginal revenue product (MRP)</td><td>边际收益产品</td><td>MRP = MP × MR，即多雇一单位要素带来的收益增量。</td></tr>
+    <tr><td class="en">marginal resource cost (MRC)</td><td>边际资源成本</td><td>多雇一单位要素所增加的总成本。</td></tr>
+    <tr><td class="en">value of marginal product (VMP)</td><td>边际产品价值</td><td>VMP = MP × P，产品市场完全竞争时的 MRP。</td></tr>
+    <tr><td class="en">marginal product (MP)</td><td>边际产量</td><td>多投入一单位可变要素带来的产出增量。</td></tr>
+    <tr><td class="en">profit-maximizing hiring rule (MRP = MRC)</td><td>利润最大化雇佣规则</td><td>要素市场版的最优化条件。</td></tr>
+    <tr><td class="en">monopsony</td><td>买方垄断</td><td>要素市场上只有一家买方，MRC &gt; 要素价格。</td></tr>
+    <tr><td class="en">labor supply</td><td>劳动供给</td><td>工人在劳动与闲暇之间的权衡。</td></tr>
+    <tr><td class="en">wage taker</td><td>工资接受者</td><td>完全竞争要素市场中的厂商。</td></tr>
+    <tr><td class="en">marginal factor cost</td><td>边际要素成本</td><td>多购买一单位要素增加的成本。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT6-->
+<section class="unit" id="u6">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 6</span>
+    <h2>Market Failure and the Role of Government<span class="cn">市场失灵与政府角色</span></h2>
+    <p class="unit-meta">单选题权重：<strong>8–13%</strong>｜建议课时：<strong>~9–11 节</strong>｜核心 Big Idea：<span class="pill pPOL">POL</span></p>
+    <p class="unit-intro">收官单元是「综合与收口」：它调用前五个单元建立的全部工具（剩余、效率、市场结构、要素市场），来回答一个规范性问题——<strong>市场何时失灵？政府干预能否改进效率与公平？</strong> 三大失灵来源分别是<strong>外部性</strong>（私人成本≠社会成本）、<strong>公共品</strong>（非排他＋非竞争）与<strong>不平等</strong>（收入分配失衡）。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th><th style="width:16%">关键图形</th></tr></thead>
+  <tbody>
+  <tr><td>6.1 社会有效率与无效率的市场结果</td><td><span class="pill pPOL">POL</span></td><td>MSB/MSC、配置效率、无谓损失</td><td>效率基准图</td></tr>
+  <tr><td>6.2 外部性</td><td><span class="pill pPOL">POL</span></td><td>正负外部性、庇古税/补贴、科斯定理、可交易许可</td><td>外部性图</td></tr>
+  <tr><td>6.3 公共品与私人品</td><td><span class="pill pPOL">POL</span></td><td>排他性/竞争性、搭便车、共有资源悲剧</td><td>四象限分类</td></tr>
+  <tr><td>6.4 不同市场结构下的政府干预</td><td><span class="pill pPOL">POL</span></td><td>税收、补贴、价格管制、反垄断的效果差异</td><td>干预对比图</td></tr>
+  <tr><td>6.5 不平等</td><td><span class="pill pPOL">POL</span></td><td>洛伦兹曲线、基尼系数、贫困与再分配</td><td>洛伦兹曲线</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t6-1">
+    <header><span class="tno">Topic 6.1</span><h3>Socially Efficient and Inefficient Market Outcomes<span class="cn">社会有效率与无效率的市场结果</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the concept of efficiency is used to evaluate market outcomes.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.1.1</p><p class="cnline"><strong>边际社会收益 MSB</strong>＝增加一个单位产出给社会带来的总收益（含私人收益与外部收益）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.1.2</p><p class="cnline"><strong>边际社会成本 MSC</strong>＝增加一个单位产出的全部成本（含私人成本与外部成本）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.1.3</p><p class="cnline"><strong>社会最优产量</strong>满足 <strong>MSB = MSC</strong>；偏离此点即产生<strong>无谓损失（DWL）</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>效率判据的两级：</strong>先判断是否有外部性（私人 vs. 社会），再判断产量是否等于 MSB = MSC 处。</li>
+          <li><strong>DWL 三角形的经济含义：</strong>那些"本该发生但没有发生"的互利交易的净收益，永久消失了。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-2">
+    <header><span class="tno">Topic 6.2</span><h3>Externalities<span class="cn">外部性</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the causes and consequences of externalities, and the policies used to address them.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.2.1</p><p class="cnline">外部性是指某个经济主体的行为对<strong>第三方</strong>产生的、未通过市场价格反映的成本或收益。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.2</p><p class="cnline"><strong>负外部性</strong>（如污染）：<strong>MSC &gt; MC</strong>，私人市场产量<strong>高于</strong>社会最优，产生 DWL。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.3</p><p class="cnline"><strong>正外部性</strong>（如教育、疫苗）：<strong>MSB &gt; MB</strong>，私人市场产量<strong>低于</strong>社会最优，同样产生 DWL。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.4</p><p class="cnline">政策工具：<strong>矫正性税收（Pigouvian tax）</strong>与<strong>补贴</strong>、<strong>可交易的排放许可（cap-and-trade）</strong>、<strong>管制</strong>与产权界定。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.5</p><p class="cnline"><strong>科斯定理（Coase theorem）</strong>：若交易成本足够低且产权明确，私人当事人可以自行谈判达成有效率的结果，无需政府干预。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>负外部性：</strong>MSC 曲线位于 MC 上方；市场均衡 Q<sub>MKT</sub> 大于社会最优 Q<sub>SOC</sub>（MSC = MSB 处）；DWL 为两线之间、Q<sub>SOC</sub> 到 Q<sub>MKT</sub> 之间的三角形。</li>
+          <li><strong>正外部性：</strong>MSB 曲线位于 MB 上方；市场产量小于社会最优产量。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>外部性的双向性：</strong>AP 常考"生产外部性"与"消费外部性"的区分——先问"谁的行为"，再问"影响落在谁身上"。</li>
+          <li><strong>科斯定理的适用边界：</strong>现实中交易成本高、受影响人数众多（如全球气候），因此科斯式私人方案往往难以奏效——这是 FRQ 要求"评估政策"时的关键限定。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-3">
+    <header><span class="tno">Topic 6.3</span><h3>Public and Private Goods<span class="cn">公共品与私人品</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the characteristics of public goods lead to inefficient provision in private markets.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.3.1</p><p class="cnline"><strong>排他性（excludability）</strong>：能够阻止未付费者使用；<strong>竞争性（rivalry）</strong>：一个人的使用会减少他人可用量。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.2</p><p class="cnline">按两维度把物品分为四类：<strong>私人品</strong>（排他＋竞争，如食品）、<strong>公共品</strong>（非排他＋非竞争，如国防）、<strong>共有资源</strong>（非排他＋竞争，如公海渔场）、<strong>俱乐部品／准公共品</strong>（排他＋非竞争，如有线电视）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.3</p><p class="cnline"><strong>搭便车问题（free-rider problem）</strong>：因为无法排除未付费者，私人企业缺乏供给公共品的激励，导致<strong>供给不足甚至为零</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.4</p><p class="cnline"><strong>共有资源悲剧（tragedy of the commons）</strong>：非排他＋竞争导致过度使用与资源耗竭。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 6.2 的关系：</strong>公共品是<strong>正外部性的极端形式</strong>——一人消费不减少他人消费，且无法排除他人。</li>
+          <li><strong>典型对策：</strong>政府直接提供（国防、灯塔）、政府补贴、或界定产权（渔业配额）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-4">
+    <header><span class="tno">Topic 6.4</span><h3>Effects of Government Intervention in Different Market Structures<span class="cn">不同市场结构下的政府干预影响</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the effects of government intervention differ depending on market structure.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.4.1</p><p class="cnline">同样的税收，在<strong>完全竞争</strong>与<strong>不完全竞争</strong>市场上造成的无谓损失大小可能不同。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.4.2</p><p class="cnline">若市场已因垄断而产量过低，再征税可能使产量<strong>进一步</strong>背离社会最优；反之，对负外部性征税则可使产量<strong>趋近</strong>社会最优。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.4.3</p><p class="cnline">干预的目标是在<strong>效率（efficiency）</strong>与<strong>公平（equity）</strong>之间权衡；两者常存在张力。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>分析顺序建议：</strong>先判定市场结构与初始效率水平 → 再分析干预的方向与幅度 → 最后比较干预后的 P、Q、CS、PS、政府收入与 DWL。</li>
+          <li><strong>FRQ 高频：</strong>要求"解释政府干预在垄断市场与竞争市场中影响的差异"，答题要点必须包含<strong>初始产量偏离社会最优的方向</strong>。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-5">
+    <header><span class="tno">Topic 6.5</span><h3>Inequality<span class="cn">不平等</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the causes and effects of economic inequality, and evaluate policies to address it.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.5.1</p><p class="cnline">收入不平等通常用<strong>洛伦兹曲线（Lorenz curve）</strong>与<strong>基尼系数（Gini coefficient）</strong>度量；基尼系数取值 0（完全平等）到 1（完全不平等）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.5.2</p><p class="cnline">不平等成因包括：教育与技术差异、歧视、全球化与技术变革、税收与转移支付制度、财富继承等。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.5.3</p><p class="cnline">常见政策：累进税制、转移支付、最低工资、教育与培训投入、公共服务均等化。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>洛伦兹曲线：</strong>横轴＝人口累计百分比，纵轴＝收入累计百分比；与 45° 绝对平等线之间的面积越大，不平等越高。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>效率—公平权衡：</strong>再分配可能削弱工作与投资激励（效率损失），但可缓解贫困与机会不均（公平收益）。AP 的 FRQ 常要求"评估"这种权衡。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 6 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">socially efficient / inefficient outcome</td><td>社会有效率／无效率结果</td><td>以 MSB 与 MSC 是否相等判定。</td></tr>
+    <tr><td class="en">marginal social benefit (MSB)</td><td>边际社会收益</td><td>含私人收益与外部收益。</td></tr>
+    <tr><td class="en">marginal social cost (MSC)</td><td>边际社会成本</td><td>含私人成本与外部成本。</td></tr>
+    <tr><td class="en">externality</td><td>外部性</td><td>行为对第三方未定价的影响。</td></tr>
+    <tr><td class="en">positive / negative externality</td><td>正／负外部性</td><td>分别为外部收益或外部成本。</td></tr>
+    <tr><td class="en">Pigouvian tax / subsidy</td><td>庇古税／补贴</td><td>使私人成本/收益等于社会成本/收益。</td></tr>
+    <tr><td class="en">tradable permits / cap-and-trade</td><td>可交易许可／总量控制与交易</td><td>以市场方式达成减排目标。</td></tr>
+    <tr><td class="en">Coase theorem</td><td>科斯定理</td><td>低交易成本＋明确产权→私人谈判可达成效率。</td></tr>
+    <tr><td class="en">public good / private good</td><td>公共品／私人品</td><td>以排他性与竞争性区分。</td></tr>
+    <tr><td class="en">free-rider problem</td><td>搭便车问题</td><td>公共品私人供给不足的原因。</td></tr>
+    <tr><td class="en">excludability / rivalry</td><td>排他性／竞争性</td><td>物品分类的两个维度。</td></tr>
+    <tr><td class="en">common resources</td><td>共有资源</td><td>非排他＋竞争。</td></tr>
+    <tr><td class="en">tragedy of the commons</td><td>共有资源悲剧</td><td>共有资源被过度使用。</td></tr>
+    <tr><td class="en">Lorenz curve</td><td>洛伦兹曲线</td><td>描述收入累计分布。</td></tr>
+    <tr><td class="en">Gini coefficient</td><td>基尼系数</td><td>0＝完全平等，1＝完全不平等。</td></tr>
+    <tr><td class="en">redistribution</td><td>再分配</td><td>通过税收与转移支付调节分配。</td></tr>
+    <tr><td class="en">progressive tax</td><td>累进税</td><td>税率随收入上升而提高。</td></tr>
+    <tr><td class="en">transfer payments</td><td>转移支付</td><td>政府向家庭的无偿支付。</td></tr>
+    <tr><td class="en">deadweight loss (DWL)</td><td>无谓损失</td><td>市场偏离效率造成的净福利永久损失。</td></tr>
+    <tr><td class="en">efficient quantity / socially optimal quantity</td><td>有效产量／社会最优产量</td><td>MSB = MSC 处的产量。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+
+<h2 class="sec" id="appendix">附录 · 使用方法与缺口说明</h2>
+<div class="card">
+<h3 class="subsec">如何使用本手册</h3>
+<ul class="tight">
+<li><strong>三层推进：</strong>学习目标（Learning Objective，可被直接考查的行为动词）→ 核心知识点（Essential Knowledge，须点出的知识要素）→ 详解与拓展（机制、因果链、易错点）。</li>
+<li><strong>图形必须手绘练熟：</strong>AP 微观的 FRQ 中有 30–50% 分值来自作图。重点图形：D/S 均衡与变动、价格管制（上下限）、税收楔子与无谓损失、PPC、成本曲线族（MC/ATC/AVC）、完全竞争厂商短期与长期均衡、垄断图（MR 在 D 下方）、垄断竞争长期均衡、博弈矩阵、外部性图、洛伦兹曲线。</li>
+<li><strong>公式要背但更要会用：</strong>弹性（中点法）、总剩余、利润（会计/经济）、MRP=MRC、乘数、GDP 支出法、通胀率、实际利率、失业率。</li>
+<li><strong>跨单元连线：</strong>PPC 与机会成本 → 比较优势 → 贸易；边际效用 → 需求曲线 → 消费者剩余；生产函数与边际产量 → 成本曲线 → 供给曲线 → 市场均衡；完全竞争的效率基准 → 不完全竞争的 DWL → 外部性与公共品 → 政府干预。</li>
+</ul>
+
+<h3 class="subsec">⚠ 缺口与不确定项（供审查）</h3>
+<ul class="tight">
+<li><strong>来源页不含逐 Topic 的学习目标与知识点原文。</strong>您提供的两份资料库文档是「大纲总览/解析」层级的产出（考试形式、Big Ideas、单元权重、Topic 标题、备考策略），并未收录 CED 中每个 Topic 的 Learning Objective 与 Essential Knowledge 原文。因此本手册中<strong>每个 Topic 下的「学习目标」「核心知识点」「详解与拓展」为基于官方 CED 框架的通识性整理，而非逐字摘录</strong>；如需逐字核对，请提供对应的《AP微观经济学 2026.pdf》与《AP宏观经济学 2026.pdf》源文件。</li>
+<li><strong>微观 Unit 6 的主题清单在原页面中缺失。</strong>原页面 Unit 6 仅有「定位」说明，未列出 6.1–6.5 的标题；本手册中的五个标题为依照官方 CED 结构补全，请复核。</li>
+<li><strong>权重均为区间值</strong>（如 Unit 2：20–25%），体现命题的灵活平衡，非精确分布。</li>
+<li><strong>「锦途远景留学 · 申学大全」系列署名</strong>沿用自原页面，若本轮产出不需该署名，请告知以便调整。</li>
+</ul>
+</div>
+
+</main>
+</div>
+
+<div class="hidden-dl">
+  <a download href="#" onclick="return false;">可 下 载</a>
+</div>
+
+<footer class="foot">
+大维空间 Higher-Dimensional Space · 本页为基于 College Board 官方大纲的结构化解读，具体考题分布以当年真题为准
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 统计学逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+    <svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Calculus AB / BC 2026 · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">
+      依据 College Board《AP® Calculus AB and BC<br>Course and Exam Description》（© 2026, V.1）整理<br>共 10 个单元 · 111 个 Topic · AB / BC 双轨
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="toc"><div class="grp"><a href="#intro">导读 · 课程与考试结构</a><a class="sub" href="#intro">- 考试形式与分值</a><a class="sub" href="#intro">- 四项统计实践</a><a class="sub" href="#intro">- 五单元权重地图</a><a class="sub" href="#intro">- FRQ 任务动词</a><a class="sub" href="#intro">- 推断框架与备考策略</a><a class="sub" href="#intro">- 编写说明</a></div><div class="grp"><a href="#u1">Unit 1 · 探索单变量数据与数据收集</a><a class="sub" href="#t1-1">1.1 统计学导论：我们能从数据中学到什么</a><a class="sub" href="#t1-2">1.2 变量</a><a class="sub" href="#t1-3">1.3 单个分类变量的表格表示与汇总统计</a><a class="sub" href="#t1-4">1.4 单个分类变量的图形表示</a><a class="sub" href="#t1-5">1.5 单个定量变量的图形表示</a><a class="sub" href="#t1-6">1.6 单个定量变量分布的描述</a><a class="sub" href="#t1-7">1.7 单个定量变量的汇总统计</a><a class="sub" href="#t1-8">1.8 汇总统计量的图形表示</a><a class="sub" href="#t1-9">1.9 单个定量变量分布的比较</a><a class="sub" href="#t1-10">1.10 再探研究问题与数据收集</a><a class="sub" href="#t1-11">1.11 随机抽样</a><a class="sub" href="#t1-12">1.12 抽样的潜在问题</a><a class="sub" href="#t1-13">1.13 实验设计</a></div><div class="grp"><a href="#u2">Unit 2 · 概率、随机变量与概率分布</a><a class="sub" href="#t2-1">2.1 两个分类变量分布的表格与图形表示</a><a class="sub" href="#t2-2">2.2 两个分类变量的汇总统计</a><a class="sub" href="#t2-3">2.3 用模拟估计概率</a><a class="sub" href="#t2-4">2.4 概率导论</a><a class="sub" href="#t2-5">2.5 互斥事件</a><a class="sub" href="#t2-6">2.6 条件概率</a><a class="sub" href="#t2-7">2.7 独立事件与事件的并</a><a class="sub" href="#t2-8">2.8 随机变量与概率分布导论</a><a class="sub" href="#t2-9">2.9 随机变量的参数</a><a class="sub" href="#t2-10">2.10 二项分布</a><a class="sub" href="#t2-11">2.11 正态分布</a><a class="sub" href="#t2-12">2.12 抽样分布与中心极限定理</a></div><div class="grp"><a href="#u3">Unit 3 · 分类数据的推断：比例</a><a class="sub" href="#t3-1">3.1 估计量</a><a class="sub" href="#t3-2">3.2 样本比例的抽样分布</a><a class="sub" href="#t3-3">3.3 构建总体比例的置信区间</a><a class="sub" href="#t3-4">3.4 基于比例置信区间论证主张</a><a class="sub" href="#t3-5">3.5 建立总体比例的检验</a><a class="sub" href="#t3-6">3.6 p 值</a><a class="sub" href="#t3-7">3.7 实施总体比例的检验</a><a class="sub" href="#t3-8">3.8 检验中的潜在错误</a><a class="sub" href="#t3-9">3.9 两样本比例之差的抽样分布</a><a class="sub" href="#t3-10">3.10 构建两总体比例之差的置信区间</a><a class="sub" href="#t3-11">3.11 基于比例之差置信区间论证主张</a><a class="sub" href="#t3-12">3.12 建立两总体比例之差的检验</a><a class="sub" href="#t3-13">3.13 实施两总体比例之差的检验</a><a class="sub" href="#t3-14">3.14 建立卡方齐性/独立性检验</a><a class="sub" href="#t3-15">3.15 实施卡方齐性/独立性检验</a></div><div class="grp"><a href="#u4">Unit 4 · 定量数据的推断：均值</a><a class="sub" href="#t4-1">4.1 样本均值的抽样分布</a><a class="sub" href="#t4-2">4.2 构建总体均值（或均值差）的置信区间</a><a class="sub" href="#t4-3">4.3 基于均值置信区间论证主张</a><a class="sub" href="#t4-4">4.4 建立总体均值（或均值差）的检验</a><a class="sub" href="#t4-5">4.5 实施总体均值（或均值差）的检验</a><a class="sub" href="#t4-6">4.6 两样本均值之差的抽样分布</a><a class="sub" href="#t4-7">4.7 构建两总体均值之差的置信区间</a><a class="sub" href="#t4-8">4.8 基于均值之差置信区间论证主张</a><a class="sub" href="#t4-9">4.9 建立两总体均值之差的检验</a><a class="sub" href="#t4-10">4.10 实施两总体均值之差的检验</a></div><div class="grp"><a href="#u5">Unit 5 · 回归分析</a><a class="sub" href="#t5-1">5.1 两个定量变量关系的图形表示</a><a class="sub" href="#t5-2">5.2 相关</a><a class="sub" href="#t5-3">5.3 线性回归模型</a><a class="sub" href="#t5-4">5.4 残差</a><a class="sub" href="#t5-5">5.5 最小二乘回归</a></div></nav>
+<main>
+<section class="unit" id="intro" style="background:var(--card)">
+  <h2 class="sec">导读 · 课程与考试结构（AP Statistics, Effective Fall 2026）</h2>
+  <div class="card">
+    <h3 class="subsec">一、考试形式与分值</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Section</th><th>题型</th><th>题数</th><th>占比</th><th>时长</th></tr></thead>
+      <tbody><tr><td><strong>Section I</strong></td><td>单选题 Multiple-choice（离散题与成组题）</td><td>42 题</td><td>50%</td><td>90 分钟</td></tr><tr><td><strong>Section II</strong></td><td>自由作答 Free-response</td><td>4 题</td><td>50%</td><td>90 分钟</td></tr><tr><td><strong>  └ Q1</strong></td><td>Multi-Focus on Practices 1 and 2</td><td>1 题</td><td>12.5%</td><td>—</td></tr><tr><td><strong>  └ Q2</strong></td><td>Multi-Focus on Practices 3 and 4</td><td>1 题</td><td>12.5%</td><td>—</td></tr><tr><td><strong>  └ Q3</strong></td><td>Inference（假设检验或置信区间）</td><td>1 题</td><td>12.5%</td><td>—</td></tr><tr><td><strong>  └ Q4</strong></td><td>Multi-Focus on Practices 2, 3, and 4</td><td>1 题</td><td>12.5%</td><td>—</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:8px">考试总时长 <strong>3 小时</strong>，含 <strong>42 道单选题</strong> 与 <strong>4 道 10 分制自由作答题</strong>（每题权重相同、按分析式量规评分）。两部分<strong>均要求使用具备统计功能的图形计算器</strong>，且均提供公式表与概率表。Q1–Q4 各占 12.5%，其中 Q3 固定为推断题（假设检验或置信区间），其余为多实践综合题。以上均如实摘录自 CED。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">二、四项统计实践（Statistical Practices）及 MCQ 权重</h3>
+    <p class="small">统计实践贯穿全部单元，四项实践在单选题部分的近似权重如下：</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>实践</th><th>名称</th><th>MCQ 权重</th></tr></thead>
+      <tbody><tr><td><strong>Practice 1</strong></td><td>Formulate Questions（提出研究问题）</td><td><strong>5–10%</strong></td></tr><tr><td><strong>Practice 2</strong></td><td>Collect Data（收集数据）</td><td><strong>20–30%</strong></td></tr><tr><td><strong>Practice 3</strong></td><td>Analyze Data（分析数据）</td><td><strong>25–35%</strong></td></tr><tr><td><strong>Practice 4</strong></td><td>Interpret Results（解释结果）</td><td><strong>25–35%</strong></td></tr></tbody></table></div>
+    <p class="small" style="margin-top:6px">FRQ 命题亦按实践组合：Q1 考实践 1+2，Q2 考 3+4，Q3 考推断，Q4 考 2+3+4。备考时需把「提出研究问题→收集数据→分析数据→解释结果」的完整链条练成闭环。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">三、五单元权重地图（MCQ 近似权重 · 以 PDF 为准）</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>单元</th><th>名称</th><th>MCQ 权重</th><th>建议课时</th><th>Topic 数</th></tr></thead>
+      <tbody><tr><td><strong>Unit 1</strong></td><td>Exploring One-Variable Data and Collecting Data<br><span class="cn" style="color:#C2255C">探索单变量数据与数据收集</span></td><td><strong>20–30%</strong></td><td>~26</td><td>13</td></tr><tr><td><strong>Unit 2</strong></td><td>Probability, Random Variables, and Probability Distributions<br><span class="cn" style="color:#C2255C">概率、随机变量与概率分布</span></td><td><strong>15–25%</strong></td><td>~24</td><td>12</td></tr><tr><td><strong>Unit 3</strong></td><td>Inference for Categorical Data: Proportions<br><span class="cn" style="color:#C2255C">分类数据的推断：比例</span></td><td><strong>15–25%</strong></td><td>~30</td><td>15</td></tr><tr><td><strong>Unit 4</strong></td><td>Inference for Quantitative Data: Means<br><span class="cn" style="color:#C2255C">定量数据的推断：均值</span></td><td><strong>10–20%</strong></td><td>~18</td><td>10</td></tr><tr><td><strong>Unit 5</strong></td><td>Regression Analysis<br><span class="cn" style="color:#C2255C">回归分析</span></td><td><strong>10–20%</strong></td><td>~9</td><td>5</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:6px"><strong>重要版本提示：</strong>本手册依据 College Board《AP Statistics CED, Effective Fall 2026》，该版本明确把课程内容重组为 <strong>5 个单元</strong>（PDF 原文："The AP Statistics content is subdivided into five units"），与流传较广的旧版 9 单元结构不同；单元名称、权重、Topic 编号均严格按本 PDF 组织，请勿与旧版资料混用。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">四、FRQ 常用任务动词（官方释义）</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th style="width:24%">Task Verb</th><th>官方释义</th></tr></thead>
+      <tbody><tr><td class="en"><strong>Calculate</strong></td><td>执行数学步骤得出最终答案（统计计算）。</td></tr><tr><td class="en"><strong>Compare</strong></td><td>描述异同；数值上作定量比较，分布/图形上指出相似与不同特征。</td></tr><tr><td class="en"><strong>Complete</strong></td><td>识别要素、论证条件、并计算相应推断方法的结果。</td></tr><tr><td class="en"><strong>Construct / Describe</strong></td><td>以图形或表格表示数据 / 给出表示的相关特征。</td></tr><tr><td class="en"><strong>Determine</strong></td><td>基于计算或发现，应用恰当方法、确定研究问题或主张。</td></tr><tr><td class="en"><strong>Estimate</strong></td><td>用模型或表示求近似值。</td></tr><tr><td class="en"><strong>Explain</strong></td><td>用证据与推理说明关系、过程、位置、情境或结果为何发生。</td></tr><tr><td class="en"><strong>Identify / Classify</strong></td><td>用文字指出或给出某指定主题的信息，不作展开。</td></tr><tr><td class="en"><strong>Interpret</strong></td><td>描述数学表达式/表示/解与其在情境中含义的联系。</td></tr><tr><td class="en"><strong>Justify</strong></td><td>用证据与推理支持或限定某个主张。</td></tr></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3 class="subsec">五、推断题通用四步框架与备考策略</h3>
+    <ul class="tight">
+      <li><strong>State → Plan → Do → Conclude：</strong>先定参数与方法，再逐条验证条件（随机化 / 10% / 正态或大样本），然后计算，最后结合情境下结论。条件验证必须<strong>给出具体数值</strong>，不能只写「满足条件」。</li>
+      <li><strong>区分 z 与 t：</strong>比例用 z、均值（σ 未知）用 t；置信区间用 p̂ / s，单样本检验用 p₀ / μ₀，双样本检验在 H₀ 下用合并比例 p̂_c。</li>
+      <li><strong>结论措辞是评分点：</strong>「有 / 没有 convincing statistical evidence 表明……」＋指向 Hₐ 的方向＋in context；不要说「接受 H₀」「证明 Hₐ」；p 值解释必须含「假定 H₀ 为真」。</li>
+      <li><strong>置信水平 ≠ 概率：</strong>正确说法是「长期重复抽样中约 C% 的区间会捕获参数」，而非「参数有 C% 概率落在区间内」。</li>
+      <li><strong>相关 ≠ 因果：</strong>Unit 5 高频陷阱；只有随机化实验才支持因果结论，观察研究只能谈关联，并警惕混杂变量与外推。</li>
+      <li><strong>计算器熟练度：</strong>考试两部分都允许并期待使用图形计算器，务必练熟 1-PropZTest/Int、2-PropZTest/Int、T-Test/TInterval、χ² 检验与 LinReg 的调用与输出解读。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="subsec">六、本手册的编写说明与来源</h3>
+    <ul class="tight">
+      <li>英文 <strong>Learning Objective 原文</strong>与全部 <strong>LO/EK 官方编号</strong>取自本 PDF；因 PDF 数学符号在文本提取时被拆解，英文 LO 已作最小限度的断字/符号修复以便阅读，实质措辞未改写。</li>
+      <li>官方 <strong>Essential Knowledge 英文原文</strong>含大量无障碍公式描述与碎片（如 "begin fraction…end fraction"、单词中插入 μ/π），逐字照排会严重损害可读性；故每个 Topic 以<strong>中文精讲</strong>完整准确地重述其全部 EK 要点、公式与条件，并另设「详解与拓展」作机制、因果链与易错陷阱的展开。</li>
+      <li>中文精讲、详解与拓展、术语表为基于官方 CED 框架所作的<strong>整理与拓展，非官方逐字文本</strong>；权重均为区间值、课时为建议值，具体以官方 PDF 与当年真题为准。</li>
+    </ul>
+  </div>
+</section>
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 1</span>
+    <h2>Exploring One-Variable Data and Collecting Data<span class="cn">探索单变量数据与数据收集</span></h2>
+    <p class="unit-meta">单选题权重：<strong>20–30%</strong>｜建议课时：<strong>~26</strong>｜Topic 数：<strong>13</strong></p>
+    <p class="unit-intro">本单元是整个课程的「语言与地基」：先建立统计研究的基本构件（总体、样本、个体、变量、参数、统计量），再系统学习单变量数据的表格与图形表示（分类变量的频数表/条形图/饼图；定量变量的直方图/茎叶图/点图）、分布描述（形状、中心、变异、异常特征）、汇总统计量（均值、中位数、四分位数、五数概括、箱线图、z 分数），最后转向「数据怎么来」——研究问题、普查、随机抽样、抽样偏差与实验设计（比较、随机分配、重复、控制、盲法）。考试特别看重「结合情境（in context）」的表述，以及能否区分观察研究与实验、判断能否下因果结论。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（13 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:64px">Topic</th><th style="width:32%">English</th><th style="width:26%">中文</th><th>LO 编号</th></tr></thead><tbody><tr><td><strong>1.1</strong></td><td class="en">Introducing Statistics: What Can We Learn from Data?</td><td>统计学导论：我们能从数据中学到什么</td><td class="en small">1.1.A</td></tr><tr><td><strong>1.2</strong></td><td class="en">Variables</td><td>变量</td><td class="en small">1.2.A, 1.2.B</td></tr><tr><td><strong>1.3</strong></td><td class="en">Tabular Representation and Summary Statistics for One Categorical Variable</td><td>单个分类变量的表格表示与汇总统计</td><td class="en small">1.3.A, 1.3.B</td></tr><tr><td><strong>1.4</strong></td><td class="en">Graphical Representations for One Categorical Variable</td><td>单个分类变量的图形表示</td><td class="en small">1.4.A, 1.4.B, 1.4.C</td></tr><tr><td><strong>1.5</strong></td><td class="en">Graphical Representations for One Quantitative Variable</td><td>单个定量变量的图形表示</td><td class="en small">1.5.A</td></tr><tr><td><strong>1.6</strong></td><td class="en">Descriptions for One Quantitative Variable Distributions</td><td>单个定量变量分布的描述</td><td class="en small">1.6.A</td></tr><tr><td><strong>1.7</strong></td><td class="en">Summary Statistics for One Quantitative Variable</td><td>单个定量变量的汇总统计</td><td class="en small">1.7.A</td></tr><tr><td><strong>1.8</strong></td><td class="en">Graphical Representations of Summary Statistics for One Quantitative Variable</td><td>汇总统计量的图形表示</td><td class="en small">1.8.A, 1.8.B</td></tr><tr><td><strong>1.9</strong></td><td class="en">Comparisons of the Distributions for One Quantitative Variable</td><td>单个定量变量分布的比较</td><td class="en small">1.9.A, 1.9.B, 1.9.C, 1.9.D</td></tr><tr><td><strong>1.10</strong></td><td class="en">The Investigative Question Revisited and Data Collection</td><td>再探研究问题与数据收集</td><td class="en small">1.10.A, 1.10.B</td></tr><tr><td><strong>1.11</strong></td><td class="en">Random Sampling</td><td>随机抽样</td><td class="en small">1.11.A</td></tr><tr><td><strong>1.12</strong></td><td class="en">Potential Problems with Sampling</td><td>抽样的潜在问题</td><td class="en small">1.12.A</td></tr><tr><td><strong>1.13</strong></td><td class="en">Experimental Design</td><td>实验设计</td><td class="en small">1.13.A</td></tr></tbody></table></div></details>
+  <article class="topic" id="t1-1">
+    <header><span class="tno">Topic 1.1</span><h3>Introducing Statistics: What Can We Learn from Data?<span class="cn"> · 统计学导论：我们能从数据中学到什么</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.1.A.1, 1.1.A.2, 1.1.A.3, 1.1.A.4, 1.1.A.5, 1.1.A.6</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.1.A <span class="badge-skill">2.A</span></p><p class="enline en">Identify components within a statistical study.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">统计研究（statistical study）是从<strong>样本</strong>收集数据、以回答关于更大<strong>总体</strong>的研究问题；当总体太大或无法逐一测量时，抽样就是必需的。术语：datum（单数）是关于某个个体的一条信息，一组数据叫 data set；population 是研究关心的全部个体，其大小记为 <code>N</code>；sample 是被抽取并据以获得数据的子集，样本量记为 <code>n</code>。把每个研究构件与计算结果对应回现实情境中的成分，就叫「结合情境（in context）」——这是全课程的评分语言。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>为什么需要抽样？</strong>总体（population）往往太大、太贵或具有破坏性（如灯泡寿命测试），因此从样本（sample）收集数据、用统计量推断参数是统计学的根本逻辑。</li><li><strong>符号约定：</strong>总体大小记作 <code>N</code>，样本量记作 <code>n</code>；一个 datum（单数）是一条信息，一组 data 构成 data set（数据集）。</li><li><strong>「结合情境」是评分点：</strong>官方把「把统计结果与它对应的现实情境成分对上」称为 in context。作答不能只报数字，必须写出「这个比例指的是<em>谁</em>的<em>什么</em>」。</li><li><strong>易错：</strong>population 是研究关心的<strong>全部</strong>个体，不是「人很多」；sample 必须是总体中被实际抽取的子集。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-2">
+    <header><span class="tno">Topic 1.2</span><h3>Variables<span class="cn"> · 变量</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.2.A.1, 1.2.A.2, 1.2.A.3, 1.2.A.4, 1.2.A.5, 1.2.B.1, 1.2.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.2.A <span class="badge-skill">2.A</span></p><p class="enline en">Identify observational units,variables,parameters,and statistics from a statistical study or data set.</p></div><div class="kcwrap"><p class="kcid">1.2.B <span class="badge-skill">2.A</span></p><p class="enline en">Identify types of variables.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">观察单位（observational unit）是被采集数据的对象；变量（variable）是随观察单位变化的特征。数值型或分类型变量（甚至照片、声音、视频、文本）都能承载有意义的信息。<strong>参数（parameter）</strong>是描述<strong>总体</strong>的数值概括，<strong>统计量（statistic）</strong>是描述<strong>样本</strong>的数值概括；某样本的统计量值通常<strong>不等于</strong>未知参数，但可作为推断参数的基础。变量分两类：分类变量（categorical/qualitative）取类别名或组标签；定量变量（quantitative/numerical）取测量或计数的数值、一般带单位。记忆口诀：p→Population/Parameter，s→Sample/Statistic。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>四个概念要分层：</strong>observational unit（观察单位）＝被采集数据的对象；variable（变量）＝会随观察单位改变的特征；parameter（参数）＝描述<strong>总体</strong>的数值；statistic（统计量）＝描述<strong>样本</strong>的数值。</li><li><strong>记忆法：</strong><code>p</code> 对应 <strong>P</strong>opulation / <strong>P</strong>arameter，<code>s</code> 对应 <strong>S</strong>ample / <strong>S</strong>tatistic。</li><li><strong>统计量与参数通常不相等：</strong>样本统计量是随机的、随样本变化，正是这种「抽样变异」构成了后面所有推断的基础。</li><li><strong>变量类型：</strong>分类变量（categorical / qualitative）取类别或组标签；定量变量（quantitative / numerical）取可测量或计数的数值，一般带单位。照片、声音、视频、文本等也可承载这两类变量的信息。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-3">
+    <header><span class="tno">Topic 1.3</span><h3>Tabular Representation and Summary Statistics for One Categorical Variable<span class="cn"> · 单个分类变量的表格表示与汇总统计</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.3.A.1, 1.3.A.2, 1.3.B.1, 1.3.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.3.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct categorical one-variable tabular representations.</p></div><div class="kcwrap"><p class="kcid">1.3.B <span class="badge-skill">4.A</span></p><p class="enline en">Describe categorical one-variable tabular representations with summary statistics.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">频数表（frequency table）给出分类变量每一类的<strong>计数</strong>；相对频数表（relative frequency table）给出每一类的<strong>比例</strong>。百分比、相对频数、比率与比例传达同一信息（差别只在分母与写法）。分类变量的计数与相对频数能揭示信息，用来「结合情境论证关于变量的主张」。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>频数表 vs 相对频数表：</strong>前者给每类的<strong>计数</strong>，后者给每类的<strong>比例</strong>；两者可互相换算。</li><li><strong>等价表述：</strong>百分比、相对频数、比率与比例传达的是同一信息，答题时可灵活换算，但要标明基准（分母）。</li><li><strong>用途：</strong>分类变量的计数与相对频数能揭示信息，用来「结合情境论证关于变量的主张」——这是 FRQ 常见的 justify 任务。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-4">
+    <header><span class="tno">Topic 1.4</span><h3>Graphical Representations for One Categorical Variable<span class="cn"> · 单个分类变量的图形表示</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.4.A.1, 1.4.A.2, 1.4.B.1, 1.4.C.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.4.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct categorical one-variable graphical representations.</p></div><div class="kcwrap"><p class="kcid">1.4.B <span class="badge-skill">4.B</span></p><p class="enline en">Justify a claim using categorical one-variable graphical representations.</p></div><div class="kcwrap"><p class="kcid">1.4.C <span class="badge-skill">4.A</span></p><p class="enline en">Compare multiple categorical one-variable tabular and graphical representations.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">条形图（bar chart）为每个类别画一根条，高度/长度表示频数或相对频数；饼图（pie chart）每个扇区面积占整体的比例＝该类的相对频数，全部扇区合计为 1（100%）。图形揭示的信息可用于结合情境论证主张。频率表、相对频数表、条形图、饼图都可用来<strong>比较</strong>同一分类变量下的两个或多个数据集——样本量不同时务必用相对频数才公平。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>条形图（bar chart）：</strong>每根条对应一个类别，高度/长度表示频数或相对频数；注意与直方图区分（条形之间有间隙、横轴是类别）。</li><li><strong>饼图（pie chart）：</strong>每个扇区面积占整体的比例＝该类的相对频数，所有扇区合计为 1（100%）。适合显示「部分占整体」，不适合比较多个组。</li><li><strong>比较多个数据集：</strong>用<strong>相对频数</strong>（而非原始计数）才能在样本量不同的组之间公平比较。</li><li><strong>易错：</strong>不要给分类变量画直方图；描述图形时务必写回情境中的类别名称。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-5">
+    <header><span class="tno">Topic 1.5</span><h3>Graphical Representations for One Quantitative Variable<span class="cn"> · 单个定量变量的图形表示</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.5.A.1, 1.5.A.2, 1.5.A.3, 1.5.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.5.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct quantitative one-variable graphical representations.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">直方图（histogram）、茎叶图（stem-and-leaf plot）、点图（dotplot）都展示定量变量取值的分布，保持从小到大自然顺序。直方图把值分入有序区间（bin），柱高为该区间的频数/相对频数，<strong>改变组距会改变图形外观</strong>；茎叶图把每个值拆成「茎」（前几位）与「叶」（后一位），两者都排序；点图为每个观测画一点、近似值堆叠。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>三种图各有优势：</strong>直方图（histogram）把值分入有序区间（bin），柱高为该区间频数/相对频数；茎叶图（stem-and-leaf）保留每个原始值；点图（dotplot）为每个观测画一个点、近似值堆叠。</li><li><strong>直方图对组距敏感：</strong>改变 bin 宽度会改变图形外观——这也是「同一数据可呈现不同形状」的考点。</li><li><strong>共同点：</strong>三者都保持定量变量从小到大的自然顺序，用于展示分布的形状。</li><li><strong>选择建议：</strong>小样本用点图/茎叶图看得到具体值，大样本用直方图看整体形状。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-6">
+    <header><span class="tno">Topic 1.6</span><h3>Descriptions for One Quantitative Variable Distributions<span class="cn"> · 单个定量变量分布的描述</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.6.A.1, 1.6.A.2, 1.6.A.3, 1.6.A.4, 1.6.A.5, 1.6.A.6</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.6.A <span class="badge-skill">4.A</span></p><p class="enline en">Describe distributions of quantitative one-variable graphical representations.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">描述一个定量变量的分布须包含<strong>形状、中心、变异（离散）</strong>以及异常特征（异常值、间隙、簇），且都要 in context。形状：右尾更长＝右偏/正偏，左尾更长＝左偏/负偏，左右近似互为镜像＝近似对称。峰：一个主峰＝单峰，两个明显峰＝双峰，各类频数近似相等且无明显峰＝近似均匀。异常值（outlier）是相对其余数据异常大/小的数据点；间隙（gap）是两值之间无观测的区域；簇（cluster）是被间隙分隔的取值聚集。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>描述分布的四要素（考试模板）：</strong><code>形状 (shape) + 中心 (center) + 变异/离散 (variability/spread) + 异常特征 (unusual features)</code>，且每一项都要 in context。</li><li><strong>偏态判断：</strong>右偏（正偏）＝右尾更长；左偏（负偏）＝左尾更长；近似对称＝左右大致互为镜像。</li><li><strong>峰的个数：</strong>单峰 unimodal、双峰 bimodal、无明显峰且频数近似相等为均匀 uniform。</li><li><strong>异常特征：</strong>outlier（异常值，相对其余数据异常大/小）、gap（ gaps，两值之间无观测的区域）、cluster（簇，被 gap 分隔的值的聚集）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-7">
+    <header><span class="tno">Topic 1.7</span><h3>Summary Statistics for One Quantitative Variable<span class="cn"> · 单个定量变量的汇总统计</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.7.A.1, 1.7.A.2, 1.7.A.3, 1.7.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.7.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate measures of center and position for quantitative data.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">两个常用的中心度量是<strong>均值</strong>与<strong>中位数</strong>。均值 <code>x̄ = (Σxᵢ)/n</code>（所有值之和除以个数，可用或不用技术求出）；中位数是排序后居中的值——偶数个取中间两值之平均，奇数个取正中间值。位置度量还包括最小值、最大值、四分位数、百分位数。均值对异常值敏感、会被长尾拉走，中位数稳健；这条差异是 1.8 判断偏态的依据。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>均值：</strong><code>x̄ = (Σxᵢ)/n</code>，是所有值之和除以个数，对异常值敏感。</li><li><strong>中位数：</strong>排序后居中的值；偶数个数据时取中间两值的平均，奇数个取正中间值。对异常值稳健。</li><li><strong>位置度量：</strong>最小值、最大值、四分位数（Q1 / Q3）、百分位数与 z 分数都属于 measures of position。</li><li><strong>考点：</strong>偏态分布里均值会被长尾拉走，<strong>右偏时均值 &gt; 中位数、左偏时均值 &lt; 中位数</strong>，对称时二者接近——这正是下一 Topic 的判据。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-8">
+    <header><span class="tno">Topic 1.8</span><h3>Graphical Representations of Summary Statistics for One Quantitative Variable<span class="cn"> · 汇总统计量的图形表示</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.8.A.1, 1.8.A.2, 1.8.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.8.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct quantitative one-variable graphical representations of summary statistics.</p></div><div class="kcwrap"><p class="kcid">1.8.B <span class="badge-skill">4.A</span></p><p class="enline en">Describe quantitative one-variable graphical representations of summary statistics based on the relationship of the mean and the median.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">五数概括（five-number summary）＝最小值、第一四分位数 Q1、中位数、第三四分位数 Q3、最大值；箱线图（boxplot）是它的图形化：箱子表示中间 50% 数据，箱内线为中位数，须延伸到非异常的最极端值，异常值通常用星号等符号单列。由均值与中位数的关系判断形状：近似对称→二者接近；右偏→均值通常大于中位数；左偏→均值通常小于中位数。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>五数概括：</strong><code>最小值, Q1, 中位数, Q3, 最大值</code>，箱线图（boxplot）是它的图形化。</li><li><strong>箱线图结构：</strong>箱子＝中间 50% 的数据（Q1 到 Q3），箱内线＝中位数，须（whisker）延伸到非异常的最极端值；异常值常用星号或点单独标出（对应 1.5×IQR 规则）。</li><li><strong>由均值/中位数关系判断形状：</strong>近似对称→二者接近；右偏→均值通常大于中位数；左偏→均值通常小于中位数。</li><li><strong>比较用途：</strong>箱线图擅长比较中心、变异、异常值与偏态/对称性，但看不到「双峰」这类形状细节。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-9">
+    <header><span class="tno">Topic 1.9</span><h3>Comparisons of the Distributions for One Quantitative Variable<span class="cn"> · 单个定量变量分布的比较</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.9.A.1, 1.9.B.1, 1.9.C.1, 1.9.D.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.9.A <span class="badge-skill">4.A</span></p><p class="enline en">Compare multiple quantitative one-variable graphical representations.</p></div><div class="kcwrap"><p class="kcid">1.9.B <span class="badge-skill">4.A</span></p><p class="enline en">Compare multiple quantitative one-variable graphical representations of summary statistics.</p></div><div class="kcwrap"><p class="kcid">1.9.C <span class="badge-skill">4.B</span></p><p class="enline en">Justify a claim using multiple quantitative one-variable graphical representations.</p></div><div class="kcwrap"><p class="kcid">1.9.D <span class="badge-skill">3.B</span></p><p class="enline en">Calculate z-scores with population parameters.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">比较多个定量变量分布时，要用「A 比 B 更……」的显式对比并写回情境，可比较中心、变异、形状、异常值、簇、间隙；直方图、背靠背茎叶图、点图能比形状细节，箱线图能比中心、变异、异常与偏态/对称。比较也可纳入任何数值汇总（均值、标准差等）。<strong>标准化得分/z 分数</strong><code>z = (x − μ)/σ</code> 度量一个数据值距均值有几个标准差，正值表示高于均值、负值表示低于均值，可用于不同量纲数据间的公平比较。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>比较必须「显式对比 + 情境」：</strong>不要分别描述两张图，要用「A 比 B 更……」的句式，比较中心、变异、形状、异常值/簇/间隙，并带上单位与情境。</li><li><strong>可用图形：</strong>直方图、背靠背茎叶图、点图能比形状细节；箱线图能比中心/离散/异常/偏态。</li><li><strong>z 分数（标准化得分）：</strong><code>z = (x − μ)/σ</code>，表示一个值距均值有几个标准差，可用于<strong>不同量纲</strong>数据间的公平比较。</li><li><strong>易错：</strong>z 分数为正表示高于均值、为负表示低于均值；比较分布时若单位不同，用 z 分数而非原始值。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-10">
+    <header><span class="tno">Topic 1.10</span><h3>The Investigative Question Revisited and Data Collection<span class="cn"> · 再探研究问题与数据收集</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.10.A.1, 1.10.A.2, 1.10.A.3, 1.10.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.10.A <span class="badge-skill">1.A</span></p><p class="enline en">Determine the components of an investigative question within a statistical study.</p></div><div class="kcwrap"><p class="kcid">1.10.B <span class="badge-skill">2.A</span></p><p class="enline en">Identify a census.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">研究问题（investigative question）有三个组成部分：① 用所研究变量表述、指导数据收集；② 指导分析方法——假设检验要写清参数与备择方向（≠、&gt;、&lt;、有关联、不独立），置信区间要写清参数与「在一段可能取值内估计」的目标；③ 指明结论类型——给出结论适用的总体，若是采用随机分配的实验，才可下<strong>因果</strong>结论。普查（census）是记录总体中<strong>所有</strong>个体的信息。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>研究问题（investigative question）三段式：</strong>① 用变量表述、指导<strong>数据收集</strong>；② 明确参数与分析方法（假设检验要写清参数与备择方向；置信区间要写清「估计某参数」）；③ 指明结论适用范围（总体；若为随机分配实验，才可下<strong>因果</strong>结论）。</li><li><strong>普查（census）：</strong>记录总体中<strong>所有</strong>个体的信息；虽无抽样误差，但成本高、仍可能有测量/无回答误差。</li><li><strong>结论边界：</strong>只有随机抽样才能把结论<strong>推广</strong>到总体；只有随机分配才能下因果结论——这两条是 FRQ 结论题的判分核心。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-11">
+    <header><span class="tno">Topic 1.11</span><h3>Random Sampling<span class="cn"> · 随机抽样</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.11.A.1, 1.11.A.2, 1.11.A.3, 1.11.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.11.A <span class="badge-skill">2.A</span></p><p class="enline en">Identify a sampling method from a description of a study.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">不放回抽样（sampling without replacement）：个体最多被选中一次、不退回总体；放回抽样（with replacement）：个体可重复被选中。简单随机样本（SRS）：大小为 n 的<strong>每一个样本</strong>被抽中的机会相同，可用随机数生成器或抽签实现，是许多抽样机制的基础。分层随机抽样（stratified random sample）：先按共同属性把总体分成互不重叠、内部同质的层（strata），每层内做 SRS 再合并成一个样本。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>不放回 vs 放回：</strong>不放回时个体最多被选中一次（更常见，需满足 10% 条件）；放回时可能被重复选中，观测近似独立。</li><li><strong>简单随机样本（SRS）：</strong>大小为 n 的<strong>每一个</strong>样本被抽中的机会相同；可用随机数生成器或抽签实现。注意「每个个体等概率」不等于「每个样本等概率」。</li><li><strong>分层随机抽样：</strong>先按共同特征把总体分成互不重叠、内部同质的层（strata），每层内做 SRS 再合并——可保证各子群都有代表、降低变异。</li><li><strong>其他方法：</strong>整群抽样、系统抽样等；考试要求能「根据研究描述识别抽样方法」。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-12">
+    <header><span class="tno">Topic 1.12</span><h3>Potential Problems with Sampling<span class="cn"> · 抽样的潜在问题</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.12.A.1, 1.12.A.2, 1.12.A.3, 1.12.A.4, 1.12.A.5, 1.12.A.6</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.12.A <span class="badge-skill">2.A</span></p><p class="enline en">Identify potential sources of bias in sampling methods.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">偏差（bias）是抽样方法中的<strong>系统误差</strong>，使统计量一致地偏大或偏小于被估参数——加大样本量<strong>不能</strong>消除偏差。四类高频偏差：自愿回应偏差（样本全由志愿者构成）、覆盖不足偏差（抽样方法漏掉部分总体、或某部分被抽中概率偏低）、无回答偏差（被抽中者未回应，且回应者与未回应者在对研究重要的方面系统不同）、回应偏差（问题措辞混乱/诱导、自我报告导致回答系统偏离真值）。方便抽样、自愿回应等非随机方法因不用随机机会选人而引入潜在偏差。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>偏差（bias）是系统误差：</strong>抽样方法导致统计量<strong>一致地</strong>偏大或偏小于参数，<strong>加大样本量不能消除偏差</strong>——这是最高频陷阱。</li><li><strong>四类常见偏差：</strong>自愿回应偏差（样本全是志愿者）、覆盖不足偏差（部分总体没机会被抽中）、无回答偏差（被抽中者未回应，且回应者与未回应者系统性不同）、回应偏差（问题措辞混乱/诱导、自我报告失真）。</li><li><strong>非随机方法：</strong>方便抽样、自愿回应样本等因不用随机机会选人而引入潜在偏差，结论不能推广。</li><li><strong>好抽样 = 随机 + 无偏差：</strong>判断一个研究是否可信，先看是否随机抽样，再逐一排查上述偏差。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-13">
+    <header><span class="tno">Topic 1.13</span><h3>Experimental Design<span class="cn"> · 实验设计</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">1.13.A.1, 1.13.A.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">1.13.A <span class="badge-skill">2.A</span></p><p class="enline en">Identify elements of a well- designed experiment.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">设计良好的实验应包含：① 至少两个处理组的比较（可含对照组 control group）；② 把处理<strong>随机分配</strong>给实验单位；③ 重复（多个实验单位）；④ 直接控制响应中潜在的外来变异源。对照组为比较而设，可给与研究处理不同的处理（如无效物质 placebo 安慰剂）以判断目标处理是否真有效果。关键区分：随机<strong>抽样</strong>决定结论能否推广到总体，随机<strong>分配</strong>决定能否下因果结论。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>好实验四要素：</strong>① 至少两个处理组比较（可含对照组 control group）；② 随机分配处理到实验单位；③ 重复（replication，多个实验单位）；④ 直接控制潜在的外来变异源。</li><li><strong>对照组与安慰剂：</strong>对照组用于比较，可给无效处理（placebo）以隔离「处理本身」的效应；盲法/双盲用于防止期望效应。</li><li><strong>随机分配 ≠ 随机抽样：</strong>前者保证<strong>因果</strong>结论（内部效度），后者保证<strong>推广</strong>到总体（外部效度）。</li><li><strong>结论表述：</strong>实验+随机分配且结果显著 → 可说「处理<strong>导致</strong>了响应差异」；观察研究只能说「有关联」，不能说因果。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 1 · 探索单变量数据与数据收集 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th style="width:32%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td class="en">population / sample</td><td>总体 / 样本</td><td>研究关心的全部个体 / 被实际抽取并测量的子集；参数属总体，统计量属样本。</td></tr><tr><td class="en">census</td><td>普查</td><td>记录总体中所有个体的信息；无抽样误差但成本高、仍可能有非抽样误差。</td></tr><tr><td class="en">parameter / statistic</td><td>参数 / 统计量</td><td>描述总体的固定数值 / 描述样本的（随机）数值；口诀 p↔Population、s↔Sample。</td></tr><tr><td class="en">observational unit</td><td>观察单位</td><td>被采集一条数据的对象（人、物、一次试验等）。</td></tr><tr><td class="en">variable</td><td>变量</td><td>随观察单位变化的特征；分分类与定量两类。</td></tr><tr><td class="en">categorical / quantitative variable</td><td>分类变量 / 定量变量</td><td>取类别标签 / 取可测量计数的数值（一般带单位）。</td></tr><tr><td class="en">datum / data set</td><td>数据（单条）/ 数据集</td><td>关于一个个体的一条信息 / 一组数据的集合。</td></tr><tr><td class="en">frequency / relative frequency table</td><td>频数表 / 相对频数表</td><td>列各类计数 / 列各类比例；后者便于跨样本量比较。</td></tr><tr><td class="en">bar chart / pie chart</td><td>条形图 / 饼图</td><td>分类变量的图形；饼图显示部分占整体。</td></tr><tr><td class="en">histogram</td><td>直方图</td><td>定量变量分入有序区间(bin)，柱高为频数/相对频数；组距影响外观。</td></tr><tr><td class="en">stem-and-leaf plot / dotplot</td><td>茎叶图 / 点图</td><td>保留每个原始值 / 每观测一点、近似值堆叠；适合小样本。</td></tr><tr><td class="en">shape: skewed / symmetric</td><td>偏态 / 对称</td><td>右偏＝右尾长，左偏＝左尾长，对称＝左右近似镜像。</td></tr><tr><td class="en">unimodal / bimodal / uniform</td><td>单峰 / 双峰 / 均匀</td><td>一个主峰 / 两个主峰 / 无明显峰且频数近似相等。</td></tr><tr><td class="en">outlier / gap / cluster</td><td>异常值 / 间隙 / 簇</td><td>异常大或小的值 / 无观测的区间 / 被间隙分隔的取值聚集。</td></tr><tr><td class="en">mean / median</td><td>均值 / 中位数</td><td>x̄=Σxᵢ/n，对异常值敏感 / 排序居中值，稳健。偏态时均值被长尾拉走。</td></tr><tr><td class="en">range / IQR / standard deviation</td><td>极差 / 四分位距 / 标准差</td><td>常见的变异（离散）度量；IQR = Q3 − Q1。</td></tr><tr><td class="en">five-number summary / boxplot</td><td>五数概括 / 箱线图</td><td>min,Q1,中位数,Q3,max / 其图形化，异常值单列。</td></tr><tr><td class="en">percentile / quartile</td><td>百分位数 / 四分位数</td><td>位置度量；Q1、Q3 分别为第 25、75 百分位。</td></tr><tr><td class="en">z-score</td><td>z 分数 / 标准化得分</td><td>z=(x−μ)/σ，距均值几个标准差；用于跨量纲比较。</td></tr><tr><td class="en">investigative question</td><td>研究问题</td><td>含变量、参数与方向、总体与结论类型三成分。</td></tr><tr><td class="en">simple random sample (SRS)</td><td>简单随机样本</td><td>每个大小为 n 的样本等可能被抽中。</td></tr><tr><td class="en">stratified random sample</td><td>分层随机抽样</td><td>按特征分层、层内做 SRS 再合并，保证子群代表。</td></tr><tr><td class="en">bias</td><td>偏差</td><td>抽样方法的系统误差，使统计量一致偏大/偏小；增大样本量不能消除。</td></tr><tr><td class="en">voluntary response / undercoverage / nonresponse / response bias</td><td>自愿回应 / 覆盖不足 / 无回答 / 回应偏差</td><td>四类高频抽样偏差，须能据情境识别。</td></tr><tr><td class="en">experiment / observational study</td><td>实验 / 观察研究</td><td>实验随机分配处理→可下因果；观察研究只能谈关联。</td></tr><tr><td class="en">control group / placebo / blinding</td><td>对照组 / 安慰剂 / 盲法</td><td>用于比较、隔离处理效应、防止期望效应。</td></tr><tr><td class="en">random assignment / replication / control</td><td>随机分配 / 重复 / 控制</td><td>良好实验的核心要素，分别保证因果、精度与控制外来变异。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u2">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 2</span>
+    <h2>Probability, Random Variables, and Probability Distributions<span class="cn">概率、随机变量与概率分布</span></h2>
+    <p class="unit-meta">单选题权重：<strong>15–25%</strong>｜建议课时：<strong>~24</strong>｜Topic 数：<strong>12</strong></p>
+    <p class="unit-intro">本单元把「不确定性」变成可计算的对象：从两分类变量的列联表与条件相对频数出发，用模拟估计概率，再建立概率的公理（样本空间、补事件、互斥、条件概率、独立、乘法与加法公式），接着引入随机变量与概率分布（离散/连续、期望、标准差、累积分布）、二项分布、正态分布与标准正态，最终以抽样分布和中心极限定理收束，为 Unit 3/4 的统计推断铺路。核心能力是把一个现实随机现象正确建模、并把概率结果解释回情境。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（12 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:64px">Topic</th><th style="width:32%">English</th><th style="width:26%">中文</th><th>LO 编号</th></tr></thead><tbody><tr><td><strong>2.1</strong></td><td class="en">Tabular and Graphical Representations for the Distributions of Two Categorical Variables</td><td>两个分类变量分布的表格与图形表示</td><td class="en small">2.1.A, 2.1.B</td></tr><tr><td><strong>2.2</strong></td><td class="en">Summary Statistics for Two Categorical Variables</td><td>两个分类变量的汇总统计</td><td class="en small">2.2.A, 2.2.B, 2.2.C</td></tr><tr><td><strong>2.3</strong></td><td class="en">Estimating Probabilities Using Simulation</td><td>用模拟估计概率</td><td class="en small">2.3.A</td></tr><tr><td><strong>2.4</strong></td><td class="en">Introduction to Probability</td><td>概率导论</td><td class="en small">2.4.A</td></tr><tr><td><strong>2.5</strong></td><td class="en">Mutually Exclusive Events</td><td>互斥事件</td><td class="en small">2.5.A</td></tr><tr><td><strong>2.6</strong></td><td class="en">Conditional Probability</td><td>条件概率</td><td class="en small">2.6.A</td></tr><tr><td><strong>2.7</strong></td><td class="en">Independent Events and Unions of Events</td><td>独立事件与事件的并</td><td class="en small">2.7.A</td></tr><tr><td><strong>2.8</strong></td><td class="en">Introduction to Random Variables and Probability Distributions</td><td>随机变量与概率分布导论</td><td class="en small">2.8.A</td></tr><tr><td><strong>2.9</strong></td><td class="en">Parameters of Random Variables</td><td>随机变量的参数</td><td class="en small">2.9.A</td></tr><tr><td><strong>2.10</strong></td><td class="en">The Binomial Distribution</td><td>二项分布</td><td class="en small">2.10.A, 2.10.B, 2.10.C, 2.10.D</td></tr><tr><td><strong>2.11</strong></td><td class="en">The Normal Distribution</td><td>正态分布</td><td class="en small">2.11.A, 2.11.B</td></tr><tr><td><strong>2.12</strong></td><td class="en">Sampling Distributions and the Central Limit Theorem</td><td>抽样分布与中心极限定理</td><td class="en small">2.12.A</td></tr></tbody></table></div></details>
+  <article class="topic" id="t2-1">
+    <header><span class="tno">Topic 2.1</span><h3>Tabular and Graphical Representations for the Distributions of Two Categorical Variables<span class="cn"> · 两个分类变量分布的表格与图形表示</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.1.A.1, 2.1.A.2, 2.1.A.3, 2.1.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.1.A <span class="badge-skill">4.A</span></p><p class="enline en">Compare tabular and graphical representations for the relationship between two categorical variables.</p></div><div class="kcwrap"><p class="kcid">2.1.B <span class="badge-skill">4.B</span></p><p class="enline en">Justify a claim using tabular and graphical representations for the distributions of two categorical variables.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">双向表（two-way table，又称列联表 contingency table）汇总并比较两个分类变量，单元格可为频数或相对频数。并列条形图、分段条形图、马赛克图用于展示两分类变量的关系：在另一变量各水平下显示某变量各类别的（相对）频数。据此可比较一个分类变量在另一变量各水平上的分布是否相同，从而判断是否<strong>有关联（associated）</strong>；这些信息可用于结合情境论证主张。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>双向表（列联表）：</strong>汇总两个分类变量，单元格可为频数或相对频数，是比较分布与判断关联的基础。</li><li><strong>三种图：</strong>并列条形图、分段条形图、马赛克图；核心都是「在另一个变量各水平下，展示某变量各类别的（相对）频数」。</li><li><strong>关联（association）判断：</strong>若一个变量的分布随另一变量水平改变而改变，则两变量<strong>有关联</strong>；用相对频数（而非计数）比较才公平。</li><li><strong>情境化：</strong>这些图表揭示的信息用来「结合情境论证主张」，答题要引用具体类别与百分比。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-2">
+    <header><span class="tno">Topic 2.2</span><h3>Summary Statistics for Two Categorical Variables<span class="cn"> · 两个分类变量的汇总统计</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.2.A.1, 2.2.A.2, 2.2.A.3, 2.2.B.1, 2.2.C.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.2.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate summary statistics from two-way tables.</p></div><div class="kcwrap"><p class="kcid">2.2.B <span class="badge-skill">4.A</span></p><p class="enline en">Compare summary statistics for two categorical variables.</p></div><div class="kcwrap"><p class="kcid">2.2.C <span class="badge-skill">4.B</span></p><p class="enline en">Justify a claim using summary statistics for two categorical variables.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">三种相对频数看<strong>分母</strong>区分：联合相对频数（joint）＝单元格频数 / 全表总计；边缘相对频数（marginal）＝某行（或列）合计 / 全表总计；条件相对频数（conditional）＝限定在某一行/列后，单元格频数 / 该行（列）合计。这些汇总统计用来比较分布、寻找两变量关联的证据，并可结合情境论证主张。条件相对频数是判断关联的核心。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>三种相对频数：</strong>联合（joint）＝单元格 / 全表总计；边缘（marginal）＝某行（或列）合计 / 全表总计；条件（conditional）＝限定在某一行/列后，单元格 / 该行（列）合计。</li><li><strong>分辨关键：</strong>看<strong>分母</strong>——「全体」得联合/边缘，「某个 subgroup」得条件。条件相对频数是判断关联的核心。</li><li><strong>用途：</strong>比较两分类变量的分布以寻找关联证据；汇总统计可揭示信息用于结合情境论证主张。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-3">
+    <header><span class="tno">Topic 2.3</span><h3>Estimating Probabilities Using Simulation<span class="cn"> · 用模拟估计概率</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.3.A.1, 2.3.A.2, 2.3.A.3, 2.3.A.4, 2.3.A.5, 2.3.A.6, 2.3.A.7</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.3.A <span class="badge-skill">3.C</span></p><p class="enline en">Estimate probabilities using simulations.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">随机过程（random process）产生由机会决定的结果；一次试验的结果叫 outcome（结果），结果的集合叫 event（事件）。模拟（simulation）为所有可能结果关联一个由机会决定的值，记录各模拟结果的计数与总次数，使模拟结果逼近真实结果。事件/结果的概率是其<strong>长期相对频数</strong>（大量试验中的相对频数）；由经验数据得到的相对频数可估计真实概率。<strong>大数定律</strong>：独立试验次数增加时，长期相对频数越来越趋近单一稳定值。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>概念链：</strong>随机过程 → 一次试验的结果叫 outcome（结果）→ 结果的集合叫 event（事件）→ 概率是事件在<strong>大量重复</strong>中的长期相对频数。</li><li><strong>模拟（simulation）：</strong>给每个可能结果指定一个由机会决定的值，多次重复并记录「某事件发生的次数 / 总次数」，用得到的相对频数估计真实概率。</li><li><strong>大数定律：</strong>独立试验次数越多，长期相对频数越趋近一个稳定值（真实概率）——这是「用频率估概率」的理论依据。</li><li><strong>考试操作：</strong>说清「用什么随机机制代表一次试验、一次试验是什么、重复多少次、统计什么、如何算估计值」，缺一不可。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-4">
+    <header><span class="tno">Topic 2.4</span><h3>Introduction to Probability<span class="cn"> · 概率导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.4.A.1, 2.4.A.2, 2.4.A.3, 2.4.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.4.A <span class="badge-skill">3.C</span></p><p class="enline en">Calculate probabilities for events and their complements.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">样本空间（sample space）是随机过程所有互不重叠可能结果的集合，其概率为 1。若各结果等可能，事件 E 的理论概率 <code>P(E) = (E 中结果数)/(样本空间结果总数)</code>；任何事件概率都在 0 与 1 之间（含端点）。补事件（complement，记 E′、Eᶜ 或「not E」）的概率 <code>P(Eᶜ) = 1 − P(E)</code>。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>样本空间：</strong>所有互不重叠的可能结果的集合，其概率为 1。</li><li><strong>理论概率：</strong>等可能时 <code>P(E) = (E 中结果数)/(样本空间结果总数)</code>；任何事件概率都在 0 到 1 之间（含端点）。</li><li><strong>补事件：</strong><code>P(Eᶜ) = 1 − P(E)</code>（也写作 E′ / not E）；「至少一个」类问题常转化为 1 − 「一个都没有」。</li><li><strong>易错：</strong>「等可能」是理论概率的前提，若各结果不等可能就不能直接数个数。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-5">
+    <header><span class="tno">Topic 2.5</span><h3>Mutually Exclusive Events<span class="cn"> · 互斥事件</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.5.A.1, 2.5.A.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.5.A <span class="badge-skill">4.B</span></p><p class="enline en">Justify why two events are mutually exclusive (or disjoint) using joint probability.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">联合概率（joint probability）是 A 与 B 同时发生的概率，即交集 <code>P(A∩B)</code>。若两事件<strong>不能同时发生</strong>，则它们互斥/不相交（mutually exclusive / disjoint），等价于 <code>P(A∩B) = 0</code>；论证互斥与否就落在联合概率上。易错：互斥与独立不同——两个概率为正的互斥事件必然<strong>不</strong>独立。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>联合概率：</strong>A、B 同时发生的概率，即交集 <code>P(A∩B)</code>。</li><li><strong>互斥（disjoint / mutually exclusive）：</strong>两事件不能同时发生，等价于 <code>P(A∩B) = 0</code>。</li><li><strong>论证方式：</strong>题目要你「用联合概率说明为何互斥」，就计算/指出 P(A∩B)=0；反之若不为 0 则不互斥。</li><li><strong>易错：</strong>互斥 ≠ 独立。事实上两个概率都正的互斥事件一定<strong>不独立</strong>（一个发生，另一个就必不发生）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-6">
+    <header><span class="tno">Topic 2.6</span><h3>Conditional Probability<span class="cn"> · 条件概率</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.6.A.1, 2.6.A.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.6.A <span class="badge-skill">3.C</span></p><p class="enline en">Calculate conditional probabilities.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">条件概率 <code>P(A|B) = P(A∩B)/P(B)</code>，即「在 B 已发生的条件下 A 发生的概率」，可理解为把样本空间缩小到 B。<strong>一般乘法公式</strong><code>P(A∩B) = P(A)·P(B|A) = P(B)·P(A|B)</code> 对不独立事件也成立。用树图或双向表可避免分子分母搞反；注意 P(A|B) 与 P(B|A) 通常不相等。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>条件概率：</strong><code>P(A|B) = P(A∩B) / P(B)</code>，读作「在 B 已发生的条件下 A 发生的概率」，等于把样本空间缩小到 B。</li><li><strong>一般乘法公式：</strong><code>P(A∩B) = P(A) × P(B|A)</code>（也可写成 P(B)×P(A|B)），适用于<strong>不独立</strong>的事件。</li><li><strong>树图/双向表是利器：</strong>条件概率题优先画树图或填双向表，能直观避免分子分母搞反。</li><li><strong>易错：</strong>P(A|B) 与 P(B|A) 一般不相等（如「患病者检测为阳」≠「阳性者真患病」）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-7">
+    <header><span class="tno">Topic 2.7</span><h3>Independent Events and Unions of Events<span class="cn"> · 独立事件与事件的并</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.7.A.1, 2.7.A.2, 2.7.A.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.7.A <span class="badge-skill">3.C</span></p><p class="enline en">Calculate probabilities for independent events and for the∪of two events.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">事件 A、B <strong>独立</strong>当且仅当「知道 A 是否发生不改变 B 的概率」，即 <code>P(A|B)=P(A)</code>、<code>P(B|A)=P(B)</code>，此时专用乘法公式 <code>P(A∩B) = P(A)P(B)</code>。「A 或 B 发生（或两者都发生）」是并集，<strong>加法公式</strong><code>P(A∪B) = P(A) + P(B) − P(A∩B)</code>；互斥时末项为 0。验证独立可比较 P(A|B) 与 P(A)，或检验 P(A∩B) 是否等于 P(A)P(B)。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>独立：</strong>知道 A 是否发生<strong>不改变</strong> B 的概率，即 <code>P(A|B) = P(A)</code>、<code>P(B|A) = P(B)</code>；此时专用乘法公式 <code>P(A∩B) = P(A)P(B)</code>。</li><li><strong>并集（加法公式）：</strong><code>P(A∪B) = P(A) + P(B) − P(A∩B)</code>；若互斥则末项为 0。</li><li><strong>「A 或 B」：</strong>官方定义为「A 发生、或 B 发生、或两者都发生」，是包含式的并，不是「二选一」。</li><li><strong>验证独立的两条路：</strong>比较 P(A|B) 与 P(A)，或检验 P(A∩B) 是否等于 P(A)P(B)。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-8">
+    <header><span class="tno">Topic 2.8</span><h3>Introduction to Random Variables and Probability Distributions<span class="cn"> · 随机变量与概率分布导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.8.A.1, 2.8.A.2, 2.8.A.3, 2.8.A.4, 2.8.A.5</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.8.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct a probability distribution for a discrete random variable.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">随机变量（random variable）是取值由随机现象决定的数值变量；离散型取可数/有限个值。离散随机变量的<strong>概率分布</strong>列出每个可能值及其概率，<strong>所有概率之和为 1</strong>；可由概率规则推导或用模拟估计，可表示为图、表或函数。累积概率分布（cumulative）用表/函数给出「小于或等于某值」的概率 <code>P(X ≤ x)</code>。检查分布合法性：概率非负、不超 1、总和为 1。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>随机变量：</strong>取值由随机现象决定的数值型变量；离散型取可数/有限个值。</li><li><strong>概率分布：</strong>列出每个可能值及其概率，<strong>所有概率之和为 1</strong>；可用概率规则推导或用模拟估计，可表示为表、图或函数。</li><li><strong>累积概率分布：</strong>给出 <code>P(X ≤ x)</code>，即「小于等于某值」的概率，便于求区间概率与分位数。</li><li><strong>易错：</strong>概率不能为负、不能大于 1、总和必须为 1——检查一张表是不是合法分布就用这三条。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-9">
+    <header><span class="tno">Topic 2.9</span><h3>Parameters of Random Variables<span class="cn"> · 随机变量的参数</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.9.A.1, 2.9.A.2, 2.9.A.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.9.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate the mean and standard deviation for a discrete random variable.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">参数是描述概率分布或总体特征的单一、固定数值（如 μ、σ）。<strong>期望/均值</strong><code>μ_X = E(X) = Σ xᵢ·P(xᵢ)</code>，解释为随机变量在长期重复中的平均结果（未必是某个可能取值）。<strong>标准差</strong><code>σ_X = √[Σ(xᵢ − μ_X)²·P(xᵢ)]</code> 表示取值相对均值的典型偏离；其平方为方差 <code>Var(X) = σ²</code>。常用线性变换：<code>E(a+bX)=a+b·E(X)</code>、<code>σ(a+bX)=|b|·σ(X)</code>——加减常数不改变离散程度。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>参数是固定值：</strong>描述概率分布或总体特征的单一、固定数值（如 μ、σ）。</li><li><strong>期望（均值）：</strong><code>μ_X = E(X) = Σ xᵢ·P(xᵢ)</code>，解释为随机变量在长期重复中的<strong>平均结果</strong>（不一定是某个可能取值）。</li><li><strong>标准差/方差：</strong><code>σ_X = √[Σ (xᵢ − μ_X)²·P(xᵢ)]</code>，衡量取值相对均值的典型偏离；方差 <code>Var(X) = σ²</code>。</li><li><strong>线性变换（高频）：</strong><code>E(a+bX) = a + b·E(X)</code>，<code>σ(a+bX) = |b|·σ(X)</code>；加减常数不改变离散程度。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-10">
+    <header><span class="tno">Topic 2.10</span><h3>The Binomial Distribution<span class="cn"> · 二项分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span><span class="badge-skill">3.D</span><span class="badge-skill">4.B</span><span class="badge-skill">4.D</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.10.A.1, 2.10.B.1, 2.10.C.1, 2.10.D.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.10.A <span class="badge-skill">4.B</span></p><p class="enline en">Justify why a random variable is or is not a binomial random variable.</p></div><div class="kcwrap"><p class="kcid">2.10.B <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation for a binomial distribution.</p></div><div class="kcwrap"><p class="kcid">2.10.C <span class="badge-skill">4.D</span></p><p class="enline en">Interpret the mean,standard deviation,and probabilities for a binomial distribution.</p></div><div class="kcwrap"><p class="kcid">2.10.D <span class="badge-skill">3.C</span></p><p class="enline en">Estimate probabilities of binomial random variables using data from a simulation.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">二项随机变量 X 计数 n 次<strong>独立</strong>试验中「成功」的次数，每次只有成功/失败两种结果，成功概率 p、失败概率 1−p 保持不变（判别口诀 BINS：Binary、Independent、Number 固定、Same p）。<code>μ_X = np</code>、<code>σ_X = √(np(1−p))</code>、<code>P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</code>。不放回抽样时若样本不超过总体 10%，仍可近似按独立处理。概率分布可用概率规则构建或用模拟估计；均值、标准差与概率都要结合情境解释。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>二项的四个条件（BINS）：</strong>Binary（每次只有成功/失败）、Independent（试验独立）、Number（固定次数 n）、Same p（每次成功概率相同）。</li><li><strong>公式：</strong><code>μ_X = np</code>，<code>σ_X = √(np(1−p))</code>；概率 <code>P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</code>。</li><li><strong>10% 条件：</strong>不放回抽样时，若样本 n 不超过总体的 10%，仍可近似当作独立、用二项模型。</li><li><strong>解释要 in context：</strong>均值「预期成功次数」、标准差「成功次数的典型波动」都必须写回具体情境与单位。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-11">
+    <header><span class="tno">Topic 2.11</span><h3>The Normal Distribution<span class="cn"> · 正态分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.11.A.1, 2.11.A.2, 2.11.A.3, 2.11.A.4, 2.11.A.5, 2.11.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.11.A <span class="badge-skill">4.C</span></p><p class="enline en">Describe a normal distribution.</p></div><div class="kcwrap"><p class="kcid">2.11.B <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation for a normal distribution.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">连续随机变量可在指定区间内取任意值，每个区间都有对应概率（单点概率为 0）。许多连续变量可用<strong>正态分布</strong>建模：连续、单峰、钟形、对称的曲线，由两个参数——均值 μ 与标准差 σ——完全确定；σ 越小曲线越高越集中于均值，σ 越大越矮越分散。<strong>标准正态分布</strong>为 μ=0、σ=1；任意正态经 <code>z=(x−μ)/σ</code> 标准化后用 z 表或技术求概率。经验法则：约 68%/95%/99.7% 落在 μ±1σ / ±2σ / ±3σ。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>连续随机变量：</strong>可取某区间内任意值，概率对应「区间面积」而非单点（单点概率为 0）。</li><li><strong>正态曲线：</strong>连续、单峰、钟形、对称，由 <code>μ</code>（中心）与 <code>σ</code>（离散）两个参数完全确定；σ 越小越高瘦，σ 越大越矮胖。</li><li><strong>标准正态：</strong><code>μ = 0、σ = 1</code>；任意正态可经 <code>z = (x − μ)/σ</code> 标准化，用 z 表或计算器求概率。</li><li><strong>经验法则（68–95–99.7）：</strong>约 68% 落在 μ±1σ、95% 落在 μ±2σ、99.7% 落在 μ±3σ，是估算与检验直觉的常用依据。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-12">
+    <header><span class="tno">Topic 2.12</span><h3>Sampling Distributions and the Central Limit Theorem<span class="cn"> · 抽样分布与中心极限定理</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">2.12.A.1, 2.12.A.2, 2.12.A.3, 2.12.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">2.12.A <span class="badge-skill">4.C</span></p><p class="enline en">Describe sampling distributions with simulations.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85"><strong>抽样分布</strong>是从同一总体、按同一容量反复抽取所有可能样本时，某统计量取值形成的分布（是「统计量的分布」，不是样本数据的分布）。模拟法：假定参数已知、反复生成大量随机样本并记录每次的统计量，所得分布近似抽样分布；随机化分布（randomization distribution）则通过反复随机重分配处理组的响应值得到。<strong>中心极限定理（CLT）</strong>：样本均值的抽样分布可用正态分布近似，且样本量越大近似越好。务必区分总体分布、样本分布、抽样分布，以及标准误 σ/√n 与总体标准差 σ。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>抽样分布：</strong>从同一总体反复抽取<strong>相同容量</strong>的所有可能样本，某统计量取值形成的分布——注意它是「统计量的分布」，不是「样本数据的分布」。</li><li><strong>模拟方法：</strong>假定参数已知，反复生成大量随机样本、每次记录统计量，所得分布近似抽样分布；随机化分布则通过反复随机重分配处理组得到。</li><li><strong>中心极限定理（CLT）：</strong>样本均值的抽样分布可用正态近似，<strong>样本量越大近似越好</strong>；这是后续所有 z/t 推断的正当性来源。</li><li><strong>区分三件事：</strong>总体分布、样本分布、抽样分布——FRQ 常考你是否把「σ/√n（标准误）」与「σ（总体标准差）」混用。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 2 · 概率、随机变量与概率分布 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th style="width:32%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td class="en">two-way table / contingency table</td><td>双向表 / 列联表</td><td>汇总两个分类变量，单元格为频数或相对频数。</td></tr><tr><td class="en">joint / marginal / conditional relative frequency</td><td>联合 / 边缘 / 条件相对频数</td><td>分母分别为全表总计 / 行列合计 / 限定某行或列后的合计。</td></tr><tr><td class="en">association / independence (categorical)</td><td>关联 / 独立（分类）</td><td>一个变量的分布随另一变量水平改变即为关联。</td></tr><tr><td class="en">random process / outcome / event</td><td>随机过程 / 结果 / 事件</td><td>由机会决定 / 一次试验的结果 / 结果的集合。</td></tr><tr><td class="en">probability / long-run relative frequency</td><td>概率 / 长期相对频数</td><td>事件在大量重复试验中的相对频数。</td></tr><tr><td class="en">law of large numbers</td><td>大数定律</td><td>试验次数越多，长期相对频数越趋近稳定值。</td></tr><tr><td class="en">simulation</td><td>模拟</td><td>用随机机制建模随机事件、以频率估概率；须说清一次试验、重复、统计量。</td></tr><tr><td class="en">sample space</td><td>样本空间</td><td>所有互不重叠可能结果的集合，概率为 1。</td></tr><tr><td class="en">complement</td><td>补事件</td><td>P(Eᶜ)=1−P(E)；「至少一个」常转化为 1−「一个都没有」。</td></tr><tr><td class="en">mutually exclusive / disjoint</td><td>互斥 / 不相交</td><td>不能同时发生，等价于 P(A∩B)=0；与独立不同。</td></tr><tr><td class="en">conditional probability</td><td>条件概率</td><td>P(A|B)=P(A∩B)/P(B)，把样本空间缩小到 B。</td></tr><tr><td class="en">general multiplication rule</td><td>一般乘法公式</td><td>P(A∩B)=P(A)P(B|A)，对不独立事件也成立。</td></tr><tr><td class="en">independent events</td><td>独立事件</td><td>P(A|B)=P(A) 且 P(A∩B)=P(A)P(B)；知道一方不改变另一方概率。</td></tr><tr><td class="en">union / addition rule</td><td>并集 / 加法公式</td><td>P(A∪B)=P(A)+P(B)−P(A∩B)。</td></tr><tr><td class="en">random variable (discrete/continuous)</td><td>随机变量（离散/连续）</td><td>取值由随机现象决定；离散取可数值、连续取区间任意值。</td></tr><tr><td class="en">probability distribution</td><td>概率分布</td><td>列出每个可能值及其概率，总和为 1；可表/图/函数。</td></tr><tr><td class="en">cumulative probability distribution</td><td>累积概率分布</td><td>给出 P(X ≤ x)。</td></tr><tr><td class="en">expected value E(X) / μ_X</td><td>期望 / 分布的均值</td><td>μ_X=ΣxᵢP(xᵢ)，长期平均结果；E(a+bX)=a+bE(X)。</td></tr><tr><td class="en">variance / standard deviation of X</td><td>方差 / 标准差</td><td>σ_X=√[Σ(xᵢ−μ)²P(xᵢ)]；σ(a+bX)=|b|σ(X)。</td></tr><tr><td class="en">binomial distribution</td><td>二项分布</td><td>BINS：二值、独立、固定 n、相同 p；μ=np，σ=√[np(1−p)]。</td></tr><tr><td class="en">10% condition</td><td>10% 条件</td><td>不放回抽样时 n ≤ 10%N，使观测可近似独立。</td></tr><tr><td class="en">normal distribution</td><td>正态分布</td><td>连续、单峰、钟形、对称，由 μ 与 σ 确定。</td></tr><tr><td class="en">standard normal / z-score</td><td>标准正态 / z 分数</td><td>μ=0、σ=1；z=(x−μ)/σ 用于标准化求概率。</td></tr><tr><td class="en">empirical rule (68–95–99.7)</td><td>经验法则</td><td>μ±1σ/±2σ/±3σ 内约 68%/95%/99.7%。</td></tr><tr><td class="en">sampling distribution</td><td>抽样分布</td><td>某统计量在所有同容量样本上取值的分布。</td></tr><tr><td class="en">standard error</td><td>标准误</td><td>抽样分布的标准差，如 σ/√n、√[p(1−p)/n]。</td></tr><tr><td class="en">central limit theorem (CLT)</td><td>中心极限定理</td><td>样本均值的抽样分布随 n 增大趋近正态。</td></tr><tr><td class="en">randomization distribution</td><td>随机化分布</td><td>反复随机重分配处理组响应值得到的统计量分布。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u3">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 3</span>
+    <h2>Inference for Categorical Data: Proportions<span class="cn">分类数据的推断：比例</span></h2>
+    <p class="unit-meta">单选题权重：<strong>15–25%</strong>｜建议课时：<strong>~30</strong>｜Topic 数：<strong>15</strong></p>
+    <p class="unit-intro">本单元是<strong>推断统计的主战场之一</strong>，也是 FRQ 第 3 题（Inference）最常考的内容。它以「抽样分布」为枢纽，完整覆盖比例的估计与检验：无偏估计量与点估计、样本比例的抽样分布与条件（随机、10%、正态/大样本）、单样本与双样本 z 区间、单样本与双样本 z 检验、p 值、显著性水平、第一类/第二类错误与检验功效，最后延伸到卡方检验（齐性检验与独立性检验）。贯穿始终的是「条件检验 → 计算 → 结合情境下结论」的三段式，以及置信水平、p 值、显著性水平的精确表述。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（15 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:64px">Topic</th><th style="width:32%">English</th><th style="width:26%">中文</th><th>LO 编号</th></tr></thead><tbody><tr><td><strong>3.1</strong></td><td class="en">Estimators</td><td>估计量</td><td class="en small">3.1.A, 3.1.B</td></tr><tr><td><strong>3.2</strong></td><td class="en">Sampling Distributions for Sample Proportions</td><td>样本比例的抽样分布</td><td class="en small">3.2.A, 3.2.B, 3.2.C</td></tr><tr><td><strong>3.3</strong></td><td class="en">Constructing a Confidence Interval for a Population Proportion</td><td>构建总体比例的置信区间</td><td class="en small">3.3.A, 3.3.B</td></tr><tr><td><strong>3.4</strong></td><td class="en">Justifying a Claim Based on a Confidence Interval for a Population Proportion</td><td>基于比例置信区间论证主张</td><td class="en small">3.4.A, 3.4.B</td></tr><tr><td><strong>3.5</strong></td><td class="en">Setting Up a Test for a Population Proportion</td><td>建立总体比例的检验</td><td class="en small">3.5.A, 3.5.B</td></tr><tr><td><strong>3.6</strong></td><td class="en">p-Values</td><td>p 值</td><td class="en small">3.6.A</td></tr><tr><td><strong>3.7</strong></td><td class="en">Carrying Out a Test for a Population Proportion</td><td>实施总体比例的检验</td><td class="en small">3.7.A, 3.7.B</td></tr><tr><td><strong>3.8</strong></td><td class="en">Potential Errors When Performing Tests</td><td>检验中的潜在错误</td><td class="en small">3.8.A, 3.8.B</td></tr><tr><td><strong>3.9</strong></td><td class="en">Sampling Distributions for the Difference Between Sample Proportions</td><td>两样本比例之差的抽样分布</td><td class="en small">3.9.A, 3.9.B</td></tr><tr><td><strong>3.10</strong></td><td class="en">Constructing a Confidence Interval for the Difference Between Two Population Proportions</td><td>构建两总体比例之差的置信区间</td><td class="en small">3.10.A, 3.10.B</td></tr><tr><td><strong>3.11</strong></td><td class="en">Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</td><td>基于比例之差置信区间论证主张</td><td class="en small">3.11.A</td></tr><tr><td><strong>3.12</strong></td><td class="en">Setting Up a Test for the Difference Between Two Population Proportions</td><td>建立两总体比例之差的检验</td><td class="en small">3.12.A, 3.12.B</td></tr><tr><td><strong>3.13</strong></td><td class="en">Carrying Out a Test for the Difference Between Two Population Proportions</td><td>实施两总体比例之差的检验</td><td class="en small">3.13.A, 3.13.B</td></tr><tr><td><strong>3.14</strong></td><td class="en">Setting Up a Chi-Square Test for Homogeneity or Independence</td><td>建立卡方齐性/独立性检验</td><td class="en small">3.14.A, 3.14.B</td></tr><tr><td><strong>3.15</strong></td><td class="en">Carrying Out a Chi-Square Test for Homogeneity or Independence</td><td>实施卡方齐性/独立性检验</td><td class="en small">3.15.A, 3.15.B</td></tr></tbody></table></div></details>
+  <article class="topic" id="t3-1">
+    <header><span class="tno">Topic 3.1</span><h3>Estimators<span class="cn"> · 估计量</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.1.A.1, 3.1.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.1.A <span class="badge-skill">4.B</span></p><p class="enline en">Justify why an estimator is or is not unbiased.</p></div><div class="kcwrap"><p class="kcid">3.1.B <span class="badge-skill">3.D</span></p><p class="enline en">Calculate estimates for a population parameter.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">估计总体参数时，若某估计量（estimator）<strong>平均而言</strong>既不低估也不高估参数，则它是<strong>无偏</strong>的。样本统计量是相应总体参数的<strong>点估计量（point estimator）</strong>，可视为对参数的估计值——例如样本比例 <code>p̂</code> 是总体比例 <code>p</code> 的点估计量。理解「无偏」是长期重复意义下的性质，而非「某一次一定等于参数」。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>无偏是「长期平均」性质：</strong>把估计量在所有可能样本上取平均，若等于被估参数则无偏；单次样本的估计值几乎必然有偏差，但不叫「有偏估计量」。</li><li><strong>p̂ 无偏、s 近似无偏：</strong>样本比例是总体比例的无偏估计量，样本均值是总体均值的无偏估计量——这是推断合法性的前提。</li><li><strong>答题套路：</strong>「若反复抽样，估计量的平均值等于参数，因此无偏」，别写成「这个估计值正好等于参数」。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-2">
+    <header><span class="tno">Topic 3.2</span><h3>Sampling Distributions for Sample Proportions<span class="cn"> · 样本比例的抽样分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.D</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.2.A.1, 3.2.B.1, 3.2.B.2, 3.2.C.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.2.A <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation of a sampling distribution for a sample proportion.</p></div><div class="kcwrap"><p class="kcid">3.2.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of conditions for the sampling distribution of a sample proportion.</p></div><div class="kcwrap"><p class="kcid">3.2.C <span class="badge-skill">4.D</span></p><p class="enline en">Interpret the mean,standard deviation,and probabilities for a sampling distribution of a sample proportion.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">对总体比例为 p 的总体，当抽样值独立时，样本比例 <code>p̂</code> 的抽样分布均值 <code>μ_p̂ = p</code>、标准差（标准误）<code>σ_p̂ = √[p(1−p)/n]</code>。不放回抽样须满足两个条件：① <strong>随机化条件</strong>——数据来自随机样本；② <strong>10% 条件</strong>——总体至少是样本的 10 倍（<code>n ≤ 0.10N</code>）。此外当样本足够大时 <code>p̂</code> 的抽样分布近似正态，需满足<strong>大样本条件</strong>：期望成功数与期望失败数都至少 10（<code>np ≥ 10</code> 且 <code>n(1−p) ≥ 10</code>）。均值、标准差与概率都必须在具体总体情境中解释。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准误不是标准差：</strong><code>√[p(1−p)/n]</code> 是 p̂ 抽样分布的标准差（标准误），随 n 增大按 1/√n 缩小——样本量翻 4 倍，标准误才减半。</li><li><strong>三条件分工：</strong>随机化条件保证无偏与可推广、10% 条件保证抽样近似独立、大样本条件保证可用正态近似。缺一不可，且每条都要点名验证。</li><li><strong>常见陷阱：</strong>把大样本条件写成「np̂ ≥ 10」（检验用 p₀、区间用 p̂，依情境而定），或漏掉 10% 条件。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-3">
+    <header><span class="tno">Topic 3.3</span><h3>Constructing a Confidence Interval for a Population Proportion<span class="cn"> · 构建总体比例的置信区间</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.3.A.1, 3.3.A.2, 3.3.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.3.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate confidence interval procedure including the parameter for a population proportion.</p></div><div class="kcwrap"><p class="kcid">3.3.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of constructing a confidence interval for a population proportion by verifying conditions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">置信区间（confidence interval）是总体参数的<strong>区间估计</strong>。基于样本比例估计单个总体比例，恰当方法是<strong>单样本 z 区间（one-sample z-interval for a proportion）</strong>。参数表述须点明「比例、响应变量、总体」并 in context。构建前须验证三条件：① 随机化条件（随机样本）；② 10% 条件（不放回时 <code>n ≤ 10%N</code>）；③ 正态性/大样本条件——观测成功数与观测失败数各至少 10。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>区间公式（对照用）：</strong><code>p̂ ± z*·√[p̂(1−p̂)/n]</code>，其中 z* 是对应置信水平的临界值（95% 时约 1.96）。</li><li><strong>四步模板（FRQ 必练）：</strong>State（定参数与方法）→ Plan（验三条件）→ Do（计算区间）→ Conclude（结合情境解释）。</li><li><strong>条件验证要「给数」：</strong>不能只说「满足随机、10%、正态」，要写出具体数值（如 n=100，np̂=43≥10，n(1−p̂)=57≥10）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-4">
+    <header><span class="tno">Topic 3.4</span><h3>Justifying a Claim Based on a Confidence Interval for a Population Proportion<span class="cn"> · 基于比例置信区间论证主张</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.F</span><span class="badge-skill">4.G</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.4.A.1, 3.4.A.2, 3.4.A.3, 3.4.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.4.A <span class="badge-skill">4.F</span></p><p class="enline en">Interpret a confidence interval in context for a population proportion.</p></div><div class="kcwrap"><p class="kcid">3.4.B <span class="badge-skill">4.G</span></p><p class="enline en">Justify a claim based on a confidence interval for a population proportion.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">由于区间由样本算出，<strong>某一次</strong>算出的区间可能包含、也可能不包含真实总体比例。<strong>置信水平</strong>的准确含义是：在相同样本量的反复随机抽样中，约 C% 的所构区间会捕获总体比例。解释 C% 置信区间时应说「我们有 C% 的把握认为区间 (a, b) 包含该总体参数的真值」，并引用参数及其代表的总体与研究情境。置信区间给出一段<strong>合理值（plausible values）</strong>，可用来为关于总体比例的某个主张提供令人信服的证据（如某值不在区间内即可质疑该值）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>置信水平 ≠ 某个区间含参数的概率：</strong>参数固定、区间随机；正确说法是「方法在长期重复中有 C% 的捕获率」。</li><li><strong>「C% confident」是官方措辞：</strong>避免写成「有 C% 的概率真值落在区间内」。</li><li><strong>用区间论证主张：</strong>检查声称值是否落在区间内；不在区间内→有证据反对该值，在区间内→不能排除它，也别反过来说「证明它成立」。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-5">
+    <header><span class="tno">Topic 3.5</span><h3>Setting Up a Test for a Population Proportion<span class="cn"> · 建立总体比例的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">2.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.5.A.1, 3.5.A.2, 3.5.B.1, 3.5.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.5.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate testing method for a population proportion including the parameter for the population proportion.</p></div><div class="kcwrap"><p class="kcid">3.5.B <span class="badge-skill">2.E</span></p><p class="enline en">Identify the null and alternative hypotheses for a population proportion.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">假设检验（hypothesis test）是对总体参数取值作决策的推断程序；检验单个总体比例用<strong>单样本 z 检验（one-sample z-test for a proportion）</strong>，参数须点明总体参数、响应变量、总体并 in context。<strong>原假设 H₀</strong> 是被假定正确、除非有 convincing 证据才推翻的「现状」陈述，含等号；<strong>备择假设 Hₐ</strong> 是研究者要收集证据支持的主张。Hₐ 用 &lt; 或 &gt; 为单侧，用 ≠ 为双侧；AP 统计中即便单侧原假设可写不等号，也总在等号边界处检验。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>假设永远关于参数（p、μ），不关于统计量（p̂、x̄）：</strong>写 H₀: p = 0.5，不要写 p̂ = 0.5。</li><li><strong>符号与结论：</strong>备择方向来自研究问题（「是否提高」→&gt;，「是否改变」→≠）；结论针对 H₀ 决定拒绝/不拒绝，且不拒绝≠接受。</li><li><strong>单侧检验在边界检验：</strong>AP 统计中 H₀ 一律按等号边界处理（H₀: p = p₀），即便文字含不等号。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-6">
+    <header><span class="tno">Topic 3.6</span><h3>p-Values<span class="cn"> · p 值</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.6.A.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.6.A <span class="badge-skill">4.F</span></p><p class="enline en">Interpret the p-value of a hypothesis test for a population proportion.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">在「原假设为真」的前提下，检验统计量有一个概率分布，称为<strong>零分布（null distribution）</strong>。<strong>p 值</strong>是：假定 H₀ 为真时，得到与观测检验统计量「一样极端或更极端」（即沿备择假设方向）的概率。按备择方向分三种：Hₐ 为 &gt; 取 <code>P(z ≥ x)</code>；Hₐ 为 &lt; 取 <code>P(z ≤ x)</code>；Hₐ 为 ≠ 取 <code>P(z ≤ −|x|) + P(z ≥ |x|)</code>（双尾）。p 值不是「H₀ 为真的概率」。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>p 值的「假定 H₀ 为真」不能省：</strong>解释必须包含「若 H₀ 为真，得到如此极端或更极端结果的概率是……」并 in context。</li><li><strong>双尾要乘 2：</strong>双侧备择时 p 值为单尾面积的两倍（对称分布下），别忘了把两侧都算上。</li><li><strong>p 值小 ≠ 效应大：</strong>p 值受样本量影响很大；大样本下微小差异也能显著，须结合情境判断实际意义。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-7">
+    <header><span class="tno">Topic 3.7</span><h3>Carrying Out a Test for a Population Proportion<span class="cn"> · 实施总体比例的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.E</span><span class="badge-skill">4.G</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.7.A.1, 3.7.A.2, 3.7.A.3, 3.7.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.7.A <span class="badge-skill">3.E</span></p><p class="enline en">Calculate an appropriate test statistic and p-value for testing a hypothesis about a population proportion.</p></div><div class="kcwrap"><p class="kcid">3.7.B <span class="badge-skill">4.G</span></p><p class="enline en">Justify a claim about the population based on the results of a hypothesis test for a population proportion.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">单样本比例 z 检验的检验统计量 <code>z = (p̂ − p₀) / √[p₀(1−p₀)/n]</code>，H₀ 为真时服从标准正态分布。零分布可用理论分布（标准正态）近似；p 值由标准正态表或技术求得。<strong>显著性水平 α</strong> 是预先设定、在 H₀ 为真时拒绝 H₀ 的概率（即第一类错误概率），可由题目给定或研究者确定。判定规则：<code>p ≤ α</code> 拒绝 H₀、结果有统计显著性；<code>p &gt; α</code> 不拒绝 H₀（注意不能说「接受 H₀」）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>检验用 p₀ 而非 p̂：</strong>标准误 <code>√[p₀(1−p₀)/n]</code> 里的比例是<strong>原假设值</strong>——这与置信区间用 p̂ 不同，是最高频错误。</li><li><strong>结论双要素：</strong>① 比较 p 与 α 作统计决策；② 用「有/没有 convincing 统计证据表明……」的句式把结论写回研究情境，且明确指向 Hₐ。</li><li><strong>不要说「接受 H₀」、不要说「证明了 Hₐ」：</strong>统计检验只提供证据强弱，不作证明。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-8">
+    <header><span class="tno">Topic 3.8</span><h3>Potential Errors When Performing Tests<span class="cn"> · 检验中的潜在错误</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.D</span><span class="badge-skill">3.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.8.A.1, 3.8.A.2, 3.8.A.3, 3.8.B.1, 3.8.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.8.A <span class="badge-skill">2.D</span></p><p class="enline en">Identify Type I and Type II errors.</p></div><div class="kcwrap"><p class="kcid">3.8.B <span class="badge-skill">3.C</span></p><p class="enline en">Calculate the probability of Type I and Type II errors.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85"><strong>第一类错误（Type I error）</strong>：p 值很小、误以为有 convinc ing 证据支持备择，但备择其实为假（H₀ 实为真却拒绝）。<strong>第二类错误（Type II error）</strong>：p 值大、未发现证据，但备择其实为真（H₀ 实为假却未拒绝）。<strong>检验功效（power）</strong>＝正确拒绝错误原假设的概率。第一类错误概率就是显著性水平 α，常在收集数据前设为 0.01 / 0.05 / 0.10；第二类错误概率 <code>β = 1 − power</code>。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>记忆表：</strong>H₀ 真却拒绝＝Type I（概率 α）；H₀ 假却未拒绝＝Type II（概率 β）；power = 1 − β = 正确拒绝假 H₀ 的概率。</li><li><strong>权衡：</strong>降低 α 会增大 β、降低 power；增大样本量可同时改善。提高 power 的方法主要是增大样本量、增大真实效应、提高 α。</li><li><strong>后果分析要 in context：</strong>题目常问「在此情境下哪类错误后果更严重」，须结合具体代价作答，不能只背定义。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-9">
+    <header><span class="tno">Topic 3.9</span><h3>Sampling Distributions for the Difference Between Sample Proportions<span class="cn"> · 两样本比例之差的抽样分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.9.A.1, 3.9.B.1, 3.9.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.9.A <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation of the sampling distribution for the difference between two sample proportions.</p></div><div class="kcwrap"><p class="kcid">3.9.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of conditions for the sampling distribution for the difference between two sample proportions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">对两个独立总体（比例 p₁、p₂），当抽样值独立时，样本比例之差 <code>p̂₁ − p̂₂</code> 的抽样分布均值 <code>μ = p₁ − p₂</code>、标准差 <code>σ = √[p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂]</code>。不放回抽样须满足：① 随机化条件——两个独立随机样本；② 10% 条件——每个样本不超过各自总体的 10%（<code>n₁ ≤ 10%N₁</code>、<code>n₂ ≤ 10%N₂</code>）。若数据来自实验，只需满足随机化条件——把处理随机分配给实验单位即可。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>差的方差相加：</strong>两独立统计量之差的方差等于各自方差之<strong>和</strong>（不是相减），所以标准误里是「+」。</li><li><strong>实验免 10% 条件：</strong>随机化实验无「从有限总体不放回抽样」的问题，只需随机分配即可。</li><li><strong>独立性是前提：</strong>两样本必须相互独立；配对/重复测量数据不能套用此公式。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-10">
+    <header><span class="tno">Topic 3.10</span><h3>Constructing a Confidence Interval for the Difference Between Two Population Proportions<span class="cn"> · 构建两总体比例之差的置信区间</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.10.A.1, 3.10.A.2, 3.10.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.10.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate confidence interval procedure including the parameters for the difference between two population proportions.</p></div><div class="kcwrap"><p class="kcid">3.10.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of constructing a confidence interval for the difference between two population proportions by verifying conditions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">估计两个总体比例之差，用<strong>双样本 z 区间（two-sample z-interval for a difference between proportions）</strong>。参数须点明「比例之差、响应变量、两个总体」并 in context。构建前须验证三条件：① 随机化条件（两个独立随机样本或随机化实验）；② 10% 条件；③ 大样本/正态条件（各组成功数与失败数均至少 10）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>区间公式：</strong><code>(p̂₁ − p̂₂) ± z*·√[p̂₁(1−p̂₁)/n₁ + p̂₂(1−p̂₂)/n₂]</code>——注意这里用各自 p̂，不合并。</li><li><strong>与检验的区别：</strong>区间用各样本比例；双样本检验在 H₀ 下假定两比例相等，才用合并比例 p̂_c。</li><li><strong>三条件同 3.3：</strong>随机、10%、各组成败数各 ≥ 10，两组都要逐一验证。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-11">
+    <header><span class="tno">Topic 3.11</span><h3>Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions<span class="cn"> · 基于比例之差置信区间论证主张</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.11.A.1, 3.11.A.2, 3.11.A.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.11.A <span class="badge-skill">4.F</span></p><p class="enline en">Interpret a confidence interval in context for the difference between two population proportions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">区间由两个样本算出，某次区间可能包含、也可能不包含两总体比例之差的真值。置信水平含义：在来自相同总体、相同样本量的反复随机抽样中，约 C% 的所构区间会捕获该差值。解释时说「我们有 C% 把握认为区间 (a, b) 包含两总体比例之差」，并引用参数及其代表的两个总体与情境。若区间全为正/全为负，可论证两比例存在差异；若含 0，则不能断言有差异。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>看 0 是否在区间内：</strong>含 0→无充分证据表明两比例不同；全正/全负→可论证存在方向明确的差异。</li><li><strong>解释对象是「差」：</strong>参数须写成「p₁ − p₂（两总体比例之差）」并点明两个总体与响应变量。</li><li><strong>置信水平仍是关于方法：</strong>长期重复中约 C% 的区间会捕获真实差值。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-12">
+    <header><span class="tno">Topic 3.12</span><h3>Setting Up a Test for the Difference Between Two Population Proportions<span class="cn"> · 建立两总体比例之差的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">2.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.12.A.1, 3.12.A.2, 3.12.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.12.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate testing method for the difference between population proportions including the parameters.</p></div><div class="kcwrap"><p class="kcid">3.12.B <span class="badge-skill">2.E</span></p><p class="enline en">Identify the null and alternative hypotheses for the difference between population proportions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">检验两个总体比例之差用<strong>双样本 z 检验（two-sample z-test）</strong>，参数须点明两个总体参数、响应变量、总体并 in context。原假设表示「无差异」：<code>H₀: p₁ = p₂</code>（等价于 <code>H₀: p₁ − p₂ = 0</code>）。单侧备择：<code>Hₐ: p₁ &lt; p₂</code>（即 p₁−p₂ &lt; 0）或 <code>Hₐ: p₁ &gt; p₂</code>（即差 &gt; 0）；双侧备择 <code>Hₐ: p₁ ≠ p₂</code>（即差 ≠ 0）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>H₀ 用「无差异」：</strong><code>H₀: p₁ = p₂</code> 等价于 <code>p₁ − p₂ = 0</code>，两种写法都接受。</li><li><strong>定义参数下标：</strong>先写清 p₁、p₂ 各指哪个总体的哪个比例，再写假设——这是评分点。</li><li><strong>方向由研究问题决定：</strong>「是否更高」→单侧 &gt;；「是否不同」→双侧 ≠。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-13">
+    <header><span class="tno">Topic 3.13</span><h3>Carrying Out a Test for the Difference Between Two Population Proportions<span class="cn"> · 实施两总体比例之差的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.E</span><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.13.A.1, 3.13.A.2, 3.13.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.13.A <span class="badge-skill">3.E</span></p><p class="enline en">Calculate an appropriate test statistic and p-value for testing a hypothesis for the difference between two population proportions.</p></div><div class="kcwrap"><p class="kcid">3.13.B <span class="badge-skill">4.F</span></p><p class="enline en">Interpret the p-value of a hypothesis test for the difference between two population proportions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">双样本比例 z 检验统计量 <code>z = [(p̂₁ − p̂₂) − 0] / √[p̂_c(1−p̂_c)(1/n₁ + 1/n₂)]</code>，其中合并比例 <code>p̂_c = (n₁p̂₁ + n₂p̂₂)/(n₁ + n₂)</code> 是两组合并的成功比例；H₀ 为真时 z 服从标准正态，p 值由标准正态表或技术求得。解释 p 值必须包含「它是在假定 H₀ 为真（即两总体比例相等）的前提下计算的」，并 in context。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>合并比例 p̂_c：</strong>因 H₀ 假定 p₁ = p₂，故把两组合并估计一个共同比例，用于标准误。</li><li><strong>解释 p 值必须点明 H₀ 下的假设：</strong>「假定两总体比例相等时，得到这样极端或更极端差异的概率」。</li><li><strong>三条件：</strong>两独立随机样本（或随机化实验）、10%、各组成败数各 ≥ 10。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-14">
+    <header><span class="tno">Topic 3.14</span><h3>Setting Up a Chi-Square Test for Homogeneity or Independence<span class="cn"> · 建立卡方齐性/独立性检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.14.A.1, 3.14.A.2, 3.14.B.1, 3.14.B.2, 3.14.B.3, 3.14.B.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.14.A <span class="badge-skill">4.C</span></p><p class="enline en">Describe χ-²distributions.</p></div><div class="kcwrap"><p class="kcid">3.14.B <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate testing method for comparing distributions in two-way tables of categorical data including the populations and variables.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">卡方（χ²）统计量度量<strong>观测计数与期望计数之间、相对期望计数的偏离距离</strong>；χ² 分布取正值、右偏，自由度越大偏斜越不明显。检验方法的选择看抽样设计：① 判断<strong>两个或多个总体</strong>中某分类变量的分布是否不同 → <strong>χ² 齐性检验（test for homogeneity）</strong>，须引用分类变量与各总体；② 判断<strong>单一总体</strong>双向表中行、列变量是否<strong>关联</strong> → <strong>χ² 独立性检验（test for independence）</strong>，须引用两个分类变量与该总体。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>齐性 vs 独立看抽样设计：</strong>多个总体/多个处理组各抽一个样本→齐性；单一总体一次抽样、按两变量交叉分类→独立。两者计算完全相同，区别只在抽样方式与结论措辞。</li><li><strong>χ² 只取正值、右偏：</strong>df 越大越接近对称；因此 χ² 检验本质是<strong>右尾</strong>检验。</li><li><strong>结论措辞：</strong>拒绝 H₀ 时说「有充分证据表明分布不同/两变量有关联」，注意 χ² 不告诉「哪里不同、方向如何」。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-15">
+    <header><span class="tno">Topic 3.15</span><h3>Carrying Out a Chi-Square Test for Homogeneity or Independence<span class="cn"> · 实施卡方齐性/独立性检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span><span class="badge-skill">3.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">3.15.A.1, 3.15.B.1, 3.15.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">3.15.A <span class="badge-skill">3.C</span></p><p class="enline en">Calculate expected counts for two-way tables of categorical data.</p></div><div class="kcwrap"><p class="kcid">3.15.B <span class="badge-skill">3.E</span></p><p class="enline en">Calculate the appropriate test statistic and p-value for a χ-²test for homogeneity or independence.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">原假设下双向表某单元格的<strong>期望计数</strong> <code>= (行合计 × 列合计)/表总计</code>。检验统计量 <code>χ² = Σ[(观测计数 − 期望计数)² / 期望计数]</code>，对所有单元格求和；H₀ 为真时服从自由度 <code>df = (行数 − 1)(列数 − 1)</code> 的 χ² 分布，p 值由 χ² 表或技术求得。条件：数据来自随机抽样（或随机分配）、期望计数足够大（通常各 ≥ 5）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>期望计数公式：</strong><code>(行合计×列合计)/总计</code>，来自「若独立则 P(行且列)=P(行)P(列)」的乘法规则。</li><li><strong>df = (r−1)(c−1)：</strong>2×2 表 df=1；自由度随行列数增加。</li><li><strong>条件：</strong>随机化 + 所有期望计数至少 5（有的教材用「全部 ≥5」），否则 χ² 近似不可靠。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 3 · 分类数据的推断：比例 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th style="width:32%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td class="en">estimator / unbiased</td><td>估计量 / 无偏</td><td>平均而言既不低估也不高估参数即为无偏。</td></tr><tr><td class="en">point estimate</td><td>点估计</td><td>用样本统计量的单个值估计参数，如 p̂ 估 p。</td></tr><tr><td class="en">sampling distribution of p̂</td><td>样本比例的抽样分布</td><td>μ_p̂=p，σ_p̂=√[p(1−p)/n]；大样本时近似正态。</td></tr><tr><td class="en">randomization / 10% / large counts condition</td><td>随机化 / 10% / 大样本条件</td><td>推断三条件：随机抽样保证可推广、n≤10%N 保证独立、np 与 n(1−p)≥10 保证正态。</td></tr><tr><td class="en">confidence interval</td><td>置信区间</td><td>参数的区间估计；给出一段合理值。</td></tr><tr><td class="en">confidence level C%</td><td>置信水平</td><td>长期重复抽样中约 C% 的所构区间会捕获参数（关于方法，非某个区间）。</td></tr><tr><td class="en">one-sample z-interval for p</td><td>单样本比例 z 区间</td><td>p̂ ± z*√[p̂(1−p̂)/n]。</td></tr><tr><td class="en">hypothesis test</td><td>假设检验</td><td>对参数取值作决策的推断程序。</td></tr><tr><td class="en">null hypothesis H₀ / alternative Hₐ</td><td>原假设 / 备择假设</td><td>H₀ 为含等号的现状；Hₐ 为要收集证据支持的主张（单侧 &amp;lt;/&amp;gt;，双侧 ≠）。</td></tr><tr><td class="en">one-sample z-test for p</td><td>单样本比例 z 检验</td><td>z=(p̂−p₀)/√[p₀(1−p₀)/n]；标准误用 p₀。</td></tr><tr><td class="en">null distribution</td><td>零分布</td><td>假定 H₀ 为真时检验统计量的概率分布。</td></tr><tr><td class="en">p-value</td><td>p 值</td><td>假定 H₀ 为真时，得到一样极端或更极端结果的概率；不是 H₀ 为真的概率。</td></tr><tr><td class="en">significance level α</td><td>显著性水平</td><td>预先设定、H₀ 为真时拒绝 H₀ 的概率；p≤α 拒绝 H₀。</td></tr><tr><td class="en">statistically significant</td><td>统计显著</td><td>p ≤ α，即有充分证据反对 H₀。</td></tr><tr><td class="en">Type I / Type II error</td><td>第一类 / 第二类错误</td><td>H₀ 真却拒绝（概率 α）/ H₀ 假却未拒绝（概率 β）。</td></tr><tr><td class="en">power of a test</td><td>检验功效</td><td>正确拒绝错误 H₀ 的概率 = 1 − β。</td></tr><tr><td class="en">two-sample z-interval / z-test for difference in proportions</td><td>双样本比例 z 区间 / z 检验</td><td>区间用各 p̂；检验在 H₀ 下用合并比例 p̂_c。</td></tr><tr><td class="en">pooled (combined) proportion p̂_c</td><td>合并比例</td><td>p̂_c=(n₁p̂₁+n₂p̂₂)/(n₁+n₂)，仅用于两比例检验的标准误。</td></tr><tr><td class="en">chi-square (χ²) statistic</td><td>卡方统计量</td><td>χ²=Σ[(观测−期望)²/期望]，度量观测与期望的偏离。</td></tr><tr><td class="en">expected count</td><td>期望计数</td><td>(行合计×列合计)/总计，来自独立时的乘法规则。</td></tr><tr><td class="en">chi-square test for homogeneity</td><td>卡方齐性检验</td><td>检验多个总体中某分类变量分布是否相同。</td></tr><tr><td class="en">chi-square test for independence</td><td>卡方独立性检验</td><td>检验单一总体双向表中两分类变量是否关联。</td></tr><tr><td class="en">degrees of freedom (χ²)</td><td>自由度（卡方）</td><td>df=(行数−1)(列数−1)；2×2 表为 1。</td></tr><tr><td class="en">plausible values</td><td>合理值</td><td>置信区间给出的、与数据相容的参数取值范围。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u4">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 4</span>
+    <h2>Inference for Quantitative Data: Means<span class="cn">定量数据的推断：均值</span></h2>
+    <p class="unit-meta">单选题权重：<strong>10–20%</strong>｜建议课时：<strong>~18</strong>｜Topic 数：<strong>10</strong></p>
+    <p class="unit-intro">本单元把 Unit 3 的推断框架迁移到<strong>定量变量（均值）</strong>：因为总体标准差 σ 通常未知，需要用样本标准差 s 替代，分布由 z 换成 <strong>t 分布</strong>，并引入自由度（df）。内容包括样本均值及其差的抽样分布、t 分布族、单样本/双样本 t 区间与 t 检验、配对设计（matched pairs，转化为差值的单样本 t）、以及与比例推断一致的条件与结论规范。重点是能说清「为什么用 t 而不用 z」，以及 t 分布随自由度增大趋近标准正态。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（10 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:64px">Topic</th><th style="width:32%">English</th><th style="width:26%">中文</th><th>LO 编号</th></tr></thead><tbody><tr><td><strong>4.1</strong></td><td class="en">Sampling Distributions for Sample Means</td><td>样本均值的抽样分布</td><td class="en small">4.1.A, 4.1.B</td></tr><tr><td><strong>4.2</strong></td><td class="en">Constructing a Confidence Interval for a Population Mean or Population Mean Difference</td><td>构建总体均值（或均值差）的置信区间</td><td class="en small">4.2.A, 4.2.B</td></tr><tr><td><strong>4.3</strong></td><td class="en">Justifying a Claim Based on a Confidence Interval for a Population Mean or Population Mean Difference</td><td>基于均值置信区间论证主张</td><td class="en small">4.3.A</td></tr><tr><td><strong>4.4</strong></td><td class="en">Setting Up a Test for a Population Mean or Population Mean Difference</td><td>建立总体均值（或均值差）的检验</td><td class="en small">4.4.A, 4.4.B</td></tr><tr><td><strong>4.5</strong></td><td class="en">Carrying Out a Test for a Population Mean or Population Mean Difference</td><td>实施总体均值（或均值差）的检验</td><td class="en small">4.5.A, 4.5.B</td></tr><tr><td><strong>4.6</strong></td><td class="en">Sampling Distributions for the Difference Between Two Sample Means</td><td>两样本均值之差的抽样分布</td><td class="en small">4.6.A, 4.6.B</td></tr><tr><td><strong>4.7</strong></td><td class="en">Constructing a Confidence Interval for the Difference Between Two Population Means</td><td>构建两总体均值之差的置信区间</td><td class="en small">4.7.A, 4.7.B</td></tr><tr><td><strong>4.8</strong></td><td class="en">Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Means</td><td>基于均值之差置信区间论证主张</td><td class="en small">4.8.A</td></tr><tr><td><strong>4.9</strong></td><td class="en">Setting Up a Test for the Difference Between Two Population Means</td><td>建立两总体均值之差的检验</td><td class="en small">4.9.A, 4.9.B</td></tr><tr><td><strong>4.10</strong></td><td class="en">Carrying Out a Test for the Difference Between Two Population Means</td><td>实施两总体均值之差的检验</td><td class="en small">4.10.A, 4.10.B</td></tr></tbody></table></div></details>
+  <article class="topic" id="t4-1">
+    <header><span class="tno">Topic 4.1</span><h3>Sampling Distributions for Sample Means<span class="cn"> · 样本均值的抽样分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.1.A.1, 4.1.B.1, 4.1.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.1.A <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation of a sampling distribution of a sample mean.</p></div><div class="kcwrap"><p class="kcid">4.1.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of conditions for the sampling distribution of a sample mean.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">对均值 μ、标准差 σ 的总体，抽样值独立时样本均值 <code>x̄</code> 的抽样分布均值 <code>μ_x̄ = μ</code>、标准差（标准误）<code>σ_x̄ = σ/√n</code>。不放回抽样须满足随机化条件与 10% 条件（<code>n ≤ 10%N</code>）。此外：若<strong>总体本身可用正态建模</strong>，则 x̄ 的抽样分布无论样本量大小都可用正态建模；总体非正态时靠 CLT（样本量足够大）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准误 σ/√n：</strong>与比例情形的 √[p(1−p)/n] 结构一致，都是「总体变异 / √n」。</li><li><strong>正态条件两条路：</strong>总体本身正态→任意 n 都行；总体非正态/未知→靠 CLT，通常 n ≥ 30，强偏或异常值需更大 n。</li><li><strong>别混淆三个标准差：</strong>总体 σ、样本 s、抽样分布标准误 σ/√n。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-2">
+    <header><span class="tno">Topic 4.2</span><h3>Constructing a Confidence Interval for a Population Mean or Population Mean Difference<span class="cn"> · 构建总体均值（或均值差）的置信区间</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.C</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.2.A.1, 4.2.A.2, 4.2.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.2.A <span class="badge-skill">4.C</span></p><p class="enline en">Describe t-distributions.</p></div><div class="kcwrap"><p class="kcid">4.2.B <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate confidence interval procedure including the parameter for a population mean or population mean difference.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85"><strong>t 分布（Student’s t）</strong>是一族对称、钟形、标准化的分布，尾部比标准正态更宽，由<strong>自由度 df</strong>（基于样本量）标识：df 小则峰更尖、尾更肥，df 增大则越来越接近标准正态（μ=0、σ=1）。当总体标准差 σ 未知、只能用样本标准差 s 代替时，用 t 分布求关于总体均值 μ 推断的临界值与检验统计量。估计单个总体均值的恰当方法是<strong>单样本 t 区间（one-sample t-interval for a mean）</strong>——定量变量情形下 σ 通常未知。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>为什么用 t：</strong>σ 未知、用 s 估计引入了额外不确定性，t 分布更宽的尾部正是对此的补偿。</li><li><strong>df = n−1：</strong>自由度越小 t 尾越肥、临界值 t* 越大，区间越宽；n 大时 t* 逼近 z*。</li><li><strong>条件：</strong>随机化、10%、总体近似正态或样本量足够大（无强偏与异常值）——与 z 区间的条件体系平行。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-3">
+    <header><span class="tno">Topic 4.3</span><h3>Justifying a Claim Based on a Confidence Interval for a Population Mean or Population Mean Difference<span class="cn"> · 基于均值置信区间论证主张</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.3.A.1, 4.3.A.2, 4.3.A.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.3.A <span class="badge-skill">4.F</span></p><p class="enline en">Interpret a confidence interval in context for a population mean or population mean difference.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">区间由样本算出，某次区间可能包含、也可能不包含总体均值（或均值差）真值。置信水平含义：相同样本量、来自同一总体的反复随机抽样中，约 C% 的所构区间会捕获该均值（或均值差）。解释时说「我们有 C% 把握认为区间 (a, b) 包含总体均值/均值差」，须引用参数并 in context。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>解释模板：</strong>「我们有 C% 把握认为 (a, b) 包含真实的总体均值/均值差」＋参数与情境。</li><li><strong>均值差情形：</strong>配对设计解释为「差值的总体均值」，两独立样本解释为「两总体均值之差」。</li><li><strong>区间含 0：</strong>不能断言存在均值差异。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-4">
+    <header><span class="tno">Topic 4.4</span><h3>Setting Up a Test for a Population Mean or Population Mean Difference<span class="cn"> · 建立总体均值（或均值差）的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">2.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.4.A.1, 4.4.A.2, 4.4.A.3, 4.4.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.4.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate testing method and parameter for a population mean or population mean difference with unknown σ.</p></div><div class="kcwrap"><p class="kcid">4.4.B <span class="badge-skill">2.E</span></p><p class="enline en">Identify the null and alternative hypotheses for a population mean or population mean difference with unknown σ.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">σ 未知时检验总体均值用<strong>单样本 t 检验（one-sample t-test for a mean）</strong>。对<strong>配对设计（matched pairs，两个相关样本）</strong>，先计算每对值的差、把数据化为「一个差值样本」，再用单样本 t 检验总体均值差。参数须点明总体参数、响应变量、总体并 in context。原假设 <code>H₀: μ = μ₀</code>（μ₀ 为原假设值）；单侧备择 <code>Hₐ: μ &lt; μ₀</code> 或 <code>Hₐ: μ &gt; μ₀</code>，双侧备择 <code>Hₐ: μ ≠ μ₀</code>。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>配对设计先求差：</strong>把每对观测相减得到一列差值，再对「差值的均值」做单样本 t 检验——配对能消除个体间差异、提高精度。</li><li><strong>参数用 μ_d 或 μ：</strong>配对时明确写「所有配对差值的真实均值 μ_d」。</li><li><strong>假设用 μ₀：</strong><code>H₀: μ = μ₀</code>，配对时 μ₀ 常为 0（表示「无差异」）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-5">
+    <header><span class="tno">Topic 4.5</span><h3>Carrying Out a Test for a Population Mean or Population Mean Difference<span class="cn"> · 实施总体均值（或均值差）的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.E</span><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.5.A.1, 4.5.A.2, 4.5.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.5.A <span class="badge-skill">3.E</span></p><p class="enline en">Calculate an appropriate test statistic and p-value for testing a hypothesis about a population mean or population mean difference.</p></div><div class="kcwrap"><p class="kcid">4.5.B <span class="badge-skill">4.F</span></p><p class="enline en">Interpret the p-value of a hypothesis test for a population mean or population mean difference.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">单样本 t 检验统计量 <code>t = (x̄ − μ₀)/(s/√n)</code>，自由度 <code>df = n − 1</code>；H₀ 为真时服从该 df 的 t 分布，p 值由 t 表或技术求得。解释 p 值必须说明「在假定 H₀ 为真（即总体均值等于 H₀ 所述值）的前提下计算」并 in context。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>t 与 z 的差别：</strong>把 s 换成 σ、t 换成 z 就是比例/已知 σ 情形；这里分母是 s/√n，且查 t 表要带 df=n−1。</li><li><strong>p 值方向与 3.6 一致：</strong>单侧取单尾、双侧取双尾面积之和。</li><li><strong>结论 in context：</strong>「有/没有 convincing 证据表明总体均值大于/小于/不同于 μ₀」。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-6">
+    <header><span class="tno">Topic 4.6</span><h3>Sampling Distributions for the Difference Between Two Sample Means<span class="cn"> · 两样本均值之差的抽样分布</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.D</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.6.A.1, 4.6.B.1, 4.6.B.2</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.6.A <span class="badge-skill">3.D</span></p><p class="enline en">Calculate the mean and standard deviation of a sampling distribution for the difference between two sample means.</p></div><div class="kcwrap"><p class="kcid">4.6.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of conditions for the sampling distribution of the difference between two sample means.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">对两独立总体（均值 μ₁、μ₂，标准差 σ₁、σ₂），抽样值独立时样本均值之差 <code>x̄₁ − x̄₂</code> 的抽样分布均值 <code>μ = μ₁ − μ₂</code>、标准差 <code>σ = √(σ₁²/n₁ + σ₂²/n₂)</code>。不放回抽样须满足随机化条件（两个独立随机样本）与 10% 条件（<code>n₁ ≤ 10%N₁</code>、<code>n₂ ≤ 10%N₂</code>）；数据来自实验时只需随机化条件（处理随机分配）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>差的方差相加：</strong>与比例之差一样，<code>√(σ₁²/n₁ + σ₂²/n₂)</code> 里是加号。</li><li><strong>两样本须独立：</strong>两个独立随机样本或随机化实验（随机分配处理）；配对数据不能用。</li><li><strong>实验免 10% 条件：</strong>同 3.9，随机化实验只需随机化条件。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-7">
+    <header><span class="tno">Topic 4.7</span><h3>Constructing a Confidence Interval for the Difference Between Two Population Means<span class="cn"> · 构建两总体均值之差的置信区间</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.7.A.1, 4.7.A.2, 4.7.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.7.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate confidence interval procedure including the parameter for the difference between two population means.</p></div><div class="kcwrap"><p class="kcid">4.7.B <span class="badge-skill">4.E</span></p><p class="enline en">Justify the appropriateness of constructing a confidence interval for the difference between two population means by verifying conditions.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">估计两总体均值之差，用<strong>双样本 t 区间（two-sample t-interval for a difference between means）</strong>。参数须点明「均值之差、响应变量、两个总体」并 in context。三条件：① 随机化条件（两个独立随机样本或随机化实验）；② 10% 条件（不放回时，随机化实验可免）；③ 正态/大样本条件（两样本来自近似正态总体，或样本量足够大、无强偏与异常值）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>区间公式：</strong><code>(x̄₁ − x̄₂) ± t*·√(s₁²/n₁ + s₂²/n₂)</code>，t* 由 df（保守取 min(n₁−1,n₂−1) 或技术值）定。</li><li><strong>三条件：</strong>随机、10%（实验可免）、正态/大样本——两组都要检查，注意样本量小且偏态时不可靠。</li><li><strong>不合并方差：</strong>AP 统计默认用「非合并（unpooled）」双样本 t 程序。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-8">
+    <header><span class="tno">Topic 4.8</span><h3>Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Means<span class="cn"> · 基于均值之差置信区间论证主张</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.8.A.1, 4.8.A.2, 4.8.A.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.8.A <span class="badge-skill">4.F</span></p><p class="enline en">Interpret a confidence interval in context for the difference between two population means.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">区间由两个样本算出，某次区间可能包含、也可能不包含两总体均值之差的真值。置信水平：相同样本量、来自相同总体的反复抽样中约 C% 的区间会捕获该差值。解释时说「我们有 C% 把握认为区间 (a, b) 包含两总体均值之差」，引用参数与研究情境。区间全正/全负→可论证有差异；含 0→不能断言差异。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>看 0：</strong>含 0→不能断言两总体均值有差异；全正/全负→可论证方向明确的差异。</li><li><strong>参数是 μ₁ − μ₂：</strong>解释须点明两个总体、响应变量与研究情境。</li><li><strong>置信水平关于方法：</strong>反复抽样中约 C% 的区间捕获真实均值差。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-9">
+    <header><span class="tno">Topic 4.9</span><h3>Setting Up a Test for the Difference Between Two Population Means<span class="cn"> · 建立两总体均值之差的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">2.E</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.9.A.1, 4.9.A.2, 4.9.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.9.A <span class="badge-skill">2.C</span></p><p class="enline en">Identify an appropriate testing method for the difference between two population means including the parameters for the difference between the two population means.</p></div><div class="kcwrap"><p class="kcid">4.9.B <span class="badge-skill">2.E</span></p><p class="enline en">Identify the null and alternative hypotheses for the difference between two population means.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">检验两总体均值之差用<strong>双样本 t 检验（two-sample t-test）</strong>，参数须点明两总体参数、响应变量、总体并 in context。原假设 <code>H₀: μ₁ − μ₂ = 0</code>（即 μ₁ = μ₂）；单侧备择 <code>Hₐ: μ₁ &lt; μ₂</code>（差 &lt; 0）或 <code>Hₐ: μ₁ &gt; μ₂</code>（差 &gt; 0）；双侧备择 <code>Hₐ: μ₁ ≠ μ₂</code>（差 ≠ 0）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>H₀: μ₁ − μ₂ = 0：</strong>与两比例检验平行，只是把 p 换成 μ、z 换成 t。</li><li><strong>先定义 μ₁、μ₂：</strong>各指哪个总体的什么均值，须 in context。</li><li><strong>不要混淆配对与两独立样本：</strong>配对用单样本 t 对差值，独立样本才用双样本 t。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-10">
+    <header><span class="tno">Topic 4.10</span><h3>Carrying Out a Test for the Difference Between Two Population Means<span class="cn"> · 实施两总体均值之差的检验</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.E</span><span class="badge-skill">4.F</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">4.10.A.1, 4.10.A.2, 4.10.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">4.10.A <span class="badge-skill">3.E</span></p><p class="enline en">Calculate an appropriate test statistic and p-value for testing a hypothesis for the difference between two population means.</p></div><div class="kcwrap"><p class="kcid">4.10.B <span class="badge-skill">4.F</span></p><p class="enline en">Interpret the p-value of a hypothesis test for the difference between two population means.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">双样本 t 检验统计量 <code>t = [(x̄₁ − x̄₂) − 0] / √(s₁²/n₁ + s₂²/n₂)</code>，H₀ 为真时服从 t 分布；自由度可用技术精确求得，保守取值介于较小的 (n₁−1, n₂−1) 与 n₁+n₂−2 之间。p 值由 t 表或技术求得，解释须说明「在假定 H₀ 为真（两总体均值相等）的前提下计算」并 in context。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>df 的两种取法：</strong>保守用 min(n₁−1, n₂−1)，精确值由计算器/技术给出（AP 允许用技术）。</li><li><strong>解释 p 值须带假设：</strong>「假定两总体均值相等时，得到如此极端或更极端差异的概率」。</li><li><strong>结论双要素：</strong>p 与 α 比较 + 「有/没有充分证据表明两总体均值不同」并 in context。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 4 · 定量数据的推断：均值 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th style="width:32%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td class="en">sampling distribution of x̄</td><td>样本均值的抽样分布</td><td>μ_x̄=μ，σ_x̄=σ/√n；总体正态或 n 大时近似正态。</td></tr><tr><td class="en">t-distribution / Student’s t</td><td>t 分布</td><td>对称钟形、尾比 z 宽，由自由度 df 标识；df 增大趋近标准正态。</td></tr><tr><td class="en">degrees of freedom (t)</td><td>自由度（t）</td><td>单样本 t 为 n−1；df 越小 t* 越大、区间越宽。</td></tr><tr><td class="en">why t instead of z</td><td>为何用 t</td><td>σ 未知、以 s 替代引入额外不确定性，用更宽尾部的 t 补偿。</td></tr><tr><td class="en">one-sample t-interval for μ</td><td>单样本均值 t 区间</td><td>x̄ ± t*·(s/√n)。</td></tr><tr><td class="en">one-sample t-test for μ</td><td>单样本均值 t 检验</td><td>t=(x̄−μ₀)/(s/√n)，df=n−1。</td></tr><tr><td class="en">matched pairs design</td><td>配对设计</td><td>先求每对差值，再对差值均值做单样本 t 程序；能消除个体差异。</td></tr><tr><td class="en">two-sample t-interval for μ₁−μ₂</td><td>双样本均值 t 区间</td><td>(x̄₁−x̄₂) ± t*√(s₁²/n₁+s₂²/n₂)。</td></tr><tr><td class="en">two-sample t-test for μ₁−μ₂</td><td>双样本均值 t 检验</td><td>t=[(x̄₁−x̄₂)−0]/√(s₁²/n₁+s₂²/n₂)，df 由技术或保守取 min(n₁−1,n₂−1)。</td></tr><tr><td class="en">unpooled / pooled</td><td>非合并 / 合并方差</td><td>AP 统计默认非合并（不假定两总体方差相等）。</td></tr><tr><td class="en">standard error (mean)</td><td>（均值的）标准误</td><td>s/√n 或 √(s₁²/n₁+s₂²/n₂)；与总体标准差 s/σ 区分。</td></tr><tr><td class="en">normality / large sample condition</td><td>正态 / 大样本条件</td><td>总体近似正态或 n 足够大（常 n≥30），无强偏与异常值。</td></tr><tr><td class="en">randomization condition</td><td>随机化条件</td><td>随机样本或随机化实验（随机分配处理）；实验免 10% 条件。</td></tr><tr><td class="en">robustness</td><td>稳健性</td><td>t 程序对轻微偏离正态较稳健，但强偏与异常值会破坏结论。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u5">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 5</span>
+    <h2>Regression Analysis<span class="cn">回归分析</span></h2>
+    <p class="unit-meta">单选题权重：<strong>10–20%</strong>｜建议课时：<strong>~9</strong>｜Topic 数：<strong>5</strong></p>
+    <p class="unit-intro">本单元研究<strong>两个定量变量之间的关系</strong>：用散点图描述关联的形式、方向、强度与异常特征，用相关系数 r 量化线性关联的强度与方向，用线性回归模型 ŷ = a + bx 做预测（区分内插与外推），用残差与残差图检验线性模型是否合适，最后用最小二乘回归（LSRL）与决定系数 r² 完成建模与解释。最高频的陷阱是「相关不等于因果」与「外推不可靠」，以及 r² 的准确含义（响应变量变异中被线性关系解释的比例）。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（5 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:64px">Topic</th><th style="width:32%">English</th><th style="width:26%">中文</th><th>LO 编号</th></tr></thead><tbody><tr><td><strong>5.1</strong></td><td class="en">Graphical Representations Between Two Quantitative Variables n to contents</td><td>两个定量变量关系的图形表示</td><td class="en small">5.1.A, 5.1.B</td></tr><tr><td><strong>5.2</strong></td><td class="en">Correlation</td><td>相关</td><td class="en small">5.2.A</td></tr><tr><td><strong>5.3</strong></td><td class="en">Linear Regression Models n to contents</td><td>线性回归模型</td><td class="en small">5.3.A</td></tr><tr><td><strong>5.4</strong></td><td class="en">Residuals</td><td>残差</td><td class="en small">5.4.A, 5.4.B, 5.4.C</td></tr><tr><td><strong>5.5</strong></td><td class="en">Least-Squares Regression</td><td>最小二乘回归</td><td class="en small">5.5.A, 5.5.B</td></tr></tbody></table></div></details>
+  <article class="topic" id="t5-1">
+    <header><span class="tno">Topic 5.1</span><h3>Graphical Representations Between Two Quantitative Variables n to contents<span class="cn"> · 两个定量变量关系的图形表示</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">5.1.A.1, 5.1.A.2, 5.1.B.1, 5.1.B.2, 5.1.B.3</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">5.1.A <span class="badge-skill">3.A</span></p><p class="enline en">Construct scatterplots depicting the relationship between two quantitative variables.</p></div><div class="kcwrap"><p class="kcid">5.1.B <span class="badge-skill">4.A</span></p><p class="enline en">Describe the characteristics of a scatterplot.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">双变量定量数据集由来自同样本/总体的<strong>有序对</strong>构成，可画散点图（scatterplot）。解释变量（explanatory variable）放 x 轴、用来解释或预测放 y 轴的响应变量（response variable）。描述散点图的关联须包含<strong>形式（form）、方向（direction）、强度（strength）、异常特征</strong>：形式可分线性/非线性；方向分正（x 增大时 y 趋于增大）与负（x 增大时 y 趋于减小）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>描述关联的四词模板（DUFS 变体）：</strong>Direction（方向）、Form（形式）、Strength（强度）、Unusual features（异常特征），务必 in context。</li><li><strong>解释/响应别放反：</strong>解释变量在 x 轴「用来预测」，响应变量在 y 轴「被预测」；相关是对称的，回归不是。</li><li><strong>强度不用精确数字：</strong>散点图上用「强/中/弱」描述，精确强度交给相关系数 r。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t5-2">
+    <header><span class="tno">Topic 5.2</span><h3>Correlation<span class="cn"> · 相关</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.D</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">5.2.A.1, 5.2.A.2, 5.2.A.3, 5.2.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">5.2.A <span class="badge-skill">4.D</span></p><p class="enline en">Interpret the correlation for a linear relationship.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">相关系数 <code>r</code> 概括两定量变量<strong>线性</strong>关联的强度与方向，<strong>无单位</strong>、恒在 −1 到 1 之间（含端点）：负值表示负关联、正值表示正关联；越接近 ±1 线性越强，r=0 表示无线性关联，r=±1 为完全线性关联。两个高频陷阱：① <code>r</code> 接近 ±1 <strong>并不</strong>必然说明线性模型合适（须看残差/散点图，可能是曲线）；② 两变量相关<strong>不意味着</strong>因果（correlation does not imply causation）。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>r 只对线性敏感：</strong>明显曲线关系可能 r 接近 0——所以必须先看散点图再谈 r。</li><li><strong>r 不受线性变换影响：</strong>给 x 或 y 加常数、乘正常数都不改变 r；且 r 无单位。</li><li><strong>相关 ≠ 因果：</strong>可能存在混杂变量（lurking/confounding variable）；只有随机化实验才能支持因果结论。</li><li><strong>r 受异常值影响大：</strong>一个远离的点可显著抬高或压低 r。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t5-3">
+    <header><span class="tno">Topic 5.3</span><h3>Linear Regression Models n to contents<span class="cn"> · 线性回归模型</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">5.3.A.1, 5.3.A.2, 5.3.A.3, 5.3.A.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">5.3.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate a predicted response value using a linear regression model.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">若 x 与 y 的关系看起来线性，可用<strong>线性回归模型</strong> <code>ŷ = a + bx</code> 近似：a 为 y 截距、b 为回归线斜率、x 为解释变量、ŷ 为预测响应值。<strong>外推（extrapolation）</strong>是用超出建模所用 x 值区间的值去预测，越往外越不可靠；<strong>内插（interpolation）</strong>是在该 x 区间内预测。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>斜率解释模板：</strong>「x 每增加 1 个单位，<strong>预测</strong>的 y 平均增加 b 个单位」——务必带「预测/平均」与单位，别说「导致」。</li><li><strong>截距解释：</strong>x=0 时预测的 y 值；若 x=0 无实际意义或超出数据范围，截距往往不可解释。</li><li><strong>外推危险：</strong>用远离建模 x 区间的值预测极不可靠，是 FRQ 高频失分点。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t5-4">
+    <header><span class="tno">Topic 5.4</span><h3>Residuals<span class="cn"> · 残差</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">4.A</span><span class="badge-skill">4.D</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">5.4.A.1, 5.4.B.1, 5.4.C.1, 5.4.C.2, 5.4.C.3, 5.4.C.4</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">5.4.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate the differences between the observed and predicted values.</p></div><div class="kcwrap"><p class="kcid">5.4.B <span class="badge-skill">4.D</span></p><p class="enline en">Interpret the differences between the observed and predicted values.</p></div><div class="kcwrap"><p class="kcid">5.4.C <span class="badge-skill">4.A</span></p><p class="enline en">Describe the form of association of bivariate data using residual plots.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85"><strong>残差（residual）</strong>＝观测响应值 − 预测响应值，即 <code>e = y − ŷ</code>。残差为正说明模型<strong>低估</strong>了响应值，为负说明<strong>高估</strong>。残差图（residual plot）是残差对预测值（或解释变量）的散点图，用来检验线性模型是否合适：残差呈<strong>随机散布</strong>确认线性形式合适；残差图出现明显<strong>弯曲</strong>则说明线性模型不是最恰当，应考虑非线性模型。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>残差符号：</strong>正＝实际高于预测（模型低估），负＝实际低于预测（模型高估）；残差之和恒为 0。</li><li><strong>残差图判据：</strong>随机散布＝线性合适；明显弯曲/漏斗形（变异随 x 变化）＝线性或等方差假设有问题。</li><li><strong>残差图不显示方向：</strong>它只暴露「模型形式是否合适」，不能替代散点图判断方向。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t5-5">
+    <header><span class="tno">Topic 5.5</span><h3>Least-Squares Regression<span class="cn"> · 最小二乘回归</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">4.D</span></p></div>
+        <div><span class="kLab">官方 EK 编号</span><p class="small en">5.5.A.1, 5.5.A.2, 5.5.A.3, 5.5.A.4, 5.5.A.5, 5.5.B.1</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective（官方英文原文 · 已修复 PDF 符号碎片）</h4><div class="kcwrap"><p class="kcid">5.5.A <span class="badge-skill">3.B</span></p><p class="enline en">Calculate the coefficients for the least-squares regression linear model.</p></div><div class="kcwrap"><p class="kcid">5.5.B <span class="badge-skill">4.D</span></p><p class="enline en">Interpret coefficients for the least-squares regression linear model.</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点精讲 Essential Knowledge（中文精讲 · 覆盖本 Topic 全部 EK 要点与公式）</h4>
+        <p class="cnline" style="font-size:14.5px; line-height:1.85">简单线性回归通过<strong>最小化残差平方和</strong>拟合数据，所得方程叫<strong>最小二乘回归线（LSRL）</strong>，由技术计算，且必过点 <code>(x̄, ȳ)</code>；斜率 b、截距 a、相关系数 r 均用技术求得。<strong>决定系数 r²</strong>（相关系数的平方）＝响应变量变异中「由与解释变量的线性关系所解释」的比例。解释 r² 要说「……% 的 y 变异可由 x 与 y 的线性回归解释」，并 in context。</p>
+        <p class="fragnote">说明：官方英文 EK 原文在本 PDF 中含大量数学符号碎片（如 <code>p̂</code>、<code>χ²</code>、分数线被拆成 "begin fraction…end fraction"、单词被插入 μ/π 等），逐字照排会损害可读性；本块以中文精讲完整准确地重述其数学内容，公式与编号请以本精讲及官方 PDF 为准。</p>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>LSRL 过 (x̄, ȳ)：</strong>由此可用「一点 + 斜率」求截距 <code>a = ȳ − b·x̄</code>；且 <code>b = r·(s_y/s_x)</code>。</li><li><strong>r² 解释模板：</strong>「y 的变异中有 r²×100% 可由 x 与 y 的线性回归解释」，须 in context，且 r² 无「方向」。</li><li><strong>r² 高 ≠ 因果或模型一定合适：</strong>与 5.2、5.4 结合看，仍须检查残差图与研究设计。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 5 · 回归分析 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th style="width:32%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td class="en">explanatory / response variable</td><td>解释变量 / 响应变量</td><td>x 轴、用于预测 / y 轴、被预测；回归中二者不对称。</td></tr><tr><td class="en">scatterplot</td><td>散点图</td><td>展示两个定量变量有序对的关系。</td></tr><tr><td class="en">form / direction / strength / unusual features</td><td>形式 / 方向 / 强度 / 异常特征</td><td>描述关联的四要素；形式分线性/非线性，方向分正/负。</td></tr><tr><td class="en">correlation coefficient r</td><td>相关系数 r</td><td>概括线性关联强度与方向，无单位，−1≤r≤1；对异常值敏感。</td></tr><tr><td class="en">correlation ≠ causation</td><td>相关不等于因果</td><td>关联可能来自混杂变量；只有随机化实验支持因果。</td></tr><tr><td class="en">linear regression model / LSRL</td><td>线性回归模型 / 最小二乘回归线</td><td>ŷ=a+bx；通过最小化残差平方和拟合，必过 (x̄, ȳ)。</td></tr><tr><td class="en">slope b / y-intercept a</td><td>斜率 / y 截距</td><td>x 每增 1 单位预测 y 平均变化 b / x=0 时预测的 y；解释须带「预测」与单位。</td></tr><tr><td class="en">predicted value ŷ</td><td>预测值</td><td>由回归方程算出的响应值估计。</td></tr><tr><td class="en">extrapolation / interpolation</td><td>外推 / 内插</td><td>超出建模 x 区间预测（不可靠）/ 在区间内预测。</td></tr><tr><td class="en">residual</td><td>残差</td><td>e = y − ŷ；正＝模型低估，负＝模型高估；残差和为 0。</td></tr><tr><td class="en">residual plot</td><td>残差图</td><td>残差对预测值/解释变量的散点图；随机散布＝线性合适，弯曲＝线性不合适。</td></tr><tr><td class="en">coefficient of determination r²</td><td>决定系数 r²</td><td>响应变量变异中由与解释变量的线性回归所解释的比例；无方向。</td></tr><tr><td class="en">b = r·(s_y/s_x)</td><td>斜率与相关的关系</td><td>由 r 与两标准差可求斜率；a = ȳ − b·x̄。</td></tr><tr><td class="en">lurking / confounding variable</td><td>潜在 / 混杂变量</td><td>同时影响 x 与 y、造成虚假关联的第三变量。</td></tr></tbody></table></div></div>
+  </div>
+</section>
+</main>
+</div>
+<div class="hidden-dl">
+  <a download href="#" onclick="return false;">可 下 载</a>
+</div>
+<footer class="foot">
+大维空间 Higher-Dimensional Space · 本页为基于 College Board 官方 CED（AP Statistics, Effective Fall 2026）的结构化解读，LO/EK 编号与英文原文取自该 PDF；中文精讲、详解与拓展、术语表为据此所作的整理，不属于官方逐字文本
+</footer>
+</body>
+</html>

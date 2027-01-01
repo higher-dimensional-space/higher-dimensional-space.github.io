@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 艺术史逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Art History · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Art History<br>Course and Exam Description》（V.1，© 2019，Effective Fall 2026）整理<br>共 10 个单元 · 37 个 Topic · 5 大 Big Idea · 全球艺术史</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 全球史前，前30000–前500年</a>
+<a class="sub" href="#t1-1-1">1.1 史前艺术的文化影响</a>
+<a class="sub" href="#t1-1-2">1.2 史前艺术的材料、工艺与技术</a>
+<a class="sub" href="#t1-1-3">1.3 史前艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 古代地中海，前3500–公元300年</a>
+<a class="sub" href="#t2-2-1">2.1 古代地中海艺术的文化语境</a>
+<a class="sub" href="#t2-2-2">2.2 古代地中海艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t2-2-3">2.3 古代地中海艺术的目的与受众</a>
+<a class="sub" href="#t2-2-4">2.4 古代地中海艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 早期欧洲与殖民美洲，200–1750年</a>
+<a class="sub" href="#t3-3-1">3.1 早期欧洲与殖民美洲艺术的文化语境</a>
+<a class="sub" href="#t3-3-2">3.2 早期欧洲与殖民美洲艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t3-3-3">3.3 早期欧洲与殖民美洲艺术的材料、工艺与技术</a>
+<a class="sub" href="#t3-3-4">3.4 早期欧洲与殖民美洲艺术的目的与受众</a>
+<a class="sub" href="#t3-3-5">3.5 早期欧洲与殖民美洲艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 后期欧洲与美洲，1750–1980年</a>
+<a class="sub" href="#t4-4-1">4.1 后期欧洲与美洲艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t4-4-2">4.2 后期欧洲与美洲艺术的目的与受众</a>
+<a class="sub" href="#t4-4-3">4.3 后期欧洲与美洲艺术的材料、工艺与技术</a>
+<a class="sub" href="#t4-4-4">4.4 后期欧洲与美洲艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 美洲原住民，前1000–1980年</a>
+<a class="sub" href="#t5-5-1">5.1 美洲原住民艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t5-5-2">5.2 美洲原住民艺术的材料、工艺与技术</a>
+<a class="sub" href="#t5-5-3">5.3 美洲原住民艺术的目的与受众</a>
+<a class="sub" href="#t5-5-4">5.4 美洲原住民艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u6"><b>Unit 6</b> 非洲，1100–1980年</a>
+<a class="sub" href="#t6-6-1">6.1 非洲艺术的文化语境</a>
+<a class="sub" href="#t6-6-2">6.2 非洲艺术的目的与受众</a>
+<a class="sub" href="#t6-6-3">6.3 非洲艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u7"><b>Unit 7</b> 西亚与中亚，前500–1980年</a>
+<a class="sub" href="#t7-7-1">7.1 西亚与中亚艺术的材料、工艺与技术</a>
+<a class="sub" href="#t7-7-2">7.2 西亚与中亚艺术的目的与受众</a>
+<a class="sub" href="#t7-7-3">7.3 西亚与中亚艺术的文化内部与跨文化互动</a>
+</div>
+<div class="grp"><a href="#u8"><b>Unit 8</b> 南亚、东亚与东南亚，前300–1980年</a>
+<a class="sub" href="#t8-8-1">8.1 南亚、东亚与东南亚艺术的材料、工艺与技术</a>
+<a class="sub" href="#t8-8-2">8.2 南亚、东亚与东南亚艺术的目的与受众</a>
+<a class="sub" href="#t8-8-3">8.3 南亚、东亚与东南亚艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t8-8-4">8.4 南亚、东亚与东南亚艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u9"><b>Unit 9</b> 太平洋地区，700–1980年</a>
+<a class="sub" href="#t9-9-1">9.1 太平洋艺术的材料、工艺与技术</a>
+<a class="sub" href="#t9-9-2">9.2 太平洋艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t9-9-3">9.3 太平洋艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#u10"><b>Unit 10</b> 当代全球，1980年至今</a>
+<a class="sub" href="#t10-10-1">10.1 当代全球艺术的材料、工艺与技术</a>
+<a class="sub" href="#t10-10-2">10.2 当代全球艺术的目的与受众</a>
+<a class="sub" href="#t10-10-3">10.3 当代全球艺术的文化内部与跨文化互动</a>
+<a class="sub" href="#t10-10-4">10.4 当代全球艺术的理论与解释</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Art History（AP 艺术史）</strong>是 College Board 开设的大学先修艺术史课程，按<strong>时期与地域</strong>编排为 10 个单元，覆盖从约三万年前旧石器时代洞穴壁画到 1980 年至今当代全球艺术的完整跨度。与按国别或单一传统授课的课程不同，本课程强调<strong>全球视野</strong>：史前欧洲、古代地中海、早期与后期欧美、美洲原住民、非洲、西亚中亚、南亚东亚东南亚、太平洋与当代世界并列呈现，要求学生能在跨文化比较中识别艺术的共性与差异。<br><br>
+课程框架由三层构成：<strong>5 大 Big Idea → Art Historical Thinking Skills（8 项艺术史思维技能）→ Learning Objectives（LO，学习目标）</strong>。五大 Big Idea 分别是文化（CUL）、与其他文化的互动（INT）、理论与解释（THR）、材料工艺与技术（MPT）、目的与受众（PAA）。八项思维技能涵盖视觉分析、语境分析、作品比较、艺术传统、未知作品归属、艺术史解释与论证。本册 Topic 并非编年式逐作品罗列，而是<strong>跨时期反复出现的主题性条目</strong>（如 Cultural Contexts、Interactions、Materials、Purpose、Theories），每个 Topic 都归入一个 Big Idea，便于把分散在各时期的具体作品纳入统一的分析框架。<br><br>
+官方考试时长 <strong>3 小时</strong>：Section I 为 80 道选择题（60 分钟，占 50%，其中约 65 题为图像题）；Section II 为 6 道自由反应题（120 分钟，占 50%），依次为比较长论文、视觉和语境长论文、视觉分析短文、语境分析短文、归属短文、延续与变迁短文。成绩采用 <strong>1–5 分制</strong>。各单元权重以 U3、U4 最高（约 21%），U10 约 11%，其余在 4%–15% 之间。<br><br>
+<strong>体例与阅读建议：</strong>本册按官方单元与 Topic 编号逐条展开，给出官方英文标题、中文译名、Big Idea 归属、学习目标、中文核心知识要点、两段详解拓展、代表作品与概念，以及每单元末尾的核心术语中英对照表。建议先读导读与「各单元官方考试权重」建立骨架，再读每单元导语与 Topic 总览表，最后逐 Topic 精读「核心知识」与「详解拓展」。详解部分注重把<strong>视觉分析术语</strong>（line 线条、shape 形状、form 形体、color 色彩、texture 肌理、space 空间、composition 构图、perspective 透视、proportion 比例、scale 尺度）与具体作品、艺术家、文化背景结合，并标注典型 FRQ 考法（Visual Analysis 视觉分析 / Contextual Analysis 语境分析）。所有中文详解为教学性拓展，英文标题与官方数据以 CED 原文为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td>全程 <strong>3 小时</strong>，分 Section I（选择题）与 Section II（自由反应题）两部分，各占总分 50%。官方原文：The exam is 3 hours long and includes 80 multiple-choice questions and 6 free-response questions。</td></tr>
+<tr><td>Section I · 选择题</td><td><strong>80 道单项选择题，60 分钟，占 50%</strong>。其中约 65 题配图（图像题），要求识别作品、分析视觉元素、联系语境并比较作品；考查全部 8 项艺术史思维技能。</td></tr>
+<tr><td>Section II · 自由反应题（官方确切分配）</td><td><strong>6 道 FRQ，120 分钟，占 50%</strong>。官方原文分配：Question 1 Long Essay—Comparison（比较长论文，8 分，建议 35 分钟）；Question 2 Long Essay—Visual/Contextual Analysis（视觉／语境长论文，6 分，建议 25 分钟）；Question 3 Short Essay—Visual Analysis（视觉分析短文，5 分，建议 15 分钟）；Question 4 Short Essay—Contextual Analysis（语境分析短文，5 分，建议 15 分钟）；Question 5 Short Essay—Attribution（归属短文，5 分，建议 15 分钟）；Question 6 Short Essay—Continuity and Change（延续与变迁短文，5 分，建议 15 分钟）。</td></tr>
+<tr><td>5 大 Big Ideas</td><td>官方五大核心观念：<strong>Culture 文化（CUL）</strong>；<strong>Interactions with Other Cultures 与其他文化的互动（INT）</strong>；<strong>Theories and Interpretations 理论与解释（THR）</strong>；<strong>Materials, Processes, and Techniques 材料、工艺与技术（MPT）</strong>；<strong>Purpose and Audience 目的与受众（PAA）</strong>。本册每个 Topic 的 lo 栏即标注其所属 Big Idea 代码。</td></tr>
+<tr><td>各单元官方权重（选择题部分）</td><td>Unit 1 全球史前 ~4%；Unit 2 古代地中海 ~15%；Unit 3 早期欧洲与殖民美洲 ~21%；Unit 4 后期欧洲与美洲 ~21%；Unit 5 美洲原住民 ~6%；Unit 6 非洲 ~6%；Unit 7 西亚与中亚 ~4%；Unit 8 南亚、东亚与东南亚 ~8%；Unit 9 太平洋 ~4%；Unit 10 当代全球 ~11%。权重仅适用于选择题部分。</td></tr>
+<tr><td>图像题与必读作品 / Image Set</td><td>考试大量使用图像，官方课程列出约 <strong>250 件 Works Included in the Course（必读作品）</strong>作为图像题与 FRQ 的素材库；FRQ 第 1、2 题要求识别作品，其余多题要求对图像作视觉分析。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP <strong>1–5 分制</strong>；5 分为最高等级，多数大学对 4/5 分授予学分或先修认定，具体切线每年浮动。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Global Prehistory, 30,000–500 BCE</td><td><b>全球史前，前30000–前500年</b></td><td>~4%</td><td>~8 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Ancient Mediterranean, 3500 BCE–300 CE</td><td><b>古代地中海，前3500–公元300年</b></td><td>~15%</td><td>~12 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Early Europe and Colonial Americas, 200–1750 CE</td><td><b>早期欧洲与殖民美洲，200–1750年</b></td><td>~21%</td><td>~14 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Later Europe and Americas, 1750–1980 CE</td><td><b>后期欧洲与美洲，1750–1980年</b></td><td>~21%</td><td>~14 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Indigenous Americas, 1000 BCE–1980 CE</td><td><b>美洲原住民，前1000–1980年</b></td><td>~6%</td><td>~10 课时</td></tr>
+<tr><td>Unit 6</td><td class="en">Africa, 1100–1980 CE</td><td><b>非洲，1100–1980年</b></td><td>~6%</td><td>~8 课时</td></tr>
+<tr><td>Unit 7</td><td class="en">West and Central Asia, 500 BCE–1980 CE</td><td><b>西亚与中亚，前500–1980年</b></td><td>~4%</td><td>~8 课时</td></tr>
+<tr><td>Unit 8</td><td class="en">South, East, and Southeast Asia, 300 BCE–1980 CE</td><td><b>南亚、东亚与东南亚，前300–1980年</b></td><td>~8%</td><td>~8 课时</td></tr>
+<tr><td>Unit 9</td><td class="en">The Pacific, 700–1980 CE</td><td><b>太平洋地区，700–1980年</b></td><td>~4%</td><td>~6 课时</td></tr>
+<tr><td>Unit 10</td><td class="en">Global Contemporary, 1980 CE to Present</td><td><b>当代全球，1980年至今</b></td><td>~11%</td><td>~8 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>艺术作品视觉分析</b></td><td class="en">Visual Analysis（Skill 1–4）</td><td>描述并分析作品的视觉元素（form 形体、style 风格、materials 材料、technique 技法、content 内容），描述相关语境信息；比较两件或多件作品；分析作品与相关艺术传统、风格或实践之间的关系（延续与变迁）。</td></tr>
+<tr><td><b>未知作品归属</b></td><td class="en">Attribution of Unknown Works（Skill 5）</td><td>运用视觉证据与语境知识，对图像集之外的未知作品进行归属：识别其视觉元素，并论证其与某位艺术家、某种文化、某个艺术史风格或某类器物类型的相似性。</td></tr>
+<tr><td><b>艺术史解释</b></td><td class="en">Art Historical Interpretations（Skill 6–7）</td><td>分析并评价艺术史解释：描述与作品、接受或意义相关的艺术史解释，并说明这些解释如何由对形式、风格、材料、内容、功能、语境与接受的分析推导而来。</td></tr>
+<tr><td><b>论证</b></td><td class="en">Argumentation（Skill 8）</td><td>提出可辩护的论点，并用具体而相关的证据支持论点，说明证据如何证明主张，同时对论点加以佐证、限定或修正（develop and support art historical arguments）。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · ~4%</span>
+<h2>Global Prehistory, 30,000–500 BCE<span class="cn">全球史前，前30000–前500年</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 ~4% · 共 3 个 Topic</p>
+<p class="unit-intro">全球史前艺术跨越旧石器时代晚期至新石器时代，从约三万年前的洞穴壁画延伸到金属时代前夕的巨石纪念物，地域覆盖欧洲、非洲、西亚与东亚。艺术主线由狩猎采集社群的大型动物图像与丰产小雕像，转向农耕定居后的陶器、聚落与巨石阵一类宇宙性建筑。由于缺乏文字记录，对史前艺术的任何解释都必须依靠考古语境与视觉证据，并承认意义的开放性和多种可能。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Cultural Influences on Prehistoric Art</td><td>史前艺术的文化影响</td><td><code>CUL</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Materials, Processes, and Techniques in Prehistoric Art</td><td>史前艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Theories and Interpretations of Prehistoric Art</td><td>史前艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Cultural Influences on Prehistoric Art <span class="cn">/ 史前艺术的文化影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CUL</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明狩猎采集与早期农耕等文化条件如何塑造史前艺术的主题、材料与社会功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>旧石器时代晚期的洞穴壁画（如法国拉斯科、西班牙阿尔塔米拉）以野牛、马、鹿等大型动物为主，呼应狩猎经济与动物在生存中的核心地位。</li>
+<li>小型雕塑如《维伦多夫的维纳斯》夸张女性生育特征，常被联系到丰产崇拜或生育符号，但具体含义仍有争议。</li>
+<li>新石器时代农业与定居带来陶器、聚落规划与巨石建筑（如英国巨石阵），主题由动物转向祖先、宇宙秩序与社群认同。</li>
+<li>史前艺术没有文字说明，所有文化解释都属于基于遗迹的推测，答题时须区分可观察的视觉事实与推断性的文化意义。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>拉斯科洞穴约绘于前 15000 年，艺术家以赭石、锰黑与白垩在幽深洞壁上描绘野牛、马与鹿。视觉上以流畅的 line 勾勒轮廓，借岩壁天然起伏表现 form 的体积，动物多呈侧面或「扭转透视」，充满动势。图像位于洞穴深处，常与手印、符号共存，暗示其功能并非装饰，而与仪式或萨满实践相关。视觉分析题常要求描述 line、shape、color 与构图，并解释艺术决策如何塑造意义。</p>
+<p>《维伦多夫的维纳斯》（约前 28000–前 25000 年）以夸张的乳房、腹部与臀部、简化的面部和四肢著称，材质为石灰岩。学界先后提出丰产女神、理想的生育形象、自我凝视等多种解释，至今无定论。语境分析题常要求把作品与其狩猎采集文化背景相连：游动生活方式为何偏好便携式小雕像？答题应先陈述可见的视觉证据，再提出有节制的文化推断，避免把单一理论当作确定事实。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>拉斯科洞穴壁画，法国，约前15000年</code></div>
+<div>· <code>《维伦多夫的维纳斯》，约前28000–前25000年</code></div>
+<div>· <code>《阿尔塔米拉洞穴野牛》，西班牙</code></div>
+<div>· <code>巨石阵，英国，约前3000–前1500年</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Materials, Processes, and Techniques in Prehistoric Art <span class="cn">/ 史前艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述史前艺术家所用的天然材料与制作技术，并说明材料如何决定作品外观、功能与保存状况。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>颜料取自天然矿物：赭石提供红黄、锰氧化物与炭提供黑、白垩提供白，通常与动物脂肪、水或唾液调和后使用。</li>
+<li>技法包括吹喷（口含颜料喷绘）、手指涂抹、以苔藓或兽毛作笔，以及石雕中的刻划与浅浮雕。</li>
+<li>洞穴壁画多位于幽深难达之处，配合手印与符号，暗示仪式性用途而非日常装饰。</li>
+<li>材料就地取材造就显著的地域差异，也决定史前作品的耐久性与今天所能见到的样貌。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>史前艺术家是「就地取材」的能手。洞壁绘画依赖矿物粉末与粘结介质：红黄来自赭石，黑来自炭或二氧化锰，白来自白垩或高岭土。技法的多样性在拉斯科与尼奥洞穴尤为明显：手印常以「负手印」方式喷绘而成，动物轮廓用手指或毛刷勾出，再以吹喷制造晕染的 texture，使野牛的毛发显得蓬松。视觉分析中应关注材料如何产生特定的肌理与色彩效果，以及艺术家如何利用洞壁的凹凸塑造立体感。</p>
+<p> portable 小雕像与巨石建筑体现了另一套工艺逻辑。 《维伦多夫的维纳斯》以燧石或骨器在石灰岩上反复打磨，追求圆润的体量感；巨石阵则以重达数十吨的砂岩与青石竖立、架设楣石，涉及测量、运输与 collective 劳动的组织能力。易混点在于把「技术原始」等同于「简单」：史前工匠对材料特性、人体结构与空间关系已有精细掌握。FRQ 常要求说明材料与技法如何服务于作品的目的。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>赭石 / Ochre（红黄颜料）</code></div>
+<div>· <code>炭与吹喷法 / Charcoal and spit-painting</code></div>
+<div>· <code>负手印 / Negative handprint</code></div>
+<div>· <code>巨石建筑的竖石与楣石 / Megalithic post-and-lintel</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Theories and Interpretations of Prehistoric Art <span class="cn">/ 史前艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较解释史前艺术的几种主要理论，并依据视觉与考古证据评估其说服力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>「狩猎魔法说」（Reinach 等）认为动物图像用于交感巫术，以确保狩猎成功。</li>
+<li>「丰产／生育崇拜说」把女性小雕像与动物图像解释为生殖与生命延续的象征。</li>
+<li>结构主义解释（如 Leroi-Gourhan）主张洞穴图像按男女符号与空间结构组织，而非随意绘制。</li>
+<li>当代研究强调史前艺术意义的多义性，反对单一结论，重视考古语境、实验考古与原住民类比。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对史前艺术的解释史本身就是一部理论更迭史。19 世纪末的「狩猎魔法说」盛行，依据是洞穴动物图像上常见矛痕与创伤，学者据此推断图像用于交感巫术。随后「丰产崇拜说」把夸张的女性小雕像视为生育女神。这些理论都试图为无文字的图像寻找统一动因，但共同弱点是过度概括，难以解释图像的多样性与地域差异。视觉分析仍是最可靠的第一步：先描述对象的种类、姿态、位置与相互关系，再谈意义。</p>
+<p>20 世纪中后期，Leroi-Gourhan 用结构主义方法分析洞穴，认为动物与抽象符号按「男性／女性」二元原则分布，图像服务于神话结构。当代学者则更谨慎，强调每处遗址的独特性与意义的开放。对考生而言，典型考法是给出一件史前作品与两种解释，要求说明各自依据并评价。答题应采用「证据—推断—局限」的结构：引用可观察的视觉特征与考古语境，指出推断的合理处与不足，避免把假说写成定论。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>狩猎魔法理论 / Hunting magic theory</code></div>
+<div>· <code>丰产崇拜理论 / Fertility cult theory</code></div>
+<div>· <code>洞穴符号结构理论 / Structuralist interpretation</code></div>
+</div>
+<div class="note"><b>要点提示：</b>史前艺术无文字佐证，凡涉及「意义」的说法都应表述为一种可能解释，并配合作品视觉特征与出土语境论证。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Cave painting</b></td><td>洞穴壁画</td><td>绘于洞穴壁顶的史前图像，以大型动物、手印与符号为主，多位于幽深处，常具仪式含义。</td></tr>
+<tr><td class="en"><b>Lascaux</b></td><td>拉斯科洞穴</td><td>法国多尔多涅地区旧石器时代洞穴，约前15000年，以马、野牛、鹿的生动壁画闻名。</td></tr>
+<tr><td class="en"><b>Altamira</b></td><td>阿尔塔米拉洞穴</td><td>西班牙北部洞穴，以写实野牛群像著称，是早期发现的重要史前壁画遗址。</td></tr>
+<tr><td class="en"><b>Venus of Willendorf</b></td><td>维伦多夫的维纳斯</td><td>约前28000–前25000年的小型女性雕像，夸张生育特征，出土于奥地利。</td></tr>
+<tr><td class="en"><b>Ochre</b></td><td>赭石</td><td>含铁的天然矿物颜料，呈红黄色，是史前绘画最常用的着色材料。</td></tr>
+<tr><td class="en"><b>Megalith</b></td><td>巨石</td><td>史前用巨石竖立或架设而成的纪念构筑，如石棚、石圈，巨石阵即典型。</td></tr>
+<tr><td class="en"><b>Stonehenge</b></td><td>巨石阵</td><td>英国索尔兹伯里平原的新石器时代至青铜时代石圈，可能与天文观测和仪式相关。</td></tr>
+<tr><td class="en"><b>Negative handprint</b></td><td>负手印</td><td>以手贴壁后喷绘颜料留下的手的负形，常见于旧石器洞穴，是早期图像制作技法之一。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · ~15%</span>
+<h2>Ancient Mediterranean, 3500 BCE–300 CE<span class="cn">古代地中海，前3500–公元300年</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 ~15% · 共 4 个 Topic</p>
+<p class="unit-intro">古代地中海艺术涵盖古埃及、古希腊、古罗马及伊特鲁里亚等文明，时间约从前 3500 年至公元 300 年。艺术主线是宗教与王权、城邦与帝国的视觉表达：从埃及金字塔与神庙的永恒秩序，经由希腊对理想人体与比例的追求，到罗马以建筑与纪念柱服务帝国治理和公共生活。本单元是图像题与视觉分析的高频来源，需重点掌握各文明在材料、比例、透视与功能上的差异。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Cultural Contexts of Ancient Mediterranean Art</td><td>古代地中海艺术的文化语境</td><td><code>CUL</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Interactions Within and Across Cultures in Ancient Mediterranean Art</td><td>古代地中海艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Purpose and Audience in Ancient Mediterranean Art</td><td>古代地中海艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Theories and Interpretations of Ancient Mediterranean Art</td><td>古代地中海艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Cultural Contexts of Ancient Mediterranean Art <span class="cn">/ 古代地中海艺术的文化语境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CUL</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>辨析埃及、希腊、罗马的社会结构与信仰如何决定各自艺术的题材、形式与功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>古埃及艺术服务法老神权与来世信仰：金字塔、陵墓壁画与神像强调永恒、秩序与等级。</li>
+<li>古希腊艺术根植于城邦制度、神话与哲学，追求理想人体、和谐比例与人的尊严。</li>
+<li>古罗马艺术继承希腊传统，但更强调帝国权力、实用工程与公共纪念性。</li>
+<li>地中海贸易与战争促成风格传播，埃及、希腊、罗马艺术之间存在清晰的传承与改造关系。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>埃及艺术的核心是为来世与王权服务。吉萨金字塔（约前 2560 年）以精确的几何与巨大 scale 表达法老的绝对权力与永恒追求；陵墓壁画采用「正面律」——头侧、眼正、肩正、腿侧的组合视角，确保人物形象完整可辨，服务于死后永生的观念。颜色具有象征功能：男性皮肤常为赭红，女性为浅黄，青金石蓝与黄金指向神圣。视觉分析题常要求识别这种非自然的组合视角并解释其文化动因。</p>
+<p>希腊艺术则以城邦与公民文化为土壤。帕特农神庙（前 447–前 432 年）的多立克柱式、视觉矫正（entasis 卷杀、柱列内倾）体现对秩序与完美的理性追求；其雕塑表现理想化的裸体运动员与神祇，反映「人是万物尺度」的人文精神。罗马继承希腊语言却改变其用途：万神殿的混凝土穹顶与图拉真柱的螺旋叙事浮雕，服务帝国荣耀与公共教育。语境分析题常比较三种文化对「理想」的不同定义。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>吉萨金字塔，埃及，约前2560年</code></div>
+<div>· <code>帕特农神庙，雅典，前447–前432年</code></div>
+<div>· <code>万神殿，罗马，约前27–前25年</code></div>
+<div>· <code>图拉真柱，罗马，113年</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Interactions Within and Across Cultures in Ancient Mediterranean Art <span class="cn">/ 古代地中海艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析征服、贸易与军队流动如何推动地中海世界艺术的风格混合与传播。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>亚历山大大帝东征（前 4 世纪）开启希腊化时代，希腊风格与埃及、西亚传统融合。</li>
+<li>罗马通过征服大量挪用希腊雕塑与建筑语言，并以复制品广泛传播古典样式。</li>
+<li>贸易网络使材料、技法与图像母题跨海流动，如埃及题材在意大利的流行。</li>
+<li>互动并非单向：被征服地区也反过来影响宗主国的宗教图像与奢侈工艺。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>希腊化时代是跨文化互动的实验室。亚历山大东征把希腊艺术带到埃及与中亚，形成混合风格：埃及的希腊化肖像把法老传统与希腊写实肖像结合；《拉奥孔》群像以强烈扭动、戏剧性表情与复杂群体构图，突破了古典的克制与均衡。视觉上其 line 奔放、form 充满张力、空间层次深，体现对情感（pathos）的偏好。这类作品常与古典作品对照，考查「理想静穆」与「戏剧张力」之别。</p>
+<p>罗马是文化挪用的集大成者。希腊原作大量被罗马收藏与复制，《掷铁饼者》等名作多靠罗马复制品传世；罗马建筑把希腊柱式与本土的拱券（arch）、混凝土技术结合，创造出万神殿这样的新类型。《亚历山大与大流士马赛克》出土于庞贝，用精细彩色石子再现希腊化绘画的透视与明暗，是跨媒介传播的例证。语境分析题常要求说明「模仿」如何成为有意的政治与文化策略。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《拉奥孔》，罗德岛，约前2–前1世纪</code></div>
+<div>· <code>《亚历山大与大流士马赛克》，庞贝</code></div>
+<div>· <code>希腊化肖像与埃及法老传统的融合</code></div>
+<div>· <code>罗马对希腊雕塑的复制 / Roman copies</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Purpose and Audience in Ancient Mediterranean Art <span class="cn">/ 古代地中海艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明宗教崇拜、陵墓、帝国宣传与公共生活如何决定古代地中海艺术的用途与观者。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>埃及金字塔与陵墓艺术面向来世与神祇，确保法老永生与秩序延续。</li>
+<li>希腊神庙与祭祀雕塑服务城邦的公共宗教节庆，观众是公民共同体。</li>
+<li>罗马纪念性建筑（万神殿、凯旋门、纪念柱）面向公众，承担帝国宣传与教化功能。</li>
+<li>肖像与帝王形象是权力的视觉工具，受众从精英扩展到帝国臣民。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>功能决定形式与受众。埃及金字塔作为法老陵墓，其巨大体量与精确方位指向来世与天体秩序，普通民众几乎无法接近内部；表面浮雕与铭文既是宗教文本也是权力宣示。希腊帕特农神庙则面向雅典公民的宗教游行，其浮雕带（frieze）表现公民骑马列队与诸神，观众是参与节庆的共同体成员，设计兼顾从下方仰视的视觉效果。视觉分析题常要求从作品的尺度、位置与题材推断其受众。</p>
+<p>罗马把艺术变成治理工具。万神殿的巨大穹顶与采光圆洞（oculus）营造宇宙穹隆的象征，让臣民在礼拜中感受帝国与宇宙的秩序；图拉真柱以螺旋上升的连续浮雕记述达契亚战争，如同一条可供「阅读」的视觉史册，面向广场上的公众。奥古斯都的肖像则把年轻、理想化的形象与权力结合，树立统治者形象。语境分析题常要求解释艺术家的形式选择（如叙事顺序、尺度、材料）如何服务于既定的目的与受众。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>万神殿，罗马，约前27–前25年</code></div>
+<div>· <code>图拉真柱，罗马，113年</code></div>
+<div>· <code>《奥古斯都像》，前27年</code></div>
+<div>· <code>帕特农神庙浮雕带 / Parthenon frieze</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Theories and Interpretations of Ancient Mediterranean Art <span class="cn">/ 古代地中海艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用古典比例理论、现代色彩研究与图像学方法解释古代地中海艺术的意义与价值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>古典时期追求理想比例与和谐，波利克里托斯的《持矛者》体现「法式」（Canon）的数理比例观。</li>
+<li>维特鲁威在《建筑十书》中提出建筑比例与人体比例的对应关系，影响后世。</li>
+<li>现代研究纠正了「古希腊雕塑纯白」的误解，证明原作原本施以鲜艳彩绘。</li>
+<li>图像学方法通过题材、属性与文本追溯作品意义；对罗马艺术「模仿」的评价也从贬低转为重视其创新性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>古代地中海艺术的理论遗产深远。波利克里托斯的《持矛者》（约前 450 年）以头身比、肢体比例的系统化体现对「理想美」的信念：美在于各部分之间的数理和谐。维特鲁威把这一思想延伸到建筑，主张柱式与人体比例相通，「维特鲁威人」即其视觉化表达。这些理论不只是批评话语，更直接指导创作，是视觉分析时判断比例与对称的重要依据。比较题常要求比较 «持矛者» 与希腊化作品在比例与动态上的差异。</p>
+<p>现代学术不断重写对古典的解释。19 世纪以来对「白大理石」的浪漫想象被考古证据推翻：希腊雕塑与神庙原本施以鲜艳的蓝、红、金彩绘，色彩的缺失是时间与误读的结果。图像学（iconography）方法通过属性（如宙斯的鹰）与神话文本解读作品主题。对罗马艺术，学界已摒弃「只会模仿希腊」的偏见，转而强调其在建筑、叙事浮雕与公共图像上的独创。答题应展示「理论如何改变观看」的意识。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《持矛者》波利克里托斯 / Polykleitos, Canon</code></div>
+<div>· <code>维特鲁威《建筑十书》 / Vitruvius</code></div>
+<div>· <code>希腊雕塑彩绘 / Polychromy</code></div>
+<div>· <code>图像学方法 / Iconography</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Pyramid</b></td><td>金字塔</td><td>古埃及法老陵墓，以巨大几何体量表达王权与永恒，吉萨金字塔为典型。</td></tr>
+<tr><td class="en"><b>Frontalism</b></td><td>正面律</td><td>埃及人物表现法：头侧、眼正、肩正、腿侧的组合视角，确保形象完整可辨。</td></tr>
+<tr><td class="en"><b>Doric order</b></td><td>多立克柱式</td><td>希腊古典建筑柱式，柱身有凹槽、无柱础、柱头简洁，代表刚健与秩序。</td></tr>
+<tr><td class="en"><b>Contrapposto</b></td><td>对立式平衡</td><td>希腊雕塑中重心落于一腿、肩胯反向倾斜的姿态，营造自然松弛的动态。</td></tr>
+<tr><td class="en"><b>Parthenon</b></td><td>帕特农神庙</td><td>雅典卫城供奉雅典娜的神庙，前447–前432年，古典多立克建筑的典范。</td></tr>
+<tr><td class="en"><b>Pantheon</b></td><td>万神殿</td><td>罗马建筑，以混凝土穹顶与顶部圆洞著称，体现帝国工程与宇宙象征。</td></tr>
+<tr><td class="en"><b>Trjan's Column</b></td><td>图拉真柱</td><td>罗马纪念柱，以螺旋浮雕叙事记述达契亚战争，是公共纪念与帝国宣传的代表。</td></tr>
+<tr><td class="en"><b>Mosaic</b></td><td>镶嵌画</td><td>以彩色小石块或玻璃片拼嵌成图，古罗马广泛用于地面与墙面装饰。</td></tr>
+<tr><td class="en"><b>Polychromy</b></td><td>彩绘</td><td>古代雕塑与建筑原本施以彩绘，现代研究纠正了古典艺术纯白的误解。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · ~21%</span>
+<h2>Early Europe and Colonial Americas, 200–1750 CE<span class="cn">早期欧洲与殖民美洲，200–1750年</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 ~21% · 共 5 个 Topic</p>
+<p class="unit-intro">本单元覆盖约公元 200 至 1750 年的早期欧洲与殖民美洲，是考试中权重最高的单元之一。艺术主线沿着基督教兴起、拜占庭圣像、罗马式与哥特教堂、意大利文艺复兴、北方文艺复兴、巴洛克与洛可可展开，并延伸到西班牙、葡萄牙殖民下的美洲。核心议题包括宗教虔诚与赞助制度、古典文化的复兴、透视与解剖的科学化、以及新旧大陆相遇产生的文化混合。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Cultural Contexts of Early European and Colonial American Art</td><td>早期欧洲与殖民美洲艺术的文化语境</td><td><code>CUL</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Interactions Within and Across Cultures in Early European and Colonial American Art</td><td>早期欧洲与殖民美洲艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Materials, Processes, and Techniques in Early European and Colonial American Art</td><td>早期欧洲与殖民美洲艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Purpose and Audience in Early European and Colonial American Art</td><td>早期欧洲与殖民美洲艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Theories and Interpretations of Early European and Colonial American Art</td><td>早期欧洲与殖民美洲艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Cultural Contexts of Early European and Colonial American Art <span class="cn">/ 早期欧洲与殖民美洲艺术的文化语境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CUL</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明基督教、封建制度、人文主义与殖民扩张如何塑造早期欧洲与美洲艺术的面貌。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>早期基督教与拜占庭艺术以圣像、镶嵌画和教堂空间传达神学，强调精神性而非写实。</li>
+<li>中世纪罗马式与哥特艺术服务教会与封建秩序，哥特大教堂以高耸结构与彩窗营造神圣光感。</li>
+<li>文艺复兴人文主义重新重视古典文化、个体与世俗题材，艺术家地位上升。</li>
+<li>宗教改革与反宗教改革、以及欧洲殖民美洲，带来图像的破坏、更新与跨文化混合。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>早期欧洲艺术由基督教世界观主导。拜占庭的圣索菲亚大教堂与查士丁尼镶嵌画以金底、正面人物与神圣光晕构建超越性的空间，图像被视为通往神圣的媒介而非自然模仿。罗马式教堂厚重、拱顶坚实，体现朝圣与修道院文化；哥特教堂则以尖拱、飞扶壁与彩色玻璃窗把石构推向轻盈与升腾，沙特尔大教堂的蓝色彩窗把内部化为「神圣之光」的场域。视觉分析应关注建筑结构如何服务于宗教体验。</p>
+<p>文艺复兴是文化语境剧变的时代。人文主义者重读古典文本，艺术中重新出现裸体、透视与世俗肖像；美第奇等赞助人推动艺术繁荣，米开朗基罗的西斯廷天顶与拉斐尔的《雅典学院》把古典理想与基督教主题融合。宗教改革引发圣像破坏，反宗教改革则催生卡拉瓦乔与贝尼尼的戏剧性宗教艺术。殖民美洲在原住民传统与欧洲天主教之间生成新的图像语言。语境分析题常要求把风格变化与这些文化力量对应。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>圣索菲亚大教堂与查士丁尼镶嵌画，伊斯坦布尔，6世纪</code></div>
+<div>· <code>沙特尔大教堂，法国，12–13世纪</code></div>
+<div>· <code>《蒙娜丽莎》达·芬奇，约1503–1519</code></div>
+<div>· <code>西斯廷礼拜堂天顶，米开朗基罗，1508–1512</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Interactions Within and Across Cultures in Early European and Colonial American Art <span class="cn">/ 早期欧洲与殖民美洲艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析十字军、贸易、殖民与宗教传播如何造成欧洲与美洲之间的艺术交流、借用与混合。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>十字军东征与地中海贸易把拜占庭、伊斯兰艺术技法与母题带入西欧。</li>
+<li>文艺复兴艺术既复兴古典传统，又吸收伊斯兰装饰、东方材料与技术。</li>
+<li>西班牙殖民美洲后，欧洲宗教图像与原住民图像传统结合，产生混合风格。</li>
+<li>殖民者的图像既是统治工具，也被原住民重新诠释，形成双向而非单向的互动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>中世纪晚期至文艺复兴的欧洲并非封闭。十字军与地中海贸易把拜占庭镶嵌技法、伊斯兰装饰纹样与东方奢侈品带入西欧，影响威尼斯画派对色彩与光影的处理。埃尔·格列柯在西班牙的创作融合拜占庭圣像传统与意大利样式主义，人物拉长、色彩冷峻，体现跨文化的个人风格。《奥尔加斯伯爵的葬礼》把宗教叙事与当代肖像并置，可在视觉分析中考察其空间与色彩的双重来源。</p>
+<p>殖民美洲产生了更深刻的混合。墨西哥的瓜达卢佩圣母形象把天主教圣母叙事与原住民符号结合，成为新的文化象征；库斯科画派（Cuzco School）由原住民与混血画家创作，以金箔背景与本地元素重释欧洲宗教图像。这类作品提醒我们，殖民相遇不是简单的「影响—接受」，而是主动的翻译与再创造。比较题常要求比较欧洲原作与美洲改编，指出哪些元素被保留、替换或重新赋义，并联系权力关系解释这种变化。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《奥尔加斯伯爵的葬礼》埃尔·格列柯，1586–1588</code></div>
+<div>· <code>瓜达卢佩圣母，墨西哥，16–17世纪</code></div>
+<div>· <code>库斯科画派 / Cuzco School</code></div>
+<div>· <code>威尼斯画派的东方影响</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Materials, Processes, and Techniques in Early European and Colonial American Art <span class="cn">/ 早期欧洲与殖民美洲艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述湿壁画、蛋彩、油画、镶嵌画与版画等技法及其对视觉效果与传播的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>湿壁画（fresco）在湿润灰泥上作画，颜料随灰泥干固，适合大面积墙面但需一次成型。</li>
+<li>蛋彩（tempera）以蛋黄调和颜料，干燥快、色层清晰；油画（oil）以油为媒介，可反复罩染，色彩与肌理更丰富。</li>
+<li>镶嵌画以玻璃与石块拼嵌，金底常用于拜占庭宗教图像，产生闪烁的神圣效果。</li>
+<li>木版与铜版印刷使图像得以大量复制传播，加速了风格与知识的流通。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>材料与技法直接塑造视觉语言。湿壁画要求画家在灰泥未干时落笔，笔触果断、色彩明快，米开朗基罗的西斯廷天顶与乔托的《哀悼基督》皆借此获得与建筑融为一体的宏大感；焦点透视与解剖知识使人物获得可信的体量。蛋彩画则干燥迅速、以细线造型，线条清晰、色层平整，适合精细的宗教面板画。视觉分析题常要求从作品的色彩过渡与笔触判断其媒介。</p>
+<p>油画在北方文艺复兴成熟，凡·艾克等画家以油为媒介层层罩染（glazing），获得深邃的色彩、细腻的光泽与丰富 texture，《阿尔诺芬尼夫妇像》即其范例。与此同时，印刷术的普及使图像跨越地域传播，丢勒的木刻与铜版画把意大利的透视与解剖知识带到北方。易混点是把湿壁画与蛋彩混为一谈：前者是墙面工艺，后者是面板媒介。答题应说明材料选择如何服务于作品的目的与受众。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>湿壁画 / Fresco（米开朗基罗西斯廷天顶）</code></div>
+<div>· <code>蛋彩 / Tempera（乔托《哀悼基督》）</code></div>
+<div>· <code>油画与罩染 / Oil and glazing（凡·艾克）</code></div>
+<div>· <code>镶嵌画 / Mosaic（拜占庭金底圣像）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Purpose and Audience in Early European and Colonial American Art <span class="cn">/ 早期欧洲与殖民美洲艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>阐释教会、宫廷、赞助人与公共空间如何决定早期欧洲与美洲艺术的题材、尺度和接受方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>教堂与礼拜空间是艺术的主要场域，祭坛画、彩色玻璃与壁画服务宗教教育与虔敬。</li>
+<li>宫廷与贵族赞助推动肖像、神话题材与奢华工艺，彰显身份与权力。</li>
+<li>文艺复兴赞助人（如美第奇家族）以艺术积累声望，作品兼具私人珍藏与公共形象。</li>
+<li>巴洛克艺术回应反宗教改革，以戏剧性光影与动势打动观者，强化教会的感召力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>功能与受众决定作品形态。哥特大教堂的彩窗与雕塑面向不识字的信众，以图像讲述圣经故事，是「石头的圣经」；祭坛画则聚焦于礼拜仪式的中心。文艺复兴时期，赞助制度深刻影响题材与呈现：美第奇家族资助的宗教与古典题材作品，既服务公共声誉也反映个人趣味，肖像画开始强调个体身份与社会地位。分析时应把尺度、位置、题材与预设观众联系起来。</p>
+<p>巴洛克艺术把「说服观者」推向极致。卡拉瓦乔以强烈的明暗对照（chiaroscuro）与戏剧性瞬间营造精神冲击，贝尼尼的雕塑与建筑把光影、动势与观者位置纳入整体设计，服务反宗教改革教堂的氛围。伦勃朗的《夜巡》则以群体肖像的戏剧性构图突破传统行列式表现，满足民兵团体的公共形象需求。FRQ 语境分析常要求说明艺术家的形式选择如何 elicit 特定回应、塑造作品的接受方式。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《大卫》米开朗基罗，1501–1504</code></div>
+<div>· <code>《雅典学院》拉斐尔，1509–1511</code></div>
+<div>· <code>《夜巡》伦勃朗，1642</code></div>
+<div>· <code>《圣马太的召唤》卡拉瓦乔，1599–1600</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Theories and Interpretations of Early European and Colonial American Art <span class="cn">/ 早期欧洲与殖民美洲艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用瓦萨里的艺术史叙事、图像学与当代批评方法解释这一时期艺术的意义建构。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>瓦萨里《艺苑名人传》确立以艺术家传记与「风格进步」为核心的写作传统。</li>
+<li>「文艺复兴」概念本身是一种历史解释，强调古典的再生与个体的觉醒。</li>
+<li>图像学通过文本与属性解读作品主题，如潘诺夫斯基对文艺复兴题材的研究。</li>
+<li>当代女性主义、社会艺术史与后殖民视角重新审视赞助、性别与殖民权力在艺术中的作用。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>关于这一时期的艺术写作塑造了我们的观看方式。瓦萨里在《艺苑名人传》中以艺术家生平与「从乔托到米开朗基罗不断进步」的叙事，奠定了艺术史作为一门学科的基础，也确立了「天才艺术家」的观念。「文艺复兴」这一概念本身即一种解释框架：它把中世纪视为「黑暗」，把 15–16 世纪看作古典文化的重生与人的觉醒。视觉分析题虽聚焦作品本身，但理解这些叙事有助于把握为何某些作品被经典化。</p>
+<p>现代解释方法更加多元。图像学（潘诺夫斯基）通过神话、圣经与文学文本，结合作品的图像属性，解读表层题材之下的象征意义。女性主义艺术史追问为何女性艺术家被忽略、女性形象如何被建构；社会艺术史关注赞助、市场与阶层；后殖民视角则重读殖民美洲图像中的权力与抵抗。比较题常给出同一题材的欧洲原作与美洲改编，要求说明解释方法如何改变我们对作品意义的理解，并展示多种解释并存的价值。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>瓦萨里《艺苑名人传》 / Vasari, Lives</code></div>
+<div>· <code>图像学 / Iconography（潘诺夫斯基）</code></div>
+<div>· <code>文艺复兴三杰 / High Renaissance masters</code></div>
+<div>· <code>后殖民与女性主义艺术史 / Postcolonial and feminist art history</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Fresco</b></td><td>湿壁画</td><td>在湿润灰泥上作画的壁画技法，颜料随灰泥干固，适合大面积墙面。</td></tr>
+<tr><td class="en"><b>Tempera</b></td><td>蛋彩画</td><td>以蛋黄等水溶性媒介调和颜料的画法，干燥快、线条清晰。</td></tr>
+<tr><td class="en"><b>Oil painting</b></td><td>油画</td><td>以油性媒介调和颜料，可层层罩染，色彩与肌理表现力丰富。</td></tr>
+<tr><td class="en"><b>Perspective</b></td><td>透视</td><td>在二维平面表现三维空间深度的方法，线性透视由文艺复兴时期系统化。</td></tr>
+<tr><td class="en"><b>Chiaroscuro</b></td><td>明暗对照</td><td>以强烈明暗对比塑造体积与戏剧氛围，卡拉瓦乔与伦勃朗尤为擅长。</td></tr>
+<tr><td class="en"><b>Contrapposto</b></td><td>对立式平衡</td><td>重心落于一腿、肩胯反向倾斜的自然站姿，是古典与文艺复兴雕塑的重要语言。</td></tr>
+<tr><td class="en"><b>Patronage</b></td><td>赞助制度</td><td>赞助人资助艺术创作以换取声望、权力或宗教功德，深刻影响题材与风格。</td></tr>
+<tr><td class="en"><b>Gothic cathedral</b></td><td>哥特式大教堂</td><td>以尖拱、飞扶壁与彩色玻璃为特征的中世纪教堂，营造升腾与神圣光感。</td></tr>
+<tr><td class="en"><b>Baroque</b></td><td>巴洛克</td><td>16–18世纪强调动势、光影与戏剧性的艺术风格，与反宗教改革关系密切。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · ~21%</span>
+<h2>Later Europe and Americas, 1750–1980 CE<span class="cn">后期欧洲与美洲，1750–1980年</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 ~21% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元覆盖 1750 至 1980 年的欧洲与美洲，是权重最高的单元之一。艺术主线随启蒙运动、工业革命与现代性展开：新古典主义、浪漫主义、现实主义、印象派、后印象派、立体主义、表现主义、超现实主义、抽象表现主义、波普与观念艺术相继更迭。艺术的功能从教会与宫廷转向沙龙、美术馆、市场与大众媒介，跨文化借用（日本主义、非洲主义）成为现代主义的重要动力。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Interactions Within and Across Cultures in Later European and American Art</td><td>后期欧洲与美洲艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Purpose and Audience in Later European and American Art</td><td>后期欧洲与美洲艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Materials, Processes, and Techniques in Later European and American Art</td><td>后期欧洲与美洲艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Theories and Interpretations of Later European and American Art</td><td>后期欧洲与美洲艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Interactions Within and Across Cultures in Later European and American Art <span class="cn">/ 后期欧洲与美洲艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明日本浮世绘、非洲面具及跨文化接触如何催化欧美现代主义的形式革新。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>日本主义（Japonisme）：浮世绘的平面色块、斜角构图与非常规视角影响印象派与后印象派。</li>
+<li>非洲与大洋洲面具的抽象形式启发立体主义与表现主义，推动对西方写实传统的反思。</li>
+<li>工业化、城市化与殖民扩张改变了艺术家的题材与观看方式。</li>
+<li>跨文化借用应结合权力关系理解，既激发创新，也伴随挪用与再语境化的问题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>19 世纪中后期，日本浮世绘随贸易大量进入欧洲，深刻改变了绘画语言。其平涂的色块、清晰的轮廓、斜向构图与裁切式视角，被德加、马奈、梵高与修拉吸收，用以突破学院派的透视与明暗体系。梵高的《星月夜》以旋转的笔触与强烈色彩表达情感，其平面化与装饰性可与浮世绘对照；修拉的点彩则把色彩理论系统化。视觉分析题可要求指出作品中的跨文化形式来源并说明其视觉效果。</p>
+<p>20 世纪初，非洲面具与雕塑的几何化形式被毕加索、马蒂斯等人重新发现，成为立体主义与野兽派的催化。《亚维农少女》以多视角并置、棱面化的 form 与简化色块，打破单一视点，宣告现代主义转向。但跨文化互动须结合殖民语境理解：西方艺术家借用的是被殖民文化的形式，往往剥离其原有意义。语境分析题常要求说明这种借用如何既推动形式创新，又暴露文化权力不平等，避免把「影响」简单化。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《亚维农少女》毕加索，1907</code></div>
+<div>· <code>日本浮世绘与印象派 / Japonisme</code></div>
+<div>· <code>《星月夜》梵高，1889</code></div>
+<div>· <code>非洲面具与立体主义 / African masks and Cubism</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Purpose and Audience in Later European and American Art <span class="cn">/ 后期欧洲与美洲艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析沙龙、独立展览、美术馆与大众媒介如何改变艺术创作的目的、受众与接受。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>学院沙龙决定作品的官方认可，落选者沙龙与独立展推动前卫艺术的传播。</li>
+<li>现实主义把目光投向普通劳动者与社会现实，挑战历史画与贵族趣味。</li>
+<li>公共纪念、社会批判与政治宣传成为重要功能，如德拉克罗瓦与毕加索的作品。</li>
+<li>波普艺术与新媒体把大众文化、消费图像引入艺术，模糊高雅与通俗的界限。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>艺术体制的变迁重塑了创作目的与受众。官方沙龙长期掌控趣味与荣誉，印象派画家因屡遭落选而自办展览，逐渐形成独立的前卫市场与批评体系。库尔贝的《石工》以平等尺度描绘劳动者，拒绝理想化的历史画传统，体现现实主义对社会现实的关注与民主化倾向。德拉克罗瓦的《自由引导人民》则以浪漫主义的激情记录革命，兼具政治宣传与历史见证功能。分析时应把作品题材、展出语境与目标观众结合。</p>
+<p>现代与当代艺术进一步拓展受众。毕加索的《格尔尼卡》以黑白灰的破碎形象控诉轰炸，成为反战与国际主义的象征；其受众不再局限于精英，而是通过复制与传播进入公共意识。波普艺术如贾斯珀·琼斯的《旗帜》把国旗这一日常符号作为题材，反思图像与身份。FRQ 语境分析常要求说明艺术家的形式选择（色彩、尺度、符号）如何服务于社会批判或政治目的，并有效触达目标受众。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《自由引导人民》德拉克罗瓦，1830</code></div>
+<div>· <code>《石工》古斯塔夫·库尔贝，1849</code></div>
+<div>· <code>《格尔尼卡》毕加索，1937</code></div>
+<div>· <code>《旗帜》贾斯珀·琼斯，1954–1955</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Materials, Processes, and Techniques in Later European and American Art <span class="cn">/ 后期欧洲与美洲艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述摄影、外光色彩、现成品与丝网印刷等新技术如何拓展艺术的表现与传播方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>摄影（达盖尔银版等）改变了图像与真实的关系，也促使绘画转向主观与形式探索。</li>
+<li>印象派在户外写生，以快速笔触与互补色捕捉瞬时光色；点彩派以科学色彩理论分色并置。</li>
+<li>综合材料、拼贴与现成品（杜尚《泉》）挑战艺术的定义与作者性。</li>
+<li>丝网印刷（沃霍尔）与新媒体使艺术可大量复制，回应消费社会与大众传媒。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>技术革新是这一时期艺术变革的引擎。摄影术的普及使「逼真再现」不再是绘画的专利，反而推动画家探索光色、笔触与主观表达：莫奈的《日出·印象》以松散笔触与冷暖对比捕捉雾港的瞬间光感，户外写生（plein air）成为常态。修拉的点彩派以互补色小点并置，依靠观者的视觉混合产生明亮效果，体现科学理性对艺术的渗透。视觉分析题常要求从笔触与色彩判断技法，并联系其对视觉感受的影响。</p>
+<p>现成品与复制技术重新定义了艺术。杜尚把工业制品《泉》送入展览，以「选择」代替「制作」，迫使人们追问艺术的本质与制度。20 世纪中后期，波普艺术家沃霍尔以丝网印刷大量复制名人图像与商品（如《金宝汤罐头》），模糊原作与复制、高雅与通俗的界限。易混点是把「现成品」等同于「拼贴」：前者以现成物直接作为作品，后者是材料的剪贴组合。答题应说明技术如何既拓展表现力又改变作品的接受语境。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>《日出·印象》克劳德·莫奈，1872</code></div>
+<div>· <code>《大碗岛的星期天下午》修拉，1884–1886</code></div>
+<div>· <code>《泉》马塞尔·杜尚，1917</code></div>
+<div>· <code>《金宝汤罐头》安迪·沃霍尔，1962</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Theories and Interpretations of Later European and American Art <span class="cn">/ 后期欧洲与美洲艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用现代主义、形式主义、女性主义与后现代理论解释艺术的意义与价值变迁。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>现代主义强调形式革新与「媒介自足」，格林伯格的形式主义推崇绘画的平面性。</li>
+<li>前卫与先锋理论把创新与批判视为艺术的核心价值。</li>
+<li>女性主义与身份研究重新评估被边缘化的艺术家与题材。</li>
+<li>后现代主义质疑宏大叙事与原创性，强调挪用、拼贴与多元意义。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现代主义理论为 20 世纪艺术提供了自我理解的语言。格林伯格认为每种媒介应纯化自身，绘画的本质在于「平面性」，因此抽象绘画比写实更具现代性；这一形式为分析作品的形式要素提供了框架。与此同时，本雅明关于机械复制时代艺术「灵光」消逝的论述，帮助理解摄影与波普对原作概念的挑战。视觉分析可借这些理论说明为何某些作品刻意强调平面、笔触或复制。</p>
+<p>20 世纪后期，理论走向多元批判。女性主义艺术史揭露 canon 中的性别偏见，重新发掘被忽视的女艺术家；后现代主义怀疑「进步」与「原创」的神话，强调挪用、反讽与拼贴的合法性；身份政治与多元文化主义把种族、性别与阶级纳入解读。比较题要求用不同理论解释同一作品，说明「意义」如何随解释框架而变化：一件波普作品既可批判消费社会，也可质疑原创性与作者身份，关键在证据与论证。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>形式主义 / Formalism（格林伯格）</code></div>
+<div>· <code>现代主义与前卫 / Modernism and avant-garde</code></div>
+<div>· <code>女性主义艺术史 / Feminist art history</code></div>
+<div>· <code>后现代主义 / Postmodernism</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Impressionism</b></td><td>印象派</td><td>19世纪以户外写生、松散笔触与光色瞬间表现为特征的画派，莫奈为代表。</td></tr>
+<tr><td class="en"><b>Post-Impressionism</b></td><td>后印象派</td><td>塞尚、梵高、高更等超越印象派，强调结构、情感与象征的绘画倾向。</td></tr>
+<tr><td class="en"><b>Cubism</b></td><td>立体主义</td><td>毕加索与布拉克开创，以多视角并置、几何化形体打破单一视点的画派。</td></tr>
+<tr><td class="en"><b>Photography</b></td><td>摄影</td><td>以机械方式记录影像的技术（如达盖尔银版），改变了图像与真实的关系。</td></tr>
+<tr><td class="en"><b>Readymade</b></td><td>现成品</td><td>杜尚提出的概念，将日常工业制品直接作为艺术作品，挑战作者性与艺术定义。</td></tr>
+<tr><td class="en"><b>Silkscreen</b></td><td>丝网印刷</td><td>可大量复制图像的印刷工艺，被沃霍尔等波普艺术家广泛用于创作。</td></tr>
+<tr><td class="en"><b>Japonisme</b></td><td>日本主义</td><td>19世纪欧洲艺术对日本浮世绘形式与构图的吸收与再创造。</td></tr>
+<tr><td class="en"><b>Abstract Expressionism</b></td><td>抽象表现主义</td><td>二战后以大幅画面、姿态性笔触与抽象形式为特征的美国艺术运动。</td></tr>
+<tr><td class="en"><b>Chiaroscuro</b></td><td>明暗对照</td><td>以强烈明暗塑造体积与氛围的手法，见于此前的卡拉瓦乔及后续诸多画家。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · ~6%</span>
+<h2>Indigenous Americas, 1000 BCE–1980 CE<span class="cn">美洲原住民，前1000–1980年</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 ~6% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元覆盖从前 1000 年至 1980 年的美洲原住民艺术，地域从中美洲、安第斯山脉延伸到北美。艺术主线围绕宇宙观、祖先崇拜、农业周期与权力展开：奥尔梅克巨石头像、玛雅石碑、纳斯卡地画、莫切陶器、阿兹特克太阳石与印加建筑共同构成丰富的视觉传统。学习时需特别注意殖民接触前后的连续性变迁，以及以原住民自身视角理解作品的意义，避免套用西方中心的艺术史框架。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Interactions Within and Across Cultures in Indigenous American Art</td><td>美洲原住民艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Materials, Processes, and Techniques in Indigenous American Art</td><td>美洲原住民艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Purpose and Audience in Indigenous American Art</td><td>美洲原住民艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Theories and Interpretations of Indigenous American Art</td><td>美洲原住民艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Interactions Within and Across Cultures in Indigenous American Art <span class="cn">/ 美洲原住民艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明中美洲与安第斯各文化之间、以及殖民接触后的交流如何塑造美洲原住民艺术。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>中美洲的奥尔梅克、玛雅、阿兹特克之间在图像母题、文字与历法上存在传承与交流。</li>
+<li>安第斯地区的莫切、纳斯卡、蒂亚瓦纳科与印加共享技术并相互影响。</li>
+<li>西班牙征服带来材料、宗教与图像的剧烈碰撞，形成混合的艺术形式。</li>
+<li>原住民并非被动接受，而是主动改造外来元素，体现文化能动性与身份延续。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>美洲原住民各文化之间存在广泛互动。奥尔梅克被视为中美洲「母文化」，其巨石头像、祭坛与图像母题深刻影响后来的玛雅与阿兹特克；玛雅石碑（stela）上的象形文字与历法记录，则反映城邦间的竞争与联盟。安第斯地区，莫切与纳斯卡共享陶器与纺织技术，蒂亚瓦纳科与瓦里的宗教图像广为传播，最终被印加帝国整合。视觉分析可考察图像母题的跨地域流动与本地化改造。</p>
+<p>殖民接触是最剧烈的互动。西班牙人带来铁器、基督教图像与新的建筑形式，原住民艺术家把天主教题材与本土符号、材料与技法结合，生成独特的混合语言。这种相遇并非单向：欧洲的「新大陆」图像也反过来改变了旧世界的想象。延续与变迁题常要求比较接触前后的作品，指出哪些元素延续、哪些被替换，并联系权力关系与原住民的能动适应。答题应尊重原住民视角，避免把混合简单描述为「衰退」或「被同化」。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>奥尔梅克巨石头像，墨西哥湾沿岸，约前1500–前400年</code></div>
+<div>· <code>玛雅石碑 / Stela</code></div>
+<div>· <code>蒂亚瓦纳科石雕，玻利维亚</code></div>
+<div>· <code>马丘比丘，印加，15世纪</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Materials, Processes, and Techniques in Indigenous American Art <span class="cn">/ 美洲原住民艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述石雕、陶器、纺织、金工与地画等技法及其与美洲地理环境和宇宙观的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>石雕用于巨石头像、石碑与建筑浮雕，体现对耐久性与纪念性的追求。</li>
+<li>陶器与纺织高度发达，莫切肖像陶器写实生动，安第斯纺织以复杂图案与鲜艳色彩著称。</li>
+<li>金工与羽毛镶嵌体现对珍贵材料与神圣光泽的重视。</li>
+<li>纳斯卡地画（geoglyph）通过在地表移除石块形成巨大图形，需从高空才能完整观看。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>美洲原住民艺术展现出惊人的材料智慧与工艺精度。奥尔梅克人用玄武岩雕凿出重达数十吨的巨石头像，体现组织 labor 与石作技术的高度成就；玛雅石碑则以浅浮雕与象形文字结合，兼具纪念与纪年功能。莫切陶器以写实的人物肖像与场景闻名，塑造出具有个性的面容；安第斯纺织以精细的经纬与抽象几何图案，承载族群身份与宇宙秩序。视觉分析应关注材料如何决定作品的尺度、耐久性与观看方式。</p>
+<p>纳斯卡地画是技术与观念结合的典范：人们在荒漠地表移除深色石块、露出浅色土壤，形成蜂鸟、蜘蛛与几何图形，尺度巨大，只有从高处才能完整把握，暗示其与飞行、祭仪或水资源崇拜相关。易混点是把地画等同于普通岩画：前者是通过「减法」在地面构成、依赖特定观看位置的巨幅作品。FRQ 常要求说明材料与制作过程如何服务于作品目的（如仪式、观者、宇宙观），并把技术选择与意义解释相联系。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>纳斯卡地画 / Nazca geoglyphs</code></div>
+<div>· <code>莫切肖像陶器 / Moche portrait vessels</code></div>
+<div>· <code>安第斯纺织品 / Andean textiles</code></div>
+<div>· <code>奥尔梅克玄武岩巨石头像 / Olmec colossal heads</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Purpose and Audience in Indigenous American Art <span class="cn">/ 美洲原住民艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>阐释祭祀、墓葬、历法、权力展示与公共仪式如何决定美洲原住民艺术的用途与观众。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>艺术服务于宗教祭祀与来世信仰，如玛雅陵墓与阿兹特克献祭相关图像。</li>
+<li>历法与天文图像（如太阳石）兼具计时、宇宙观与政治合法性功能。</li>
+<li>统治者以建筑、石碑与纪念物展示权力与世系，面向臣民与神祇。</li>
+<li>许多作品用于公共仪式与表演，观众是参与社群仪式的共同体成员。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>美洲原住民艺术深深嵌入宗教与社会生活。阿兹特克太阳石（约 1479 年）以同心圆与复杂符号表现宇宙与历法，中央的神面与周围的日、月、火系列图像既标记时间秩序，也象征帝国的宇宙中心地位，兼具宗教、政治与教育功能。玛雅石碑立于广场，记录统治者的事迹与王朝世系，面向城邦公众，是权力与合法性的视觉宣言。视觉分析题可从题材、位置与尺度推断作品的受众与功能。</p>
+<p>奇琴伊察的库库尔坎金字塔以精确的方位与阶梯设计，使春分、秋分时出现蛇形光影，把建筑、天文与祭祀融为一体，观众是在特定时刻参与仪式的社群。这与现代美术馆中「个人静观」的观看方式截然不同。语境分析题常要求说明作品的尺度、场地与观看条件如何服务于公共仪式目的，并解释艺术家的决策如何塑造参与者的体验与对权力的感知。答题时应强调「作品—场地—仪式」的整体关系。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>阿兹特克太阳石，约1479年</code></div>
+<div>· <code>库库尔坎金字塔，奇琴伊察，约9–12世纪</code></div>
+<div>· <code>奥尔梅克祭坛与巨石头像</code></div>
+<div>· <code>玛雅陵墓壁画 / Maya tomb murals</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>Theories and Interpretations of Indigenous American Art <span class="cn">/ 美洲原住民艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>反思西方中心视角，运用考古语境与原住民观点解释美洲原住民艺术的意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>早期殖民叙事把美洲艺术视为「原始」或「异域」，当代学界已批判这种偏见。</li>
+<li> Interpretation 应结合考古语境、材料分析与原住民口述传统，而非仅凭外观。</li>
+<li>原住民能动性（agency）与身份延续是理解殖民前后艺术变迁的关键。</li>
+<li>博物馆收藏、展示与返还伦理影响作品的意义与公众理解。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对美洲原住民艺术的解释史充满偏见与修正。早期西方观察者常以「原始」「野蛮」框架描述这些作品，忽视其高度发达的技术、复杂的宇宙观与政治结构。现代艺术史与考古学通过遗址发掘、材料分析与对图像系统的研究，重建其意义：如纳斯卡地画与水资源、玛雅图像与王权的关系。视觉分析应以可观察的形式证据为基础，避免套用西方写实标准评判抽象或象征性作品。</p>
+<p>当代解释强调原住民的能动性与文化延续。研究者在殖民时期的作品中识别出主动选择、 resistance 与再创造，而非单纯的「影响—衰退」叙事；原住民社区也越来越多地参与自身遗产的阐释与展示。比较题常要求比较西方早期描述与原住民视角，说明解释框架如何改变对同一作品的理解。答题应展示对殖民话语的批判意识，用具体的视觉与考古证据支持论点，并承认某些意义因缺乏文字记录而保持开放。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>去殖民化艺术史观 / Decolonial art history</code></div>
+<div>· <code>原住民能动性 / Indigenous agency</code></div>
+<div>· <code>口述传统与考古语境 / Oral tradition and archaeological context</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Olmec colossal head</b></td><td>奥尔梅克巨石头像</td><td>以玄武岩雕成的巨型头像，被认为表现统治者，是中美洲早期文明的标志。</td></tr>
+<tr><td class="en"><b>Stela</b></td><td>石碑</td><td>竖立的石质纪念碑，玛雅石碑常刻浮雕与象形文字，记录统治者在位与功绩。</td></tr>
+<tr><td class="en"><b>Geoglyph</b></td><td>地画</td><td>在地表通过移除石块等形成的巨大图形，纳斯卡地画为典型，需高空俯视。</td></tr>
+<tr><td class="en"><b>Moche portrait vessel</b></td><td>莫切肖像陶器</td><td>莫切文化写实陶器，塑造具有个性特征的人物面容，兼具实用与纪念功能。</td></tr>
+<tr><td class="en"><b>Aztec Sun Stone</b></td><td>阿兹特克太阳石</td><td>约1479年的巨型石雕，以复杂图像表现宇宙观与历法，兼具政治与宗教意义。</td></tr>
+<tr><td class="en"><b>Machu Picchu</b></td><td>马丘比丘</td><td>印加帝国山顶城市遗址，以精确石作与梯田建筑闻名，体现帝国权力与宇宙观。</td></tr>
+<tr><td class="en"><b>Andean textile</b></td><td>安第斯纺织</td><td>以复杂纺织技术与几何图案承载身份与宇宙观念的织物，是安第斯艺术的重要门类。</td></tr>
+<tr><td class="en"><b>Stele</b></td><td>石碑（通称）</td><td>泛指竖立的石质纪念板，常用于墓葬或纪念，与美洲的 stela 用法相通。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u6">
+<div class="unit-head"><span class="unit-tag">UNIT 6 · ~6%</span>
+<h2>Africa, 1100–1980 CE<span class="cn">非洲，1100–1980年</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 ~6% · 共 3 个 Topic</p>
+<p class="unit-intro">本单元覆盖约 1100 至 1980 年的非洲艺术，焦点在撒哈拉以南，兼及北非的伊斯兰传统。艺术主线围绕宫廷权力、祖先崇拜、精神力量与社群仪式展开：伊费与贝宁的青铜铸造、杰内大清真寺的土坯建筑、约鲁巴与多贡的面具、刚果的 Nkisi 雕像，以及 20 世纪的城市与当代艺术共同构成多元图景。学习时应把作品放回其功能与仪式语境，批判西方「原始艺术」的偏见。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t6-6-1">6.1</a></td><td class="en">Cultural Contexts of African Art</td><td>非洲艺术的文化语境</td><td><code>CUL</code></td></tr>
+<tr><td><a href="#t6-6-2">6.2</a></td><td class="en">Purpose and Audience in African Art</td><td>非洲艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t6-6-3">6.3</a></td><td class="en">Theories and Interpretations of African Art</td><td>非洲艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t6-6-1">
+<header><span class="tno">TOPIC 6.1</span><h3>Cultural Contexts of African Art <span class="cn">/ 非洲艺术的文化语境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CUL</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明非洲多样的宗教、王权、社群组织与跨文化贸易如何塑造艺术的生产与意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>伊斯兰北非与撒哈拉以南非洲在宗教、文字与贸易上既有联系又有区别。</li>
+<li>伊费、贝宁等宫廷艺术以青铜与陶土雕塑彰显王权与祖先崇拜。</li>
+<li>约鲁巴、多贡、芳族等社群的面具与雕像服务于宗教仪式与社会组织。</li>
+<li>跨撒哈拉贸易与印度洋贸易带来材料、技术与外来影响的交流。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>非洲艺术植根于极其多样的文化环境。北非属伊斯兰世界，清真寺、书法与手抄本与撒哈拉以南的本土传统并存；廷巴克图既是学术中心，也是跨撒哈拉贸易的节点。西非的伊费（Ife）以高度写实的青铜与陶土头像著称，可能与王权与祖先崇拜相关；贝宁王国的青铜饰板则以叙事场景记录宫廷生活与军事功绩，技术源自伊费。视觉分析应关注这些作品的写实程度、材料与工艺，及其与宫廷文化的联系。</p>
+<p>在更广泛的社群层面，艺术与宗教、社会结构密不可分。约鲁巴的 Gelede 面具、多贡的 Kanaga 面具与秘密社团（如 Poro、Sande）相关，在仪式中由舞者佩戴，成为沟通人神、维系社会秩序的媒介。杰内大清真寺以土坯（adobe）建造，体现萨赫勒地区的建筑智慧与伊斯兰文化的本土化。语境分析题要求把这些作品与其功能、观众和仪式语境结合，避免以西方「为艺术而艺术」的标准误读。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>伊费青铜头像，尼日利亚，12–15世纪</code></div>
+<div>· <code>贝宁青铜饰板，尼日利亚，16世纪</code></div>
+<div>· <code>杰内大清真寺，马里，13世纪始建</code></div>
+<div>· <code>廷巴克图手稿与伊斯兰学术 / Timbuktu manuscripts</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-2">
+<header><span class="tno">TOPIC 6.2</span><h3>Purpose and Audience in African Art <span class="cn">/ 非洲艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>阐释祖先祭坛、皇家权力、面具舞、护身符与生命礼仪如何决定非洲艺术的用途与观者。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>祖先祭坛与雕像用于纪念与沟通祖先，维系家族与社群的延续。</li>
+<li>宫廷艺术以材质与尺度彰显统治者的权力、财富与神圣性。</li>
+<li>面具在舞蹈与仪式中使用，观众是参与社群仪式的成员，作品常具动态与 multisensory 特征。</li>
+<li>护身符与 Nkisi 雕像用于驱邪、疗愈与契约，体现艺术作为精神力量的载体。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>功能决定非洲艺术的形式与观看方式。贝宁青铜饰板以浮雕叙事装饰王宫，面向宫廷观众，材料（黄铜）与工艺本身即财富与权力的象征；伊费头像写实而宁静，可能服务于祖先祭祀与王权神化。刚果 Nkisi nkondi 雕像表面嵌入钉子与刃片，用以「激活」精神力量、缔结契约或驱邪，其外观由仪式行为不断改变，强调过程而非静态审美。「使用痕迹」本身即意义的一部分。</p>
+<p>面具是功能与受众高度结合的例子。多贡的 Kanaga 面具以十字形上缘表现宇宙与祖先，约鲁巴的 Gelede 面具用于安抚女性力量，它们在舞蹈、音乐与社群参与中被激活，意义来自完整的表演语境而非静止的物件。这与西方美术馆中孤立陈列的观看方式截然不同。FRQ 语境分析常要求说明作品的尺寸、材质与可佩戴性如何服务于仪式目的，并解释其受众为何是共同体而非个人收藏家。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>刚果 Nkisi nkondi 雕像，19–20世纪</code></div>
+<div>· <code>多贡 Kanaga 面具，马里</code></div>
+<div>· <code>约鲁巴 Gelede 面具，尼日利亚</code></div>
+<div>· <code>贝宁王宫青铜饰板，16世纪</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-3">
+<header><span class="tno">TOPIC 6.3</span><h3>Theories and Interpretations of African Art <span class="cn">/ 非洲艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>批判「原始艺术」话语，运用功能、美学与后殖民视角解释非洲艺术的价值与意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>「原始艺术」（primitive art）话语是殖民时代的建构，现代学界已普遍摒弃。</li>
+<li>关于「功能与美学」的争论：非洲艺术兼具实用、宗教与审美价值，不应二分。</li>
+<li>收藏史、博物馆展示与文化返还（repatriation）伦理深刻影响作品的当代意义。</li>
+<li>真伪与作者性问题复杂，口述传统与考古、科技检测需结合使用。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>非洲艺术理论反思的核心是纠正殖民话语。19–20 世纪初，西方把非洲雕塑称为「原始艺术」，暗示其低劣，服务于殖民意识形态。现代艺术史既承认其对毕加索等形式启发，也批判这种「发现」叙事中的权力不平等。「功能 vs 美学」之争同样重要：非洲作品往往同时服务宗教、社会与审美目的，将其归为「民族志物件」或「纯艺术」都失之片面。视觉分析应同时处理形式品质与文化功能。</p>
+<p>当代解释还面对收藏与返还的伦理问题。大量非洲文物在殖民时期被带走，现藏于西方博物馆，围绕其归属、展示与返还的争论改变了作品的公众意义。真伪与作者性也更具挑战：许多作品由社群匿名制作、在仪式中使用并损耗，与西方「署名杰作」的观念不同。比较题常要求比较一件非洲作品与受其影响的欧洲现代作品，说明解释框架（形式主义、语境分析、后殖民批判）如何改变对两者的评价，并用具体视觉证据支撑论点。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>「原始艺术」话语批判 / Critique of primitive art</code></div>
+<div>· <code>功能与美学之争 / Function versus aesthetics</code></div>
+<div>· <code>文化返还 / Repatriation</code></div>
+<div>· <code>作者性与口述传统 / Authorship and oral tradition</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 6 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Ife head</b></td><td>伊费头像</td><td>12–15世纪尼日利亚伊费文化的青铜或陶土头像，以高度写实的宁静面容著称。</td></tr>
+<tr><td class="en"><b>Benin bronze</b></td><td>贝宁青铜饰板</td><td>16世纪贝宁王国的黄铜浮雕，记录宫廷、战争与仪式，工艺精湛。</td></tr>
+<tr><td class="en"><b>Nkisi nkondi</b></td><td>恩基西雕像</td><td>刚果地区的灵物雕像，表面嵌入钉刃以激活精神力量，用于驱邪与契约。</td></tr>
+<tr><td class="en"><b>Kanaga mask</b></td><td>卡纳加面具</td><td>多贡人面具，以十字形上缘象征宇宙与祖先，在仪式舞蹈中使用。</td></tr>
+<tr><td class="en"><b>Gelede mask</b></td><td>盖莱德面具</td><td>约鲁巴人面具，用于安抚女性力量、维系社群和谐的仪式表演。</td></tr>
+<tr><td class="en"><b>Adobe</b></td><td>土坯</td><td>以泥土与有机材料制成的建筑材料，杰内大清真寺即其代表作。</td></tr>
+<tr><td class="en"><b>Repatriation</b></td><td>文化返还</td><td>将殖民时期流失的文物归还原属文化或国家的伦理与实践议题。</td></tr>
+<tr><td class="en"><b>Trans-Saharan trade</b></td><td>跨撒哈拉贸易</td><td>连接北非与西非的贸易网络，促进黄金、盐、文字与伊斯兰文化的传播。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u7">
+<div class="unit-head"><span class="unit-tag">UNIT 7 · ~4%</span>
+<h2>West and Central Asia, 500 BCE–1980 CE<span class="cn">西亚与中亚，前500–1980年</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 ~4% · 共 3 个 Topic</p>
+<p class="unit-intro">本单元覆盖从前 500 年至 1980 年的西亚与中亚，包括阿契美尼德波斯、萨珊、伊斯兰世界与帖木儿等传统。艺术主线围绕帝国权力、宗教（琐罗亚斯德教与伊斯兰教）、书法与细密画、以及丝绸之路上的跨文化交流展开。波斯的宫廷艺术、伊斯兰的清真寺与釉砖、细密画与地毯共同构成精致而多元的视觉传统，学习中应关注宗教对图像的限制与文字艺术的崇高地位。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t7-7-1">7.1</a></td><td class="en">Materials, Processes, and Techniques in West and Central Asian Art</td><td>西亚与中亚艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t7-7-2">7.2</a></td><td class="en">Purpose and Audience in West and Central Asian Art</td><td>西亚与中亚艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t7-7-3">7.3</a></td><td class="en">Interactions Within and Across Cultures in West and Central Asian Art</td><td>西亚与中亚艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t7-7-1">
+<header><span class="tno">TOPIC 7.1</span><h3>Materials, Processes, and Techniques in West and Central Asian Art <span class="cn">/ 西亚与中亚艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述细密画、书法、釉砖、地毯与金属工艺等技法及其在宗教与宫廷语境中的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>细密画（miniature）以精细笔触与鲜艳色彩绘制手抄本插图，是波斯艺术的精髓。</li>
+<li>阿拉伯书法将文字提升为崇高的视觉艺术，常以库法体、纳斯基体装饰经典与建筑。</li>
+<li>釉砖拼贴（tilework）以彩色釉面砖覆盖清真寺与陵墓表面，形成几何与书法纹样。</li>
+<li>地毯编织与金属工艺兼具实用、奢华与跨文化贸易价值。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>西亚与中亚艺术以精湛的工艺著称。波斯细密画在手抄本中以极细的笔触、平面化的空间与宝石般的色彩描绘宫廷、文学与宗教场景，细密画家的技艺体现在线条的精确与图案的繁复。书法则因伊斯兰教对文字的尊崇而获得核心地位，库法体庄重、纳斯基体流畅，既抄写《古兰经》也装饰建筑。视觉分析应关注线条的节奏、色彩的装饰性与空间的非自然组织方式。</p>
+<p>釉砖与地毯把工艺推向建筑空间。清真寺与陵墓以彩色釉砖拼出几何纹样、阿拉伯藤蔓（arabesque）与书法铭文，覆盖墙面与穹顶，营造神圣的视觉场域；萨珊银盘与金属工艺则以皇家狩猎与神话图像彰显王权。易混点是把阿拉伯藤蔓与几何纹样混为一谈：前者基于植物卷草的曲线，后者是数学化的重复图形。FRQ 常要求说明材料与工艺如何服务于宗教与宫廷目的。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>波斯细密画 / Persian miniature</code></div>
+<div>· <code>阿拉伯书法 / Arabic calligraphy</code></div>
+<div>· <code>釉砖拼贴 / Glazed tilework</code></div>
+<div>· <code>萨珊皇家银盘 / Sasanian silver plate</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-2">
+<header><span class="tno">TOPIC 7.2</span><h3>Purpose and Audience in West and Central Asian Art <span class="cn">/ 西亚与中亚艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明清真寺、陵墓、手抄本赞助、皇家肖像与奢侈品贸易如何决定艺术的用途与观众。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>清真寺与经学院服务礼拜与宗教教育，书法与几何装饰营造神圣、非偶像的空间。</li>
+<li>陵墓与纪念建筑用于纪念圣徒与统治者，兼具宗教与政治功能。</li>
+<li>手抄本与细密画多为王公贵族赞助的私人珍藏，受众是精英。</li>
+<li>地毯、丝绸与金属器既是奢侈品也是贸易商品，连接宫廷与跨区域市场。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>宗教与王权决定了艺术的功能与受众。清真寺作为礼拜空间，避免偶像化图像，转而以书法、几何纹与藤蔓装饰营造指向唯一神的抽象秩序；其受众是礼拜共同体。经学院与陵墓结合教育与纪念，成为城市宗教生活的中心。与此相对，波斯细密画多出自王公贵族赞助的手抄本，供精英私人赏阅，题材常为宫廷宴饮、爱情文学与英雄史诗，受众狭窄而精致。视觉分析可从题材、尺度与装饰密度判断作品的受众层级。</p>
+<p>奢侈品与贸易把艺术带入更广的流通。波斯地毯、丝绸与金属器既是宫廷奢华的象征，也是丝绸之路与印度洋贸易的重要商品，其图案常融合多地母题。萨珊银盘以皇家狩猎图像宣示王权，兼具外交礼物的功能。语境分析题常要求说明作品的赞助体制、使用场合与受众如何塑造其形式：为何清真寺偏好非具象装饰？为何手抄本细密画追求精致与私密？答题应把材料、题材与功能相联系，并注意伊斯兰世界内部的多样性。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>伊斯兰清真寺建筑 / Mosque architecture</code></div>
+<div>· <code>波斯细密画手抄本 / Persian manuscript</code></div>
+<div>· <code>萨珊皇家银盘 / Sasanian silver plate</code></div>
+<div>· <code>波斯地毯 / Persian carpet</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-3">
+<header><span class="tno">TOPIC 7.3</span><h3>Interactions Within and Across Cultures in West and Central Asian Art <span class="cn">/ 西亚与中亚艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析征服、贸易与宗教传播如何推动西亚中亚与周边文明的艺术交流。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>亚历山大东征把希腊化艺术带到中亚与西亚，催生希腊—波斯混合风格。</li>
+<li>丝绸之路连接中国、印度与西亚，促进丝绸、陶瓷、玻璃与图像母题的流动。</li>
+<li>伊斯兰黄金时代的翻译运动保存并融合了古典与东方的知识与技术。</li>
+<li>蒙古与帖木儿征服后，撒马尔罕等城市成为跨文化工艺与建筑的中心。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>西亚与中亚历来是文明交汇的十字路口。亚历山大东征后，希腊化艺术与波斯传统结合，形成兼具写实人体与东方装饰的混合风格，犍陀罗佛教艺术即其延伸。丝绸之路把中国的丝绸与瓷器、印度的佛教图像、西亚的玻璃与金属工艺串联起来，图像母题随之流动与再创造。视觉分析题可考察一件作品中不同文化来源的形式要素，如希腊化的面容与本地的服饰、纹样并置。</p>
+<p>伊斯兰黄金时代与后来的蒙古、帖木儿时期延续了这种交流。翻译运动把希腊、波斯与印度的学术汇集于巴格达等中心，推动科学与工艺的传播；帖木儿帝国定都撒马尔罕，汇聚来自各地的工匠，创造出融合波斯、突厥与中国元素的建筑与细密画。延续与变迁题常要求比较不同时期的文化交流，说明征服与贸易如何改变艺术的形式与功能。答题应强调互动的双向性——西亚既吸收外来元素，也向欧亚输出自身的工艺与图像传统。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>丝绸之路交流 / Silk Road exchange</code></div>
+<div>· <code>撒马尔罕帖木儿建筑 / Timurid Samarkand</code></div>
+<div>· <code>希腊化影响 / Hellenistic influence</code></div>
+<div>· <code>伊斯兰黄金时代 / Islamic Golden Age</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 7 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Miniature painting</b></td><td>细密画</td><td>以精细笔触与鲜艳色彩绘制的小型手抄本插图，波斯艺术的代表门类。</td></tr>
+<tr><td class="en"><b>Calligraphy</b></td><td>书法</td><td>将文字书写提升为视觉艺术，伊斯兰世界尤尊崇，用于抄经与建筑装饰。</td></tr>
+<tr><td class="en"><b>Arabesque</b></td><td>阿拉伯藤蔓纹</td><td>以植物卷草为基础的风格化曲线装饰，广泛用于伊斯兰艺术与建筑。</td></tr>
+<tr><td class="en"><b>Tilework</b></td><td>釉砖装饰</td><td>以彩色釉面砖拼贴成几何、书法与藤蔓纹样，装饰清真寺与陵墓。</td></tr>
+<tr><td class="en"><b>Sasanian silver plate</b></td><td>萨珊银盘</td><td>波斯萨珊时期的银质器皿，常饰皇家狩猎与神话图像，兼具王权与外交功能。</td></tr>
+<tr><td class="en"><b>Carpet</b></td><td>地毯</td><td>西亚中亚重要织物，兼具实用、奢华与贸易价值，图案常融合多元母题。</td></tr>
+<tr><td class="en"><b>Silk Road</b></td><td>丝绸之路</td><td>连接欧亚的贸易与文化交流网络，促进商品、技术与图像母题的流动。</td></tr>
+<tr><td class="en"><b>Iwan</b></td><td>伊万拱门</td><td>伊斯兰建筑中三面墙围合、一面敞开的拱形大厅，常见于清真寺与经学院。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u8">
+<div class="unit-head"><span class="unit-tag">UNIT 8 · ~8%</span>
+<h2>South, East, and Southeast Asia, 300 BCE–1980 CE<span class="cn">南亚、东亚与东南亚，前300–1980年</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 ~8% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元覆盖从前 300 年至 1980 年的南亚、东亚与东南亚，包括印度、中国、日本、韩国及东南亚诸文明。艺术主线由佛教与印度教的传播、王朝赞助、文人传统与自然观展开：犍陀罗佛像、敦煌壁画、吴哥窟、婆罗浮屠、中国山水与日本浮世绘共同呈现丰富的视觉传统。学习时应关注宗教艺术的跨文化流变、文人画的理论体系，以及现代民族国家与遗产保护对艺术意义的影响。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t8-8-1">8.1</a></td><td class="en">Materials, Processes, and Techniques in South, East, and Southeast Asian Art</td><td>南亚、东亚与东南亚艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t8-8-2">8.2</a></td><td class="en">Purpose and Audience in South, East, and Southeast Asian Art</td><td>南亚、东亚与东南亚艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t8-8-3">8.3</a></td><td class="en">Interactions Within and Across Cultures in South, East, and Southeast Asian Art</td><td>南亚、东亚与东南亚艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t8-8-4">8.4</a></td><td class="en">Theories and Interpretations of South, East, and Southeast Asian Art</td><td>南亚、东亚与东南亚艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t8-8-1">
+<header><span class="tno">TOPIC 8.1</span><h3>Materials, Processes, and Techniques in South, East, and Southeast Asian Art <span class="cn">/ 南亚、东亚与东南亚艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述石雕、青铜铸造、壁画、水墨卷轴、木版印刷与陶瓷等技法及其视觉特征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>石雕与青铜铸造广泛用于佛教与印度教造像及寺庙浮雕，如吴哥窟与犍陀罗。</li>
+<li>壁画与卷轴画（水墨）以线条与留白为核心，强调气韵与笔墨表现。</li>
+<li>木版印刷推动图像与文字的传播，日本浮世绘即以套色木版技术制作。</li>
+<li>陶瓷（如青花瓷、青瓷）与漆器体现高超工艺与跨文化贸易交流。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>材料与工艺塑造了亚洲艺术的独特面貌。犍陀罗佛像以灰泥或片岩雕刻，融合希腊化写实面容与佛教题材；吴哥窟以砂岩块石垒砌并雕刻大量浮雕，展现高棉帝国的宇宙观与王权。敦煌壁画以矿物颜料在石窟壁上绘制佛传与本生故事，色彩绚丽、线条流畅。中国水墨画则以毛笔、墨与宣纸为媒介，通过浓淡干湿与留白表现气韵，工具材料直接决定其审美语言。视觉分析应关注线条、墨色层次与空间处理。</p>
+<p>印刷与陶瓷体现了技术与传播的互动。中国木版印刷与日本浮世绘的套色技术，使图像得以批量生产并流入欧洲，催生日本主义。青花瓷以钴料在瓷胎上绘画后施釉烧成，蓝白相映，通过海贸易远销西亚与欧洲，纹样常融合异域元素。易混点是把水墨的「留白」等同于「未完成」：留白是主动的构图手段，用以暗示空间、云雾与意境。FRQ 常要求说明材料与技法如何服务于作品的宗教、审美或贸易目的。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>吴哥窟浮雕，柬埔寨，12世纪</code></div>
+<div>· <code>敦煌莫高窟壁画，中国，4–14世纪</code></div>
+<div>· <code>中国水墨卷轴与青花瓷</code></div>
+<div>· <code>犍陀罗佛像 / Gandhara Buddha</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-2">
+<header><span class="tno">TOPIC 8.2</span><h3>Purpose and Audience in South, East, and Southeast Asian Art <span class="cn">/ 南亚、东亚与东南亚艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>阐释宗教崇拜、皇室陵墓、文人雅集与宫廷绘画如何决定艺术的用途与观众。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>佛教与印度教寺庙及造像服务礼拜与功德，观众是信众与僧团。</li>
+<li>皇室陵墓与纪念艺术彰显王朝权威与祖先崇拜。</li>
+<li>中国文人画（士人画）面向士大夫阶层，强调修身、笔墨与意境。</li>
+<li>日本浮世绘反映市民文化，观众是新兴的城市平民阶层。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>宗教与阶层决定了亚洲艺术的功能与受众。云冈与龙门石窟的巨型佛像依山开凿，面向广大信众，以恢弘尺度营造神圣与敬畏；其题材与布局服务佛教的传播与功德积累。吴哥窟兼具印度教寺庙与王陵功能，把国王神化与宇宙秩序融为一体，观众既是信众也是帝国臣民。视觉分析可从尺度、位置与题材推断作品面向的是大众礼拜还是精英观赏。</p>
+<p>文人传统与市民文化是另一条线索。中国文人画由士大夫创作与鉴赏，追求「气韵生动」与笔墨情趣，受众是同阶层知己，《清明上河图》则以长卷展现城市生活，兼具审美与纪实。日本浮世绘取材于演员、艺伎与风景，以套色木版满足市民消费需求，观众是新兴町人阶层。语境分析题要求比较宗教艺术与文人／市民艺术在题材、材料与受众上的差异，并说明功能如何塑造形式。答题应联系观看场景与社会结构。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>云冈石窟大佛，中国，5世纪</code></div>
+<div>· <code>《清明上河图》张择端，北宋</code></div>
+<div>· <code>《千里江山图》王希孟，北宋</code></div>
+<div>· <code>日本浮世绘 / Ukiyo-e</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-3">
+<header><span class="tno">TOPIC 8.3</span><h3>Interactions Within and Across Cultures in South, East, and Southeast Asian Art <span class="cn">/ 南亚、东亚与东南亚艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析佛教传播、丝绸之路与海上贸易如何促成南亚、东亚与东南亚之间的艺术交流。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>佛教自印度沿丝绸之路东传，图像与建筑风格沿途本土化。</li>
+<li>犍陀罗艺术融合希腊化写实与印度佛教题材，是跨文化互动的范例。</li>
+<li>印度教与佛教艺术深刻影响东南亚，吴哥窟与婆罗浮屠即其结晶。</li>
+<li>中日之间、中国与东南亚之间的海陆交流推动技术、宗教与风格的传播。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>佛教的传播是亚洲艺术跨文化交流的主线。起源于印度的佛教沿丝绸之路传入中亚、中国与东亚，图像随之本土化：犍陀罗佛像借用希腊化的人体写实与衣褶表现佛陀，形成兼具古典面容与佛教象征的风格；传入中国后，佛像逐渐呈现本土的面容与服饰特征。敦煌石窟作为丝路重镇，汇聚印度、中亚与中原的画风，壁画中可见多元文化痕迹。视觉分析题可考察一件作品如何融合不同传统的形式要素。</p>
+<p>海上与区域交流同样重要。印度教与佛教艺术传入东南亚，吴哥窟以印度教宇宙观为蓝本，婆罗浮屠以巨型佛塔结构表现佛教宇宙，均在本地语境中重新创造。中日之间，鉴真东渡与遣唐使把建筑、 sculpture 与绘画技术带到日本；浮世绘又反向影响近代欧洲。延续与变迁题常要求追踪一种图像或技法在跨文化传播中的变化，说明本地工匠如何选择性吸收并改造外来元素，从而形成独特的地方风格。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>犍陀罗佛教艺术 / Gandhara Buddhist art</code></div>
+<div>· <code>丝绸之路佛教传播 / Buddhism along the Silk Road</code></div>
+<div>· <code>吴哥窟与婆罗浮屠 / Angkor Wat and Borobudur</code></div>
+<div>· <code>鉴真东渡与中日交流 / Sino-Japanese exchange</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-4">
+<header><span class="tno">TOPIC 8.4</span><h3>Theories and Interpretations of South, East, and Southeast Asian Art <span class="cn">/ 南亚、东亚与东南亚艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用亚洲本土画论、东方主义批判与遗产研究方法解释艺术的意义与价值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>中国画论（如谢赫「六法」、气韵生动）提供本土的品评体系，不同于西方写实标准。</li>
+<li>佛教与印度教的艺术理论把图像与宗教修行、宇宙观相联系。</li>
+<li>「东方主义」批判反思西方对亚洲艺术的浪漫化与刻板化叙述。</li>
+<li>现代民族国家、遗产保护与修复伦理影响作品的当代意义与展示。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>解释亚洲艺术需要借助其自身的理论体系。谢赫「六法」以「气韵生动」为最高准则，强调作品的精神生命力与笔墨节奏，而非透视与比例的逼真；这一框架与西方文艺复兴以来的写实标准截然不同。佛教与印度教艺术理论则把造像、坛城与寺庙视为修行与宇宙秩序的显现，图像的意义由其宗教功能决定。视觉分析若只用西方术语，容易误判水墨的留白或造像的非自然比例，因此应结合本土理论理解形式选择。</p>
+<p>现代解释还面对殖民与遗产问题。萨义德的「东方主义」批判西方把亚洲描绘为静止的「他者」，这种话语影响了早期艺术史对亚洲作品的评价与展示。当代学界强调本土语境，重视赞助、宗教实践与观众。同时，现代民族国家把古代遗迹纳入遗产体系，修复与展示伦理改变着作品意义。比较题要求说明不同解释框架如何改变对同一作品的理解，并用视觉与文化证据支撑论证。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>谢赫六法与气韵生动 / Six Principles, spirit resonance</code></div>
+<div>· <code>东方主义批判 / Orientalism（萨义德）</code></div>
+<div>· <code>佛教艺术理论 / Buddhist art theory</code></div>
+<div>· <code>遗产保护与修复 / Heritage and conservation</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 8 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Gandhara</b></td><td>犍陀罗艺术</td><td>融合希腊化写实与印度佛教题材的造像传统，是跨文化互动的典范。</td></tr>
+<tr><td class="en"><b>Stupa</b></td><td>佛塔</td><td>佛教纪念性建筑，用于供奉佛舍利，婆罗浮屠即巨大的佛塔群。</td></tr>
+<tr><td class="en"><b>Angkor Wat</b></td><td>吴哥窟</td><td>柬埔寨高棉帝国的印度教寺庙兼王陵，以宏大规模与浮雕闻名。</td></tr>
+<tr><td class="en"><b>Borobudur</b></td><td>婆罗浮屠</td><td>印度尼西亚的佛教巨型建筑，以层层平台与佛塔表现宇宙观。</td></tr>
+<tr><td class="en"><b>Dunhuang caves</b></td><td>敦煌石窟</td><td>中国丝路重镇的佛教石窟，以壁画与彩塑汇聚多元文化风格。</td></tr>
+<tr><td class="en"><b>Ink wash painting</b></td><td>水墨画</td><td>以毛笔、墨与宣纸创作，强调线条、墨色层次与留白的东亚绘画传统。</td></tr>
+<tr><td class="en"><b>Ukiyo-e</b></td><td>浮世绘</td><td>日本江户时代的套色木版画，题材多为演员、艺伎与风景，影响近代欧洲。</td></tr>
+<tr><td class="en"><b>Qi yun sheng dong</b></td><td>气韵生动</td><td>谢赫六法之首，指作品应具有精神生命力与韵律，是中国画论核心标准。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u9">
+<div class="unit-head"><span class="unit-tag">UNIT 9 · ~4%</span>
+<h2>The Pacific, 700–1980 CE<span class="cn">太平洋地区，700–1980年</span></h2>
+<p class="unit-meta">建议课时 ~6 课时 · 官方选择题权重 ~4% · 共 3 个 Topic</p>
+<p class="unit-intro">本单元覆盖约 700 至 1980 年的太平洋地区，包括波利尼西亚、密克罗尼西亚、美拉尼西亚与澳大利亚原住民艺术。艺术主线围绕航海殖民、祖先与图腾、仪式表演以及殖民接触后的文化复兴展开：复活节岛摩艾石像、毛利木雕与集会屋、澳大利亚岩画与树皮画共同展现与海洋、土地和祖先紧密相连的视觉传统。学习时应重视口述传统与仪式语境，并批判「异域／原始」的殖民叙事。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t9-9-1">9.1</a></td><td class="en">Materials, Processes, and Techniques in Pacific Art</td><td>太平洋艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t9-9-2">9.2</a></td><td class="en">Interactions Within and Across Cultures in Pacific Art</td><td>太平洋艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t9-9-3">9.3</a></td><td class="en">Theories and Interpretations of Pacific Art</td><td>太平洋艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t9-9-1">
+<header><span class="tno">TOPIC 9.1</span><h3>Materials, Processes, and Techniques in Pacific Art <span class="cn">/ 太平洋艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述石雕、木雕、树皮布、羽毛工艺、纹身与岩画等技法及其与材料环境的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>石雕以火山岩等 locally 材料制作，复活节岛摩艾石像为巨石雕刻的巅峰。</li>
+<li>毛利木雕（whakairo）以繁复的螺旋与人形图案装饰集会屋与器物。</li>
+<li>树皮布（tapa）由桑树皮捶打而成，彩绘几何纹样，广泛用于服装与仪式。</li>
+<li>羽毛工艺、纹身与岩画体现身体与空间的装饰传统，材料多取自当地动植物。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>太平洋艺术充分利用岛屿环境提供的材料。复活节岛的摩艾石像以火山凝灰岩雕成，高达数米乃至十余米，运输与竖立这些巨石需要复杂的组织与工程技术，体现对祖先与首领的纪念。毛利木雕（whakairo）以木材雕刻人形、螺旋与神话图案，装饰集会屋（marae）与独木舟，线条繁密、结构对称，承载族谱与传说。视觉分析应关注材料质感、雕刻技法与图案的象征含义。</p>
+<p>工艺延伸到身体与织物。树皮布（tapa）以桑科树皮捶打制成，再以天然染料绘出几何纹样，轻薄耐用，用于衣物与仪式赠礼；夏威夷羽毛披风以数千鸟羽编织，象征身份与神圣。澳大利亚岩画以赭石、炭描绘祖先与「梦创时代」（Dreaming），常以点画与抽象符号表现。易混点是把装饰图案视为纯审美：在太平洋语境中，图案往往记录谱系、地方与神话，需结合口述传统解读。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>复活节岛摩艾石像 / Moai, Rapa Nui</code></div>
+<div>· <code>毛利木雕与集会屋 / Maori whakairo and marae</code></div>
+<div>· <code>树皮布 / Tapa cloth</code></div>
+<div>· <code>澳大利亚原住民岩画 / Aboriginal rock art</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-2">
+<header><span class="tno">TOPIC 9.2</span><h3>Interactions Within and Across Cultures in Pacific Art <span class="cn">/ 太平洋艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明波利尼西亚航海殖民、欧洲接触与文化复兴如何改变太平洋艺术的生产与意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>波利尼西亚人凭借星象、洋流与海鸟知识进行远洋航行，定居众多岛屿并传播文化。</li>
+<li>岛屿之间在材料、图像母题与工艺上交流，形成既相似又多样的区域传统。</li>
+<li>与欧洲探险者、传教士和殖民者的接触带来材料、宗教与艺术的剧烈变化。</li>
+<li>20 世纪后期的文化复兴与泛太平洋身份运动重新激活并改造本土传统。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>太平洋艺术史由航海能力书写。波利尼西亚人凭借对星象、洋流、风向与海鸟行为的精深知识，乘坐双体独木舟跨越辽阔海域，定居从夏威夷到新西兰的众多岛屿，把共同的祖先传统带到各地并本土化。这解释了为何相隔遥远的岛屿在图像母题、社会结构与工艺上存在亲缘关系。视觉分析可比较不同岛屿的作品，识别共享的形式语言与地方性变体，并联系其迁徙历史。</p>
+<p>欧洲接触带来剧变。18 世纪起，探险者与传教士进入太平洋，带来金属工具、新宗教与疾病，改变原有社会与艺术生产；部分仪式衰落，作品被 museums 与私人收藏带走。后期，毛利、夏威夷与澳大利亚原住民兴起文化复兴，重新学习语言与工艺，并把传统元素融入当代艺术与政治诉求。延续与变迁题要求比较接触前后的作品，说明哪些传统被保留、改造或重新赋义，并联系殖民与身份政治背景。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>波利尼西亚航海与星象导航 / Wayfinding</code></div>
+<div>· <code>毛利文化复兴 / Maori cultural renaissance</code></div>
+<div>· <code>太平洋当代艺术双年展 / Pacific art biennale</code></div>
+<div>· <code>欧洲接触与传教 / European contact</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-3">
+<header><span class="tno">TOPIC 9.3</span><h3>Theories and Interpretations of Pacific Art <span class="cn">/ 太平洋艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>批判「异域／原始」叙事，运用口述传统与原住民视角解释太平洋艺术的意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>西方早期把太平洋艺术视为「异域情调」，当代学界批判这种殖民凝视。</li>
+<li>口述传统、谱系与神话是解读图像与图案的关键，需与考古证据结合。</li>
+<li>仪式与表演语境决定作品的完整意义，静态物件只是其一部分。</li>
+<li>原住民自决、文化知识产权与遗产回归影响作品的当代解释与展示。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对太平洋艺术的解释必须反思殖民遗产。早期西方收藏家与人类学家常以「异域」「原始」框架描述这些作品，把它们从仪式语境中抽离，作为猎奇的对象。当代艺术史批判这种「殖民凝视」，强调作品是活跃文化传统的产物，其图案、材料与使用方式承载特定的知识与权利。解释时应结合口述传统、谱系与神话，把图案视为一种可视的「文本」，而非抽象装饰。视觉分析应描述可观察的形式，并承认意义的解释依赖文化知识。</p>
+<p>关键是整体语境。毛利集会屋的雕刻、澳大利亚原住民的岩画与树皮画，只有在仪式、舞蹈与讲述中才获得完整意义；把物件孤立陈列会遮蔽其与祖先、土地和社群的关系。当代原住民艺术家与学者主动参与阐释，主张对自身文化遗产的权利，并挑战博物馆的展示权威。比较题要求比较西方早期描述与原住民视角，说明解释框架如何改变作品的意义，并用具体视觉与语境证据支持论点，同时尊重某些知识不宜公开的限制。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>殖民凝视批判 / Critique of the colonial gaze</code></div>
+<div>· <code>口述传统 / Oral tradition</code></div>
+<div>· <code>梦创时代 / The Dreaming</code></div>
+<div>· <code>原住民自决与遗产回归 / Indigenous self-determination</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 9 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Moai</b></td><td>摩艾石像</td><td>复活节岛以火山岩雕成的巨型人像，代表祖先或首领，是巨石雕刻的杰作。</td></tr>
+<tr><td class="en"><b>Whakairo</b></td><td>毛利木雕</td><td>毛利人以繁复人形与螺旋图案雕刻木材，装饰集会屋、独木舟与器物。</td></tr>
+<tr><td class="en"><b>Marae</b></td><td>集会场地</td><td>毛利人的社群与仪式中心，包含集会屋，是雕刻、表演与公共生活的场域。</td></tr>
+<tr><td class="en"><b>Tapa</b></td><td>树皮布</td><td>以树皮捶打制成的织物，彩绘几何纹样，用于服装、仪式与赠礼。</td></tr>
+<tr><td class="en"><b>Rock art</b></td><td>岩画</td><td>绘于或刻于岩石表面的图像，澳大利亚原住民岩画常表现祖先与梦创时代。</td></tr>
+<tr><td class="en"><b>Dreaming</b></td><td>梦创时代</td><td>澳大利亚原住民的创世观念与知识体系，是岩画、仪式与身份认同的核心。</td></tr>
+<tr><td class="en"><b>Wayfinding</b></td><td>星象导航</td><td>波利尼西亚人利用星象、洋流与海鸟进行远洋航行的传统知识体系。</td></tr>
+<tr><td class="en"><b>Feather cloak</b></td><td>羽毛披风</td><td>夏威夷等地以数千鸟羽编织的服饰，象征身份、地位与神圣性。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u10">
+<div class="unit-head"><span class="unit-tag">UNIT 10 · ~11%</span>
+<h2>Global Contemporary, 1980 CE to Present<span class="cn">当代全球，1980年至今</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 ~11% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元覆盖 1980 年至今的全球当代艺术，是权重第二高的单元。艺术主线在全球化、后现代主义、数字技术与身份政治的推动下展开：装置、行为、影像、新媒体、社会参与与观念艺术成为主要形态，艺术与生活的界限被不断打破。艺术家来自全球各地，作品关注移民、离散、性别、生态与权力议题。学习时应摆脱单一西方中心的叙事，关注作品的观念、语境与观众的多元解读。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t10-10-1">10.1</a></td><td class="en">Materials, Processes, and Techniques in Global Contemporary Art</td><td>当代全球艺术的材料、工艺与技术</td><td><code>MPT</code></td></tr>
+<tr><td><a href="#t10-10-2">10.2</a></td><td class="en">Purpose and Audience in Global Contemporary Art</td><td>当代全球艺术的目的与受众</td><td><code>PAA</code></td></tr>
+<tr><td><a href="#t10-10-3">10.3</a></td><td class="en">Interactions Within and Across Cultures in Global Contemporary Art</td><td>当代全球艺术的文化内部与跨文化互动</td><td><code>INT</code></td></tr>
+<tr><td><a href="#t10-10-4">10.4</a></td><td class="en">Theories and Interpretations of Global Contemporary Art</td><td>当代全球艺术的理论与解释</td><td><code>THR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t10-10-1">
+<header><span class="tno">TOPIC 10.1</span><h3>Materials, Processes, and Techniques in Global Contemporary Art <span class="cn">/ 当代全球艺术的材料、工艺与技术</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>MPT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述装置、行为、影像、数字新媒体与现成品等媒介及其对艺术定义与创作的拓展。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>装置艺术（installation）以空间中的综合材料构建沉浸式环境，观众置身其中。</li>
+<li>行为艺术（performance）以艺术家的身体与行动为媒介，强调过程与现场性。</li>
+<li>影像、摄影与数字新媒体拓展了图像的生产、传播与互动方式。</li>
+<li>现成品、回收材料与生物／AI 技术被用来质疑原创性、作者性与艺术边界。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当代艺术以媒介拓展为标志。装置艺术把作品扩展为可进入的空间，艺术家综合运用雕塑、影像、声音与现成物，使观众成为参与者；草间弥生的镜屋与无限网装置即通过重复图案与反射制造沉浸体验。行为艺术以艺术家的身体与行动为媒介，强调现场、过程与短暂性，挑战以物件为中心的传统。影像与数字技术让图像可被编辑、复制与交互，改变呈现与保存方式。视觉分析需从「观看物件」转向「体验环境与过程」。</p>
+<p>材料的选择本身常承载观念。回收材料与现成品被用来回应消费社会与生态议题；新媒体与交互技术让观众参与作品生成，模糊作者与观者的界限；生物艺术与 AI 艺术更触及生命、智能与创造的定义。易混点是把装置等同于普通雕塑：装置强调空间整体性与观众的沉浸，雕塑多为独立形体。FRQ 常要求说明媒介选择如何服务于作品的观念与目的，并分析观众的参与如何构成意义的一部分。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>装置艺术 / Installation（草间弥生镜屋）</code></div>
+<div>· <code>行为艺术 / Performance art</code></div>
+<div>· <code>数字与新媒体艺术 / Digital and new media art</code></div>
+<div>· <code>现成品与回收材料 / Readymade and recycled materials</code></div>
+</div>
+</div></article>
+<article class="topic" id="t10-10-2">
+<header><span class="tno">TOPIC 10.2</span><h3>Purpose and Audience in Global Contemporary Art <span class="cn">/ 当代全球艺术的目的与受众</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PAA</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析美术馆与双年展体系、公共艺术、社会参与及行动主义如何塑造当代艺术的目的与受众。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>美术馆、画廊与双年展构成全球当代艺术的展示与流通体系。</li>
+<li>公共艺术与社会参与式艺术强调与特定社群或空间的关系。</li>
+<li>艺术常服务社会批判、行动主义与身份表达，如移民、种族与环境议题。</li>
+<li>艺术市场与收藏深刻影响作品的生产、价值与公众接受。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当代艺术的受众与传播高度依赖制度网络。美术馆、画廊、艺博会与双年展构成全球展示体系，决定哪些作品被看见、被收藏与被经典化；威尼斯双年展等平台也推动跨文化对话。与此并行，公共艺术与社会参与式艺术把作品带入社区，强调与特定地点、人群的协作关系，观众的参与成为作品的核心。视觉与语境分析应把作品的展示场所、赞助机制与目标观众纳入考量。</p>
+<p>社会批判与身份表达是当代艺术的重要目的。许多艺术家以作品回应移民、种族、性别与环境危机，艺术成为行动主义与公共讨论的媒介；其受众往往超越艺术界，指向更广泛的社会公众。与此同时，艺术市场与收藏也塑造着创作：作品的尺度和媒介有时兼顾收藏与展示的需求。语境分析题常要求说明艺术家如何通过材料、场地与符号选择来触达受众、传达批判立场，并反思市场与制度对艺术意义的影响。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>双年展与美术馆体系 / Biennials and museums</code></div>
+<div>· <code>社会参与式艺术 / Social practice art</code></div>
+<div>· <code>公共艺术与行动主义 / Public art and activism</code></div>
+<div>· <code>艺术市场与收藏 / Art market and collecting</code></div>
+</div>
+</div></article>
+<article class="topic" id="t10-10-3">
+<header><span class="tno">TOPIC 10.3</span><h3>Interactions Within and Across Cultures in Global Contemporary Art <span class="cn">/ 当代全球艺术的文化内部与跨文化互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>INT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明全球化、移民、离散与跨文化合作如何重塑当代艺术的生产与身份表达。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球化使艺术家、作品与观念跨越国界流动，形成真正跨地域的艺术网络。</li>
+<li>移民与离散（diaspora）经验成为重要题材，身份呈现混合与多重性。</li>
+<li>跨文化合作与对话挑战单一西方中心的叙事，强调多元视角。</li>
+<li>全球展览与挪用也引发文化归属与权力不平等的问题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球化深刻改变了艺术的生产与流通。艺术家在多种文化间生活与创作，作品的材料、题材与观众都跨越国界；双年展与网络平台让不同地区的实践同时呈现，形成去中心化的全球艺术图景。移民与离散经验成为核心题材，艺术家用拼贴、影像与装置表达身份的混合、失落与重建，拒绝单一的文化归属。视觉分析可关注作品中多种文化符号的并置与再组合，并思考其身份政治含义。</p>
+<p>跨文化互动也伴随权力问题。全球展览体系仍以西方都市为中心，非西方艺术家的作品有时被以「地域特色」的方式消费；对本土符号的挪用需要结合文化归属与尊重来审视。许多艺术家以合作与对话的方式回应，强调主体间的平等交流。延续与变迁题常要求比较早期现代主义的「跨文化借用」与当代的「跨文化合作」，说明权力关系与主体性的变化。答题应展示全球视野，既肯定交流的创造性，也不回避其中的不平等。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>离散与移民艺术 / Diaspora and migration art</code></div>
+<div>· <code>跨文化合作 / Cross-cultural collaboration</code></div>
+<div>· <code>去中心化的全球艺术史 / Decentered global art history</code></div>
+<div>· <code>全球双年展网络 / Global biennale network</code></div>
+</div>
+</div></article>
+<article class="topic" id="t10-10-4">
+<header><span class="tno">TOPIC 10.4</span><h3>Theories and Interpretations of Global Contemporary Art <span class="cn">/ 当代全球艺术的理论与解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>THR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用后现代、后殖民、女性主义与全球艺术史理论解释当代艺术的多元意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>后现代主义质疑宏大叙事、原创性与作者性，强调反讽、拼贴与多元意义。</li>
+<li>后殖民理论揭露艺术与制度中的权力结构，关注他者、混杂性与抵抗。</li>
+<li>女性主义与酷儿理论重新审视身份、身体与再现政治。</li>
+<li>全球艺术史的书写反思西方中心主义，强调多中心与跨文化的叙事。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当代艺术的理论景观多元而批判。后现代主义怀疑「进步」「原创」等宏大叙事，认为意义由语境与观者共同生成，拼贴与反讽成为合法策略；罗兰·巴特关于「作者之死」的论述重新定位了观众的角色。后殖民理论（如萨义德、霍米·巴巴）揭示艺术与收藏中的权力关系，提出「混杂性」与「模拟」等概念，用以理解文化相遇中的协商与抵抗。视觉分析可借这些理论说明作品为何刻意混合、拼贴或拒绝单一意义。</p>
+<p>身份与全球视角丰富了框架。女性主义与酷儿理论关注身体、性别与再现政治；生态批评把艺术置于人与自然关系中。全球艺术史书写摆脱欧美中心的单线叙事，强调多中心互动网络。比较题给出作品与多种理论解读，要求说明不同框架如何产生不同意义，并用视觉与语境证据支撑论点。答题应承认意义开放、论证严谨，这正是艺术史思维技能中「论证」的核心。</p>
+</div>
+<div class="figure"><b>关键作品与概念 / Key Works &amp; Concepts</b>
+<div>· <code>后殖民理论 / Postcolonial theory</code></div>
+<div>· <code>女性主义与酷儿理论 / Feminist and queer theory</code></div>
+<div>· <code>后现代主义 / Postmodernism</code></div>
+<div>· <code>全球艺术史书写 / Global art history</code></div>
+</div>
+<div class="note"><b>要点提示：</b>当代艺术强调「观念先行」：分析时应把材料、场地、观众与语境纳入意义生成，而非仅凭形式美感判断。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 10 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Installation</b></td><td>装置艺术</td><td>以空间中的综合材料构建的沉浸式作品，观众常置身其中，强调整体环境。</td></tr>
+<tr><td class="en"><b>Performance art</b></td><td>行为艺术</td><td>以艺术家身体与行动为媒介的艺术形式，强调过程、现场与短暂性。</td></tr>
+<tr><td class="en"><b>New media art</b></td><td>新媒体艺术</td><td>运用数字、影像与交互技术的艺术，拓展图像生产、传播与观众参与方式。</td></tr>
+<tr><td class="en"><b>Social practice</b></td><td>社会参与式艺术</td><td>以社群协作与公共介入为核心的艺术实践，强调社会关系而非物件。</td></tr>
+<tr><td class="en"><b>Biennale</b></td><td>双年展</td><td>每两年举办的大型国际艺术展，如威尼斯双年展，是全球当代艺术的重要平台。</td></tr>
+<tr><td class="en"><b>Diaspora</b></td><td>离散</td><td>因迁移而散居各地的人群及其文化经验，常成为当代艺术身份表达的主题。</td></tr>
+<tr><td class="en"><b>Postcolonialism</b></td><td>后殖民理论</td><td>分析殖民历史遗留下来的权力、他者与文化混杂问题的理论框架。</td></tr>
+<tr><td class="en"><b>Conceptual art</b></td><td>观念艺术</td><td>以观念与意义为核心、弱化传统技艺与物件性的艺术取向。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. Topic 为跨时期的主题性条目，非编年式逐作品详解。</strong>官方 37 个 Topic 是贯穿各时期 repeating 的主题（Cultural Contexts / Interactions / Materials / Purpose / Theories），本册按此结构展开；若需按单件作品逐一精讲，应另按官方作品清单编排。<br><br>
+<strong>2. 官方约 250 件必读作品未逐件收录。</strong>CED 的 Works Included in the Course（课程包含作品）是图像题与 FRQ 的素材库，本册仅在相关 Topic 中举代表性作品为例，未逐件给出年代、作者、材质与图像分析，考备考仍需对照官方完整清单。<br><br>
+<strong>3. 五大 Big Idea 的 Enduring Understandings 与 LO 未逐条双列。</strong>本册「核心知识」与「详解拓展」是依据 Big Idea 与官方框架所作的中文教学性归纳，不是官方 Enduring Understandings、Learning Objectives 的逐句翻译；每个 Topic 的 lo 栏仅标注其所属 Big Idea 代码（CUL/INT/THR/MPT/PAA），ek 栏留空。<br><br>
+<strong>4. 样题、图像与评分细则未收录。</strong>CED 的 Sample Exam Questions、评分指南（Scoring Guidelines）与大量作品图片未纳入本数据文件；FRQ 各题型名称、分值、时长已按 Exam Overview 原文录入，但具体评分标准未提供，HTML 中亦未嵌入图片（原 PDF 图像量大）。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有 Topic、作品与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准、以官方 CED 原文为最终依据。<br><br>
+<strong>6. 版本与考试格式。</strong>本册依据 CED V.1（© 2019，Effective Fall 2026）；考试为 3 小时、80 MCQ + 6 FRQ，FRQ 的确切分配（比较长论文 8 分 35 分钟；视觉／语境长论文 6 分 25 分钟；视觉分析、语境分析、归属、延续与变迁四篇短文各 5 分 15 分钟）已按原文核对录入。若使用其他版本教材，请以本 CED 原文为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Art History · 依据 College Board《AP® Art History Course and Exam Description》（V.1，© 2019，Effective Fall 2026）整理</footer>
+</body>
+</html>

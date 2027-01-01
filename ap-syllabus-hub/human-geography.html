@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 人文地理逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Human Geography · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Human Geography<br>Course and Exam Description》（© 2026，V.1）整理<br>共 7 个单元 · 68 个 Topic · 3 大 Big Idea · 人文地理与空间分析</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 地理思维</a>
+<a class="sub" href="#t1-1-1">1.1 地图导论</a>
+<a class="sub" href="#t1-1-2">1.2 地理数据</a>
+<a class="sub" href="#t1-1-3">1.3 地理数据的力量</a>
+<a class="sub" href="#t1-1-4">1.4 空间概念</a>
+<a class="sub" href="#t1-1-5">1.5 人地相互作用</a>
+<a class="sub" href="#t1-1-6">1.6 分析尺度</a>
+<a class="sub" href="#t1-1-7">1.7 区域分析</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 人口与迁移模式及过程</a>
+<a class="sub" href="#t2-2-1">2.1 人口分布</a>
+<a class="sub" href="#t2-2-2">2.2 人口分布的结果</a>
+<a class="sub" href="#t2-2-3">2.3 人口构成</a>
+<a class="sub" href="#t2-2-4">2.4 人口动态</a>
+<a class="sub" href="#t2-2-5">2.5 人口转变模型</a>
+<a class="sub" href="#t2-2-6">2.6 马尔萨斯理论</a>
+<a class="sub" href="#t2-2-7">2.7 人口政策</a>
+<a class="sub" href="#t2-2-8">2.8 女性与人口变迁</a>
+<a class="sub" href="#t2-2-9">2.9 人口老龄化</a>
+<a class="sub" href="#t2-2-10">2.10 迁移的原因</a>
+<a class="sub" href="#t2-2-11">2.11 强迫与自愿迁移</a>
+<a class="sub" href="#t2-2-12">2.12 迁移的影响</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 文化模式与过程</a>
+<a class="sub" href="#t3-3-1">3.1 文化导论</a>
+<a class="sub" href="#t3-3-2">3.2 文化景观</a>
+<a class="sub" href="#t3-3-3">3.3 文化模式</a>
+<a class="sub" href="#t3-3-4">3.4 扩散的类型</a>
+<a class="sub" href="#t3-3-5">3.5 扩散的历史动因</a>
+<a class="sub" href="#t3-3-6">3.6 扩散的当代动因</a>
+<a class="sub" href="#t3-3-7">3.7 宗教与语言的扩散</a>
+<a class="sub" href="#t3-3-8">3.8 扩散的影响</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 政治模式与过程</a>
+<a class="sub" href="#t4-4-1">4.1 政治地理学导论</a>
+<a class="sub" href="#t4-4-2">4.2 政治过程</a>
+<a class="sub" href="#t4-4-3">4.3 政治权力与领土性</a>
+<a class="sub" href="#t4-4-4">4.4 政治边界的界定</a>
+<a class="sub" href="#t4-4-5">4.5 政治边界的功能</a>
+<a class="sub" href="#t4-4-6">4.6 内部边界</a>
+<a class="sub" href="#t4-4-7">4.7 治理形式</a>
+<a class="sub" href="#t4-4-8">4.8 地方分权的动因</a>
+<a class="sub" href="#t4-4-9">4.9 主权的挑战</a>
+<a class="sub" href="#t4-4-10">4.10 离心力与向心力的结果</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 农业与乡村土地利用</a>
+<a class="sub" href="#t5-5-1">5.1 农业导论</a>
+<a class="sub" href="#t5-5-2">5.2 聚落形态与测量方法</a>
+<a class="sub" href="#t5-5-3">5.3 农业起源与扩散</a>
+<a class="sub" href="#t5-5-4">5.4 第二次农业革命</a>
+<a class="sub" href="#t5-5-5">5.5 绿色革命</a>
+<a class="sub" href="#t5-5-6">5.6 农业生产区域</a>
+<a class="sub" href="#t5-5-7">5.7 农业的空间组织</a>
+<a class="sub" href="#t5-5-8">5.8 杜能农业区位论</a>
+<a class="sub" href="#t5-5-9">5.9 全球农业体系</a>
+<a class="sub" href="#t5-5-10">5.10 农业实践的结果</a>
+<a class="sub" href="#t5-5-11">5.11 当代农业的挑战</a>
+<a class="sub" href="#t5-5-12">5.12 农业中的女性</a>
+</div>
+<div class="grp"><a href="#u6"><b>Unit 6</b> 城市与城市土地利用</a>
+<a class="sub" href="#t6-6-1">6.1 城市化的起源与影响</a>
+<a class="sub" href="#t6-6-2">6.2 世界各地的城市</a>
+<a class="sub" href="#t6-6-3">6.3 城市与全球化</a>
+<a class="sub" href="#t6-6-4">6.4 城市的规模与分布</a>
+<a class="sub" href="#t6-6-5">6.5 城市内部结构</a>
+<a class="sub" href="#t6-6-6">6.6 密度与土地利用</a>
+<a class="sub" href="#t6-6-7">6.7 基础设施</a>
+<a class="sub" href="#t6-6-8">6.8 城市可持续性</a>
+<a class="sub" href="#t6-6-9">6.9 城市数据</a>
+<a class="sub" href="#t6-6-10">6.10 城市变化的挑战</a>
+<a class="sub" href="#t6-6-11">6.11 城市可持续性的挑战</a>
+</div>
+<div class="grp"><a href="#u7"><b>Unit 7</b> 工业与经济发展模式</a>
+<a class="sub" href="#t7-7-1">7.1 工业革命</a>
+<a class="sub" href="#t7-7-2">7.2 经济部门与模式</a>
+<a class="sub" href="#t7-7-3">7.3 发展水平的衡量</a>
+<a class="sub" href="#t7-7-4">7.4 女性与经济发展</a>
+<a class="sub" href="#t7-7-5">7.5 发展理论</a>
+<a class="sub" href="#t7-7-6">7.6 贸易与世界经济</a>
+<a class="sub" href="#t7-7-7">7.7 世界经济带来的变化</a>
+<a class="sub" href="#t7-7-8">7.8 可持续发展</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Human Geography（AP 人文地理）</strong>是 College Board 开设的大学先修人文地理课程，相当于美国大学一学期的人文地理导论。课程的核心提问是「为什么是这里」（the why of where）：它训练学生用<strong>空间视角</strong>观察人类活动在地球表面的分布、联系与变化。七大地单元依次展开地理思维与数据、人口与迁移、文化、政治、农业与乡村土地利用、城市、工业与经济发展，几乎覆盖了人文地理学的全部主干。<br><br>
+官方课程框架由三层构成：<strong>3 大 Big Idea（核心观念）→ Skills（技能）→ Learning Objectives（LO，学习目标）与 Essential Knowledge（EK，必备知识）</strong>。三大 Big Idea 分别是 PSO（Patterns and Spatial Organization，模式与空间组织）、IMP（Impacts and Interactions，影响与相互作用）与 SPS（Spatial Process and Societal Change，空间过程与社会变迁）；它们像螺旋一样贯穿每一个单元，而非被某单元独占。五类技能是 Concepts and Processes（概念与过程）、Spatial Relationships（空间关系）、Data Analysis（数据分析）、Source Analysis（来源分析）与 Scale Analysis（尺度分析）。官方每个 Topic 都标注了主属的 Big Idea 与技能类别，本册据 Course at a Glance 表逐条收录于编号栏。<br><br>
+考试总长<strong>2 小时 15 分钟</strong>：Section I 为 60 道选择题（60 分钟，占 50%），Section II 为 3 道自由反应题 FRQ（每题 7 分，75 分钟，占 50%）。三道 FRQ 分别不含刺激材料、含一份刺激材料、含两份刺激材料，且每题至少跨两个单元、至少两题跨尺度分析。三种 Big Idea 在试卷中均有覆盖，成绩采用 1–5 分制。<br><br>
+<strong>体例与阅读建议：</strong>本册按官方 7 单元、68 个 Topic 逐条展开：给出官方英文标题与中文译名、所属 Big Idea 代码、一句学习目标、中文核心知识要点、两段详解拓展、关键概念与模型，并在每单元末附核心术语中英对照表。详解部分在每个 Topic 都融入地理概念、空间过程、经典模型、真实案例、易混点与典型考法，并把 FRQ 三种题型穿插其中。建议先读导读与权重表建立骨架，再看每单元导语与 Topic 总览表，最后逐 Topic 精读；术语表可用于考前速查。所有中文详解均为在官方概要基础上的教学性拓展，英文原名与代码以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td>官方原文：考试 <strong>2 小时 15 分钟</strong>（2 hours and 15 minutes），含选择题与自由反应题两部分。</td></tr>
+<tr><td>Section I · 选择题</td><td><strong>60 道单项选择题，60 分钟，占总分 50%</strong>。考查对概念、过程、模型与空间关系的理解，以及读图、数据分析与来源分析能力。</td></tr>
+<tr><td>Section II · 自由反应题</td><td><strong>3 道 FRQ，每题 7 分，75 分钟，占总分 50%</strong>。每题至少跨两个单元：FRQ 1 不含刺激材料，FRQ 2 含一份刺激材料，FRQ 3 含两份刺激材料；至少两题要求跨尺度分析。</td></tr>
+<tr><td>3 大 Big Idea</td><td><strong>PSO</strong> Patterns and Spatial Organization（模式与空间组织）、<strong>IMP</strong> Impacts and Interactions（影响与相互作用）、<strong>SPS</strong> Spatial Process and Societal Change（空间过程与社会变迁）。三者螺旋贯穿全部 7 个单元，试卷对三者均有覆盖。</td></tr>
+<tr><td>FRQ 任务动词</td><td>常见动词：Identify（指出）、Define（定义）、Describe（描述）、Explain（解释）、Compare（比较）。答题须用地理证据与推理支撑主张，而非泛泛而谈。</td></tr>
+<tr><td>FRQ 技能权重</td><td>五大技能在 FRQ 中的官方权重：Concepts and Processes 23–29%；Spatial Relationships 33–43%；Data Analysis 10–19%（来源分析）10–19%；Scale Analysis 10–14%。空间关系是权重最高的技能。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP <strong>1–5 分制</strong>；通常 5 分对应较高卷面得分率，每年切线略有浮动，多数大学对 4/5 分授予学分。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Thinking Geographically</td><td><b>地理思维</b></td><td>8–10%</td><td>~8 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Population and Migration Patterns and Processes</td><td><b>人口与迁移模式及过程</b></td><td>12–17%</td><td>~14 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Cultural Patterns and Processes</td><td><b>文化模式与过程</b></td><td>12–17%</td><td>~14 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Political Patterns and Processes</td><td><b>政治模式与过程</b></td><td>12–17%</td><td>~14 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Agriculture and Rural Land-Use Patterns and Processes</td><td><b>农业与乡村土地利用</b></td><td>12–17%</td><td>~14 课时</td></tr>
+<tr><td>Unit 6</td><td class="en">Cities and Urban Land-Use Patterns and Processes</td><td><b>城市与城市土地利用</b></td><td>12–17%</td><td>~14 课时</td></tr>
+<tr><td>Unit 7</td><td class="en">Industrial and Economic Development Patterns and Processes</td><td><b>工业与经济发展模式</b></td><td>12–17%</td><td>~14 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>概念与过程</b></td><td class="en">Concepts and Processes</td><td>在分析性与应用性情境中分析地理理论、方法、概念、过程与模型。技能 1.A 描述地理概念/过程/模型/理论；1.B 解释；1.C 比较；1.D 在具体情境中描述相关概念；1.E 评价不同模型与理论的优缺点与局限。</td></tr>
+<tr><td><b>空间关系</b></td><td class="en">Spatial Relationships</td><td>分析应用情境中的地理模式、关系与结果。技能 2.A 描述空间模式、网络与关系；2.B 用地理概念解释特定区域的空间关系；2.C 解释地理情境中可能的结果；2.D 解释不同地点与时间的异同意义；2.E 评价概念/模型解释地理效果的程度。</td></tr>
+<tr><td><b>数据分析</b></td><td class="en">Data Analysis</td><td>分析与解释地图、表格、图表、卫星影像与信息图中的定量与地理空间数据。技能 3.A 识别数据类型；3.B 描述空间模式；3.C 解释数据中的模式与趋势并得出结论；3.D 比较模式与趋势；3.E 说明数据的含义；3.F 指出数据局限。</td></tr>
+<tr><td><b>来源分析</b></td><td class="en">Source Analysis</td><td>分析与解释视觉资料（地图、卫星/照片/漫画、景观）中的定性地理信息。技能 4.A 识别信息来源类型；4.B 描述视觉资料中的空间模式；4.C 解释视觉资料中的模式与趋势；4.D 比较得出结论；4.E 解释视觉资料如何体现地理原理；4.F 指出视觉资料的局限。</td></tr>
+<tr><td><b>尺度分析</b></td><td class="en">Scale Analysis</td><td>跨地理尺度分析理论、概念、过程与模型以解释空间关系。技能 5.A 识别分析尺度；5.B 跨尺度解释空间关系；5.C 比较不同尺度的特征与过程；5.D 评价概念/模型在不同尺度上解释地理效果的有效程度。</td></tr>
+<tr><td><b>跨尺度与跨单元综合</b></td><td class="en">Across Scales and Units</td><td>在 FRQ 中描述、解释并应用地理概念与模型，分析应用情境中的空间模式、关系与结果；三道 FRQ 每题跨至少两个单元，至少两题跨尺度。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 8–10%</span>
+<h2>Thinking Geographically<span class="cn">地理思维</span></h2>
+<p class="unit-meta">建议课时 ~8 课时 · 官方选择题权重 8–10% · 共 7 个 Topic</p>
+<p class="unit-intro">本单元为全课程奠基，回答「地理学家如何研究地方」这一根本问题。学生学会以空间视角读图与用数据：地图的要素与投影、地理数据的类型与来源、数据的权力与伦理、位置/距离/分布/联系等核心空间概念、人地互动的环境决定论与可能论、分析尺度的层级与变换，以及区域的类型与划分。本单元还引入全课程通用的空间语汇与批判性读图方法。官方权重 8–10%，是三大 Big Idea 首次螺旋出现之处。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Introduction to Maps</td><td>地图导论</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Geographic Data</td><td>地理数据</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">The Power of Geographic Data</td><td>地理数据的力量</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Spatial Concepts</td><td>空间概念</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Human–Environmental Interaction</td><td>人地相互作用</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Scales of Analysis</td><td>分析尺度</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">Regional Analysis</td><td>区域分析</td><td><code>SPS</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Introduction to Maps <span class="cn">/ 地图导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解地图作为地理学基本语言的功能，掌握地图三要素、投影与地图类型的常识。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>地图是现实的抽象表达，具有选择性、简化性与符号化特征；任何地图都不可避免地扭曲现实。</li>
+<li>地图三要素：比例尺（scale）、方向（direction）、图例与符号（legend / symbols）。</li>
+<li>地图投影把球面转为平面，必然在面积、形状、距离、方向四方面产生畸变，无法同时保持全部性质。</li>
+<li>常见投影：墨卡托投影保角、适合航海但高纬面积夸大；等积投影保面积但形状拉伸；罗宾逊等为折中。</li>
+<li>参考地图（reference maps）显示位置，专题地图（thematic maps）显示主题分布，如分级统计图、点值图、等值线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地图不是现实的复制，而是为特定目的服务的有选择表达。制图者通过取舍、概括、符号化与色彩设计，把复杂地表压缩为可读图像。理解「地图是一种论证」是批判性读图的第一步：选取何种数据、如何分级、用什么颜色，都会影响读者对现实的判断。FRQ 第 1 题（无刺激材料）常要求定义或描述地图要素，答题时须给出具体术语与功能，而非泛泛说「地图有用」。</p>
+<p>投影是把三维球面展平到二维平面的数学变换，不可能同时保持面积、形状、距离与方向的全部真实。墨卡托投影角度正确，却把格陵兰放大到近似非洲；等积投影（如阿尔伯斯）面积准确，形状则拉伸。比例尺是图上距离与地面距离之比，分文字、线段、数字三种。易混点：大比例尺（如 1:1000）表示范围小、细节多，小比例尺（如 1:1000000）表示范围大、细节少；读图题常要求据比例尺估算距离。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>地图三要素：比例尺 / 方向 / 图例</code></div>
+<div>· <code>投影畸变：面积 / 形状 / 距离 / 方向不可兼得</code></div>
+<div>· <code>参考地图 vs 专题地图（choropleth / 点值 / 等值线）</code></div>
+<div>· <code>大比例尺细节多、范围小</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Geographic Data <span class="cn">/ 地理数据</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分地理数据的类型与来源，理解数据采集、表达与存储的基本方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>地理数据分定量（数值，如人口、密度）与定性（文字、图像、感知）两类；也分空间数据（带位置）与属性数据（描述特征）。</li>
+<li>数据来源：人口普查、抽样调查、卫星遥感、GPS、行政记录与志愿者地理信息（VGI）。</li>
+<li>专题地图各有适用数据：分级统计图适合归一化比率，点值图适合绝对数量，等值线适合连续变化现象。</li>
+<li>测量尺度分名义（nominal）、顺序（ordinal）、区间（interval）、比率（ratio）四级。</li>
+<li>空间数据以矢量（点、线、面）或栅格（像元）两种基本结构存储，前者适合离散对象，后者适合连续场。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地理学首先是关于「在哪里」和「为什么在那里」的学科，数据是回答这两个问题的证据。定量数据便于统计与制图，定性数据（如访谈、地方志、卫星影像判读）提供语境与意义。遥感通过卫星传感器记录地表反射的电磁波，可同时覆盖广大区域；GPS 提供精确坐标。考试中常给一幅地图或图表，要求识别数据类型并描述空间分布，答题时须用「集聚、分散、沿交通线分布」等空间语汇，而非只说「很多」或「很少」。</p>
+<p>采集方式决定数据的精度与偏差。人口普查覆盖全面但成本高、周期长；抽样调查快捷但存在抽样误差。专题地图的选择取决于数据性质：分级统计图适合比率数据（如人均收入），点值图显示绝对数量，等值线图显示气温等连续现象。易混点：分级统计图若用总量而非密度会误导，使地广人稀区显得数值很高。FRQ 第 2 或第 3 题（含刺激材料）常考数据局限性与制图选择。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>定量 / 定性；空间 / 属性数据</code></div>
+<div>· <code>矢量（点线面）/ 栅格（像元）</code></div>
+<div>· <code>分级统计图 / 点值 / 等值线 / 比例符号</code></div>
+<div>· <code>名义 / 顺序 / 区间 / 比率尺度</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>The Power of Geographic Data <span class="cn">/ 地理数据的力量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解地理数据在决策、政策与社会公平中的作用及其伦理问题。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>地理数据支撑公共决策：选区重划、交通规划、灾害预警、公共资源分配与投票权保障。</li>
+<li>数据具有权力维度：谁来采集、如何分类、为谁服务，会影响社会公平，如选区重划中的票权稀释。</li>
+<li>地图可强化或挑战刻板印象，主题选择、色彩与分级方式都带有价值判断。</li>
+<li>位置数据（手机信令、GPS、社交媒体打卡）涉及个人隐私与数据安全，引发监控争议。</li>
+<li>数据素养要求读者质疑来源、尺度、投影与制图目的，识别数据中的偏见与盲区。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地理数据不只描述世界，也参与塑造世界。选区重划中的杰利蝾螈（gerrymandering）是典型例子：执政党可操纵选区边界，把对手选民「打包」集中或「稀释」分散，以最大化己方席位，直接体现地图的政治力量。FRQ 常给一幅选区或风险地图，要求解释数据如何影响政策结果，答题时须建立「数据表达 → 决策 → 空间影响」的因果链，并用具体证据支撑。</p>
+<p>批判性数据素养是核心能力。同一组数据用不同分级方法（自然断点、等距、分位数）会呈现完全不同的分布图景；选择总量还是密度也会颠覆结论：用绝对人口绘制分级统计图会让地广人稀区显得人口众多。此外，历史上常被忽略的群体（女性、无证移民、原住民）在官方统计中可能「不可见」。易混点：空间相关不等于因果，地图上两现象重合不能证明一方导致另一方。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>选区重划 / 杰利蝾螈（gerrymandering）</code></div>
+<div>· <code>数据分级：自然断点 / 等距 / 分位数</code></div>
+<div>· <code>数据伦理：隐私、偏见、代表性</code></div>
+<div>· <code>空间相关不等于因果</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>Spatial Concepts <span class="cn">/ 空间概念</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握地理学核心空间概念，能描述并解释位置、距离、分布与空间联系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>位置分绝对位置（经纬度坐标）与相对位置（参照其他地物）；地方（place）是被赋予意义的空间。</li>
+<li>距离分绝对距离与相对距离（时间或成本距离）；邻近性促进空间相互作用。</li>
+<li>分布模式分集聚（clustered）、分散（dispersed）、随机（random）三类。</li>
+<li>距离衰减指空间相互作用随距离增加而减弱；交通与通信进步带来时空压缩。</li>
+<li>空间相互作用通过流与网络实现；通达性（accessibility）衡量到达某地的难易程度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地理学的空间视角体现为用位置、距离、区域、尺度等概念组织知识。位置有绝对（经纬度）与相对（位于某物附近）之分；「地方」被赋予意义、情感与身份，与中性的「空间」不同。距离衰减指出相互作用随距离增加而减弱，但交通与通信进步压缩了时空，改变了距离的意义。FRQ 常要求描述某现象的空间分布并用空间概念解释，答题须用「沿海或沿交通线集聚」「呈核心—边缘结构」等规范表述，避免口语化。</p>
+<p>分布模式判读是高频考点。集聚（如族群聚居、产业园区）反映集聚经济或社会网络；分散（如美国低密度郊区）常与汽车文化、土地充裕相关；随机分布较少见。区域是划分空间的基本单位，分正式（有明确边界，如国家）、功能（以节点为中心，如通勤圈）、感知（文化认同，如「美国南方」）三类。易混点：「空间分布」（在哪里）与「空间过程」（为何形成）是不同层次，答题应先描述后解释。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>绝对位置 / 相对位置；空间 / 地方</code></div>
+<div>· <code>距离衰减 / 时空压缩</code></div>
+<div>· <code>集聚 / 分散 / 随机分布</code></div>
+<div>· <code>正式 / 功能 / 感知区域</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Human–Environmental Interaction <span class="cn">/ 人地相互作用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解人地关系的核心理论，比较环境决定论与可能论并联系真实案例。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人地相互作用指人类改造环境与环境影响人类行为之间的双向关系。</li>
+<li>环境决定论认为自然环境直接决定人类文化与发展，曾为殖民主义与偏见提供借口，现代地理学已基本摒弃。</li>
+<li>可能论主张环境提供可能性与约束，人类依技术、制度与文化作出选择，是当代主流观点。</li>
+<li>人类活动影响包括森林砍伐、城市化、灌溉、温室气体排放与土地利用覆被变化。</li>
+<li>人地协调与可持续发展是当代关注的核心议题，强调双向互动与尺度差异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人地关系是地理学最古老的命题之一。环境决定论认为气候、地形等自然条件直接决定人类社会的文化与命运，曾为殖民主义与种族偏见提供「科学」借口，现代地理学已基本否定。可能论则主张环境设定约束与机会范围，人类依据技术、制度与文化作选择——同样是干旱区，可采用滴灌农业、游牧或城市化等不同适应方式。FRQ 常要求比较两种理论并举例，答题须各给定义、举实例、指局限，体现辩证思考。</p>
+<p>当代人地关系强调双向改造：亚马逊雨林砍伐、华北平原地下水超采、城市热岛效应、温室气体排放导致的全球变暖，都是人类影响环境的例证；海平面上升威胁沿海城市、极端天气冲击农业则体现环境影响人类。易混点：可能论不等于「环境无关紧要」，它承认约束存在但强调人的能动性。答题宜用「双向互动」「尺度差异」（局地对比全球）与「可持续性」框架，避免单向因果。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>环境决定论 vs 可能论</code></div>
+<div>· <code>土地利用 / 土地覆被变化</code></div>
+<div>· <code>可持续性 / 人地协调</code></div>
+<div>· <code>适应 vs 改造</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>Scales of Analysis <span class="cn">/ 分析尺度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握分析尺度的层级与尺度变换，解释尺度如何影响地理结论。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>尺度指观察地理现象的空间层级：全球、国家、区域、地方、社区，也指地图的比例尺。</li>
+<li>分析尺度与地图比例尺是两个不同含义，前者是观察层级，后者是图上与地面距离之比。</li>
+<li>尺度变换（rescaling）指把问题从一个层级重新界定到另一层级，现象在不同尺度呈现不同模式。</li>
+<li>全局局部悖论：全球趋势与局地结果可能相反，如全球人口增长而某些国家人口下降。</li>
+<li>尺度政治指行动者通过改变分析尺度来争取权益，如把地方议题国际化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>尺度是地理学的关键概念，既指地图比例尺，也指观察与分析现象的层级跨度。同一现象在不同尺度下呈现不同规律：全球尺度上人口持续增长，许多发达国家地方尺度上人口却萎缩；全球变暖趋势下某些局地冬季反而更冷。地理学强调尺度依赖，结论须说明适用的空间层级。FRQ 常要求跨尺度解释空间关系，答题须明确所用尺度、指出尺度间差异，并解释为何结论随尺度改变，而非只给单一层级的答案。</p>
+<p>尺度变换指把问题从一层级重新界定到另一层级。把全球气候问题「地方化」为城市减排行动，或把社区环境不公「国际化」为全球人权议题，被称为尺度政治，是弱势群体常用策略。易混点：勿混淆「大尺度」与「大比例尺」——地理分析中的大尺度常指广阔范围（如全球），地图学的大比例尺却指范围小、细节多。答题要养成「在什么尺度上」的提问习惯，并明确术语，避免尺度错配导致结论失真。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>分析尺度：全球 / 国家 / 区域 / 地方</code></div>
+<div>· <code>尺度依赖 / 尺度变换（rescaling）</code></div>
+<div>· <code>全局局部悖论</code></div>
+<div>· <code>尺度政治</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>Regional Analysis <span class="cn">/ 区域分析</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握区域的类型与划分方法，能进行区域比较与区域分析。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>区域是地表具有同质性与内部联系的地理单元，是区域地理学的研究基础。</li>
+<li>正式区域有明确边界（如行政州），功能区域以节点与流组织（如都市区），感知区域基于文化认同（如「中东」）。</li>
+<li>区域内部具同质性、区域之间具差异性，这是区域划分与比较的基础。</li>
+<li>区域边界常具过渡性，可能模糊或呈渐变带，而非截然分开。</li>
+<li>区域分析用于比较空间分异、识别区域特征并支撑区域政策制定。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>区域是地理学组织空间知识的基本单元。正式区域（国家、州、县）有法定边界，便于统计与治理；功能区域（以大城市为核心的通勤圈、流域、经济区）由人流、物流与信息流维系，边界随功能伸缩；感知区域（如「硅谷」「圣经带」）基于共同文化认同，边界往往模糊且因人而异。FRQ 常要求描述某区域特征并与其他区域比较，答题须界定区域类型、给出具体证据并说明划分依据。</p>
+<p>区域划分服务于不同目的，也带有权力属性。行政区边界可能人为切割原有的文化与生态单元，如非洲许多国家边界是殖民者用直尺画出的几何边界，为后来的冲突埋下伏笔。易混点：「区域」与「地方」不同——区域强调可划分的空间单元，地方强调意义与情感；均质区内部属性相似，结节功能区内部则通过流联系而非属性一致。答题常用「核心—边缘」「结节区」等术语并结合具体尺度，避免把区域当作静态容器。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>正式 / 功能 / 感知（文化）区域</code></div>
+<div>· <code>结节区（nodal region）/ 均质区</code></div>
+<div>· <code>区域同质性与差异性</code></div>
+<div>· <code>核心—边缘</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>map</b></td><td>地图</td><td>地表的抽象图形表达，具有选择性、简化性与符号化特征。</td></tr>
+<tr><td class="en"><b>cartography</b></td><td>制图学</td><td>设计、制作与研究地图的学科与技术。</td></tr>
+<tr><td class="en"><b>map projection</b></td><td>地图投影</td><td>把球面转换为平面的数学变换，必然在面积、形状、距离或方向上产生畸变。</td></tr>
+<tr><td class="en"><b>scale</b></td><td>比例尺</td><td>图上距离与地面距离之比；大比例尺细节多、范围小，小比例尺范围大、细节少。</td></tr>
+<tr><td class="en"><b>geographic data</b></td><td>地理数据</td><td>带有位置信息的定量或定性资料，是空间分析的基础。</td></tr>
+<tr><td class="en"><b>GIS</b></td><td>地理信息系统</td><td>采集、存储、分析与显示空间数据的计算机系统。</td></tr>
+<tr><td class="en"><b>remote sensing</b></td><td>遥感</td><td>通过卫星或航空传感器远距离获取地表信息的技术。</td></tr>
+<tr><td class="en"><b>GPS</b></td><td>全球定位系统</td><td>利用卫星提供精确地理坐标的导航与定位系统。</td></tr>
+<tr><td class="en"><b>spatial</b></td><td>空间的</td><td>与位置、分布、距离、联系相关的地理属性。</td></tr>
+<tr><td class="en"><b>place</b></td><td>地方</td><td>被人类赋予意义、情感与身份的空间，区别于中性的 space。</td></tr>
+<tr><td class="en"><b>distance decay</b></td><td>距离衰减</td><td>空间相互作用随距离增加而减弱的规律。</td></tr>
+<tr><td class="en"><b>environmental determinism</b></td><td>环境决定论</td><td>认为自然环境决定人类文化与发展的理论，已被现代地理学摒弃。</td></tr>
+<tr><td class="en"><b>possibilism</b></td><td>可能论</td><td>认为环境提供可能性、人类依文化与技术服务选择适应方式的理论。</td></tr>
+<tr><td class="en"><b>region</b></td><td>区域</td><td>具内部同质性或功能联系的地理单元，分正式、功能、感知三类。</td></tr>
+<tr><td class="en"><b>scale of analysis</b></td><td>分析尺度</td><td>观察地理现象的层级，如全球、国家、区域、地方。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 12–17%</span>
+<h2>Population and Migration Patterns and Processes<span class="cn">人口与迁移模式及过程</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 12 个 Topic</p>
+<p class="unit-intro">本单元把人口当作空间现象来研究：人口与迁移模式及过程。学生先看人口分布与组成，再用出生、死亡与迁移三要素分析人口动态，深入掌握人口转变模型（DTM）与马尔萨斯理论，讨论人口政策、女性地位与老龄化，最后以推拉理论解释迁移的原因、类型与影响。本单元覆盖人口学的经典模型与当代议题，官方权重 12–17%，是 FRQ 高频出题区，三大 Big Idea 在此均有体现。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Population Distribution</td><td>人口分布</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Consequences of Population Distribution</td><td>人口分布的结果</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Population Composition</td><td>人口构成</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Population Dynamics</td><td>人口动态</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">The Demographic Transition Model</td><td>人口转变模型</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Malthusian Theory</td><td>马尔萨斯理论</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Population Policies</td><td>人口政策</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t2-2-8">2.8</a></td><td class="en">Women and Demographic Change</td><td>女性与人口变迁</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t2-2-9">2.9</a></td><td class="en">Aging Populations</td><td>人口老龄化</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t2-2-10">2.10</a></td><td class="en">Causes of Migration</td><td>迁移的原因</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t2-2-11">2.11</a></td><td class="en">Forced and Voluntary Migration</td><td>强迫与自愿迁移</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t2-2-12">2.12</a></td><td class="en">Effects of Migration</td><td>迁移的影响</td><td><code>IMP</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Population Distribution <span class="cn">/ 人口分布</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述全球人口分布格局，解释人口稠密区与稀疏区的自然与人文成因。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球人口分布极不均衡，绝大多数人集中在北半球中低纬的沿海与河谷地带。</li>
+<li>四大人口稠密区：东亚、南亚、欧洲、北美东部；稀疏区包括沙漠、极地、高山与热带雨林。</li>
+<li>ecumene（永久定居区）指人类长期居住的地区，约占陆地面积的一小部分。</li>
+<li>衡量指标有算术密度、生理密度与农业密度，分别反映不同层面的人地压力。</li>
+<li>分布受气候、地形、水源、土壤等自然条件与农业、工业化、城市化等人文因素共同塑造。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口分布是人口地理学的起点。全球约一半人口集中在亚洲，东亚、南亚两大稠密区合计承载数十亿人；欧洲与北美东部是另两个高密度区。这些地区多具温和气候、平坦地形、充足水源与发达农业或工业。相反，撒哈拉沙漠、南极、青藏高寒区与亚马孙雨林因干旱、寒冷、高海拔或湿热而人口稀少。FRQ 常给一幅人口密度图，要求描述模式并解释成因，答题应先描述后解释。</p>
+<p>衡量人口密度的三种指标易混：算术密度是总人口除以国土总面积，粗略反映拥挤程度；生理密度是总人口除以可耕地面积，揭示粮食压力；农业密度是农业人口除以耕地面积，反映农业劳动集约度。例如埃及算术密度不算极高，但生理密度极高，说明其可耕地稀缺。易混点：高算术密度不等于高生理密度（如城市国家新加坡与农业国孟加拉差异明显）。答题时须说明所用指标并解释其意义，避免只堆数字。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>算术 / 生理 / 农业密度</code></div>
+<div>· <code>ecumene（永久定居区）</code></div>
+<div>· <code>四大人口稠密区</code></div>
+<div>· <code>中低纬沿海与河谷集中</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Consequences of Population Distribution <span class="cn">/ 人口分布的结果</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人口集中与稀疏分布带来的资源、环境、城市与社会后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口集中加剧资源消耗、住房紧张、交通拥堵与环境退化，也带来规模经济与集聚效应。</li>
+<li>人口稀疏区面临劳动力不足、公共服务成本高与边缘化等问题。</li>
+<li>高密度加速疾病传播，但也为医疗、教育与文化创新提供市场与网络。</li>
+<li>人口分布影响政治代表权、选区划分与公共资源分配。</li>
+<li>承载力（carrying capacity）衡量资源环境能持续供养的人口规模，超载会引发危机。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口分布不是中性的事实，而会产生深刻的空间后果。高人口密度区一面享受集聚经济——劳动力池、共享基础设施、知识与技术创新；一面承受拥挤、房价高企、污染与传染病快速传播的风险。孟买、墨西哥城等大城市周边出现大片非正式住区，正是人口快速集中超出基础设施承载力的结果。FRQ 第 3 题（双刺激材料）常结合人口分布图与环境数据，要求解释分布后果，答题须同时给出正负两面并落在具体空间上。</p>
+<p>人口分布还重塑政治与资源格局。人口集中区往往获得更多政治代表与投资，稀疏区被边缘化，可能激化区域矛盾。承载力概念帮助判断某地区人口是否超出资源环境可持续供给的上限；一旦超载，可能出现粮食短缺、水资源争端与生态退化。易混点：人口密度高不必然意味着生活质量低（如东京高效公共交通支撑高密度生活），关键在基础设施与治理。答题应避免「人多一定坏」的线性思维，而用权衡与尺度视角分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>集聚经济 vs 拥挤成本</code></div>
+<div>· <code>承载力（carrying capacity）</code></div>
+<div>· <code>非正式住区</code></div>
+<div>· <code>资源与政治代表权</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Population Composition <span class="cn">/ 人口构成</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解读人口金字塔与人口构成指标，推断人口增长趋势与社会结构。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口构成指人口的年龄、性别、族群、语言、宗教与收入等结构特征。</li>
+<li>人口金字塔按年龄组与性别展示构成，可分扩张型、稳定型、收缩型三种基本形态。</li>
+<li>依赖比＝（少儿＋老年人口）/ 劳动年龄人口，衡量劳动力的抚养负担。</li>
+<li>性别比是男性与女性人数之比，出生性别比通常约为 105 男比 100 女。</li>
+<li>队列效应（cohort effect）指特定出生群体因共同经历而影响其一生的人口行为。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口构成是理解人口动态的钥匙。人口金字塔把各年龄组男女人数自上而下排列：底宽顶尖的扩张型见于高生育率发展中国家，意味着人口快速增长；各年龄组宽度相近的稳定型见于发达国家；底部收缩、顶部较宽的收缩型则预示人口老化与减少。FRQ 常给出人口金字塔，要求描述构成并推断增长趋势与政策含义，答题须读图定量并结合背景解释。</p>
+<p>性别比失衡是重要议题。自然的出生性别比约为 105:100，但部分国家因性别选择、迁移或战争导致某年龄段男女比例严重偏离，如中国与印度的男性偏多、海湾国家劳工迁移造成的男性集中。易混点：人口金字塔的「男女左右」与「年龄上下」读法不要颠倒；依赖比高既可能因少儿多（发展中国家），也可能因老年多（发达国家），二者政策含义完全不同。答题时应明确指出是哪一类依赖，避免笼统说「负担重」。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>扩张 / 稳定 / 收缩型人口金字塔</code></div>
+<div>· <code>依赖比</code></div>
+<div>· <code>性别比</code></div>
+<div>· <code>队列效应（cohort effect）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Population Dynamics <span class="cn">/ 人口动态</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握人口变化的三要素与核心指标，计算并解释自然增长率。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口变化由出生、死亡、迁移三要素决定；自然增长＝出生数减死亡数，不计迁移。</li>
+<li>自然增长率 NIR（%）＝（粗出生率 CBR − 粗死亡率 CDR）/ 10。</li>
+<li>总和生育率 TFR 是女性一生平均生育子女数，更替水平约为 2.1。</li>
+<li>粗出生率、粗死亡率以每千人计；预期寿命反映人口健康与发展水平。</li>
+<li>人口惯性指即使生育率降至更替水平，人口仍因年龄结构年轻而继续增长一段时间。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口动态分析建立在几个核心指标之上。粗出生率与粗死亡率以每千人计，两者之差为自然增长率；TFR 衡量女性终身生育水平，比粗出生率更能反映生育意愿，2.1 被视为发达国家人口更替水平。预期寿命是健康与发展的重要标尺。FRQ 常给出某国的 CBR、CDR 与迁移数据，要求计算自然增长率并解释人口变化趋势，答题须写出公式、代入数据，并联系年龄结构与政策背景。</p>
+<p>人口惯性是易被忽视的关键机制：即使 TFR 降到更替水平，庞大的年轻人口进入生育年龄仍会推动人口继续增长数十年；反之，年龄结构衰老的国家即使生育率回升，人口也可能继续下降。易混点：自然增长率不含迁移，总人口增长还须加上净迁移；粗出生率受年龄结构影响，不能单独代表生育意愿（故用 TFR）。答题时应区分自然增长与机械增长，并说明指标局限，避免把相关系数当作因果。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>NIR＝（CBR − CDR）/ 10</code></div>
+<div>· <code>TFR 更替水平约 2.1</code></div>
+<div>· <code>人口惯性</code></div>
+<div>· <code>自然增长 vs 机械增长</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>The Demographic Transition Model <span class="cn">/ 人口转变模型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握人口转变模型各阶段特征，用其解释人口随发展的变化并指出局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口转变模型（DTM）描述人口随工业化与城市化由高位均衡转向低位均衡的过程，通常分四阶段（有的加第五阶段负增长）。</li>
+<li>第一阶段高出生高死亡、人口低增长；第二阶段死亡率先降、人口高速增长；第三阶段出生率下降、增长放缓；第四阶段低出生低死亡、人口稳定或下降。</li>
+<li>第五阶段（部分版本）生育率低于更替水平，人口自然减少，如日本、德国。</li>
+<li>死亡率先于出生率下降，是阶段转换的关键；医疗、卫生与粮食改善降低死亡率。</li>
+<li>模型局限：基于欧洲经验，忽略迁移、政策与文化差异，难以套用于所有发展中国家。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口转变模型是人口地理学最经典的模型，把人口变化与工业化、城市化进程相联系。第一阶段为农业社会，高出生抵消高死亡，人口增长缓慢；第二阶段因医疗与卫生改善死亡率骤降而出生率仍高，出现人口爆炸；第三阶段城市化与女性教育提升使出生率下降，增长放缓；第四阶段低出生低死亡，人口趋于稳定。FRQ 常要求据出生死亡曲线判断所处阶段并解释因果机制。</p>
+<p>运用 DTM 须警惕其局限。它是从欧洲历史经验归纳的，许多发展中国家受全球医疗输入影响，死亡率下降远快于当年的欧洲，且生育率受政策（如中国独生子女政策）与文化影响，未必按模型演进；模型还基本忽略迁移对人口的影响。易混点：DTM 描述的是一个国家内部的转变，不等于不同地区同时处于同一阶段；同一国家内部城乡、族群也可能处于不同阶段。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>DTM 四阶段 / 第五阶段负增长</code></div>
+<div>· <code>死亡率先降、出生率后降</code></div>
+<div>· <code>人口爆炸与低位均衡</code></div>
+<div>· <code>模型局限：欧洲经验、忽略迁移</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Malthusian Theory <span class="cn">/ 马尔萨斯理论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解马尔萨斯人口论的核心命题，并能评价其贡献与局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>托马斯·马尔萨斯 1798 年《人口论》提出：人口按几何级数增长，粮食按算术级数增长。</li>
+<li>人口增长终将超过食物供给，引发「马尔萨斯灾难」：饥荒、疾病与战争。</li>
+<li>马尔萨斯提出抑制机制：积极抑制（提高死亡率，如饥荒疾病）与预防抑制（降低生育，如晚婚节育）。</li>
+<li>批评：未预见技术进步大幅提升农业产量，忽视避孕与女性教育，也忽略资源分配不平等。</li>
+<li>新马尔萨斯主义关注人口增长对资源与环境的压力，当代仍用于讨论粮食安全与可持续发展。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>马尔萨斯理论是人口思想史上的里程碑。马尔萨斯认为，人口以几何级数（2、4、8、16）增长，而食物供给仅以算术级数（1、2、3、4）增长，因此人口迟早超过食物供给，导致饥荒、疾病和战争等「积极抑制」把人口拉回承载力以内；他还主张晚婚、节育等「预防抑制」。FRQ 常要求阐述马尔萨斯的核心逻辑并联系案例（如爱尔兰大饥荒），答题须讲清增长级数差异与抑制机制。</p>
+<p>马尔萨斯理论也受到系统批评。它低估了农业技术（灌溉、化肥、机械化和绿色革命）提高产量的能力，未预见现代避孕与女性教育对生育率的作用，且把贫困归咎于人口本身而忽视分配制度与政治经济结构。易混点：马尔萨斯灾难并非「人口必毁灭」的预言，而是一种关于供给约束的理论；新马尔萨斯主义转向资源与环境的可持续性讨论，不等同于原理论。答题应既述其历史影响，又指出其时代局限，体现批判性评价。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>几何级数增长 vs 算术级数增长</code></div>
+<div>· <code>积极抑制 / 预防抑制</code></div>
+<div>· <code>马尔萨斯灾难</code></div>
+<div>· <code>理论批评：技术与分配被忽视</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Population Policies <span class="cn">/ 人口政策</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较鼓励与限制人口增长的政策工具，评价其效果与伦理问题。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口政策分鼓励型（pronatalist）与限制型（antinatalist）两类，分别应对人口萎缩与人口过快增长。</li>
+<li>鼓励型工具：生育奖金、育儿假、托幼补贴、税收优惠，见于法国、日本等老龄化国家。</li>
+<li>限制型工具：推广避孕、计划生育、生育数量限制，如中国曾实行的独生子女政策与印度的计划生育。</li>
+<li>移民政策也是人口政策的一部分，用以补充劳动力或缓解老龄化。</li>
+<li>政策效果常伴随伦理争议：生育权、性别选择、强制措施与人权问题，且可能出现政策反弹。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>各国依据自身人口问题采取相反的政策。老龄化国家多实行鼓励型政策：法国长期提供家庭津贴与育儿假，日本、韩国投入大量资源鼓励生育，但效果往往有限，因为生育决策受住房、就业与性别角色等深层结构影响。人口增长过快的国家则采取限制型政策，中国曾以独生子女政策显著压低生育率，印度较早推广计划生育。FRQ 常要求比较不同国家政策并解释其人口背景。</p>
+<p>人口政策的效果与伦理同样重要。限制型政策可能带来性别比失衡、老龄化加速与「失独」等社会问题；鼓励型政策若只给现金补贴而忽视托幼与就业平等，难以扭转低生育率。移民政策则常成为补充劳动力的现实选择，却伴随融合与政治争议。易混点：政策并不直接决定人口趋势，经济社会条件往往更关键；惩罚性措施（如强制节育）在现代人权框架下受到谴责。答题须区分政策工具与背景因素，并讨论公平性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>pronatalist / antinatalist 政策</code></div>
+<div>· <code>生育奖金 / 独生子女政策</code></div>
+<div>· <code>移民补充劳动力</code></div>
+<div>· <code>政策伦理与反弹</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-8">
+<header><span class="tno">TOPIC 2.8</span><h3>Women and Demographic Change <span class="cn">/ 女性与人口变迁</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释女性教育、就业与赋权如何影响生育率和人口变迁。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>女性教育与生育率呈强负相关：受教育年限越长，总和生育率通常越低。</li>
+<li>女性赋权（经济独立、避孕可及、决策参与）降低生育率并改善儿童健康。</li>
+<li>机制包括晚婚晚育、避孕知识提升、育儿成本意识与机会成本上升。</li>
+<li>印度的喀拉拉邦、孟加拉国等案例显示女性教育与小型家庭规范扩散相关。</li>
+<li>性别不平等也造成出生性别比失衡与「失踪女性」现象。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>大量研究表明，女性教育是降低生育率最强有力的因素之一。受教育女性往往晚婚、更了解并能够获得避孕，儿童健康与教育投入意识更高，且生育的机会成本（放弃的收入与职业发展）更大。孟加拉国通过女性教育与非政府组织推广家庭计划，生育率显著下降；印度喀拉拉邦女性识字率高，生育率低于全国平均。FRQ 常要求解释女性教育与生育率的关系并给出具体机制。</p>
+<p>女性赋权还包括经济参与、财产权与家庭决策权，这些都会重塑生育选择。反面看，性别歧视导致性别选择性堕胎，使中国、印度等国出生性别比偏高，形成长期「婚姻挤压」。易混点：相关不等于单向因果——低生育率社会也往往女性教育水平高，二者相互强化；文化、宗教与政策同样是中介变量。答题应避免把女性简化为「生育工具」或把生育率下降全归因于教育，而要用多因素与反馈循环的观点分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>女性教育与 TFR 负相关</code></div>
+<div>· <code>赋权与避孕可及性</code></div>
+<div>· <code>机会成本机制</code></div>
+<div>· <code>性别比失衡与失踪女性</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-9">
+<header><span class="tno">TOPIC 2.9</span><h3>Aging Populations <span class="cn">/ 人口老龄化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人口老龄化的成因、社会影响与应对策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>老龄化由低生育率、低死亡率与预期寿命延长共同导致，65 岁及以上人口占比持续上升。</li>
+<li>人口金字塔呈收缩型，劳动年龄人口比重下降，老年依赖比上升。</li>
+<li>社会影响包括养老金与医疗支出压力、劳动力短缺与代际负担加重。</li>
+<li>应对策略：延迟退休、鼓励生育、接纳移民、发展养老产业与提高劳动参与率。</li>
+<li>日本、意大利、德国是典型老龄化国家，中国老龄化速度也很快。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>老龄化是低生育率与长寿命共同作用的结果。当生育率长期低于更替水平，少儿人口减少；医疗进步使老年人活得更久，老年人口占比上升，人口金字塔由扩张型转为收缩型。日本是全球老龄化程度最高的国家之一，老年人口占比超过四分之一，带来养老金、医疗与照护体系的沉重压力，并制约经济增长。FRQ 常给老龄化国家的人口金字塔与数据，要求解释成因与后果，答题须把年龄结构、依赖比与政策含义串成逻辑链。</p>
+<p>应对老龄化需多管齐下：延迟退休年龄、提高女性与老年劳动参与率、鼓励生育、接纳年轻移民以补充劳动力，以及发展社区养老与长期照护。易混点：老龄化与人口减少相关但不等同——一个国家可因移民维持总人口而仍高度老龄化；老年依赖比上升也不必然意味着社会崩溃，关键在于生产率与制度设计。答题应避免悲观化或简单化，结合具体国家的政策与容量来分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>老龄化成因：低生育＋长寿命</code></div>
+<div>· <code>老年依赖比上升</code></div>
+<div>· <code>收缩型人口金字塔</code></div>
+<div>· <code>延迟退休 / 移民补充</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-10">
+<header><span class="tno">TOPIC 2.10</span><h3>Causes of Migration <span class="cn">/ 迁移的原因</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用推拉理论解释迁移决策，理解中间障碍与迁移选择性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>推拉理论（Everett Lee）认为迁移由迁出地的推力、迁入地的拉力、中间障碍与个人因素共同决定。</li>
+<li>推力包括贫困、失业、战争、自然灾害与环境恶化；拉力包括就业机会、较高工资、安全、教育与家庭团聚。</li>
+<li>中间障碍如距离、交通成本、语言文化差异、法律与边界管制会阻碍迁移。</li>
+<li>迁移具有选择性：年轻人、受教育者与特定技能者更可能迁移，即迁移选择性。</li>
+<li>信息、社会网络与既往移民（链式迁移）降低迁移成本，距离衰减使近距离迁移更常见。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>推拉理论是解释迁移最经典的框架。迁移并非单向被「拉」或「推」，而是迁出地不利条件（推力）、迁入地有利条件（拉力）、二者之间的障碍（距离、费用、边界、语言）以及个人特征（年龄、教育、风险偏好）综合作用的结果。经济动机最常见：墨西哥劳工迁往美国追求更高工资；叙利亚人因战争被迫外迁。FRQ 常要求用推拉理论分析具体迁移流。</p>
+<p>迁移具有明显选择性。青年成年人最易迁移，受教育者与技术人员在跨国迁移中占比偏高，造成迁出地的人才流失。社会网络与链式迁移会降低信息与安家成本，使迁移地高度集中——如某村庄的人多迁往同一城市。距离衰减意味着多数迁移是短距离的，少数长距离迁移常因巨大收入差或既有网络。易混点：推拉因素常成对出现（同一地的因素对其他人是推力、对另一地是拉力），答题时须说明针对哪一端，避免混淆。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>推拉理论（Lee）</code></div>
+<div>· <code>中间障碍</code></div>
+<div>· <code>迁移选择性</code></div>
+<div>· <code>链式迁移 / 距离衰减</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-11">
+<header><span class="tno">TOPIC 2.11</span><h3>Forced and Voluntary Migration <span class="cn">/ 强迫与自愿迁移</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分自愿与强迫迁移的类型，理解难民等法律定义与典型案例。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自愿迁移是个人基于经济、教育或家庭等原因自主选择，如劳务移民与留学生。</li>
+<li>强迫迁移由战争、迫害、灾害或政府强制引起，包括难民、寻求庇护者与国内流离失所者（IDP）。</li>
+<li>难民是因种族、宗教、国籍、政治观点或社会团体身份而受迫害、跨越国境寻求保护的人。</li>
+<li>寻求庇护者是已抵达他国、正在申请保护者；IDP 则未跨越国境，仍留在本国境内流离。</li>
+<li>历史案例包括跨大西洋奴隶贸易、犹太人大屠杀难民；当代案例有叙利亚、罗兴亚与乌克兰难民。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>迁移按意愿可分为自愿与强迫两大类型。自愿迁移出于改善生活的理性选择，如经济移民、留学与家庭团聚，往往可预期、可规划。强迫迁移则源于生存威胁：战争、种族清洗、政治迫害或自然灾害迫使人们逃离，常仓促、危险且缺乏保障。国际法对难民有明确定义，并区分已在他国申请保护的寻求庇护者与仍滞留本国的国内流离失所者（IDP）。FRQ 常给某难民危机材料，要求区分类型并解释成因。</p>
+<p>理解强迫迁移的现实复杂性很重要。叙利亚内战产生数百万难民，主要涌向土耳其、黎巴嫩与欧洲；罗兴亚人因缅甸的迫害大规模逃往孟加拉国；乌克兰危机造成欧洲二战以来最大规模流离。历史中的奴隶贸易与强制迁徙则属极端强迫迁移。易混点：经济困难是否构成「强迫」在国际法上有争议，难民与economic移民的法律地位不同；IDP 未越境，不受国际难民公约保护。答题应依定义判断，而非仅凭悲惨程度。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>forced / voluntary migration</code></div>
+<div>· <code>refugee / asylum seeker / IDP</code></div>
+<div>· <code>国际迁移 vs 国内迁移</code></div>
+<div>· <code>奴隶贸易 / 现代难民案例</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-12">
+<header><span class="tno">TOPIC 2.12</span><h3>Effects of Migration <span class="cn">/ 迁移的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析迁移对迁出地与迁入地在经济、文化、社会和政治上的多重影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对迁出地：汇款增加收入、缓解就业压力，但造成人才流失（brain drain）与家庭分离。</li>
+<li>对迁入地：补充劳动力、促进文化多样性，但可能带来住房紧张、服务压力与社会摩擦。</li>
+<li>迁移推动文化扩散与混合，改变语言、宗教、饮食与城市景观。</li>
+<li>链式迁移与移民社区（族裔聚居区）帮助新移民安居，也可能形成居住隔离。</li>
+<li>迁移的收益与成本在空间上分布不均，是当代政治争议的焦点。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>迁移产生双向且不对称的影响。迁出地获得移民汇款，可缓解贫困、支撑家庭消费与教育，但青壮年与专业人才外流会削弱本地发展能力，留下老龄化与「留守儿童」问题。迁入地获得劳动力、创业活力与文化多样性，大城市因此更富创新，但也可能出现住房紧张、公共服务压力、工资压制与文化摩擦。FRQ 常要求评估迁移对某地的影响，答题须分迁出地与迁入地、分经济与社会文化两方面，并给出具体证据。</p>
+<p>迁移还是文化扩散的重要载体。移民把语言、宗教、饮食、节庆与建筑带到新居住地，形成族裔社区与多元城市景观，如唐人街、小意大利。链式迁移使移民在目的地高度集中，既提供安家网络，也可能固化居住隔离。易混点：人才流失对迁出地未必全是损失——汇款与回流创业可带来发展；移民对迁入地工资的影响因技能层次而异，不能一概说「抢工作」。答题应避免单向价值判断，用权衡与尺度视角分析不同群体的得失。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>汇款 / 人才流失（brain drain）</code></div>
+<div>· <code>链式迁移 / 族裔聚居区</code></div>
+<div>· <code>文化扩散与多样性</code></div>
+<div>· <code>空间分布不均与政治争议</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>population distribution</b></td><td>人口分布</td><td>人口在地球表面的空间散布格局，极不均衡。</td></tr>
+<tr><td class="en"><b>population density</b></td><td>人口密度</td><td>单位面积人口数，分算术、生理、农业三种。</td></tr>
+<tr><td class="en"><b>physiological density</b></td><td>生理密度</td><td>总人口除以可耕地面积，反映粮食与土地压力。</td></tr>
+<tr><td class="en"><b>ecumene</b></td><td>永久定居区</td><td>人类长期居住和可利用的土地区域。</td></tr>
+<tr><td class="en"><b>population pyramid</b></td><td>人口金字塔</td><td>按年龄组和性别展示人口构成的图形，分扩张、稳定、收缩型。</td></tr>
+<tr><td class="en"><b>dependency ratio</b></td><td>依赖比</td><td>被抚养人口与劳动年龄人口之比，衡量抚养负担。</td></tr>
+<tr><td class="en"><b>total fertility rate</b></td><td>总和生育率</td><td>女性一生平均生育子女数，更替水平约 2.1。</td></tr>
+<tr><td class="en"><b>natural increase rate</b></td><td>自然增长率</td><td>出生率减死亡率（不计迁移），常以百分比表示。</td></tr>
+<tr><td class="en"><b>population inertia</b></td><td>人口惯性</td><td>生育率下降后人口仍继续增长一段时间的趋势。</td></tr>
+<tr><td class="en"><b>demographic transition model</b></td><td>人口转变模型</td><td>描述人口由高出生高死亡向低出生低死亡转变的经典模型。</td></tr>
+<tr><td class="en"><b>Malthusian theory</b></td><td>马尔萨斯理论</td><td>认为人口几何增长快于食物算术增长、终将引发灾难的理论。</td></tr>
+<tr><td class="en"><b>carrying capacity</b></td><td>承载力</td><td>资源环境能持续供养的最大人口规模。</td></tr>
+<tr><td class="en"><b>push-pull theory</b></td><td>推拉理论</td><td>用迁出地推力、迁入地拉力与中间障碍解释迁移决策的理论。</td></tr>
+<tr><td class="en"><b>refugee</b></td><td>难民</td><td>因迫害跨越国境寻求国际保护的人。</td></tr>
+<tr><td class="en"><b>internally displaced person</b></td><td>国内流离失所者</td><td>被迫离开家园但未跨越国境的人，简称 IDP。</td></tr>
+<tr><td class="en"><b>chain migration</b></td><td>链式迁移</td><td>先行移民带动亲友 subsequently 迁往同一目的地的迁移形式。</td></tr>
+<tr><td class="en"><b>brain drain</b></td><td>人才流失</td><td>高技能或受教育人口大量外迁导致迁出地人力资本损失。</td></tr>
+<tr><td class="en"><b>aging population</b></td><td>人口老龄化</td><td>老年人口占比上升、年龄结构趋于收缩的现象。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 12–17%</span>
+<h2>Cultural Patterns and Processes<span class="cn">文化模式与过程</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元研究文化在空间的分布与流动：文化模式与过程。学生从文化的定义与组成出发，学习文化景观如何记录人类活动，理解文化区、文化融合与同化，重点掌握各类文化扩散（迁移扩散、传染扩散、等级扩散、刺激扩散）及其历史与当代动因，并以宗教与语言的扩散为案例，评估扩散带来的文化变迁、冲突与混合。官方权重 12–17%，扩散类型与宗教语言是 MCQ 与 FRQ 的经典考点。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Introduction to Culture</td><td>文化导论</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Cultural Landscapes</td><td>文化景观</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Cultural Patterns</td><td>文化模式</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Types of Diffusion</td><td>扩散的类型</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Historical Causes of Diffusion</td><td>扩散的历史动因</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">Contemporary Causes of Diffusion</td><td>扩散的当代动因</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">Diffusion of Religion and Language</td><td>宗教与语言的扩散</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">Effects of Diffusion</td><td>扩散的影响</td><td><code>SPS</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Introduction to Culture <span class="cn">/ 文化导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解文化的组成要素，区分物质与非物质文化并掌握文化地理学视角。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文化是共享的信念、价值观、规范与符号体系，是人类社会学习并代际传递的行为方式。</li>
+<li>文化由技术、社会制度与意识形态等子系统组成，可分物质文化（可见器物）与非物质文化（观念、信仰）。</li>
+<li>文化景观是文化在地表留下的可见印记，是文化地理学研究的重要证据。</li>
+<li>文化相对主义主张在自身语境中理解文化；民族中心主义则以本族文化为标准评判他者。</li>
+<li>文化区是具共同文化特征的地理区域，是分析文化空间分布的基本单元。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>文化是人类社会共享并学习而来的意义系统，包括价值观、信仰、规范、语言与物质创造。文化地理学关注文化如何在空间中分布、扩散并与环境互动。文化可分物质层面（建筑、工具、饮食、服饰）与非物质层面（宗教、语言、观念、制度），二者共同塑造文化景观。理解文化的关键态度是文化相对主义——在他者自身的语境中理解其意义，而非以民族中心主义用自己的标准评判优劣。FRQ 常要求定义文化要素并举例。</p>
+<p>文化不是静态的，而是不断学习、传播与再创造的。文化生态学探讨文化与环境的关系，强调人类对环境的适应与改造兼具技术、社会与观念维度。易混点：文化（culture）与族群（ethnicity）不同——前者共享意义系统，后者基于共同祖先与身份认同；物质文化与非物质文化相互交织，不能截然分开。答题时应避免刻板印象与价值判断，用具体地理证据说明文化特征及其空间表现。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>文化的组成：技术 / 制度 / 意识形态</code></div>
+<div>· <code>物质文化 vs 非物质文化</code></div>
+<div>· <code>文化相对主义 vs 民族中心主义</code></div>
+<div>· <code>文化区</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Cultural Landscapes <span class="cn">/ 文化景观</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解文化景观的概念，能解读景观中蕴含的文化价值与历史层积。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文化景观是人类活动叠加在自然景观上形成的可观察地表形态，是文化的空间印记。</li>
+<li>景观要素包括建筑风格、农田形态、宗教场所、聚落布局、道路与纪念物。</li>
+<li>后续占据（sequent occupance）指不同时期文化群体在同一地点留下叠加的景观层积。</li>
+<li>读景方法：从形态推断背后的文化价值、技术水平、权力关系与环境适应。</li>
+<li>世界遗产与景观保护体现文化景观的历史与身份价值。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>文化景观是文化地理学最直观的研究对象：人类在地表留下的可见痕迹，如梯田、教堂、矿坑、城市天际线与农田方格。景观不仅反映当下的文化，也记录历史层积——同一地点可能叠加原住民、殖民者与现代使用者的印记，这被称为后续占据。FRQ 第 2 或第 3 题常给一幅景观照片或地图，要求识别文化特征并解释其意义，答题须把可见要素与文化含义相连。</p>
+<p>文化景观也是身份与权力的载体。殖民时期留下的行政建筑、种植园与边界，至今仍影响前殖民地国家的空间结构；宗教建筑（教堂、清真寺、寺庙）标记着信仰的空间分布。易混点：自然景观与文化景观并非截然二分，几乎所有可见景观都被人类活动不同程度改造；同一景观不同观察者可能读出不同意义。答题时应基于可观察证据解读，避免凭印象臆断，并说明景观如何随文化变迁而演化。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>cultural landscape（文化景观）</code></div>
+<div>· <code>sequent occupance（后续占据）</code></div>
+<div>· <code>景观解读方法</code></div>
+<div>· <code>世界遗产与景观保护</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Cultural Patterns <span class="cn">/ 文化模式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解文化区、文化融合、同化与多元文化主义等文化空间模式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文化区是具共同文化特征（语言、宗教、习俗等）的地理区域，可分为正式与非正式。</li>
+<li>文化适应（acculturation）是文化接触后一方或双方采纳对方部分文化特征的过程。</li>
+<li>同化（assimilation）是少数群体被主流社会吸收、放弃原有文化特征的过程。</li>
+<li>文化融合（syncretism）指不同文化元素结合产生新形式，如融合宗教与混合语言。</li>
+<li>多元文化主义（multiculturalism）主张社会容纳并尊重多种文化共存。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当不同文化群体长期接触，会形成多样的文化空间模式。文化区是分析的基础，可依据语言、宗教、族群或习俗划定。接触带来文化借鉴：acculturation 指采纳他文化的部分元素而保留自身核心；assimilation 则是较彻底地被主流吸收，原有特征消退；syncretism 指不同文化元素结合产生新形式，如融合宗教与混合语言。FRQ 常要求区分这些概念并举例说明。</p>
+<p>社会如何处理文化多样性，形成不同模式。美国早期「熔炉」理想偏向同化，后来转向多元文化主义，强调并存与尊重；加拿大以多元文化政策为官方价值。易混点：acculturation 常双向而 assimilation 多单向且不对称；syncretism 强调产生全新形式，而非简单拼贴；文化区不等同于行政区，边界常模糊。FRQ 常要求比较不同地区处理文化多样性的模式。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>acculturation / assimilation / syncretism</code></div>
+<div>· <code>multiculturalism（多元文化主义）</code></div>
+<div>· <code>cultural region（文化区）</code></div>
+<div>· <code>文化涵化方向性</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Types of Diffusion <span class="cn">/ 扩散的类型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分迁移扩散与各类扩展扩散，识别传染、等级与刺激扩散的空间特征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文化扩散是文化特征从发源地向其他地区传播的过程，是文化地理学的核心概念。</li>
+<li>迁移扩散（relocation diffusion）随人口迁移把文化带到新地点，原地的文化不一定保留。</li>
+<li>扩展扩散（expansion diffusion）在源地保留的同时向外扩展，含传染、等级与刺激三种。</li>
+<li>传染扩散（contagious）像传染病由近及远、逐邻传播；等级扩散（hierarchical）沿等级体系跳跃传播，跨越小地方。</li>
+<li>刺激 diffusion（stimulus）指理念被采纳后经本土化改造产生新形式，原理念本身未必直接传播。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>扩散类型是本单元最重要也最易考的概念群。迁移扩散指文化随人群迁居整体移动，如移民把语言、宗教与饮食带到新大陆；扩展扩散则是文化在源地保持的同时向外蔓延，又分三种：传染扩散依靠相邻接触、由近及远，如乡村采纳新农作方式；等级扩散沿城市等级或社会精英向下跳跃传播，如时尚由纽约、巴黎传向小城。FRQ 常要求据空间路径判断扩散类型。</p>
+<p>区分类型的关键在传播路径与是否保留源地。传染扩散有连续的空间波前、距离衰减明显；等级扩散跨越距离、落在等级节点上；迁移扩散则表现为文化随人整体位移。易混点：刺激扩散中原文化特征本身并未完整传播，只有理念被改造再造；许多真实扩散是多种类型叠加的（如互联网先等级后传染）。答题时应先描述观察到的空间路径，再据此判断类型，并用具体案例说明，而非凭印象贴标签。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>relocation diffusion（迁移扩散）</code></div>
+<div>· <code>contagious diffusion（传染扩散）</code></div>
+<div>· <code>hierarchical diffusion（等级扩散）</code></div>
+<div>· <code>stimulus diffusion（刺激扩散）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Historical Causes of Diffusion <span class="cn">/ 扩散的历史动因</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释历史上的贸易、殖民、移民与战争如何驱动文化扩散。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>历史扩散的主要动力包括探险、贸易路线、殖民扩张、移民潮与战争征服。</li>
+<li>丝绸之路等贸易网络连接欧亚，传播了宗教、技术、作物与艺术风格。</li>
+<li>哥伦布大交换在美洲、欧洲、非洲之间交换作物、动物、疾病与人口，深刻重塑全球文化与生态。</li>
+<li>殖民主义强制传播语言、宗教与制度，留下持久的文化景观与语言分布格局。</li>
+<li>时空压缩：交通与通信改善使文化扩散的历史速度不断加快。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>在近代交通革命之前，文化扩散依靠贸易、迁徙、征服与朝圣等缓慢而持久的过程。丝绸之路不仅运送丝绸与香料，也传播了佛教、造纸术与艺术风格；横贯撒哈拉的商路把伊斯兰教带入西非；十字军东征与蒙古帝国也促进了东西交流。FRQ 常给出历史贸易或殖民地图，要求解释文化扩散的路径与后果，答题须把具体机制与空间联系讲清。</p>
+<p>殖民主义是有史以来最强有力的文化扩散力量之一，强制推行宗主国语言、宗教与法律，在美洲、非洲、亚洲留下英语、西班牙语、法语与基督教的空间格局，也造成本土文化受压。易混点：历史扩散并非单向——被殖民者也通过融合与反抗重塑传入文化，形成混血文化与新宗教；疾病传播（如天花）属生物扩散但深刻影响文化人口结构。答题应强调多向、互动与长期后果，避免把扩散写成单向灌输。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>哥伦布大交换</code></div>
+<div>· <code>丝绸之路 / 贸易路线</code></div>
+<div>· <code>殖民主义与文化传播</code></div>
+<div>· <code>时空压缩</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>Contemporary Causes of Diffusion <span class="cn">/ 扩散的当代动因</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析全球化、大众传媒与数字技术如何加速当代文化扩散。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>当代扩散由全球化、跨国公司、大众传媒、互联网与社交媒体驱动，速度空前。</li>
+<li>流行文化（音乐、电影、时尚、快餐）通过全球媒体网络快速传播，常呈等级扩散与传染扩散并存。</li>
+<li>国际旅游、留学与迁移使文化面对面交流，加速观念与生活方式的传播。</li>
+<li>数字平台使信息瞬时全球流通，但也形成「数字鸿沟」与算法回音室。</li>
+<li>文化传播并非均质：地方社会对全球文化进行选择性采纳与再创造（全球本土化）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当代文化扩散的显著特征是速度快、范围广、主体多元。好莱坞电影、韩国流行音乐、日本动漫与美式快餐借助卫星电视、流媒体与社交媒体，几乎同步抵达全球；跨国公司与国际品牌把消费文化铺向各地；旅游与留学带来面对面交流；移民社群维系着跨国的文化网络。FRQ 常要求解释某流行文化或品牌的全球扩散，答题应判断其扩散类型（常先等级后传染）并指出推动技术与空间路径。</p>
+<p>数字时代也带来新的不平等与张力。全球南方与农村地区因基础设施和收入限制，接入互联网的机会不均，形成数字鸿沟；算法推荐强化回音室，可能加剧文化极化而非融合。全球文化进入地方后常被重新诠释，形成「全球本土化」（glocalization），如跨国快餐推出本土口味。易混点：全球扩散不等于文化同质化，地方 often 主动选择、改造甚至抵抗外来文化。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>全球化与大众传媒</code></div>
+<div>· <code>社交媒体 / 流媒体</code></div>
+<div>· <code>数字鸿沟</code></div>
+<div>· <code>全球本土化（glocalization）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>Diffusion of Religion and Language <span class="cn">/ 宗教与语言的扩散</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>以宗教与语言为案例，解释文化扩散的路径及其空间分布结果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>世界主要宗教（基督教、伊斯兰教、佛教、印度教等）各有发源地与扩散路径，如基督教从西亚经罗马帝国与殖民扩散全球。</li>
+<li>语言扩散通过迁移、贸易、殖民与征服实现，英语、西班牙语、法语、阿拉伯语的分布与殖民和贸易密切相关。</li>
+<li>语言家族与语系（如印欧语系）反映语言的历史亲缘与扩散关系。</li>
+<li>通用语（lingua franca）是不同语言群体交流的共同语言，英语是当代最重要的通用语。</li>
+<li>宗教与语言景观（教堂、清真寺、招牌、双语标识）是扩散的可见证据。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>宗教与语言是文化扩散最鲜明的案例。基督教起源于西亚，经罗马帝国传播并在欧洲殖民时代扩散至美洲、非洲与大洋洲；伊斯兰教随阿拉伯商路与帝国扩张横跨北非、中东与东南亚；佛教由印度沿丝绸之路东传至中国、朝鲜半岛与日本。语言方面，印欧语系的广泛分布反映历史上的迁徙与征服。FRQ 常要求描述宗教或语言的扩散路径并判断类型。</p>
+<p>宗教与语言的分布留下了清晰的空间印记。美国南部「圣经带」反映福音派基督教的集中；加拿大魁北克的法语、比利时的语言分界体现语言与身份政治；机场与international都市的通用语标识反映全球交流。易混点：宗教与语言的扩散常不一致——语言可能被采纳而宗教保留，如许多殖民地采纳英语却保留本土信仰；map 上的分布是历史累积的结果，不能据此推断当下潮流。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>世界宗教发源地与扩散</code></div>
+<div>· <code>印欧语系 / 语言家族</code></div>
+<div>· <code>lingua franca（通用语）</code></div>
+<div>· <code>宗教与语言景观</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>Effects of Diffusion <span class="cn">/ 扩散的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>评估文化扩散对文化多样性、身份认同与社会冲突的双重影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文化扩散导致文化变迁、融合与再创造，既可能丰富多样性，也可能造成同质化。</li>
+<li>扩散常伴随文化冲突、身份焦虑与对本土传统的捍卫或复兴运动。</li>
+<li>全球本土化显示地方社会对外来文化的选择性采纳与再创造。</li>
+<li>扩散改变地方景观、经济机会与社会权力关系，影响族群边界与认同。</li>
+<li>扩散的影响因尺度而异：地方层面可见文化混合，全球层面可能出现文化霸权与抵抗。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>文化扩散从来不是中性的过程，它带来深刻而矛盾的影响。积极方面，扩散促进技术交流、文化创新与相互理解，催生混合音乐、融合菜系与新宗教，丰富人类文化多样性；消极方面，强势文化的外扩可能挤压本土传统，造成语言消失与认同危机，甚至引发冲突与排外运动。例如英语全球扩张一方面便利交流，另一方面威胁小语种生存。FRQ 常要求评估扩散的影响，答题须兼顾收益与代价，并落在具体群体与空间上。</p>
+<p>扩散的影响具有尺度差异与双向性。地方社会并非被动接受，而会选择性采纳、改造乃至抵抗外来文化，形成全球本土化与文化复兴运动。易混点：文化同质化与多样性并非简单对立——全球扩散可能同时在某些维度趋同（品牌、服饰）、在另一些维度催生新的地方性（混血身份、本土创新）。答题应避免「全球化消灭文化」或「文化交流全是好事」的极端论调，用双向互动、尺度与能动性的视角，给出有证据的平衡分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>文化同质化 vs 多样性</code></div>
+<div>· <code>文化冲突与身份认同</code></div>
+<div>· <code>hybridity（混合性）</code></div>
+<div>· <code>全球本土化与抵抗</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>culture</b></td><td>文化</td><td>社会共享并学习传递的信念、价值观、规范与符号体系。</td></tr>
+<tr><td class="en"><b>material culture</b></td><td>物质文化</td><td>文化的可见器物层面，如建筑、工具、服饰、饮食。</td></tr>
+<tr><td class="en"><b>nonmaterial culture</b></td><td>非物质文化</td><td>文化的观念层面，如信仰、价值观、语言与制度。</td></tr>
+<tr><td class="en"><b>cultural landscape</b></td><td>文化景观</td><td>人类活动叠加于自然地表形成的可观察文化印记。</td></tr>
+<tr><td class="en"><b>ethnocentrism</b></td><td>民族中心主义</td><td>以本族文化为标准评判其他文化的倾向。</td></tr>
+<tr><td class="en"><b>cultural relativism</b></td><td>文化相对主义</td><td>在文化自身语境中理解其意义的立场。</td></tr>
+<tr><td class="en"><b>acculturation</b></td><td>文化适应</td><td>文化接触后采纳对方部分特征而保留自身核心的过程。</td></tr>
+<tr><td class="en"><b>assimilation</b></td><td>同化</td><td>少数群体被主流吸收、放弃原有文化特征的过程。</td></tr>
+<tr><td class="en"><b>syncretism</b></td><td>文化融合</td><td>不同文化元素结合产生新文化形式的过程。</td></tr>
+<tr><td class="en"><b>multiculturalism</b></td><td>多元文化主义</td><td>主张社会容纳并尊重多种文化并存的理念与政策。</td></tr>
+<tr><td class="en"><b>diffusion</b></td><td>扩散</td><td>文化特征从发源地向其他地区传播的过程。</td></tr>
+<tr><td class="en"><b>relocation diffusion</b></td><td>迁移扩散</td><td>随人口迁移把文化整体带到新地点的扩散类型。</td></tr>
+<tr><td class="en"><b>contagious diffusion</b></td><td>传染扩散</td><td>像传染病般由近及远、逐邻传播的空间扩散。</td></tr>
+<tr><td class="en"><b>hierarchical diffusion</b></td><td>等级扩散</td><td>沿城市或社会等级体系跳跃传播的扩散。</td></tr>
+<tr><td class="en"><b>stimulus diffusion</b></td><td>刺激扩散</td><td>理念被采纳后本土化改造产生新形式的扩散。</td></tr>
+<tr><td class="en"><b>lingua franca</b></td><td>通用语</td><td>不同语言群体之间交流使用的共同语言。</td></tr>
+<tr><td class="en"><b>glocalization</b></td><td>全球本土化</td><td>全球文化进入地方后被选择性采纳与再创造的过程。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 12–17%</span>
+<h2>Political Patterns and Processes<span class="cn">政治模式与过程</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 10 个 Topic</p>
+<p class="unit-intro">本单元把空间视角用于政治现象：政治模式与过程。学生从国家、民族、主权与领土等基本概念出发，考察国家形成与政治过程，学习领土性与地缘政治理论，掌握政治边界的类型与功能，讨论治理形式、地方分权、主权挑战以及向心力与离心力的角力。本单元提供理解国际冲突、民族国家与全球化政治的空间框架，官方权重 12–17%，边界类型与地缘政治是高频考点。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Introduction to Political Geography</td><td>政治地理学导论</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Political Processes</td><td>政治过程</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Political Power and Territoriality</td><td>政治权力与领土性</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Defining Political Boundaries</td><td>政治边界的界定</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">The Function of Political Boundaries</td><td>政治边界的功能</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t4-4-6">4.6</a></td><td class="en">Internal Boundaries</td><td>内部边界</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t4-4-7">4.7</a></td><td class="en">Forms of Governance</td><td>治理形式</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t4-4-8">4.8</a></td><td class="en">Defining Devolutionary Factors</td><td>地方分权的动因</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t4-4-9">4.9</a></td><td class="en">Challenges to Sovereignty</td><td>主权的挑战</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t4-4-10">4.10</a></td><td class="en">Consequences of Centrifugal and Centripetal Forces</td><td>离心力与向心力的结果</td><td><code>SPS</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Introduction to Political Geography <span class="cn">/ 政治地理学导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解政治地理学的研究对象，区分国家、民族与民族国家等核心概念。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治地理学研究政治权力与领土、空间之间的关系，以及国家与边界的空间组织。</li>
+<li>国家（state）是拥有主权与固定边界的政治实体；民族（nation）是共享身份认同与文化的人群。</li>
+<li>民族国家（nation-state）是民族边界与国家边界大致重合的理想类型，如日本、冰岛。</li>
+<li>主权（sovereignty）指国家对其领土与事务拥有最高、排他的权威。</li>
+<li>领土、边界、首都与行政区划是政治地理的基本空间要素。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治地理学关注的是「权力如何组织空间」。最基础的三个概念须分清：state 是国际法意义上的主权国家，nation 是共享语言、文化、历史与认同的人群，nation-state 则是二者大致重合的民族国家（如日本、波兰），但现实中多数国家是多民族国家。FRQ 常要求定义并区分这些概念，答题须给出精确定义与实例，避免把 nation 与 state 混用。</p>
+<p>国家的空间形态影响治理与稳定。紧凑型国家易于治理，狭长型（如智利）与分散型（如印尼、菲律宾群岛）面临沟通与管理挑战；首都位置（中心或边缘）也反映政治考量，如巴西迁都巴西利亚以开发内陆。易混点：国家（country/state）与政府（government）不同——政府是暂时的执政机构，国家是持续的政治实体；民族自决原则并不总导致独立建国。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>state / nation / nation-state</code></div>
+<div>· <code>sovereignty（主权）</code></div>
+<div>· <code>territory（领土）</code></div>
+<div>· <code>国家形态与首都区位</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Political Processes <span class="cn">/ 政治过程</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释国家形成、统一、分裂与非殖民化等政治过程及其空间表现。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国家形成途径包括分裂（fragmentation）、统一（unification）、非殖民化与领土并购。</li>
+<li>统一如 19 世纪德国、意大利由多个邦国合并；分裂如苏联、南斯拉夫解体。</li>
+<li>非殖民化使亚非拉殖民地独立，重塑了世界政治地图，也留下殖民边界问题。</li>
+<li>国家崩溃（state failure）指政府失去对领土的有效控制，如索马里。</li>
+<li>领土扩张与整合常伴随冲突、条约与认同重构。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国家的疆域并非永恒，而是政治过程塑造的结果。统一（unification）把分散的政治单元合并，如 19 世纪德意志与意大利的统一；分裂（fragmentation）把一个国家拆开，如苏联、南斯拉夫、捷克斯洛伐克的解体；非殖民化则在二战后使大批亚非拉殖民地独立，彻底重绘世界政治地图。FRQ 常要求解释国家形成或解体的过程。</p>
+<p>政治过程往往伴随暴力与认同重塑。南斯拉夫解体沿民族与宗教界线爆发内战，显示多民族国家在国家认同脆弱时的风险；国家崩溃（如索马里）则意味着政府丧失对领土与暴力的垄断。易混点：分裂与分离主义运动的成功并不保证稳定，新国家仍可能面临族群冲突；非殖民化不等于真正独立，新国家可能陷入经济依附。答题应避免把政治过程简化为单一原因，结合历史、族群、经济与国际环境综合分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>国家形成：分裂 / 统一 / 非殖民化</code></div>
+<div>· <code>国家崩溃（state failure）</code></div>
+<div>· <code>领土并购</code></div>
+<div>· <code>民族自决与认同重构</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Political Power and Territoriality <span class="cn">/ 政治权力与领土性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解领土性与地缘政治理论，解释权力如何依附于空间。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>领土性（territoriality）指个人、群体或国家对特定空间行使控制并捍卫边界的倾向。</li>
+<li>政治权力通过控制领土、资源与人口来体现，核心区常是权力集中之地。</li>
+<li>麦金德的心脏地带理论（heartland）强调欧亚大陆腹地的战略价值；斯皮克曼的边缘地带（rimland）强调沿海接触区。</li>
+<li>马汉的海权论强调控制海洋交通线对大国崛起的决定作用。</li>
+<li>地缘政治理论为国家安全与对外政策提供空间逻辑，但也常被批评为服务于强权。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>领土性是政治地理学的核心概念：权力总是附着于特定空间，国家通过划定边界、驻军、行政与符号（国旗、首都）来宣示对领土的控制。核心区通常是人口密集、经济发达、权力集中的地带，边疆则是控制的边缘。地缘政治理论试图解释空间与权力的关系：麦金德认为控制欧亚「心脏地带」即控制世界岛，斯皮克曼则强调环绕欧亚的「边缘地带」才是关键，马汉突出海权与交通线。FRQ 常要求解释某理论并联系案例。</p>
+<p>地缘政治理论深刻影响现实政策，如德国的地缘政治学派曾为扩张主义辩护，冷战时期的遏制战略也受其影响。易混点：心脏地带与边缘地带理论是对同一世界地图的不同战略解读，并非事实之争；地缘政治分析常带有国家立场与时代烙印，不能当作中立的科学定律。答题时宜指出理论的历史背景与局限，并用具体地理证据（山脉、平原、出海口、交通线）说明权力为何依附于特定空间。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>territoriality（领土性）</code></div>
+<div>· <code>heartland / rimland 理论</code></div>
+<div>· <code>海权论（马汉）</code></div>
+<div>· <code>核心区与边疆</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Defining Political Boundaries <span class="cn">/ 政治边界的界定</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握政治边界的主要类型，能依据成因判断边界类型。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>边界按与自然/文化景观的关系分自然边界（山脉、河流、海洋）与文化边界（语言、宗教、族群分布）。</li>
+<li>按形成时间分先定边界（antecedent，早于现有文化景观）与后续边界（subsequent，晚于文化景观形成）。</li>
+<li>强加边界（superimposed）由外部强权划定、无视当地族群分布，如非洲许多殖民边界。</li>
+<li>遗留边界（relic）已不再具政治功能但景观上仍可辨，如柏林墙遗迹。</li>
+<li>几何边界（geometric）为直线或经纬线，多见于殖民划分与北美、非洲。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>边界分类是政治地理学的经典内容。自然边界依赖山脉、河流、沙漠等地形，文化边界沿语言、宗教或族群分布；先定边界在人类定居格局形成之前就已存在（如南极、海洋岛屿边界），后续边界则在文化景观形成之后划定，常沿族群或自然特征；强加边界由外来强权划出、无视当地社会，典型如非洲直线国界，割裂族群；几何边界以经纬线或直线划分。FRQ 常要求判断边界类型并说明依据。</p>
+<p>边界类型与后续冲突密切相关。强加的几何边界把同一族群分到不同国家、或把敌对族群塞进同一国家，是非洲与中东许多冲突的根源；自然边界虽看似客观，河流改道或山脉两侧人口变化也会引发争端。易混点：先定与后续强调时间先后，自然与文化强调划界依据，二者维度不同，一种边界可同时是「后续的、文化的」；遗留边界不等于废弃国界，可能只是内部旧线。答题须说明判断依据，避免只凭外观贴标签。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>自然 / 文化边界</code></div>
+<div>· <code>antecedent / subsequent 边界</code></div>
+<div>· <code>superimposed / relic 边界</code></div>
+<div>· <code>geometric（几何）边界</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">TOPIC 4.5</span><h3>The Function of Political Boundaries <span class="cn">/ 政治边界的功能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解边界的分隔、接触、过滤与资源控制功能及其现实影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>边界具有分隔功能，界定国家主权与领土范围，管理人口与货物流动。</li>
+<li>边界也是接触带，促进边境贸易、文化交流与族群互动。</li>
+<li>过滤功能指边界通过签证、关税与检查站控制人员与货物流动。</li>
+<li>边界可成为扩散的屏障，也可作为通道；开放边界促进流动，封闭边界强化控制。</li>
+<li>边界争端常源于资源（水、石油、土地）、战略要地或族群跨境分布。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>边界不只是地图上的线，更具有多重实际功能。它分隔主权、界定管辖范围；同时又是接触与过滤的界面——边境口岸管理人流物流、征收关税、查验签证，既阻挡也引导交流。开放边界（如欧盟申根区）促进人员与商品自由流动，封闭边界（如美墨边界、朝韩非军事区）则强化安全控制但阻碍往来。边界对文化扩散既是屏障又是通道：柏林墙曾阻断东西柏林的人员与思想交流。FRQ 常要求解释边界功能并分析其空间后果。</p>
+<p>边界的严格程度反映国家间关系与在国内的治理需求。边境地区常形成独特的跨境文化与经济带，如美墨边境的加工出口区；资源边界（河流、油田、渔场）则易生争端。易混点：边界的「屏障」与「通道」功能并不矛盾，同一边界对不同人群作用不同——对合法货物是通道，对非法移民是屏障。答题应避免绝对化，说明边界功能随对象、时期与尺度而变化，并落到具体地理证据。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>边界的分隔 / 接触 / 过滤功能</code></div>
+<div>· <code>开放 vs 封闭边界</code></div>
+<div>· <code>屏障 / 通道</code></div>
+<div>· <code>边界争端与资源</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-6">
+<header><span class="tno">TOPIC 4.6</span><h3>Internal Boundaries <span class="cn">/ 内部边界</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解国家内部行政区划与内部边界的作用及其政治意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>内部边界把国家划分为省、州、县等行政单元，是国家治理与地方管理的基础。</li>
+<li>行政区划影响资源分配、政治代表、税收与公共服务供给。</li>
+<li>选区边界（选区重划）直接影响选举结果与族群代表权，可能被操纵。</li>
+<li>内部边界有时沿语言、族群或宗教分布划分，如比利时的语言区。</li>
+<li>少数群体自治与飞地是内部边界的特殊形式。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国家内部同样布满边界。行政区划（州、省、县）把领土分层治理，决定税收、教育与基础设施等公共资源的分配，也塑造地方身份。选区边界尤其敏感：执政党可通过重划把对手选民集中或稀释，即杰利蝾螈，直接影响议席归属。有些内部边界沿族群或语言划分以缓解冲突，如比利时按语言划分大区；也有飞地与自治区等特殊安排。FRQ 常要求解释内部边界的政治后果，答题须联系代表权与资源分配。</p>
+<p>内部边界的划定往往充满博弈。非洲与亚洲一些国家有意把族群混编进不同行政区以防分离；而按族群划分的联邦单元（如印度的语言邦）则回应了群体诉求。易混点：内部边界与外部国界同为「边界」，但内部边界不涉及主权、通常可依国内法调整；选区重划不等于普通行政调整，其政治后果更直接。答题应区分内部与外部边界，说明边界划分的原则（族群、自然、政治考量）及其对公平与稳定的影响。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>行政区划（州 / 省 / 县）</code></div>
+<div>· <code>选区重划 / 杰利蝾螈</code></div>
+<div>· <code>族群与语言边界</code></div>
+<div>· <code>自治与飞地</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-7">
+<header><span class="tno">TOPIC 4.7</span><h3>Forms of Governance <span class="cn">/ 治理形式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较单一制、联邦制与邦联等治理形式及其空间含义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>单一制（unitary）国家权力集中于中央政府，地方权力由中央授予，如法国、日本。</li>
+<li>联邦制（federal）国家权力在中央与地方间宪法划分，如美国、德国、印度。</li>
+<li>邦联（confederation）是主权国家间的松散联合，中央权力很弱，如欧盟在某些方面。</li>
+<li>自治与半自治地区在统一国家内享有特定自我管理权，如苏格兰、魁北克。</li>
+<li>治理形式影响地方分权、政策统一性与族群矛盾的化解方式。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>治理形式决定权力在空间的分配。单一制国家中央权力集中，政策统一、行政效率高，但地方诉求可能受压抑；联邦制在宪法层面划分中央与地方权限，能照顾地区差异、容纳多样性，但可能出现中央与地方博弈；邦联是主权国家间的松散联合，共同处理特定事务而保留独立主权。此外还有自治、附庸国等形式。FRQ 常要求比较治理形式并联系国家案例，答题须给出权力分配方式与实际空间后果。</p>
+<p>治理形式的选择常与国家的规模、族群构成和历史相关。多民族、地域差异大的国家（印度、瑞士）多采用联邦制以维系统一；小而同质的国家（法国、日本）多为单一制。易混点：联邦与邦联的关键区别在于前者是单一主权国家、后者是主权国家联合体；联邦制并不必然民主，单一制也不必然集权到压制地方。答题应依据权力来源（宪法划分或中央授予）判断，并讨论治理形式如何应对分权压力与族群诉求。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>unitary / federal / confederation</code></div>
+<div>· <code>自治与半自治</code></div>
+<div>· <code>权力分配与宪法</code></div>
+<div>· <code>治理形式与族群差异</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-8">
+<header><span class="tno">TOPIC 4.8</span><h3>Defining Devolutionary Factors <span class="cn">/ 地方分权的动因</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别推动地方分权的因素，并联系具体地区解释分离主义运动。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>地方分权（devolution）指中央政府把部分权力下放给地方，可缓解或激化分离压力。</li>
+<li>推动因素包括族群差异、经济不平等、地理边缘化、历史怨恨与外部支持。</li>
+<li>文化独特性（语言、宗教、历史）强化地方认同，是分权诉求的重要基础。</li>
+<li>其他国家或国际组织的支持会增强地方运动的力量。</li>
+<li>典型案例：苏格兰、加泰罗尼亚、魁北克、库尔德地区的自治或独立诉求。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地方分权是当代政治地理的重要现象。当地区居民觉得自己被中央忽视、剥削或文化受压时，就会要求更大自治乃至独立。经济因素常见：资源富集区不满财富被中央抽走（如尼日利亚产油区）；地理边缘化使边远地区感到被遗弃；族群语言与宗教差异强化独特认同；历史记忆与外部支持也为分离运动提供动力。FRQ 常要求分析分权或独立运动的动因，答题须列出多重因素并落到具体地区。</p>
+<p>分权与统一之间存在辩证关系。适度下放权力可缓解紧张、维系国家统一，如英国给予苏格兰自治议会；但让步也可能强化独立诉求，苏格兰 2014 年独立公投虽未通过却持续发酵。易混点：devolution 是权力下放，不等于独立或分裂；离心力与向心力同时作用，结果取决于二者平衡。答题应避免把分离主义归因于单一因素，而要从经济、文化、政治、外部支持等多维度分析，并说明其对国家稳定的影响。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>devolution（地方分权）</code></div>
+<div>· <code>分离主义动因</code></div>
+<div>· <code>族群 / 经济 / 地理边缘化</code></div>
+<div>· <code>苏格兰 / 加泰罗尼亚 / 魁北克</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-9">
+<header><span class="tno">TOPIC 4.9</span><h3>Challenges to Sovereignty <span class="cn">/ 主权的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析全球化与非国家行为体对国家主权提出的挑战。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>主权指国家最高权威，但在当代受到全球化、跨国组织与非国家行为体的侵蚀。</li>
+<li>超国家组织（欧盟、联合国、世界贸易组织）要求成员国让渡部分决策权。</li>
+<li>恐怖主义网络、跨国犯罪、黑客组织等非国家行为体削弱国家对暴力的垄断。</li>
+<li>移民、跨国资本流动、气候变化与国际媒体削弱边界的控制力。</li>
+<li>全球化使经济与文化跨境流动，国家政策自主性受限，但国家仍是最强政治单元。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>传统威斯特伐利亚体系下的主权意味着国家对领土与事务拥有排他权威，但这一权威在当代受到多重挑战。超国家组织如欧盟要求成员国让渡货币、贸易与部分法律权能；联合国与多边条约约束国家行为；跨国公司与国际资本流动削弱经济主权；恐怖网络、跨国犯罪与网络攻击挑战国家对暴力的垄断；气候变化与移民等非传统安全问题也需要国际合作。FRQ 常要求解释对主权的挑战并举例，答题须给出具体机制与实例。</p>
+<p>尽管面临挑战，国家仍是国际体系中最强有力的行为体，主权并未消失而是被重新协商。易混点：超国家组织不同于普通国际组织——前者成员国让渡了部分主权、其决定可约束成员国（如欧盟），后者多为自愿合作；全球化削弱的是国家的部分政策自主性，不等于国家消亡。答题应避免绝对化，用「主权被重新界定与分享」的观点，结合具体组织与议题分析国家权力的变化。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>sovereignty（主权）</code></div>
+<div>· <code>supranational（超国家）组织</code></div>
+<div>· <code>非国家行为体</code></div>
+<div>· <code>全球化与主权重塑</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-10">
+<header><span class="tno">TOPIC 4.10</span><h3>Consequences of Centrifugal and Centripetal Forces <span class="cn">/ 离心力与向心力的结果</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用向心力与离心力框架解释国家的统一与分裂。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>向心力（centripetal forces）促进国家团结与统一，如共同认同、国旗国歌、统一语言与基础设施。</li>
+<li>离心力（centrifugal forces）削弱国家统一，如族群矛盾、宗教冲突、地区经济差距与分离主义。</li>
+<li>国家的稳定取决于向心力与离心力的相对平衡，二者常同时存在。</li>
+<li>有效治理、公平资源分配与包容性认同可增强向心力。</li>
+<li>案例：瑞士以多元包容维系统一，南斯拉夫因离心力压倒向心力而解体。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>向心力与离心力是分析国家稳定的经典框架。向心力把人口凝聚在一起：共同的历史叙事、国旗国歌、官方语言、全国性基础设施与公平的制度都能强化国家认同；离心力则把社会撕裂：族群仇恨、宗教对立、地区发展不均与分离运动。当向心力占优，国家稳定；离心力压倒向心力，国家可能走向分裂。FRQ 常要求用该框架分析某国，答题须列出两类力量并判断平衡。</p>
+<p>两类力量往往交织且随尺度变化。全国层面的共同认同可能与地方层面的族群忠诚并存；经济繁荣期离心力较易被掩盖，危机时则凸显。易混点：向心力不等于「没有冲突」，离心力也不必然导致分裂——关键在于制度能否疏导矛盾。答题应避免静态判断，用动态平衡的观点分析，并落到具体政策（分权、教育、资源分配）如何增强向心力，体现地理与政治过程的结合。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>centripetal / centrifugal forces</code></div>
+<div>· <code>国家统一与分裂</code></div>
+<div>· <code>认同政治</code></div>
+<div>· <code>动态平衡与治理</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>political geography</b></td><td>政治地理学</td><td>研究政治权力与领土、空间关系的地理学分支。</td></tr>
+<tr><td class="en"><b>state</b></td><td>国家</td><td>拥有主权与明确边界的政治实体。</td></tr>
+<tr><td class="en"><b>nation</b></td><td>民族</td><td>共享文化、语言、历史与身份认同的人群。</td></tr>
+<tr><td class="en"><b>nation-state</b></td><td>民族国家</td><td>民族边界与国家边界大致重合的国家类型。</td></tr>
+<tr><td class="en"><b>sovereignty</b></td><td>主权</td><td>国家对领土与事务拥有的最高、排他的权威。</td></tr>
+<tr><td class="en"><b>territoriality</b></td><td>领土性</td><td>个体或国家对特定空间行使控制并捍卫边界的倾向。</td></tr>
+<tr><td class="en"><b>geopolitics</b></td><td>地缘政治</td><td>研究地理空间与国际政治权力关系的理论与实务。</td></tr>
+<tr><td class="en"><b>heartland</b></td><td>心脏地带</td><td>麦金德提出的欧亚大陆腹地战略核心概念。</td></tr>
+<tr><td class="en"><b>rimland</b></td><td>边缘地带</td><td>斯皮克曼提出的环绕欧亚大陆沿海战略区概念。</td></tr>
+<tr><td class="en"><b>antecedent boundary</b></td><td>先定边界</td><td>在人类主要文化景观形成之前既已存在的边界。</td></tr>
+<tr><td class="en"><b>subsequent boundary</b></td><td>后续边界</td><td>在文化景观形成之后划定的边界。</td></tr>
+<tr><td class="en"><b>superimposed boundary</b></td><td>强加边界</td><td>外部强权无视当地族群分布强行划定的边界。</td></tr>
+<tr><td class="en"><b>relic boundary</b></td><td>遗留边界</td><td>已失去政治功能但景观上仍可辨识的旧边界。</td></tr>
+<tr><td class="en"><b>geometric boundary</b></td><td>几何边界</td><td>以直线或经纬线人为划定的边界。</td></tr>
+<tr><td class="en"><b>devolution</b></td><td>地方分权</td><td>中央把部分权力下放给地方的过程。</td></tr>
+<tr><td class="en"><b>centripetal force</b></td><td>向心力</td><td>促进国家团结统一的力量，如共同认同与制度。</td></tr>
+<tr><td class="en"><b>centrifugal force</b></td><td>离心力</td><td>削弱国家统一的力量，如族群冲突与地区差距。</td></tr>
+<tr><td class="en"><b>supranational</b></td><td>超国家</td><td>超越单一国家、成员国让渡部分主权的组织或实体。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 12–17%</span>
+<h2>Agriculture and Rural Land-Use Patterns and Processes<span class="cn">农业与乡村土地利用</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 12 个 Topic</p>
+<p class="unit-intro">本单元研究人类最基本的安全活动在空间的组织：农业与乡村土地利用。学生从农业与聚落形态出发，追溯农业起源与驯化、第二次农业革命与绿色革命，识别世界主要农业生产区域，重点掌握杜能农业区位论，并把农业置于全球体系与供应链中，讨论农业实践的环境社会后果、当代挑战与女性角色。官方权重 12–17%，杜能模型、农业发源地与绿色革命是必考重点。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Introduction to Agriculture</td><td>农业导论</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Settlement Patterns and Survey Methods</td><td>聚落形态与测量方法</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Agricultural Origins and Diffusions</td><td>农业起源与扩散</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">The Second Agricultural Revolution</td><td>第二次农业革命</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t5-5-5">5.5</a></td><td class="en">The Green Revolution</td><td>绿色革命</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t5-5-6">5.6</a></td><td class="en">Agricultural Production Regions</td><td>农业生产区域</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-7">5.7</a></td><td class="en">Spatial Organization of Agriculture</td><td>农业的空间组织</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-8">5.8</a></td><td class="en">Von Thünen Model</td><td>杜能农业区位论</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-9">5.9</a></td><td class="en">The Global System of Agriculture</td><td>全球农业体系</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t5-5-10">5.10</a></td><td class="en">Consequences of Agricultural Practices</td><td>农业实践的结果</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t5-5-11">5.11</a></td><td class="en">Challenges of Contemporary Agriculture</td><td>当代农业的挑战</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t5-5-12">5.12</a></td><td class="en">Women in Agriculture</td><td>农业中的女性</td><td><code>IMP</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Introduction to Agriculture <span class="cn">/ 农业导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解农业地理学的基本概念，区分农业系统类型与土地利用方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>农业是人类栽培作物与饲养动物以获得食物与原料的生产活动，是乡村土地利用的主体。</li>
+<li>生计农业（subsistence）以满足自身消费为主；商品农业（commercial）以市场销售为目的。</li>
+<li>集约农业投入高劳动力或资本以提高单位面积产量；粗放农业投入低、占地广。</li>
+<li>农业区位受自然条件（气候、土壤、地形、水源）与经济条件（市场、交通、地价、政策）共同影响。</li>
+<li>农业与城市化相互联系：城市扩张占用耕地，农业为城市提供粮食与劳动力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农业地理学关注食物生产如何占据并塑造地表。最基础的区分是生计农业与商品农业：前者如撒哈拉以南非洲的小农自给农业，目标是养活家庭；后者如美国玉米带、巴西大豆种植，为市场与出口而生产。按投入强度又分集约与粗放：水稻种植与都市周边园艺属集约，牧场与大规模旱作属粗放。FRQ 常要求区分农业类型并解释区位，答题须给出具体特征与案例。</p>
+<p>农业不是孤立的生产活动，而是嵌入更大的经济与生态系统中。城市化占用优质耕地、推高地价，迫使农业向外迁移或转向高附加值作物；农业也为城市提供粮食、原料与劳动力。易混点：集约与粗放描述的是单位面积投入与产出，不等于规模大小——大规模机械化农场可以很集约；生计与商品也不是绝对二分，许多小农既自给也出售。答题应避免标签化，结合具体地区说明农业系统的混合性与变化。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>subsistence / commercial agriculture</code></div>
+<div>· <code>intensive / extensive farming</code></div>
+<div>· <code>农业区位因素</code></div>
+<div>· <code>农业与城市化关系</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Settlement Patterns and Survey Methods <span class="cn">/ 聚落形态与测量方法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别乡村聚落形态与土地测量制度，理解其空间分布成因。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>乡村聚落分集中式（clustered / nucleated）与分散式（dispersed）两大类。</li>
+<li>集中聚落常见于耕地紧缺、需互助防御或围绕水源/中心的地区；分散聚落常见于土地充裕、独立农场模式。</li>
+<li>聚落形态包括线状（沿河或道路）、环状（围绕中心）、格状（规划网格）等。</li>
+<li>土地测量制度影响景观：美国 township-range 网格制、法国 long-lot（长条地）、英国 metes and bounds（界址测量）。</li>
+<li>测量制度随殖民扩散，形成不同大陆的乡村景观差异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>乡村聚落形态是人地关系的直观体现。集中式聚落（clustered）把住宅聚集，多见于耕地有限、需要共用设施或防御的地区，如中国南方村落、地中海沿岸山城；分散式聚落（dispersed）则表现为独立农舍散布于田野，如美国中西部与澳大利亚。聚落又呈线状（沿河谷或道路）、环状（围绕集市或水源）、格状（规划网格）等形态。FRQ 常要求识别形态并解释成因。</p>
+<p>测量制度的差异是殖民历史的空间遗产。法国移民沿河划分狭长地块（long-lot），使每户都临河、共享水源，在北美与南非留下独特景观；美国独立后以经纬网格快速丈量西部，形成棋盘式农地。易混点：聚落形态与土地测量制度相关但不同——前者指住宅分布格局，后者指地块划分方式；集中聚落不等于集约农业，分散聚落也可能高度集约。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>clustered / dispersed settlement</code></div>
+<div>· <code>线状 / 环状 / 格状聚落</code></div>
+<div>· <code>Township-Range 网格制</code></div>
+<div>· <code>long-lot / metes and bounds</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Agricultural Origins and Diffusions <span class="cn">/ 农业起源与扩散</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明主要农业发源地与驯化过程，解释农业的扩散路径。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>农业独立起源于多个发源地（hearths），如西亚新月沃地、东亚、中美洲、安第斯、萨赫勒与新几内亚。</li>
+<li>驯化（domestication）是人类长期选择培育野生植物与动物、改变其基因与性状的过程。</li>
+<li>主要驯化作物包括西亚的小麦大麦、东亚的水稻小米、中美洲的玉米、安第斯的马铃薯。</li>
+<li>农业从发源地沿贸易、迁徙与殖民路线向外扩散，改变了全球人口与文化格局。</li>
+<li>不同发源地的作物组合与农业系统塑造了区域饮食与文化差异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农业并非单一源头，而是在多个发源地独立兴起。西亚「新月沃地」约一万年前驯化了小麦、大麦并饲养牛羊；东亚驯化水稻与小米；中美洲驯化玉米与豆类；安第斯地区驯化马铃薯与羊驼；非洲萨赫勒驯化高粱与珍珠粟。驯化是人类通过长期选育改变野生物种性状的过程，使作物更高产、更易收获。FRQ 常要求指出某作物的发源地并解释农业扩散的影响。</p>
+<p>农业起源与扩散深刻改变了人类命运，也带来代价。定居农业支撑人口增长与文明，但也导致疾病传播、社会分化与劳作强度上升。易混点：发源地（hearth）指独立驯化中心，与后来的扩散目的地不同；许多地区出现的是本地已有作物的「二次扩散」而非全新起源。答题应区分发源地与扩散路径，结合具体作物说明其空间扩散，并评价农业革命对人口与环境的双重影响。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>农业发源地（hearths）</code></div>
+<div>· <code>domestication（驯化）</code></div>
+<div>· <code>小麦 / 水稻 / 玉米 / 马铃薯</code></div>
+<div>· <code>农业扩散路径</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>The Second Agricultural Revolution <span class="cn">/ 第二次农业革命</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解第二次农业革命的技术创新及其与工业革命和城市化的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第二次农业革命发生于 17–19 世纪的欧洲与北美，以技术与管理创新大幅提升农业产量。</li>
+<li>关键创新包括轮作（crop rotation）、条播机、杂交育种、机械化与化肥的使用。</li>
+<li>轮作（如诺福克四圃制）恢复土壤肥力、提高土地利用率，减少休耕。</li>
+<li>农业产量增长为工业革命提供粮食、劳动力、原料与资本，支撑城市化。</li>
+<li>同期圈地运动把公地转为私有农场，改变乡村社会结构与土地关系。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第二次农业革命发生在工业革命前后，通过系统的技术创新显著提高农业生产力。轮作制度（如诺福克四圃制）以小麦、萝卜、大麦、三叶草轮换，恢复土壤肥力、取消休耕；条播机取代撒播提高发芽率，随后机械化收割、杂交育种与化肥进一步大幅提高产量，使更少农民养活更多人口，为工业革命提供粮食与劳动力。FRQ 常要求解释农业创新的连锁影响。</p>
+<p>这场革命也伴随深刻的社会代价。圈地运动把公共土地转为私人所有，许多小农失去生计、流入城市成为无产阶级，乡村社会结构被重塑。易混点：第二次农业革命不同于约一万年前的「第一次」农业起源，也不同于 20 世纪的绿色革命；它发生在欧洲并向殖民地扩散，与资本主义和工业化紧密相连。答题应把技术、土地制度与社会后果结合，说明农业变革如何既支撑又改造了工业社会。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>第二次农业革命</code></div>
+<div>· <code>轮作（诺福克四圃制）</code></div>
+<div>· <code>机械化 / 条播 / 化肥</code></div>
+<div>· <code>圈地运动与城市化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-5">
+<header><span class="tno">TOPIC 5.5</span><h3>The Green Revolution <span class="cn">/ 绿色革命</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>评价绿色革命的技术、增产效果与社会环境代价。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>绿色革命是 20 世纪中期以提高粮食产量为目标的农业技术革新，由诺曼·博洛格等推动。</li>
+<li>核心技术为高产作物品种（HYV）、化肥、农药、灌溉与机械化，率先在墨西哥、菲律宾、印度推广。</li>
+<li>显著提高了小麦、水稻产量，使许多发展中国家减少饥荒、实现粮食自给。</li>
+<li>代价包括土壤退化、水资源过度抽取、农药污染、生物多样性下降与农民对投入品的依赖。</li>
+<li>收益分配不均：大农场获益更多，小农可能因买不起投入而被边缘化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>绿色革命始于 20 世纪 40–60 年代，以诺贝尔奖得主诺曼·博洛格在墨西哥培育高产小麦为起点，随后国际水稻研究所培育高产水稻，在菲律宾、印度、印度尼西亚等地推广。其技术包包括高产改良品种（HYV）、化肥、农药、灌溉与机械，大幅提高单产，使印度摆脱饥荒、实现粮食自给，全球粮食产量显著增长。FRQ 常要求解释绿色革命的措施与效果，答题须点明技术组合与产量、人口的关系。</p>
+<p>绿色革命的代价与不平等同样明显。高产种子依赖化肥与灌溉，使大农场受益更多、小农负担加重；过度抽水导致地下水位下降，化肥农药污染水土，单一品种降低生物多样性，农民对商业投入品形成依赖。易混点：绿色革命主要是技术—投入驱动的增产，与第二次农业革命的机械化/轮作阶段不同；其「成功」须区分产量增长与公平、可持续性。答题应做辩证评价，既承认避免大规模饥荒的成就，也分析环境与社会成本。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>绿色革命 / 高产变种（HYV）</code></div>
+<div>· <code>诺曼·博洛格</code></div>
+<div>· <code>化肥 / 灌溉 / 农药投入</code></div>
+<div>· <code>环境代价与分配不均</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-6">
+<header><span class="tno">TOPIC 5.6</span><h3>Agricultural Production Regions <span class="cn">/ 农业生产区域</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别世界主要农业生产区域及其自然与经济区位条件。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>商品谷物农业（小麦、玉米）集中于温带草原区，如美国大平原、乌克兰、阿根廷潘帕斯。</li>
+<li>乳畜业靠近城市市场，如美国东北部、西欧，因鲜奶易腐需接近消费者。</li>
+<li>种植园农业集中于热带，生产咖啡、可可、甘蔗、香蕉等出口作物，常见于拉美、东南亚、非洲。</li>
+<li>水稻种植集中于东亚、东南亚、南亚季风区，劳动集约、依赖灌溉。</li>
+<li>地中海农业种植葡萄、橄榄、柑橘，分布于地中海气候区。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>世界农业生产呈现鲜明的区域专门化。美国玉米带与小麦带依托温带草原的肥沃土壤与机械化，成为全球粮仓；乳畜业集中在东北部与西欧，因为鲜奶易腐、需靠近城市市场；热带种植园分布在拉美、东南亚与非洲，生产咖啡、甘蔗、橡胶等出口作物；东亚、东南亚季风区的水稻种植劳动集约、依赖灌溉与人力。FRQ 常要求识别农业区域并解释其区位条件。</p>
+<p>农业区域的形成是区位因素综合作用的结果。气候决定可种作物，土壤与地形影响机械化，市场距离决定易腐品布局（如乳畜业），交通与冷藏使远距离供应生鲜成为可能，政策与贸易则塑造出口农业。易混点：同名农业带在不同大陆自然条件相似但经营方式不同（如美国家庭农场与 Ukrainian 集体农场）；「农业区域」是概括性模式，实际存在混合与过渡。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>商品谷物农业 / 乳畜业</code></div>
+<div>· <code>热带种植园农业</code></div>
+<div>· <code>水稻种植 / 地中海农业</code></div>
+<div>· <code>农业区域区位条件</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-7">
+<header><span class="tno">TOPIC 5.7</span><h3>Spatial Organization of Agriculture <span class="cn">/ 农业的空间组织</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解农业空间组织的区位逻辑，包括竞租、专门化与全球供应链。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>农业空间组织指农业活动在地表的选择与布局，核心是地价、运输成本与收益的权衡。</li>
+<li>竞租（bid-rent）理论：地价随距市场距离增加而下降，高价作物可承担近市场高地价。</li>
+<li>农业专门化使各地区依据比较优势集中生产特定作物，提高效率和贸易依赖。</li>
+<li>交通改善与冷藏技术使农业摆脱市场紧邻限制，形成远距离供应与反季节生产。</li>
+<li>全球供应链把生产、加工、运输、销售分散到多国，农业嵌入全球经济网络。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农业的空间组织遵循经济理性的区位逻辑。竞租理论指出，土地价格随距市场距离增加而下降，因此单位面积收益高、运费敏感的活动（如蔬菜、花卉、乳品）愿付高价占据近市场土地，而粗放的大田作物与放牧则布局在远郊。交通与冷藏技术进步削弱了距离约束，使加州蔬菜可冬季供应全美、荷兰花卉空运全球。FRQ 常要求解释某农业布局的区位逻辑，答题须把地价、运费与作物特性相连。</p>
+<p>现代农业的空间组织已高度全球化。一颗咖啡豆可能种植于埃塞俄比亚、加工于巴西、烘焙于欧洲、销售于全球，供应链各环节分布在不同国家。易混点：竞租理论是杜能模型的经济基础，但现实中城市不止一个、交通非均匀、政府政策与全球化都会扭曲同心圆格局；专门化提高效率的同时也增加了对外部市场与投入的依赖风险。答题应说明经典理论的假设与局限，并联系全球供应链显示空间组织的复杂性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>竞租（bid-rent）理论</code></div>
+<div>· <code>农业专门化与比较优势</code></div>
+<div>· <code>交通 / 冷藏与反季节供应</code></div>
+<div>· <code>全球农业供应链</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-8">
+<header><span class="tno">TOPIC 5.8</span><h3>Von Thünen Model <span class="cn">/ 杜能农业区位论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握杜能农业区位论的同心圆结构、假设、意义与局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>杜能农业区位论由德国经济学家约翰·冯·杜能于 1826 年提出，用孤立国模型解释农业土地利用。</li>
+<li>模型假设：单一城市市场、均质平原、均匀交通、运费与距离成正比、农民理性追求利润最大化。</li>
+<li>土地利用呈同心圆：最近的自由农业区（蔬菜、鲜奶）、其外林业区、再外谷物农业区、最外畜牧业与荒地。</li>
+<li>核心机制是地租与运输成本的权衡：易腐、运费高的活动近市场，粗放活动远市场。</li>
+<li>局限：假设过于理想化，忽略多城市、地形、政策与全球化；现代可用于解释市场园艺与都市农业。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>杜能模型是农业区位论的经典。它假设一个「孤立国」：中央一个城市市场、周围是均质平原、道路均匀、运费随距离线性增加。在此条件下，不同农业活动按运输成本与地租的竞争能力排列成同心圆：最内圈是蔬菜与鲜奶等易腐、运费高的自由农业，向外依次为林业（木材笨重）、谷物农业，最外是粗放畜牧与荒地。FRQ 常要求画出或解释杜能圈，答题须说明每一带的作物及其运费—地租逻辑。</p>
+<p>杜能模型的价值在于揭示运输成本与地价对土地利用的系统影响，仍是理解都市周边农业（市场园艺、乳畜、观光农业）的基础。易混点：模型是理想化的演绎结果，现实中多中心城市、河流与高速路、政府补贴、全球化冷藏链都会使同心圆变形甚至反向（如远郊廉价进口蔬菜）；「林业在内圈」是因木材笨重运费高，并非因为树木需近市场。答题应能陈述假设、圈层顺序与机制，并评价其现代适用性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>杜能同心圆农业带</code></div>
+<div>· <code>运输成本与地租权衡</code></div>
+<div>· <code>孤立国模型假设</code></div>
+<div>· <code>模型的局限与现代适用性</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-9">
+<header><span class="tno">TOPIC 5.9</span><h3>The Global System of Agriculture <span class="cn">/ 全球农业体系</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解 agribusiness 与全球农业供应链的运作及其影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球农业体系由跨国农业综合企业（agribusiness）、商品链与国际贸易网络构成。</li>
+<li>agribusiness 涵盖种子、化肥、农机、种植、加工、运输、零售的全链条，常由少数跨国公司主导。</li>
+<li>全球商品链把生产、加工与销售分散到不同国家，发展中国家常提供原料与廉价劳动力。</li>
+<li>发达国家农业补贴影响全球价格，可能压低发展中国家农产品竞争力。</li>
+<li>粮食安全与供应链脆弱性成为全球关注，如气候变化与冲突引发的粮食危机。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现代农业已高度工业化与全球化。农业综合企业（agribusiness）把种子、化肥、农机、种植、加工、物流与零售整合为一条由跨国公司主导的全球商品链：巴西的大豆、东南亚的棕榈油、非洲的可可，往往在本国种植、他国加工、全球销售。FRQ 常要求描述全球农业体系的运作并分析其对生产者与消费者的影响，答题须指出链条各环节的空间分工与权力不均。</p>
+<p>全球农业体系带来效率也带来风险。它降低食品成本、丰富选择，却使粮食供应受制于遥远产地的气候、冲突与物流，供应链中断可引发危机；单一作物与单一品种也加剧生态脆弱性。易混点：agribusiness 不等同于传统农场，它强调工商资本对全链条的整合；全球贸易中「比较优势」常与补贴、历史不平等交织，并非纯粹市场结果。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>agribusiness（农业综合企业）</code></div>
+<div>· <code>全球商品链</code></div>
+<div>· <code>农业补贴与贸易</code></div>
+<div>· <code>粮食安全与供应链</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-10">
+<header><span class="tno">TOPIC 5.10</span><h3>Consequences of Agricultural Practices <span class="cn">/ 农业实践的结果</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析农业实践对环境与社会产生的正负后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>农业扩张导致森林砍伐、湿地排干与生物多样性丧失，如亚马孙雨林毁林开垦。</li>
+<li>灌溉与化肥带来土壤盐碱化、地下水超采、水体富营养化与农药污染。</li>
+<li>单一栽培（monoculture）降低生态韧性、加剧病虫害风险并消耗土壤养分。</li>
+<li>集约化与土地集中使小农失地、农村贫困与人口外流，加剧城乡不平等。</li>
+<li>农业也是温室气体来源之一（稻田甲烷、化肥氧化亚氮、牲畜甲烷）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农业在养活人口的同时深刻改变环境。为扩大耕地，热带雨林被砍伐（如亚马孙）、湿地被排干，生物多样性锐减；长期灌溉在干旱区引发土壤盐碱化，过度抽取地下水造成地面沉降（如印度旁遮普、华北平原）；化肥农药污染水体、导致富营养化；单一栽培耗尽地力、削弱抗灾能力。FRQ 常要求分析某农业实践的环境社会后果，答题须给出具体机制与案例，避免泛泛说「破坏环境」。</p>
+<p>农业的环境与社会后果密切相关且存在尺度差异。局地看是土壤退化与农民失地，全球看则涉及碳排放与粮食安全。易混点：农业既有负面外部性，也提供生态系统服务（如农田景观、碳汇），不能一味否定；「可持续集约化」试图在提高产量的同时减少环境代价。答题应避免简单二分，用具体数据或案例支撑，并讨论不同群体（农民、消费者、生态环境）之间的利益权衡。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>森林砍伐 / 土地退化</code></div>
+<div>· <code>盐碱化 / 地下水超采</code></div>
+<div>· <code>单一栽培（monoculture）</code></div>
+<div>· <code>农业外部性与社会代价</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-11">
+<header><span class="tno">TOPIC 5.11</span><h3>Challenges of Contemporary Agriculture <span class="cn">/ 当代农业的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别当代农业在粮食安全、气候与可持续性方面的挑战及应对。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>气候变化带来高温、干旱、洪涝与病虫害，威胁作物产量与粮食安全。</li>
+<li>水资源短缺可耕地有限，要求提高用水效率与保护土壤。</li>
+<li>人口增长与饮食结构变化推高粮食需求，加剧土地与资源压力。</li>
+<li>可持续农业、有机农业、精准农业与保护性耕作试图减少环境影响。</li>
+<li>转基因作物（GMO）与生物技术提高抗性但引发健康、环境与知识产权争议。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当代农业面临多重压力。气候变化使极端天气频发、降水格局改变，威胁主产区产量；淡水资源日益紧张、可耕地接近上限，而人口增长与肉类消费上升推高粮食需求。应对措施包括精准农业（用 GPS 与传感器按需施肥灌溉）、保护性耕作、节水灌溉、抗逆育种与转基因技术，以及减少食物浪费。FRQ 常要求解释某挑战并提出可持续对策，答题须把问题、机制与应对策略连成逻辑链，并联系具体地区。</p>
+<p>技术与政策应对伴随争议。转基因作物可提高抗虫抗旱能力、减少农药，但引发对生态影响、企业垄断与长期健康的不确定性担忧；有机农业环境友好但产量较低、成本较高。易混点：可持续农业不等同于有机农业，前者强调经济、社会、环境三者的平衡，可采用多种技术；「粮食安全」不仅是产量问题，还涉及获取、营养与稳定性。答题应避免技术乐观或悲观，用权衡视角分析不同方案的适用条件与代价。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>气候变化与粮食安全</code></div>
+<div>· <code>精准农业 / 节水灌溉</code></div>
+<div>· <code>转基因（GMO）争议</code></div>
+<div>· <code>可持续农业三支柱</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-12">
+<header><span class="tno">TOPIC 5.12</span><h3>Women in Agriculture <span class="cn">/ 农业中的女性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解女性在农业中的角色、面临的性别差距及其对粮食安全的贡献。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>在撒哈拉以南非洲等地区，女性承担大量农业劳动，是粮食生产的主力。</li>
+<li>女性农民常面临土地所有权、信贷、技术、培训与市场准入方面的系统性障碍。</li>
+<li>性别不平等降低农业效率，赋权女性可显著提高产量与家庭营养。</li>
+<li>男性外出务工使女性成为「女性当家」农户的主要管理者。</li>
+<li>国际机构强调缩小性别差距是提升粮食安全与农村发展的关键。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>女性在全球农业中扮演关键却常被低估的角色。在撒哈拉以南非洲与南亚，女性承担从播种、除草到收获、加工的大量劳动，并负责家庭粮食安全；随着男性外出务工，女性成为许多农户的实际管理者。然而她们往往缺乏土地所有权、信贷、改良种子、机械化与市场渠道，导致生产效率受限。FRQ 常要求解释性别差距如何影响农业与粮食安全，答题须给出具体障碍与赋权带来的效益，并有数据或地区案例支撑。</p>
+<p>赋权女性被证明是高回报的发展策略。研究显示，若女性获得与男性同等的生产资源，农业产量可显著提升，家庭营养与儿童教育也会改善。易混点：女性在农业中的高参与度不等于高决策权，劳动投入与控制资源是两回事；「女性化农业」既是赋权机会，也可能是男性外出后负担转移的结果。答题应避免把女性视为被动受害者或笼统赞美，而要分析权利、资源与决策的结构性差异及其空间表现。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>女性农民的角色</code></div>
+<div>· <code>土地权 / 信贷 / 技术差距</code></div>
+<div>· <code>性别赋权与产量</code></div>
+<div>· <code>粮食安全与农村发展</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>agriculture</b></td><td>农业</td><td>栽培作物与饲养动物以获取食物和原料的生产活动。</td></tr>
+<tr><td class="en"><b>subsistence agriculture</b></td><td>生计农业</td><td>以满足自身或家庭消费为主要目的的农业。</td></tr>
+<tr><td class="en"><b>commercial agriculture</b></td><td>商品农业</td><td>以市场销售和利润为目的的农业。</td></tr>
+<tr><td class="en"><b>intensive agriculture</b></td><td>集约农业</td><td>单位面积投入大量劳动力或资本以提高产量的农业。</td></tr>
+<tr><td class="en"><b>extensive agriculture</b></td><td>粗放农业</td><td>投入低、占地面积大、单位面积产量较低的农业。</td></tr>
+<tr><td class="en"><b>clustered settlement</b></td><td>集中聚落</td><td>住宅集中分布的乡村聚落形态。</td></tr>
+<tr><td class="en"><b>dispersed settlement</b></td><td>分散聚落</td><td>住宅分散、独立农场广布的乡村聚落形态。</td></tr>
+<tr><td class="en"><b>long-lot</b></td><td>长条地制</td><td>沿河或道路划分狭长地块的土地测量制度。</td></tr>
+<tr><td class="en"><b>domestication</b></td><td>驯化</td><td>通过长期选育改变野生物种性状使之适于人类利用的过程。</td></tr>
+<tr><td class="en"><b>agricultural hearth</b></td><td>农业发源地</td><td>农业或某作物被独立驯化起源的地理区域。</td></tr>
+<tr><td class="en"><b>crop rotation</b></td><td>轮作</td><td>按季节在同一田地轮换种植不同作物以保持肥力的做法。</td></tr>
+<tr><td class="en"><b>Green Revolution</b></td><td>绿色革命</td><td>20 世纪中期以高产种子与化学投入大幅增产的农业技术革新。</td></tr>
+<tr><td class="en"><b>high-yield variety</b></td><td>高产变种</td><td>经育种改良、单位面积产量高的作物品种，简称 HYV。</td></tr>
+<tr><td class="en"><b>Von Thünen model</b></td><td>杜能农业区位论</td><td>以运输成本与地租解释农业土地利用同心圆格局的经典模型。</td></tr>
+<tr><td class="en"><b>bid-rent</b></td><td>竞租</td><td>地价随距市场距离变化的理论，决定不同活动的区位。</td></tr>
+<tr><td class="en"><b>agribusiness</b></td><td>农业综合企业</td><td>整合种子、生产、加工、运输与销售全链条的农业工商体系。</td></tr>
+<tr><td class="en"><b>monoculture</b></td><td>单一栽培</td><td>大面积长期种植单一作物的耕作方式。</td></tr>
+<tr><td class="en"><b>food security</b></td><td>粮食安全</td><td>所有人在任何时候都能获得充足、安全、营养食物的状态。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u6">
+<div class="unit-head"><span class="unit-tag">UNIT 6 · 12–17%</span>
+<h2>Cities and Urban Land-Use Patterns and Processes<span class="cn">城市与城市土地利用</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 11 个 Topic</p>
+<p class="unit-intro">本单元转向人类最密集的聚居形态：城市与城市土地利用。学生从城市化起源、城市的 site 与 situation 出发，比较全球城市，理解全球化下的世界城市体系，掌握城市规模分布（位序—规模法则、首位城市、中心地理论）与三大城市内部结构模型，讨论密度与土地利用、基础设施、城市可持续性、城市数据与城市变化挑战。官方权重 12–17%，中心地理论与三大城市模型是核心必考点。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t6-6-1">6.1</a></td><td class="en">The Origin and Influences of Urbanization</td><td>城市化的起源与影响</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t6-6-2">6.2</a></td><td class="en">Cities Across the World</td><td>世界各地的城市</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t6-6-3">6.3</a></td><td class="en">Cities and Globalization</td><td>城市与全球化</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t6-6-4">6.4</a></td><td class="en">The Size and Distribution of Cities</td><td>城市的规模与分布</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t6-6-5">6.5</a></td><td class="en">The Internal Structure of Cities</td><td>城市内部结构</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t6-6-6">6.6</a></td><td class="en">Density and Land Use</td><td>密度与土地利用</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t6-6-7">6.7</a></td><td class="en">Infrastructure</td><td>基础设施</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t6-6-8">6.8</a></td><td class="en">Urban Sustainability</td><td>城市可持续性</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t6-6-9">6.9</a></td><td class="en">Urban Data</td><td>城市数据</td><td><code>IMP</code></td></tr>
+<tr><td><a href="#t6-6-10">6.10</a></td><td class="en">Challenges of Urban Changes</td><td>城市变化的挑战</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t6-6-11">6.11</a></td><td class="en">Challenges of Urban Sustainability</td><td>城市可持续性的挑战</td><td><code>SPS</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t6-6-1">
+<header><span class="tno">TOPIC 6.1</span><h3>The Origin and Influences of Urbanization <span class="cn">/ 城市化的起源与影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释城市起源的条件，区分 site 与 situation 并描述城市化进程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市化指人口向城市集中、城市数量与规模扩大的过程，是人类社会结构转型的标志。</li>
+<li>城市起源依赖农业剩余、人口密集、贸易与交换、行政与防御功能。</li>
+<li>site 指城市的自然地理条件（地形、水源、港湾），situation 指城市相对于其他地方的区位与联系。</li>
+<li>最早的城市出现在美索不达米亚、尼罗河谷、印度河与黄河流域等农业发达区。</li>
+<li>世界城市化水平持续提高，发展中国家城市化速度最快，且常伴随过度城市化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市化的前提是农业剩余：当农业能养活超出农民自身的人口，一部分人便可脱离土地，聚集于交通便利、水源充足、可防御的地点从事贸易、手工艺与治理。site 描述城市所在地的自然条件（如临河、港湾、平原），situation 描述其与外部的联系与相对位置（如处于贸易路线交汇点）。FRQ 常要求区分 site 与 situation 并分析某城市的兴起，答题须分别列出具体条件与联系。</p>
+<p>城市化是全球性趋势，但路径各异。发达国家城市化早、水平高，现多进入郊区化与逆城市化阶段；发展中国家城市化晚、速度快，常出现人口涌入超出就业与住房供给的「过度城市化」，形成大片非正式住区。易混点：城市化水平（城市人口比重）与城市化速度不同，前者高不等于后者快；site 是「在哪里」的自然条件，situation 是「与谁相连」的区位关系。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>urbanization（城市化）</code></div>
+<div>· <code>site / situation</code></div>
+<div>· <code>农业剩余与城市起源</code></div>
+<div>· <code>过度城市化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-2">
+<header><span class="tno">TOPIC 6.2</span><h3>Cities Across the World <span class="cn">/ 世界各地的城市</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较不同区域城市化的特征，理解殖民遗产与发展阶段对城市的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>不同地区城市化路径差异显著：欧洲工业化驱动、北美郊区化、拉美过度城市化、非洲快速但贫困化。</li>
+<li>殖民主义塑造了许多发展中国家的城市体系，港口与行政城市优先发展，内陆相对滞后。</li>
+<li>发展中国家城市常出现非正式住区（squatter settlements）与自住自建住房。</li>
+<li>发达国家内城衰败与郊区化并存，近年出现再城市化与绅士化。</li>
+<li>东亚城市（如中国、日本、韩国）以高密度、快速扩张与强政府规划为特征。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>世界城市呈现鲜明的区域差异。欧洲城市多随工业化成长，历史悠久、中心区保存完好；美国城市经历郊区化与汽车主导的扩张，内城曾长期衰败；拉丁美洲快速城市化超过工业与住房供给，墨西哥城、圣保罗周边形成庞大贫民区；非洲城市增长最快但贫困与基础设施不足突出；东亚城市则以高密度、地铁导向与强势规划见长。FRQ 常要求比较不同地区城市化的差异，答题须结合历史、经济与制度背景，给出具体城市案例。</p>
+<p>殖民遗产深刻影响发展中国家的城市体系。殖民者建设港口与行政中心以 extraction 资源，形成沿海强、内陆弱的结构，独立后仍延续。非正式住区是快速城市化的普遍现象，居民自建住房、缺乏产权与基础设施。易混点：过度城市化指城市化水平超出工业化与就业承载能力，不同于正常城市化；内城衰败与绅士化是不同阶段的现象，后者是资本回流中心区的结果。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>区域城市化路径比较</code></div>
+<div>· <code>殖民遗产与城市体系</code></div>
+<div>· <code>非正式住区（squatter settlements）</code></div>
+<div>· <code>内城衰败 / 绅士化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-3">
+<header><span class="tno">TOPIC 6.3</span><h3>Cities and Globalization <span class="cn">/ 城市与全球化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解全球城市与世界城市体系在全球化中的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球城市（global city）是全球经济体系的控制与协调中心，如纽约、伦敦、东京。</li>
+<li>世界城市假说（萨斯基亚·萨森）强调金融、总部经济与专业服务集中于少数全球城市。</li>
+<li>全球城市通过金融网络、跨国公司总部、交通与通信枢纽相互连接，形成等级体系。</li>
+<li>全球化使城市既受益于资本与人才流入，也面临不平等、成本上升与产业外迁。</li>
+<li>世界城市等级反映城市在全球经济中的功能与控制力，而非单纯人口规模。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球化重塑了城市的功能与地位。少数学者所称的全球城市——纽约、伦敦、东京、香港、新加坡——集中了跨国公司总部、金融交易所、法律与咨询等高端生产者服务，成为全球资本流动的控制节点，通过航空、金融与信息网络彼此相连。它们虽人口未必最多，却拥有远超规模的全球影响力。FRQ 常要求解释全球城市的特征与功能，答题须指出总部经济、金融与专业服务的集聚，并联系具体城市的全球联系。</p>
+<p>全球化对城市是把双刃剑。它带来投资、就业与多元文化，也推高房价、加剧贫富分化，并使城市易受全球金融波动与产业转移冲击。世界城市形成等级体系，二级城市争取升格，而许多城市被边缘化。易混点：全球城市不等于 megacity（人口超千万的大城市）——后者强调规模，前者强调全球经济控制功能；城市等级反映功能而非仅是人口。答题应区分规模与功能，结合全球网络分析城市之间的等级与联系。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>global city（全球城市）</code></div>
+<div>· <code>世界城市假说</code></div>
+<div>· <code>总部经济 / 生产者服务</code></div>
+<div>· <code>全球城市等级体系</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-4">
+<header><span class="tno">TOPIC 6.4</span><h3>The Size and Distribution of Cities <span class="cn">/ 城市的规模与分布</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握位序—规模法则、首位城市与中心地理论，解释城市规模分布。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>位序—规模法则（rank-size rule）：城市人口约为最大城市的 1/n（第 n 位城市）。</li>
+<li>首位城市（primate city）远大于第二位城市，通常为首都，集中国家政治经济功能，如墨西哥城、曼谷。</li>
+<li>中心地理论（克里斯塔勒）解释城市作为中心地按等级与服务范围分布，呈六边形网络。</li>
+<li>高等级中心地数量少、服务范围大、提供专门服务；低等级中心地多、服务范围小、提供日常服务。</li>
+<li>国家城市体系受历史、交通、行政与经济发展影响，呈现等级与空间分布规律。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市规模分布有两个经典概括。位序—规模法则指出，若最大城市人口为 P，则第 n 位城市约为 P/n， distribu 较为均衡，如美国；首位城市分布则由一国最大城市远超其他城市，往往是首都，如墨西哥城、曼谷、布达佩斯，集中了不成比例的政治与经济功能。FRQ 常要求判断分布模式并解释，答题须用到这些概念。</p>
+<p>城市规模分布反映国家发展与历史路径。首位城市常见于殖民或中央集权国家，可能带来「首位城市扭曲」——过度集中与区域不平衡；美国多中心均衡分布则与联邦制、多核心经济相关。易混点：rank-size 与 primate 是两种理想类型，现实中多数国家处于两者之间；中心地理论假设均质平原与理性消费者，现实中地形、交通与行政会改造六边形格局。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>rank-size rule（位序—规模法则）</code></div>
+<div>· <code>primate city（首位城市）</code></div>
+<div>· <code>central place theory（中心地理论）</code></div>
+<div>· <code>中心地等级与服务范围</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-5">
+<header><span class="tno">TOPIC 6.5</span><h3>The Internal Structure of Cities <span class="cn">/ 城市内部结构</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握同心圆、扇形与多核心三大城市内部地域结构模型。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>同心圆模型（伯吉斯）以 CBD 为中心向外扩展为过渡带、工人住宅带、中产住宅带与通勤带。</li>
+<li>扇形模型（霍伊特）认为城市沿交通线呈楔形向外扩展，高级住宅区占一侧扇形。</li>
+<li>多核心模型（哈里斯—厄尔曼）认为城市有多个核心（如 CBD、工业区、大学、机场），各自吸引特定活动。</li>
+<li>三大模型主要基于北美城市，欧洲与拉美城市结构不同（欧洲内城保存好、拉美有边缘贫民区）。</li>
+<li>城市内部社会空间分异反映收入、族群与生命周期的空间分异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>解释城市内部土地利用的经典模型有三个。伯吉斯的同心圆模型把城市视为以中央商务区（CBD）为中心的圈层：过渡带（移民与贫民、工业混杂）、工人住宅带、中产住宅带与最外的通勤带，城市像同心圆般向外侵入演替。霍伊特的扇形模型强调交通线的作用，城市沿主要干道呈楔形扩展，高级住宅占据环境较好的一侧。FRQ 常要求识别并比较模型，答题须画出或描述各模型的空间形态与机制。</p>
+<p>三大模型是基于北美（尤其芝加哥）的经验概括，适用性有限。欧洲城市因历史保护，中心区仍住有各阶层；拉美与非洲城市常见中心商务区与外围贫民住区并置、缺乏明显的同心过渡带。多核心模型更贴近当代多中心大都市。易混点：同心圆的「圈层」是理想化演替结果，不是行政边界；扇形强调交通廊道，多核心强调多个集聚中心，三者解释重点不同。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>同心圆模型（伯吉斯）</code></div>
+<div>· <code>扇形模型（霍伊特）</code></div>
+<div>· <code>多核心模型（哈里斯—厄尔曼）</code></div>
+<div>· <code>CBD 与社会空间分异</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-6">
+<header><span class="tno">TOPIC 6.6</span><h3>Density and Land Use <span class="cn">/ 密度与土地利用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解城市密度、土地利用分类与竞租、分区制的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市人口密度通常从中心向外围递减，形成密度梯度。</li>
+<li>城市土地利用分居住、商业、工业、公共设施与绿地等类型，呈功能分区。</li>
+<li>竞租曲线决定不同用途的地租支付能力，商业付租最高、占据中心，工业与住宅依次外移。</li>
+<li>分区制（zoning）是政府管制土地用途与开发强度的政策工具，可分居住、商业、工业区。</li>
+<li>城市增长边界与容积率是调控密度与扩张的手段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市土地利用的空间格局可用竞租理论解释。中心区可达性最高、地价最贵，只有单位面积收益高的零售与办公能承担，故商业集聚于 CBD；工业付租能力次之，沿交通线分布；住宅再次，向外扩展；农业与空地位于边缘。由此形成由中心向外递减的密度梯度。政府通过分区制规定各区用途、建筑高度与密度，塑造城市形态。FRQ 常要求用竞租解释土地利用分布，答题须把可达性、地价与用途的付租能力连成因果链。</p>
+<p>分区制既带来秩序也引发争议。它能隔离污染源、保护社区品质，但也可能固化居住隔离、排除可负担住房，并助长低密度郊区扩张。城市增长边界试图遏制蔓延、提高存量密度。易混点：密度梯度描述的是人口密度随距离的变化，与竞租曲线（地价随距离）相关但不同；土地利用分区是实际管制，竞租是解释机制。答题应区分描述、机制与政策，并用具体城市说明政策如何影响密度与用地格局。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>密度梯度</code></div>
+<div>· <code>竞租曲线</code></div>
+<div>· <code>zoning（分区制）</code></div>
+<div>· <code>城市增长边界</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-7">
+<header><span class="tno">TOPIC 6.7</span><h3>Infrastructure <span class="cn">/ 基础设施</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解交通、公用事业与数字基础设施对城市运行和空间结构的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>基础设施包括交通网络（道路、公交、地铁、机场）、供水排污、能源、通信与公共建筑。</li>
+<li>交通便利程度决定可达性，塑造地价与土地利用，引导城市沿走廊扩展。</li>
+<li>公共交通导向开发（TOD）围绕地铁站高密度混合开发，提升公交使用与步行性。</li>
+<li>基础设施老化或不足会制约城市发展与生活质量，如供水短缺、交通拥堵。</li>
+<li>重大基础设施（高铁、跨海大桥、地铁）可重塑区域城市联系与经济格局。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>基础设施是城市赖以运行的物质骨架。交通网络决定人和货物流动的效率，直接塑造可达性、地价与城市形态——地铁站点周边往往形成高密度商业与住宅节点，高速公路则推动郊区蔓延。供水、排污、电力与通信网络支撑密集人口的日常生活。FRQ 常要求解释基础设施如何影响城市空间结构，答题须把交通可达性与土地利用、地价相联系。</p>
+<p>基础设施投资具有强烈的空间与分配效应。地铁与高铁可提升沿线区域价值、促进沿线发展，却也可能推高房价、排挤原有居民；老旧管网与拥堵则制约城市竞争力。易混点：基础设施既包括实体工程，也包括制度与网络服务；TOD 与普通「沿交通线开发」不同，强调站点周边高密度混合与步行友好。答题应结合具体城市案例（如东京地铁、中国高铁），说明基础设施如何重塑城市内部与区域联系，并讨论公平与可持续性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>交通网络与可达性</code></div>
+<div>· <code>TOD（公共交通导向开发）</code></div>
+<div>· <code>公用事业基础设施</code></div>
+<div>· <code>基础设施的空间效应</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-8">
+<header><span class="tno">TOPIC 6.8</span><h3>Urban Sustainability <span class="cn">/ 城市可持续性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解可持续城市的原则与实践，评价其成效与局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>可持续城市在满足当代需求的同时，不损害后代满足其需求的能力。</li>
+<li>精明增长（smart growth）主张紧凑、混合用地、步行友好、保护开敞空间。</li>
+<li>公共交通导向开发（TOD）、绿色建筑、可再生能源与雨洪管理是常见实践。</li>
+<li>城市农业、绿地与生态基础设施改善热岛效应、空气质量与居民福祉。</li>
+<li>案例：波特兰的城市增长边界、库里蒂巴的公交系统、新加坡的花园城市。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市是资源消耗与碳排放的集中地，也是可持续发展的关键战场。精明增长倡导紧凑开发、混合用地、步行与公交优先、保护农田与开敞空间，以遏制无序蔓延；绿色建筑、屋顶绿化、雨水花园与可再生能源降低能耗与水患；城市农业与绿地缓解热岛、提升食物自给与居民健康。FRQ 常要求解释可持续城市策略及其效果，答题须给出具体措施与环境社会收益。</p>
+<p>可持续城市实践也面临权衡与局限。提高密度与房价可能带来绅士化与可负担性危机；绿色技术规范于富裕地区，难以推广到缺水的贫困城市；单一措施难以应对系统性挑战。易混点：精明增长与 TOD 相关但不同——前者是整体增长管理哲学，后者是围绕站点开发的具体策略；可持续不等于「零增长」，而是平衡经济、社会与环境。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>smart growth（精明增长）</code></div>
+<div>· <code>TOD / 混合用地</code></div>
+<div>· <code>绿色建筑 / 生态基础设施</code></div>
+<div>· <code>城市热岛与绿地</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-9">
+<header><span class="tno">TOPIC 6.9</span><h3>Urban Data <span class="cn">/ 城市数据</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>了解城市数据的来源与用途，能解读城市空间数据并认识其局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市数据来源包括人口普查、实地调查、遥感影像、GIS、手机信令、交通刷卡与社交媒体。</li>
+<li>遥感与夜间灯光影像可估算城市扩张、人口密度与经济活跃度。</li>
+<li>GIS 叠加分析支持选址、通勤、公共服务可达性与灾害风险评估。</li>
+<li>大数据（手机、刷卡、网约车）提供高精度的人类活动与流动模式。</li>
+<li>数据局限包括代表性偏差、隐私风险、时间滞后与尺度不匹配。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市研究高度依赖数据。传统上以人口普查与抽样调查为基础，提供人口、住房与就业的结构信息；遥感与卫星影像可大范围、重复观测，用于监测城市扩张、土地利用变化与热岛强度，夜间灯光常被用作经济活动的代理指标；GIS 可叠加多层数据分析设施可达性与空间公平。FRQ 常要求读城市数据图并描述空间模式。</p>
+<p>新数据带来新能力也带来新风险。手机与社交媒体数据覆盖不均，可能低估儿童、老人与低收入群体；位置数据涉及隐私；遥感只能看到地表形态，难以直接读出社会过程。易混点：夜间灯光与经济相关但不等同于 GDP，战乱或统计缺失时可能失真；相关不等于因果，灯光强不代表生活水平高。答题应说明数据来源、尺度与局限，避免把代理指标当作直接测量，并强调多源数据交叉验证的重要性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>城市遥感 / 夜间灯光</code></div>
+<div>· <code>GIS 叠加分析</code></div>
+<div>· <code>手机信令与大数据</code></div>
+<div>· <code>数据偏差与隐私</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-10">
+<header><span class="tno">TOPIC 6.10</span><h3>Challenges of Urban Changes <span class="cn">/ 城市变化的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析郊区化、绅士化、内城衰败等城市变化带来的挑战。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>郊区化是人口与就业向郊区迁移，促使城市蔓延、依赖汽车并掏空内城。</li>
+<li>逆城市化是人口从大城市向小城镇与乡村的迁移，常见于发达国家。</li>
+<li>绅士化（gentrification）是高收入群体迁入衰败内城、推高房价并置换原居民的过程。</li>
+<li>内城衰败源于产业外迁、投资撤离与贫困集中，伴随失业与基础设施老化。</li>
+<li>城市变化常加剧居住隔离、可负担住房短缺与社会冲突。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市处于持续变化之中，带来一系列挑战。郊区化使居民与就业外迁、城市低密度蔓延、通勤距离拉长并依赖汽车，留下的内城税基萎缩、设施老化；逆城市化则把人口带向小城镇与乡村。与之相反，绅士化是资本回流中心区，高收入群体改造旧街区、抬高房价，常把低收入原住民挤走。FRQ 常要求解释某城市变化过程及其影响，答题须说明机制、空间表现与对不同群体的后果。</p>
+<p>城市变化的收益与代价分配不均。绅士化改善建成环境、提升税收，却造成置换与文化冲突；郊区化提供更好的居住条件，却侵蚀农田、增加碳排放并加剧中心衰败。易混点：绅士化与再城市化不同——后者泛指人口回流城市，前者特指阶层置换；郊区化与逆城市化也可能同时发生。答题应避免单向价值判断，用不同群体、不同尺度的视角分析空间重组中的公平问题，并联系具体城市案例。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>suburbanization（郊区化）</code></div>
+<div>· <code>逆城市化</code></div>
+<div>· <code>gentrification（绅士化）</code></div>
+<div>· <code>内城衰败与居住隔离</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-11">
+<header><span class="tno">TOPIC 6.11</span><h3>Challenges of Urban Sustainability <span class="cn">/ 城市可持续性的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>综合评估城市在气候、资源与公平方面面临的可持续性挑战。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市面临气候变化冲击：热岛效应、极端高温、洪涝与沿海城市海平面上升。</li>
+<li>高密度与高消耗带来水资源短缺、能源需求、垃圾与空气污染压力。</li>
+<li>社会不平等表现为 informal 住区、可负担住房不足、公共服务获取差异。</li>
+<li>交通拥堵与长通勤降低生活质量并增加碳排放。</li>
+<li>城市韧性（resilience）指城市抵御、适应并从冲击中恢复的能力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>城市可持续性面临交织的多重挑战。环境方面，密集建筑与硬化地面加剧热岛效应，暴雨时排水系统超载导致内涝，沿海大城更面临海平面上升与风暴潮威胁；资源方面，淡水、能源与土地需求巨大，垃圾与污水处理压力沉重。社会方面，非正式住区缺乏安全用水与卫生设施，低收入群体承受最多环境风险。FRQ 常要求综合分析某城市的可持续挑战并提出对策，答题须覆盖环境与公平。</p>
+<p>挑战之间彼此关联，解决措施常有取舍。增加绿地可缓解热岛并提升福祉，却可能推高地价、引发「绿色绅士化」；提高密度有助减排，却可能加剧拥挤。易混点：可持续性与韧性相关但不同——前者强调长期平衡，后者强调应对冲击与恢复能力；城市问题往往跨尺度，局地行动与全球气候相连。答题应避免罗列清单，用系统视角说明挑战的相互联系，并结合具体城市说明综合策略的成效与权衡。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>城市热岛 / 海平面上升</code></div>
+<div>· <code>资源与污染压力</code></div>
+<div>· <code>社会不平等与正式住区</code></div>
+<div>· <code>城市韧性（resilience）</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 6 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>urbanization</b></td><td>城市化</td><td>人口向城市集中、城市规模与数量增长的过程。</td></tr>
+<tr><td class="en"><b>site</b></td><td>城市地址</td><td>城市所在地的自然地理条件，如地形、水源与港湾。</td></tr>
+<tr><td class="en"><b>situation</b></td><td>城市区位</td><td>城市相对于其他地方的区位与外部联系。</td></tr>
+<tr><td class="en"><b>global city</b></td><td>全球城市</td><td>在全球经济中承担金融与控制协调功能的核心城市。</td></tr>
+<tr><td class="en"><b>rank-size rule</b></td><td>位序—规模法则</td><td>第 n 位城市人口约为最大城市 1/n 的城市规模分布规律。</td></tr>
+<tr><td class="en"><b>primate city</b></td><td>首位城市</td><td>规模远超国内其他城市、高度集中的最大城市。</td></tr>
+<tr><td class="en"><b>central place theory</b></td><td>中心地理论</td><td>克里斯塔勒解释中心地按等级与服务范围分布的理论。</td></tr>
+<tr><td class="en"><b>concentric zone model</b></td><td>同心圆模型</td><td>伯吉斯以 CBD 为中心向外圈层扩展的城市结构模型。</td></tr>
+<tr><td class="en"><b>sector model</b></td><td>扇形模型</td><td>霍伊特提出城市沿交通线呈楔形扩展的模型。</td></tr>
+<tr><td class="en"><b>multiple nuclei model</b></td><td>多核心模型</td><td>哈里斯与厄尔曼提出城市有多个集聚核心的模型。</td></tr>
+<tr><td class="en"><b>CBD</b></td><td>中央商务区</td><td>城市中心集中商业、金融与办公活动的核心区。</td></tr>
+<tr><td class="en"><b>bid-rent curve</b></td><td>竞租曲线</td><td>地价随距中心距离下降、决定土地利用的曲线。</td></tr>
+<tr><td class="en"><b>zoning</b></td><td>分区制</td><td>政府对土地用途与开发强度进行管制的政策。</td></tr>
+<tr><td class="en"><b>infrastructure</b></td><td>基础设施</td><td>支撑城市运行的交通、供水、能源与通信等物质网络。</td></tr>
+<tr><td class="en"><b>smart growth</b></td><td>精明增长</td><td>倡导紧凑、混合、步行友好与保护开敞空间的增长管理理念。</td></tr>
+<tr><td class="en"><b>transit-oriented development</b></td><td>公共交通导向开发</td><td>围绕公交站点进行高密度混合开发的模式，简称 TOD。</td></tr>
+<tr><td class="en"><b>gentrification</b></td><td>绅士化</td><td>高收入群体迁入旧城区、推高房价并置换原居民的过程。</td></tr>
+<tr><td class="en"><b>urban sustainability</b></td><td>城市可持续性</td><td>在城市中平衡经济、社会与环境需求的发展理念。</td></tr>
+<tr><td class="en"><b>urban resilience</b></td><td>城市韧性</td><td>城市抵御、适应冲击并从中恢复的能力。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u7">
+<div class="unit-head"><span class="unit-tag">UNIT 7 · 12–17%</span>
+<h2>Industrial and Economic Development Patterns and Processes<span class="cn">工业与经济发展模式</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 12–17% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元收束全课程，把空间视角用于工业与经济发展：工业与经济发展模式与过程。学生从工业革命与五次产业部门分类出发，学习韦伯工业区位论，掌握发展水平的多维指标，讨论女性与发展、现代化/依附/世界体系等发展理论，并把发展置于国际贸易与全球经济变迁中，最后以可持续发展收束。本单元综合性强，常与前面单元结合出题，官方权重 12–17%。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t7-7-1">7.1</a></td><td class="en">The Industrial Revolution</td><td>工业革命</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t7-7-2">7.2</a></td><td class="en">Economic Sectors and Patterns</td><td>经济部门与模式</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t7-7-3">7.3</a></td><td class="en">Measures of Development</td><td>发展水平的衡量</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t7-7-4">7.4</a></td><td class="en">Women and Economic Development</td><td>女性与经济发展</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t7-7-5">7.5</a></td><td class="en">Theories of Development</td><td>发展理论</td><td><code>SPS</code></td></tr>
+<tr><td><a href="#t7-7-6">7.6</a></td><td class="en">Trade and the World Economy</td><td>贸易与世界经济</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t7-7-7">7.7</a></td><td class="en">Changes as a Result of the World Economy</td><td>世界经济带来的变化</td><td><code>PSO</code></td></tr>
+<tr><td><a href="#t7-7-8">7.8</a></td><td class="en">Sustainable Development</td><td>可持续发展</td><td><code>IMP</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t7-7-1">
+<header><span class="tno">TOPIC 7.1</span><h3>The Industrial Revolution <span class="cn">/ 工业革命</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解工业革命的起源、技术创新、空间扩散与社会经济影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>工业革命始于 18 世纪后半叶的英国，以蒸汽机、纺织机械与工厂制度的出现为标志。</li>
+<li>关键创新包括蒸汽机、水力纺纱机、珍妮纺纱机、焦炭炼铁与铁路，推动机器大生产。</li>
+<li>工厂制度取代家庭作坊，生产集中于工厂，劳动分工与计时管理普及。</li>
+<li>工业革命由英国扩散至比利时、法国、德国、美国与日本，形成不同国家的工业化路径。</li>
+<li>社会影响包括快速城市化、工人阶级形成、环境污染与全球经济格局重塑。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>工业革命是人类生产方式的根本转折，18 世纪后半叶率先在英国爆发。蒸汽机的改良提供了不受水力限制的动力，珍妮纺纱机与水力纺织机革新纺织业，焦炭炼铁提高金属产量，铁路降低运输成本。生产从家庭作坊转入集中工厂，劳动分工与机械取代手工，生产率飞跃。FRQ 常要求解释工业革命的起源与扩散，答题须把技术、能源与区位条件结合。</p>
+<p>工业革命带来深远的空间与社会后果。工厂集中于煤矿与港口，推动曼彻斯特、伯明翰等工业城市爆发式增长，工人阶级形成、城市贫民窟与污染蔓延；全球分工使工业国与原料供应地分化。易混点：工业革命不是单一事件而是持续过程，「第一次」以煤与蒸汽为标志，「第二次」以电力、内燃机与流水线为标志；工业化不等于现代化，后者还包括社会与制度转型。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>工业革命 / 蒸汽机</code></div>
+<div>· <code>工厂制度</code></div>
+<div>· <code>工业化的空间扩散</code></div>
+<div>· <code>城市化与全球分工</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-2">
+<header><span class="tno">TOPIC 7.2</span><h3>Economic Sectors and Patterns <span class="cn">/ 经济部门与模式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握五次产业部门分类与韦伯工业区位论，解释经济活动的空间分布。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>经济活动分第一产业（农业、采矿）、第二产业（制造、建筑）、第三产业（服务、贸易、交通）、第四产业（信息与金融）与第五产业（高层决策与研究）。</li>
+<li>经济越发达，第一产业就业比重越低，第三、四、五产业比重越高。</li>
+<li>韦伯工业区位论强调原料、劳动力、运输成本与集聚经济决定工厂选址。</li>
+<li>原料导向型工业靠近原料地（如制糖），市场导向型靠近市场（如啤酒），劳动力导向型寻找廉价劳动力。</li>
+<li>产业转移与全球化使制造业从发达国家向发展中国家迁移。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>理解经济结构常用五次产业分类：第一产业直接取自自然（农业、采矿、林业），第二产业加工制造（工厂、建筑），第三产业提供服务（零售、交通、医疗），第四产业为信息与金融服务，第五产业为高管决策与研发。发展水平越高，就业重心越从第一产业向高层级部门转移。FRQ 常要求判断工业导向类型，答题须结合成本因素分析。</p>
+<p>韦伯模型基于一系列假设（单一市场、均质运输等），现实中政策、基础设施、能源、环境与全球供应链同样影响区位。集装箱运输与通信进步使生产环节可全球分散，形成「产品生命周期」与产业梯度转移：纺织品、电子装配从欧美转向东亚、东南亚。易混点：三次产业与五次产业是不同精度框架；原料导向与市场导向的判断取决于原料与产品的重量/易腐性对比，不能凭印象。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>五次产业分类</code></div>
+<div>· <code>Weber 工业区位论</code></div>
+<div>· <code>原料 / 市场 / 劳动力导向</code></div>
+<div>· <code>产业转移与全球化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-3">
+<header><span class="tno">TOPIC 7.3</span><h3>Measures of Development <span class="cn">/ 发展水平的衡量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握主要发展指标及其优缺点，能用多维指标评价发展水平。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人均 GDP / GNI 衡量经济产出与收入，但忽略分配、健康与环境。</li>
+<li>人类发展指数（HDI）综合预期寿命、教育水平与人均收入，范围 0–1。</li>
+<li>基尼系数（Gini）衡量收入不平等，0 为完全平等、1 为完全不平等。</li>
+<li>其他指标包括预期寿命、识字率、贫困率、婴儿死亡率与性别发展指数。</li>
+<li>单一指标易误导，发展须从经济、社会与环境多维度综合评估。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>衡量发展水平不能只看经济。人均 GDP 或 GNI 反映平均经济产出，但无法说明收入分配、公共服务、健康与环境质量；基尼系数专门衡量不平等，越接近 1 差距越大；人类发展指数（HDI）综合预期寿命、教育与收入，提供更全面的画面。一些国家收入中等却预期寿命高，说明单一指标容易误导。FRQ 常要求比较不同指标的优劣。</p>
+<p>发展指标的选择直接影响结论与政策。一些石油富国人均收入很高但 HDI 与性别平等偏低；一些国家收入中等却拥有高预期寿命与教育水平。易混点：GDP 与 GNI 的区别在于前者按境内生产、后者按国民归属计算；HDI 综合了三个维度但不是「幸福指数」，也不衡量可持续性与分配。答题应避免以单一指标下定论，强调多维、分布与可持续性，并注意指标的时间与尺度可比性。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>人均 GDP / GNI</code></div>
+<div>· <code>HDI（人类发展指数）</code></div>
+<div>· <code>Gini 系数</code></div>
+<div>· <code>多维发展指标</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-4">
+<header><span class="tno">TOPIC 7.4</span><h3>Women and Economic Development <span class="cn">/ 女性与经济发展</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析女性在经济中的角色与性别差距对发展的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>女性劳动参与率、就业质量与收入普遍低于男性，存在性别工资差距与「玻璃天花板」。</li>
+<li>女性受教育程度与劳动参与率的提高显著促进经济增长与发展。</li>
+<li>性别发展指数（GDI）与性别赋权指标衡量两性在健康、教育与收入上的差距。</li>
+<li>无偿照护劳动与性别分工常被传统统计低估，却是经济的重要支撑。</li>
+<li>赋权女性、消除障碍是提升发展水平的 cornerstone 策略。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>性别平等是经济发展的核心议题。全球范围女性劳动参与率低于男性，同工不同酬、晋升受阻（玻璃天花板）普遍存在；女性承担大量无偿家务与照护劳动，其价值在 GDP 中往往被忽略。研究表明，提高女性教育与就业水平能显著提升生产率、降低生育率并改善下一代健康与教育，形成发展良性循环。FRQ 常要求解释性别平等与经济发展的关系，答题须给出具体机制并用数据或国家案例支撑。</p>
+<p>性别差距具有明显的空间与文化差异。北欧国家通过托幼、育儿假与配额制度缩小差距，部分发展中国家女性虽大量从事农业与非正式就业，却缺乏合同与保障。易混点：劳动参与率高不等于就业质量高，女性可能集中于低薪、非正式岗位；GDI 衡量的是两性差距而非女性绝对水平。答题应避免把文化差异当作固定不变，分析制度、教育与经济结构的作用，并讨论赋权政策的空间差异。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>性别工资差距 / 玻璃天花板</code></div>
+<div>· <code>性别发展指数（GDI）</code></div>
+<div>· <code>无偿照护劳动</code></div>
+<div>· <code>女性赋权与发展</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-5">
+<header><span class="tno">TOPIC 7.5</span><h3>Theories of Development <span class="cn">/ 发展理论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SPS</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较现代化理论、依附论与世界体系理论等主要发展理论。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>现代化理论（罗斯托）认为社会经传统、起飞、成熟等阶段依次演进，发展是内部过程。</li>
+<li>依附理论认为发展中国家的不发达源于发达国家对其资源与市场的剥削与依附关系。</li>
+<li>世界体系理论（沃勒斯坦）把世界分为核心、半边缘与边缘，资本主义体系维持不平等分工。</li>
+<li>进口替代工业化（ISI）主张本国生产替代进口；出口导向战略则面向国际市场。</li>
+<li>增长极理论强调政府对特定地区与产业的集中投资带动区域发展。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>发展理论提供了解释全球差异常的不同视角。罗斯托的现代化理论受欧美经验启发，认为社会按阶段由「传统」走向「大众消费」，强调储蓄、投资与技术扩散；依附理论与世界体系理论则从马克思主义出发，认为核心国家通过不平等交换剥削边缘，使后者难以自主发展，核心—半边缘—边缘的分工被体系不断再生产。FRQ 常要求比较理论，答题须给出各自主张与对不发达原因的解释。</p>
+<p>发展理论具有明显的时代与立场烙印。现代化理论被批评为「西方中心」、忽视殖民历史；依附论解释了结构性不平等但低估了新兴工业化国家的能动性与外资的正面作用；世界体系理论宏观有力却不易解释个别国家的成功跃升。易混点：进口替代与出口导向是发展战略，不等于发展理论本身；核心/边缘不是固定标签，国家可升降。答题应比较各理论的解释力与局限，结合具体国家（东亚四小龙、拉美、非洲）验证。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>Rostow 现代化阶段</code></div>
+<div>· <code>依附理论（dependency）</code></div>
+<div>· <code>世界体系：核心 / 半边缘 / 边缘</code></div>
+<div>· <code>进口替代 vs 出口导向</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-6">
+<header><span class="tno">TOPIC 7.6</span><h3>Trade and the World Economy <span class="cn">/ 贸易与世界经济</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解国际贸易的理论基础、制度框架与空间格局。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>比较优势理论认为各国应专门生产机会成本较低的产品并通过贸易互利。</li>
+<li>自由贸易主张减少关税与壁垒，保护主义则用关税、配额保护本国产业。</li>
+<li>世界贸易组织（WTO）与区域贸易协定（欧盟、USMCA、东盟）规范与促进贸易。</li>
+<li>全球价值链把产品设计、零部件、组装、营销分布在不同国家。</li>
+<li>贸易不平衡、产业竞争与规则争议是当前国际贸易的焦点。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国际贸易是全球经济的核心。比较优势理论认为，即使一国在所有产品上都不具绝对优势，只要专门生产机会成本较低的产品再交换，双方都能受益，这解释了贸易的空间分工。现实中，自由贸易与保护主义交替：WTO 推动多边自由化，区域协定（欧盟、USMCA、RCEP）深化区域内贸易，而关税、配额与技术壁垒仍被用于保护敏感产业。FRQ 常要求用比较优势解释贸易模式或分析贸易政策影响。</p>
+<p>全球价值链使贸易形态更复杂。一部手机的设计、芯片、屏幕、组装与营销可能分布在多个国家，传统「 country of origin」概念被稀释。易混点：比较优势是相对概念（机会成本比较），不等于绝对优势；贸易顺差/逆差本身不说明好坏，须结合储蓄、投资与汇率背景；区域贸易协定既是自由化也可能形成对外壁垒。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>比较优势</code></div>
+<div>· <code>自由贸易 / 保护主义</code></div>
+<div>· <code>WTO / 区域贸易协定</code></div>
+<div>· <code>全球价值链</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-7">
+<header><span class="tno">TOPIC 7.7</span><h3>Changes as a Result of the World Economy <span class="cn">/ 世界经济带来的变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>PSO</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析全球经济整合对产业、城市、就业与不平等的多样影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球经济使制造业从发达国家向低成本发展中国家转移（去工业化与产业空心化）。</li>
+<li>外包与离岸生产把服务与制造环节分散到全球，重塑就业结构。</li>
+<li>全球城市与出口加工区兴起，成为资本与生产网络的节点。</li>
+<li>贸易与竞争改变国家间与国内的不平等格局，部分群体受益、部分受损。</li>
+<li>文化交流与环境压力随生产与消费的全球化而加剧。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球经济整合带来广泛的空间重组。发达国家经历去工业化，制造业就业下降、传统工业区衰败；生产与服务业外包到成本较低的发展中国家，使其沿海城市与出口加工区快速工业化；纽约、伦敦等全球城市成为资本与控制的节点。FRQ 常要求分析 globalization 对某地的影响，答题须同时提到受益者与受损者、产业与空间后果，并给出具体证据。</p>
+<p>世界经济的变迁具有尺度与区域差异。东亚通过出口导向实现快速增长，拉美则受债务与初级产品依赖困扰，非洲许多国家被边缘化。易混点：去工业化不等于经济衰退，发达国家可能转向高附加值服务；产业转移并不意味「零和」，东道国获得就业与技术，但也面临环境与社会成本。答题应避免简单化的「赢家/输家」叙事，用相互依赖、空间分工与分配视角，结合具体国家与地区进行平衡分析。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>去工业化 / 产业转移</code></div>
+<div>· <code>外包与离岸生产</code></div>
+<div>· <code>出口加工区 / 全球城市</code></div>
+<div>· <code>全球不平等与分配</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-8">
+<header><span class="tno">TOPIC 7.8</span><h3>Sustainable Development <span class="cn">/ 可持续发展</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>IMP</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解可持续发展的定义、三支柱与实践，评价其实现路径。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>可持续发展源自 1987 年《我们共同的未来》（布伦特兰报告）：满足当代需求而不损害后代满足其需求的能力。</li>
+<li>三支柱为经济增长、社会公平与环境保护，强调三者协调而非单一优先。</li>
+<li>联合国可持续发展目标（SDGs）提供 17 项全球行动框架。</li>
+<li>实践包括循环经济、可再生能源、绿色GDP、公平贸易与生态补偿。</li>
+<li>案例：不丹以国民幸福总值补充 GDP，哥斯达黎加投资生态与教育实现较高发展水平。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>可持续发展是 20 世纪末提出的发展范式，最经典的定义来自 1987 年布伦特兰报告：满足当代需求，同时不损害后代满足其需求的能力。它强调经济、社会与环境三支柱的平衡：增长须包容、公平且不以耗竭资源与破坏生态为代价。FRQ 常要求解释可持续发展的内涵并评价案例，答题须同时覆盖三个支柱并给出具体实践。</p>
+<p>实现可持续发展充满权衡。不丹以国民幸福总值补充 GDP，哥斯达黎加依靠生态旅游与教育获得较高人类发展水平，显示另类路径的可能；但贫穷国家仍面临增长与保护的现实矛盾。易混点：可持续发展不等于「停止增长」，而是追求发展质量与代际公平；绿色 GDP 试图扣除环境损耗，但核算方法仍有争议。答题应避免把可持续当作口号，结合具体指标与实践，分析经济、社会、环境目标之间的协同与冲突。</p>
+</div>
+<div class="figure"><b>关键概念与模型 / Key Concepts &amp; Models</b>
+<div>· <code>布伦特兰定义</code></div>
+<div>· <code>经济 / 社会 / 环境三支柱</code></div>
+<div>· <code>SDGs（可持续发展目标）</code></div>
+<div>· <code>循环经济 / 绿色GDP</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 7 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Industrial Revolution</b></td><td>工业革命</td><td>18 世纪起以蒸汽动力、机器生产与工厂制度为标志的生产革命。</td></tr>
+<tr><td class="en"><b>economic sector</b></td><td>经济部门</td><td>按经济活动性质划分的产业类别，通常分一至五产业。</td></tr>
+<tr><td class="en"><b>Weber's location theory</b></td><td>韦伯工业区位论</td><td>以运输、劳动力成本与集聚解释工业选址的理论。</td></tr>
+<tr><td class="en"><b>gross domestic product</b></td><td>国内生产总值</td><td>一国境内生产的最终产品与服务的总价值，简称 GDP。</td></tr>
+<tr><td class="en"><b>HDI</b></td><td>人类发展指数</td><td>综合预期寿命、教育与收入的发展指标，取值 0 至 1。</td></tr>
+<tr><td class="en"><b>Gini coefficient</b></td><td>基尼系数</td><td>衡量收入或财富不平等程度的指标，0 为完全平等。</td></tr>
+<tr><td class="en"><b>gender development index</b></td><td>性别发展指数</td><td>衡量两性在健康、教育与收入上差距的指标，简称 GDI。</td></tr>
+<tr><td class="en"><b>modernization theory</b></td><td>现代化理论</td><td>认为社会按阶段由传统走向现代的发展理论。</td></tr>
+<tr><td class="en"><b>dependency theory</b></td><td>依附理论</td><td>认为不发达源于中心对边缘剥削与依附关系的发展理论。</td></tr>
+<tr><td class="en"><b>world-systems theory</b></td><td>世界体系理论</td><td>沃勒斯坦提出核心—半边缘—边缘分工的全球体系理论。</td></tr>
+<tr><td class="en"><b>core</b></td><td>核心</td><td>世界体系中高技术、高资本、支配性的发达地区。</td></tr>
+<tr><td class="en"><b>periphery</b></td><td>边缘</td><td>世界体系中提供原料与廉价劳动力、被支配的地区。</td></tr>
+<tr><td class="en"><b>import substitution</b></td><td>进口替代</td><td>以本国生产替代进口以建立本地工业的发展战略。</td></tr>
+<tr><td class="en"><b>export-oriented</b></td><td>出口导向</td><td>面向国际市场组织生产以推动增长的发展战略。</td></tr>
+<tr><td class="en"><b>comparative advantage</b></td><td>比较优势</td><td>以较低机会成本生产某产品从而获得贸易利益的规律。</td></tr>
+<tr><td class="en"><b>free trade</b></td><td>自由贸易</td><td>减少关税与壁垒、让市场自由配置资源的贸易政策。</td></tr>
+<tr><td class="en"><b>global value chain</b></td><td>全球价值链</td><td>把设计、生产、营销等环节分布多国的生产网络。</td></tr>
+<tr><td class="en"><b>deindustrialization</b></td><td>去工业化</td><td>制造业就业与产值比重持续下降的过程。</td></tr>
+<tr><td class="en"><b>sustainable development</b></td><td>可持续发展</td><td>满足当代需求且不损害后代需求能力的发展模式。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的 7 个单元、68 个 Topic 编号与英文标题组织，Big Idea 代码逐 Topic 取自官方 Course at a Glance 表。但以下内容属于<strong>主动标记的缺口或归纳</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. Big Idea 归属为归纳性标注。</strong>每个 Topic 的 Big Idea 代码（PSO / IMP / SPS）来自官方 Course at a Glance 表，相对可靠；但官方明确三大 Big Idea 螺旋贯穿每个单元，本册为便于阅读仅标注每个 Topic 的主属 Big Idea，并不表示该 Topic 不含其它 Big Idea。PDF 表格抽取中个别 Topic 标题与代码位置错位，已依官方顺序对应，并以螺旋表交叉核对。<br><br>
+<strong>2. 官方 LO / EK 未逐条双列。</strong>人文地理的官方框架以 Big Idea、Enduring Understanding、LO 与 EK 组织，但本册「编号栏」仅填 Big Idea 代码，未逐条列出官方 LO 与 EK 原文；「核心知识」与「详解拓展」为依据官方内容所作的中文教学性归纳与拓展，非官方逐句翻译。<code>ek</code> 字段按约定留空。<br><br>
+<strong>3. 案例与数据为教学性示例。</strong>文中出现的国家、城市、作物、数值（如人口密度、HDI 取值、时区）与历史事件，均为帮助理解概念而选取的教学性例子，未逐一核对最新统计；考试与学术引用请以官方 CED 与权威数据源为准。<br><br>
+<strong>4. 样题与评分细则未收录。</strong>CED 附带的样题、Sample Exam Questions、FRQ 评分标准（Scoring Guidelines）与任务动词细则未纳入；FRQ 三种题型（无刺激、单一刺激、双刺激）与各技能权重已按 Exam Overview 原文录入，但具体题目与评分细则未提供。<br><br>
+<strong>5. CED 教学性栏目未逐条收录。</strong>Suggested Skills、Unit at a Glance 完整表格的课时建议、Instructional Approaches、课堂活动示例等内容未逐条照搬；本册提供的课时为官方概览的近似值。<br><br>
+<strong>6. 中文译名为教学性译法。</strong>所有 Topic、术语与概念的中文名称及译名均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>7. 版本与来源说明。</strong>本册依据 © 2026 V.1 版 CED 整理，考试格式为 2 小时 15 分钟、60 道 MCQ 与 3 道 FRQ；用户提供的附件为资料库节点中的完整 CED，但未包含官方教师用书、Progress Check 题库与历年真题。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Human Geography · 依据 College Board《AP® Human Geography Course and Exam Description》（© 2026，V.1）整理</footer>
+</body>
+</html>

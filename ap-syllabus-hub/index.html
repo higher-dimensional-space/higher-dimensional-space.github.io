@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 考纲详解总览 · 官网学科分类导航 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9; --card:#FFFDF7; --ink:#23272D; --muted:#5F6670; --line:#E4DBCA;
+  --MKT:#0F9D8C; --CBA:#2F6FED; --PRD:#7B3FE4; --POL:#C2255C; --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+header.brand{background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);border-bottom:1px solid var(--line);padding:22px 18px 18px;}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+p{margin:8px 0;}
+.small{font-size:13px;color:var(--muted);}
+.en{color:#3A4A57;}
+
+/* 统计与工具条 */
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 14px;}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 16px;}
+.stat b{display:block;font-size:24px;line-height:1.3;color:var(--POL);}
+.stat span{font-size:12.5px;color:var(--muted);}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(247,243,233,.96);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:10px;backdrop-filter:blur(6px);}
+.tool-inner{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+#q{flex:1 1 260px;min-width:180px;padding:9px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);font-family:inherit;font-size:14px;color:var(--ink);outline:none;}
+#q:focus{border-color:var(--MKT);box-shadow:0 0 0 3px rgba(15,157,140,.12);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:20px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.2s;}
+.chip:hover{border-color:var(--gold);color:var(--ink);}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff;}
+#count{font-size:12.5px;color:var(--muted);white-space:nowrap;}
+
+/* 分类 */
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;scroll-margin-top:76px;}
+.cat-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;}
+.cat-tag{display:inline-block;font-size:12px;letter-spacing:1.6px;color:#fff;background:var(--MKT);padding:3px 12px;border-radius:20px;white-space:nowrap;}
+.cat-head h2{font-size:20px;margin:0;line-height:1.45;}
+.cat-head h2 .cn{color:var(--POL);font-size:16px;margin-left:8px;}
+.cat-head .cnt{margin-left:auto;font-size:12.5px;color:var(--muted);}
+.cat-desc{padding:10px 22px 0;font-size:13.8px;color:#4A4136;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:14px 22px 22px;}
+.item{display:block;border:1px solid var(--line);border-radius:9px;background:#FEFDF9;padding:13px 15px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;color:inherit;}
+a.item:hover{transform:translateY(-2px);border-color:var(--MKT);box-shadow:0 5px 16px rgba(154,123,79,.14);text-decoration:none;}
+.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.item .cn{font-size:15.5px;font-weight:700;color:var(--POL);line-height:1.45;}
+.item .en{font-size:12.2px;color:#3A4A57;margin-top:3px;line-height:1.45;}
+.item .meta{font-size:12px;color:var(--muted);margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);}
+.item .go{font-size:11.5px;font-weight:700;color:#fff;background:var(--MKT);border-radius:12px;padding:2px 9px;white-space:nowrap;flex:0 0 auto;}
+.item .wait{font-size:11.5px;color:#8A8175;background:#F1ECE0;border:1px solid var(--line);border-radius:12px;padding:2px 9px;white-space:nowrap;flex:0 0 auto;}
+.item.pending{background:#F8F5EC;opacity:.72;}
+.item.pending .cn{color:#787066;}
+.item .note{font-size:11.8px;color:var(--gold);margin-top:6px;}
+.anchor-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px;}
+.anchor-nav a{font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px 12px;color:#4A4136;}
+.anchor-nav a:hover{border-color:var(--gold);text-decoration:none;background:#FBF7EC;}
+.blk{background:#FBF3E6;border-left:4px solid var(--POL);padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.hidden-dl{margin:46px auto 0;padding:0 18px 30px;text-align:center;}
+.hidden-dl a{display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+@media (max-width:900px){
+  .brand-meta{text-align:left;}
+  .wrap{padding:0 12px 60px;}
+  .grid{grid-template-columns:1fr;padding:12px 14px 18px;}
+  .cat-head{padding:15px 14px;}
+  .cat-desc{padding:8px 14px 0;}
+  .tool-inner{padding:0 12px;}
+  .stat b{font-size:20px;}
+  .stat{flex:1 1 130px;padding:10px 12px;}
+}
+@media print{.toolbar,.hidden-dl{display:none;}body{background:#fff;}}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP 考纲详解总览 · 按 College Board 官网学科分类导航</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta"><a href="../index.html" style="color:#9A7B4F;font-size:12px;">返回大维空间首页</a><br>依据 College Board AP Central 现行 8 大课程分类编排<br>43 门 AP 科目 · 28 份逐章详解 · 点击卡片直达对应页面</div>
+  </div>
+</header>
+<div class="wrap">
+  <h2 class="sec">总览说明</h2>
+  <div class="card">
+    <p>本页以 <strong>College Board AP Central</strong> 现行学科分类为骨架，将本系列已完成的 28 份中文逐章详解归入对应类别。点击任意<strong>已制作</strong>科目卡片，即可跳转至该科目的完整页面；灰色卡片为尚未制作的官方科目，供后续补齐。</p>
+    <p class="small">分类口径：<strong>Arts / English / History and Social Sciences / Math and Computer Science / Sciences / AP Capstone / AP Career Kickstart / World Languages and Cultures</strong>。其中 AP Career Kickstart 为 2026–27 学年起新增的职业导向类别，AP Cybersecurity 与 AP Business with Personal Finance 均属此类。</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>官网学科分类</span></div>
+      <div class="stat"><b>43</b><span>官方 AP 科目总数</span></div>
+      <div class="stat"><b>29</b><span>已覆盖科目（28 份文件）</span></div>
+      <div class="stat"><b>14</b><span>待补科目</span></div>
+    </div>
+    <div class="anchor-nav"><a href="#arts">艺术</a><a href="#english">英语</a><a href="#hss">历史与社会科学</a><a href="#mathcs">数学与计算机科学</a><a href="#sciences">科学</a><a href="#capstone">顶石课程</a><a href="#career">职业启程</a><a href="#lang">世界语言与文化</a></div>
+  </div>
+  <div class="toolbar"><div class="tool-inner">
+    <input aria-label="搜索科目" id="q" placeholder="搜索中英文科目名，如：物理 / Physics / 历史" type="search">
+    <div class="chips">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="done">已制作</button>
+      <button class="chip" data-f="todo">待补</button>
+    </div>
+    <span id="count"></span>
+  </div></div>
+  <section class="cat" data-name="Arts 艺术" id="arts">
+    <div class="cat-head"><span class="cat-tag" style="background:#0F9D8C">01</span><h2>Arts<span class="cn">艺术</span></h2><span class="cnt">已制作 1 / 5</span></div>
+    <div class="cat-desc">以视觉与听觉艺术史论及创作为核心，强调作品分析、视觉证据与艺术语境。</div>
+    <div class="grid">
+      <a class="item" data-search="艺术史 AP Art History 艺术 Arts" href="art-history.html"><div class="top"><div><div class="cn">艺术史</div><div class="en">AP Art History</div></div><span class="go">进入详解 →</span></div><div class="meta">10 单元 · 37 主题 · 83 术语</div></a>
+      <div class="item pending" data-search="音乐理论 AP Music Theory 艺术 Arts"><div class="top"><div><div class="cn">音乐理论</div><div class="en">AP Music Theory</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="2-D 艺术与设计 AP Art and Design: 2-D Art and Design 艺术 Arts"><div class="top"><div><div class="cn">2-D 艺术与设计</div><div class="en">AP Art and Design: 2-D Art and Design</div></div><span class="wait">作品集课程，待补</span></div></div>
+      <div class="item pending" data-search="3-D 艺术与设计 AP Art and Design: 3-D Art and Design 艺术 Arts"><div class="top"><div><div class="cn">3-D 艺术与设计</div><div class="en">AP Art and Design: 3-D Art and Design</div></div><span class="wait">作品集课程，待补</span></div></div>
+      <div class="item pending" data-search="绘画 AP Art and Design: Drawing 艺术 Arts"><div class="top"><div><div class="cn">绘画</div><div class="en">AP Art and Design: Drawing</div></div><span class="wait">作品集课程，待补</span></div></div>
+    </div>
+  </section>
+  <section class="cat" data-name="English 英语" id="english">
+    <div class="cat-head"><span class="cat-tag" style="background:#2F6FED">02</span><h2>English<span class="cn">英语</span></h2><span class="cnt">已制作 2 / 2</span></div>
+    <div class="cat-desc">聚焦修辞分析、论证写作与文学细读，两门课程共用核心阅读与写作能力框架。</div>
+    <div class="grid">
+      <a class="item" data-search="英语语言与写作 AP English Language and Composition 英语 English" href="english-language-composition.html"><div class="top"><div><div class="cn">英语语言与写作</div><div class="en">AP English Language and Composition</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 27 主题</div></a>
+      <a class="item" data-search="英语文学与写作 AP English Literature and Composition 英语 English" href="english-literature-composition.html"><div class="top"><div><div class="cn">英语文学与写作</div><div class="en">AP English Literature and Composition</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 36 主题</div></a>
+    </div>
+  </section>
+  <section class="cat" data-name="History and Social Sciences 历史与社会科学" id="hss">
+    <div class="cat-head"><span class="cat-tag" style="background:#7B3FE4">03</span><h2>History and Social Sciences<span class="cn">历史与社会科学</span></h2><span class="cnt">已制作 9 / 10</span></div>
+    <div class="cat-desc">涵盖世界与美国历史、比较政治、人文地理、经济学与心理学，强调史料证据与概念模型。</div>
+    <div class="grid">
+      <a class="item" data-search="世界史：现代 AP World History: Modern 历史与社会科学 History and Social Sciences" href="modern-world-history.html"><div class="top"><div><div class="cn">世界史：现代</div><div class="en">AP World History: Modern</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 71 主题</div></a>
+      <a class="item" data-search="欧洲历史 AP European History 历史与社会科学 History and Social Sciences" href="european-history.html"><div class="top"><div><div class="cn">欧洲历史</div><div class="en">AP European History</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 88 主题</div></a>
+      <a class="item" data-search="美国历史 AP U.S. History 历史与社会科学 History and Social Sciences" href="us-history.html"><div class="top"><div><div class="cn">美国历史</div><div class="en">AP U.S. History</div></div><span class="go">进入详解 →</span></div><div class="meta">9 时期 · 105 主题</div></a>
+      <a class="item" data-search="美国政府与政治 AP U.S. Government and Politics 历史与社会科学 History and Social Sciences" href="us-government-politics.html"><div class="top"><div><div class="cn">美国政府与政治</div><div class="en">AP U.S. Government and Politics</div></div><span class="go">进入详解 →</span></div><div class="meta">5 单元 · 60 主题 · 71 LO</div></a>
+      <a class="item" data-search="比较政府与政治 AP Comparative Government and Politics 历史与社会科学 History and Social Sciences" href="comparative-government-politics.html"><div class="top"><div><div class="cn">比较政府与政治</div><div class="en">AP Comparative Government and Politics</div></div><span class="go">进入详解 →</span></div><div class="meta">5 单元 · 43 主题 · 42 LO</div></a>
+      <a class="item" data-search="人文地理 AP Human Geography 历史与社会科学 History and Social Sciences" href="human-geography.html"><div class="top"><div><div class="cn">人文地理</div><div class="en">AP Human Geography</div></div><span class="go">进入详解 →</span></div><div class="meta">7 单元 · 68 主题</div></a>
+      <a class="item" data-search="宏观经济学 AP Macroeconomics 历史与社会科学 History and Social Sciences" href="macroeconomics.html"><div class="top"><div><div class="cn">宏观经济学</div><div class="en">AP Macroeconomics</div></div><span class="go">进入详解 →</span></div><div class="meta">6 单元 · 41 主题</div></a>
+      <a class="item" data-search="微观经济学 AP Microeconomics 历史与社会科学 History and Social Sciences" href="microeconomics.html"><div class="top"><div><div class="cn">微观经济学</div><div class="en">AP Microeconomics</div></div><span class="go">进入详解 →</span></div><div class="meta">6 单元 · 36 主题</div></a>
+      <a class="item" data-search="心理学 AP Psychology 历史与社会科学 History and Social Sciences" href="psychology.html"><div class="top"><div><div class="cn">心理学</div><div class="en">AP Psychology</div></div><span class="go">进入详解 →</span></div><div class="meta">5 单元 · 35 主题</div></a>
+      <div class="item pending" data-search="非裔美国人研究 AP African American Studies 历史与社会科学 History and Social Sciences"><div class="top"><div><div class="cn">非裔美国人研究</div><div class="en">AP African American Studies</div></div><span class="wait">待补</span></div></div>
+    </div>
+  </section>
+  <section class="cat" data-name="Math and Computer Science 数学与计算机科学" id="mathcs">
+    <div class="cat-head"><span class="cat-tag" style="background:#C2255C">04</span><h2>Math and Computer Science<span class="cn">数学与计算机科学</span></h2><span class="cnt">已制作 6 / 6</span></div>
+    <div class="cat-desc">从函数与极限到统计推断与计算思维，强调数学建模、算法设计与数据分析。</div>
+    <div class="grid">
+      <a class="item" data-search="微积分 AB AP Calculus AB 数学与计算机科学 Math and Computer Science" href="calculus-ab-bc.html"><div class="top"><div><div class="cn">微积分 AB</div><div class="en">AP Calculus AB</div></div><span class="go">进入详解 →</span></div><div class="meta">10 单元 · 111 主题（AB/BC 合编）</div><div class="note">与 BC 共用一份详解</div></a>
+      <a class="item" data-search="微积分 BC AP Calculus BC 数学与计算机科学 Math and Computer Science" href="calculus-ab-bc.html"><div class="top"><div><div class="cn">微积分 BC</div><div class="en">AP Calculus BC</div></div><span class="go">进入详解 →</span></div><div class="meta">10 单元 · 111 主题（AB/BC 合编）</div><div class="note">与 AB 共用一份详解</div></a>
+      <a class="item" data-search="预备微积分 AP Precalculus 数学与计算机科学 Math and Computer Science" href="precalculus.html"><div class="top"><div><div class="cn">预备微积分</div><div class="en">AP Precalculus</div></div><span class="go">进入详解 →</span></div><div class="meta">4 单元 · 58 主题 · 90 LO</div></a>
+      <a class="item" data-search="统计学 AP Statistics 数学与计算机科学 Math and Computer Science" href="statistics.html"><div class="top"><div><div class="cn">统计学</div><div class="en">AP Statistics</div></div><span class="go">进入详解 →</span></div><div class="meta">6 单元 · 55 主题</div></a>
+      <a class="item" data-search="计算机科学 A AP Computer Science A 数学与计算机科学 Math and Computer Science" href="computer-science-a.html"><div class="top"><div><div class="cn">计算机科学 A</div><div class="en">AP Computer Science A</div></div><span class="go">进入详解 →</span></div><div class="meta">4 单元 · 53 主题</div></a>
+      <a class="item" data-search="计算机科学原理 AP Computer Science Principles 数学与计算机科学 Math and Computer Science" href="computer-science-principles.html"><div class="top"><div><div class="cn">计算机科学原理</div><div class="en">AP Computer Science Principles</div></div><span class="go">进入详解 →</span></div><div class="meta">6 单元 · 35 主题</div></a>
+    </div>
+  </section>
+  <section class="cat" data-name="Sciences 科学" id="sciences">
+    <div class="cat-head"><span class="cat-tag" style="background:#0F9D8C">05</span><h2>Sciences<span class="cn">科学</span></h2><span class="cnt">已制作 7 / 7</span></div>
+    <div class="cat-desc">以大学入门实验科学为框架，覆盖物理、化学、生物与环境系统的原理与量化推理。</div>
+    <div class="grid">
+      <a class="item" data-search="物理 1：代数基础 AP Physics 1: Algebra-Based 科学 Sciences" href="physics-1.html"><div class="top"><div><div class="cn">物理 1：代数基础</div><div class="en">AP Physics 1: Algebra-Based</div></div><span class="go">进入详解 →</span></div><div class="meta">8 单元 · 43 主题</div></a>
+      <a class="item" data-search="物理 2：代数基础 AP Physics 2: Algebra-Based 科学 Sciences" href="physics-2.html"><div class="top"><div><div class="cn">物理 2：代数基础</div><div class="en">AP Physics 2: Algebra-Based</div></div><span class="go">进入详解 →</span></div><div class="meta">7 单元 · 46 主题（Unit 9–15）</div></a>
+      <a class="item" data-search="物理 C：力学 AP Physics C: Mechanics 科学 Sciences" href="physics-c-mechanics.html"><div class="top"><div><div class="cn">物理 C：力学</div><div class="en">AP Physics C: Mechanics</div></div><span class="go">进入详解 →</span></div><div class="meta">7 单元 · 41 主题</div></a>
+      <a class="item" data-search="物理 C：电磁学 AP Physics C: Electricity and Magnetism 科学 Sciences" href="physics-c-electricity-magnetism.html"><div class="top"><div><div class="cn">物理 C：电磁学</div><div class="en">AP Physics C: Electricity and Magnetism</div></div><span class="go">进入详解 →</span></div><div class="meta">6 单元 · 31 主题</div></a>
+      <a class="item" data-search="化学 AP Chemistry 科学 Sciences" href="chemistry.html"><div class="top"><div><div class="cn">化学</div><div class="en">AP Chemistry</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 91 主题</div></a>
+      <a class="item" data-search="环境科学 AP Environmental Science 科学 Sciences" href="environmental-science.html"><div class="top"><div><div class="cn">环境科学</div><div class="en">AP Environmental Science</div></div><span class="go">进入详解 →</span></div><div class="meta">9 单元 · 99 主题</div></a>
+      <a class="item" data-search="生物学 AP Biology 科学 Sciences" href="biology-formulas-concepts.html"><div class="top"><div><div class="cn">生物学</div><div class="en">AP Biology</div></div><span class="go">进入详解 →</span></div><div class="meta">6 板块 · 23 公式条目 · 59 术语</div><div class="note">仅依据官方公式表，非完整 CED</div></a>
+    </div>
+  </section>
+  <section class="cat" data-name="AP Capstone 顶石课程" id="capstone">
+    <div class="cat-head"><span class="cat-tag" style="background:#9A7B4F">06</span><h2>AP Capstone<span class="cn">顶石课程</span></h2><span class="cnt">已制作 2 / 2</span></div>
+    <div class="cat-desc">以跨学科研究、论证与学术表达为核心的两年制连贯课程，采用 Big Idea 而非传统 Unit 编号。</div>
+    <div class="grid">
+      <a class="item" data-search="研讨 AP Seminar 顶石课程 AP Capstone" href="seminar.html"><div class="top"><div><div class="cn">研讨</div><div class="en">AP Seminar</div></div><span class="go">进入详解 →</span></div><div class="meta">5 Big Idea · 18 主题 · 30 LO</div></a>
+      <a class="item" data-search="研究 AP Research 顶石课程 AP Capstone" href="research.html"><div class="top"><div><div class="cn">研究</div><div class="en">AP Research</div></div><span class="go">进入详解 →</span></div><div class="meta">5 Big Idea · 19 主题 · 42 LO</div></a>
+    </div>
+  </section>
+  <section class="cat" data-name="AP Career Kickstart 职业启程" id="career">
+    <div class="cat-head"><span class="cat-tag" style="background:#2F6FED">07</span><h2>AP Career Kickstart<span class="cn">职业启程</span></h2><span class="cnt">已制作 2 / 3</span></div>
+    <div class="cat-desc">2026–27 学年起推出的职业导向课程，融合大学学分与行业认可的职业能力证书。</div>
+    <div class="grid">
+      <a class="item" data-search="商业与个人理财 AP Business with Personal Finance 职业启程 AP Career Kickstart" href="business-personal-finance.html"><div class="top"><div><div class="cn">商业与个人理财</div><div class="en">AP Business with Personal Finance</div></div><span class="go">进入详解 →</span></div><div class="meta">5 单元 · 31 主题 · 5 Skill Category</div></a>
+      <a class="item" data-search="网络安全 AP Cybersecurity 职业启程 AP Career Kickstart" href="cybersecurity.html"><div class="top"><div><div class="cn">网络安全</div><div class="en">AP Cybersecurity</div></div><span class="go">进入详解 →</span></div><div class="meta">5 单元 · 24 主题 · 3 Skill Category</div></a>
+      <div class="item pending" data-search="网络技术 AP Networking 职业启程 AP Career Kickstart"><div class="top"><div><div class="cn">网络技术</div><div class="en">AP Networking</div></div><span class="wait">2027 秋季开课，待补</span></div></div>
+    </div>
+  </section>
+  <section class="cat" data-name="World Languages and Cultures 世界语言与文化" id="lang">
+    <div class="cat-head"><span class="cat-tag" style="background:#7B3FE4">08</span><h2>World Languages and Cultures<span class="cn">世界语言与文化</span></h2><span class="cnt">已制作 0 / 8</span></div>
+    <div class="cat-desc">以语言交际能力与文化理解并重，含听说读写与文学文本研读；本系列尚未制作。</div>
+    <div class="grid">
+      <div class="item pending" data-search="汉语语言与文化 AP Chinese Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">汉语语言与文化</div><div class="en">AP Chinese Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="法语语言与文化 AP French Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">法语语言与文化</div><div class="en">AP French Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="德语语言与文化 AP German Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">德语语言与文化</div><div class="en">AP German Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="意大利语语言与文化 AP Italian Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">意大利语语言与文化</div><div class="en">AP Italian Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="日语语言与文化 AP Japanese Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">日语语言与文化</div><div class="en">AP Japanese Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="拉丁语 AP Latin 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">拉丁语</div><div class="en">AP Latin</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="西班牙语语言与文化 AP Spanish Language and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">西班牙语语言与文化</div><div class="en">AP Spanish Language and Culture</div></div><span class="wait">待补</span></div></div>
+      <div class="item pending" data-search="西班牙语文学与文化 AP Spanish Literature and Culture 世界语言与文化 World Languages and Cultures"><div class="top"><div><div class="cn">西班牙语文学与文化</div><div class="en">AP Spanish Literature and Culture</div></div><span class="wait">待补</span></div></div>
+    </div>
+  </section>
+  <h2 class="sec">范围说明与待审查缺口</h2>
+  <div class="card">
+    <div class="blk"><strong>1. 合并与特例：</strong>AP Calculus AB 与 AP Calculus BC 共用一份《calculus-ab-bc.html》，故 29 门已覆盖科目对应 28 份文件。AP Biology 所依据的附件为 College Board 官方 3 页公式与核心概念表，并非完整课程与考试说明（CED），因此该页定位为「公式与核心概念详解」，而非逐章全量覆盖。</div>
+    <div class="blk"><strong>2. 尚未制作的 14 门：</strong>艺术类 4 门（Music Theory、2-D / 3-D Art and Design、Drawing）、历史与社会科学 1 门（African American Studies）、职业启程 1 门（Networking，2027 秋季开课）、世界语言与文化 8 门。上述卡片仅作分类占位，不可点击跳转。</div>
+    <div class="blk"><strong>3. 分类口径待审查：</strong>College Board 会随新课上线调整官网分类；本页采用 AP Central 现行 8 分类口径，并将 2026–27 新设的 AP Career Kickstart 单列。如后续官网将网络安全等课程并入 Math and Computer Science，可据此调整。</div>
+    <div class="blk"><strong>4. 链接方式：</strong>卡片使用同目录相对路径跳转，请将本页与 28 份详解 HTML 置于同一文件夹；若迁移至资料库在线页面，需将链接替换为对应在线页面地址。</div>
+  </div>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP 考纲详解总览 · 学科分类依据 College Board AP Central 现行分类整理</footer>
+<script>
+(function(){
+  var q=document.getElementById('q'), chips=document.querySelectorAll('.chip'),
+      cats=document.querySelectorAll('.cat'), count=document.getElementById('count');
+  var cur='all';
+  function apply(){
+    var kw=q.value.trim().toLowerCase(), visCats=0, visItems=0;
+    cats.forEach(function(c){
+      var catMatch=kw && (c.getAttribute('data-name')||'').toLowerCase().indexOf(kw)>=0;
+      var n=0;
+      c.querySelectorAll('.item').forEach(function(it){
+        var txt=(it.getAttribute('data-search')||'').toLowerCase();
+        var ok=true;
+        if(cur==='done') ok=!it.classList.contains('pending');
+        if(cur==='todo') ok=it.classList.contains('pending');
+        if(kw && !catMatch) ok=ok && txt.indexOf(kw)>=0;
+        it.style.display=ok?'':'none';
+        if(ok) n++;
+      });
+      c.style.display=n>0?'':'none';
+      if(n>0){visCats++;visItems+=n;}
+    });
+    count.textContent='显示 '+visCats+' 个分类 · '+visItems+' 门科目';
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(b){
+    b.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');cur=b.getAttribute('data-f');apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>

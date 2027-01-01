@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 比较政府与政治逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Comparative Government and Politics · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Comparative Government and Politics<br>Course and Exam Description》（Effective Fall 2026，V.1）整理<br>共 5 个单元 · 43 个 Topic · 42 个官方 LO · 比较政治学</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 政治体系、政体与政府</a>
+<a class="sub" href="#t1-1-1">1.1 政治学者的实践</a>
+<a class="sub" href="#t1-1-2">1.2 政治组织的界定</a>
+<a class="sub" href="#t1-1-3">1.3 民主与威权</a>
+<a class="sub" href="#t1-1-4">1.4 民主化</a>
+<a class="sub" href="#t1-1-5">1.5 权力与权威的来源</a>
+<a class="sub" href="#t1-1-6">1.6 权力与权威的变迁</a>
+<a class="sub" href="#t1-1-7">1.7 联邦制与单一制</a>
+<a class="sub" href="#t1-1-8">1.8 政治合法性</a>
+<a class="sub" href="#t1-1-9">1.9 维系合法性</a>
+<a class="sub" href="#t1-1-10">1.10 政治稳定性</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 政治制度</a>
+<a class="sub" href="#t2-2-1">2.1 议会制、总统制与半总统制</a>
+<a class="sub" href="#t2-2-2">2.2 比较议会制、总统制与半总统制</a>
+<a class="sub" href="#t2-2-3">2.3 行政机关制度</a>
+<a class="sub" href="#t2-2-4">2.4 行政任期限制</a>
+<a class="sub" href="#t2-2-5">2.5 行政首长的罢免</a>
+<a class="sub" href="#t2-2-6">2.6 立法机关制度</a>
+<a class="sub" href="#t2-2-7">2.7 立法机关的独立性</a>
+<a class="sub" href="#t2-2-8">2.8 司法制度</a>
+<a class="sub" href="#t2-2-9">2.9 司法机关的独立性</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 政治文化与参与</a>
+<a class="sub" href="#t3-3-1">3.1 公民社会</a>
+<a class="sub" href="#t3-3-2">3.2 政治文化</a>
+<a class="sub" href="#t3-3-3">3.3 政治意识形态</a>
+<a class="sub" href="#t3-3-4">3.4 政治价值观与信念</a>
+<a class="sub" href="#t3-3-5">3.5 政治参与的性质与作用</a>
+<a class="sub" href="#t3-3-6">3.6 影响政治参与的力量</a>
+<a class="sub" href="#t3-3-7">3.7 公民权利与自由</a>
+<a class="sub" href="#t3-3-8">3.8 政治与社会分裂</a>
+<a class="sub" href="#t3-3-9">3.9 分裂带来的挑战</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 政党与选举制度及公民组织</a>
+<a class="sub" href="#t4-4-1">4.1 选举制度与规则</a>
+<a class="sub" href="#t4-4-2">4.2 选举规则的目标</a>
+<a class="sub" href="#t4-4-3">4.3 政党制度</a>
+<a class="sub" href="#t4-4-4">4.4 政党制度的作用</a>
+<a class="sub" href="#t4-4-5">4.5 社会运动与利益集团的影响</a>
+<a class="sub" href="#t4-4-6">4.6 多元主义与法团主义利益代表</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 政治经济变化与发展</a>
+<a class="sub" href="#t5-5-1">5.1 全球经济与技术力量的影响</a>
+<a class="sub" href="#t5-5-2">5.2 对全球市场力量的政治回应</a>
+<a class="sub" href="#t5-5-3">5.3 全球化带来的挑战</a>
+<a class="sub" href="#t5-5-4">5.4 政策与经济自由化</a>
+<a class="sub" href="#t5-5-5">5.5 国际与超国家组织</a>
+<a class="sub" href="#t5-5-6">5.6 社会政策的调整</a>
+<a class="sub" href="#t5-5-7">5.7 工业化与经济发展的影响</a>
+<a class="sub" href="#t5-5-8">5.8 人口变迁的原因与影响</a>
+<a class="sub" href="#t5-5-9">5.9 自然资源的影响</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Comparative Government and Politics（AP 比较政府与政治）</strong>是 College Board 开设的大学先修比较政治学课程，相当于美国大学一学期的「比较政治学导论」。课程以<strong>比较方法</strong>为核心，围绕六个指定国家——中国（China）、伊朗（Iran）、墨西哥（Mexico）、尼日利亚（Nigeria）、俄罗斯（Russia）与英国（the United Kingdom）——系统考察政治制度、政治文化、政党选举与政治经济变迁。六国在政体类型、经济发展水平与历史传统上差异显著，为比较分析提供了天然实验室：学习者既要掌握各国具体制度与政治行为，又要提炼可跨国通用的政治学概念。<br><br>
+课程框架由三层构成：<strong>5 大 Big Ideas（核心观念）→ 42 个 Learning Objectives（LO，学习目标）→ 5 项 Disciplinary Practices（学科实践）</strong>。五大核心观念分别是 PAU（Power and Authority，权力与权威）、LEG（Legitimacy and Stability，合法性与稳定性）、DEM（Democratization，民主化）、IEF（Internal/External Forces，内部与外部力量）、MPA（Methods of Political Analysis，政治分析方法）。这些观念在五个单元间「螺旋式」反复出现，同一主题在不同国家、不同单元中以不同侧面重现。五项学科实践为：Concept Application（概念应用）、Country Comparison（国家比较）、Data Analysis（数据分析）、Source Analysis（来源分析）与 Argumentation（论证），分别对应考场上不同的设问方式。<br><br>
+考试总时长 <strong>2 小时 30 分钟</strong>。Section I 为 55 道选择题（60 分钟，占 50%），既有单题也有基于材料或图表的题组；Section II 为 4 道自由反应题（90 分钟，占 50%），依次考查 Conceptual Analysis（概念分析）、Quantitative Analysis（定量分析）、Comparative Analysis（比较分析）与 Argument Essay（论证作文）。选择题重在概念识别与制度判断，FRQ 重在把概念应用于具体国家、解读数据、进行跨国比较并提出有证据支撑的论证。<br><br>
+本册按官方 5 个单元、43 个 Topic 逐条展开：给出官方英文标题与中文译名、从官方 PDF 提取的真实 LO 编号、中文核心知识要点、两段详解拓展（含六国案例与典型考法）、关键概念与案例，并在每单元末尾附核心术语中英对照表。比较政府的 CED 以 LO 描述统摄必备知识，未单列 EK 编号，故本册「ek」栏统一留空。所有中文详解为教学性拓展，客观介绍各国政治制度与政治行为，英文原名与 LO 编号以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td>2 小时 30 分钟（2 hours and 30 minutes），分为 Section I 选择题与 Section II 自由反应题两部分。</td></tr>
+<tr><td>Section I · 选择题 / Multiple-Choice</td><td>55 道单项选择题，<strong>60 分钟</strong>，占总分 <strong>50%</strong>；题目或为单题，或为基于材料、图表的题组。</td></tr>
+<tr><td>Section II · 自由反应题 / Free-Response</td><td>4 道 FRQ，<strong>90 分钟</strong>，占总分 <strong>50%</strong>。官方表格依次列出：Question 1 Conceptual Analysis（概念分析，11%，10 分钟，4 分）、Question 2 Quantitative Analysis（定量分析，12.5%，20 分钟，5 分）、Question 3 Comparative Analysis（比较分析，12.5%，20 分钟，5 分）、Question 4 Argument Essay（论证作文，14%，40 分钟，5 分）。</td></tr>
+<tr><td>五大核心观念 / Big Ideas</td><td>PAU Power and Authority（权力与权威）· LEG Legitimacy and Stability（合法性与稳定性）· DEM Democratization（民主化）· IEF Internal/External Forces（内部与外部力量）· MPA Methods of Political Analysis（政治分析方法）。五大观念贯穿全部单元，呈螺旋式重现。</td></tr>
+<tr><td>六国范围 / Course Countries</td><td>中国 China、伊朗 Iran、墨西哥 Mexico、尼日利亚 Nigeria、俄罗斯 Russia、英国 United Kingdom。FRQ 与多数 MCQ 均围绕这六国展开；CED 中亦引用其他情境作对照，但核心比较对象为六国。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；5 分为最高等级，多数大学对 4/5 分授予学分或先修豁免。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Political Systems, Regimes, and Governments</td><td><b>政治体系、政体与政府</b></td><td>18–27%</td><td>~14 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Political Institutions</td><td><b>政治制度</b></td><td>22–33%</td><td>~16 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Political Culture and Participation</td><td><b>政治文化与参与</b></td><td>15–22%</td><td>~12 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Party and Electoral Systems and Citizen Organizations</td><td><b>政党与选举制度及公民组织</b></td><td>13–18%</td><td>~10 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Political and Economic Changes and Development</td><td><b>政治经济变化与发展</b></td><td>13–18%</td><td>~12 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>概念应用</b></td><td class="en">Concept Application</td><td>把政治学概念（政体类型、权力来源、合法性、政党制度等）应用于具体国家或新情境，描述并解释政治现象；对应 FRQ 第 1 题与大量选择题。</td></tr>
+<tr><td><b>国家比较</b></td><td class="en">Country Comparison</td><td>在两个或多个国家之间比较政治制度、政治行为与政治过程，识别相似与差异并解释成因；对应 FRQ 第 3 题。</td></tr>
+<tr><td><b>数据分析</b></td><td class="en">Data Analysis</td><td>描述并解读表格、图表、地图与信息图中的定量与定性数据，计算简单统计量，从数据得出有依据的结论；对应 FRQ 第 2 题。</td></tr>
+<tr><td><b>来源分析</b></td><td class="en">Source Analysis</td><td>阅读、分析与解释文本类来源（演讲、法律条文、政纲、报刊评论等），辨认作者观点、论证与历史语境；主要在 MCQ 题组中考查。</td></tr>
+<tr><td><b>论证</b></td><td class="en">Argumentation</td><td>提出可辩护的主张（thesis），用具体国家的证据与政治学概念支撑论证，并回应反例；对应 FRQ 第 4 题论证作文。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 18–27%</span>
+<h2>Political Systems, Regimes, and Governments<span class="cn">政治体系、政体与政府</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 18–27% · 共 10 个 Topic</p>
+<p class="unit-intro">本单元奠定全课程的概念基础，回答三组根本问题：政治学如何研究政治、政体如何分类、权力与合法性如何维系。1.1–1.2 交代学科方法与政治组织定义；1.3–1.4 区分民主与威权并讨论民主化；1.5–1.7 分析权力来源、变迁及联邦制与单一制；1.8–1.10 讨论合法性、维系方式与政治稳定性。六国提供丰富对照：英国为自由民主，墨西哥与尼日利亚为选举民主，俄罗斯为竞争性威权，中国为社会主义制度，伊朗为神权与共和混合政体。重点掌握「政体类型—权力来源—合法性—稳定性」分析链条及同一概念在不同国家的具体表现。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">The Practice of Political Scientists</td><td>政治学者的实践</td><td><code>MPA-1.A</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Defining Political Organizations</td><td>政治组织的界定</td><td><code>PAU-1.A</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Democracy vs. Authoritarianism</td><td>民主与威权</td><td><code>PAU-1.B</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Democratization</td><td>民主化</td><td><code>MPA-1.A, PAU-1.A, PAU-1.B, PAU-1.C, PAU-1.D</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Sources of Power and Authority</td><td>权力与权威的来源</td><td><code>PAU-1.D</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Change in Power and Authority</td><td>权力与权威的变迁</td><td><code>PAU-1.D</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">Federal and Unitary Systems</td><td>联邦制与单一制</td><td><code>PAU-2.A</code></td></tr>
+<tr><td><a href="#t1-1-8">1.8</a></td><td class="en">Political Legitimacy</td><td>政治合法性</td><td><code>LEG-1.A</code></td></tr>
+<tr><td><a href="#t1-1-9">1.9</a></td><td class="en">Sustaining Legitimacy</td><td>维系合法性</td><td><code>LEG-1.B</code></td></tr>
+<tr><td><a href="#t1-1-10">1.10</a></td><td class="en">Political Stability</td><td>政治稳定性</td><td><code>LEG-1.C, PAU-3.E</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>The Practice of Political Scientists <span class="cn">/ 政治学者的实践</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>MPA-1.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明政治学者如何运用比较方法、可操作概念与多类证据研究政治现象。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>比较政治学通过跨国比较识别政治现象的共性、差异与因果机制，六国是课程指定的比较对象。</li>
+<li>概念是分析工具：政体、权力、合法性、参与等概念须给出可操作定义，方能跨国比较。</li>
+<li>政治学者使用多种证据：制度文本（宪法）、统计数据（选举结果、经济指标）、调查与来源文本。</li>
+<li>相关不等于因果：比较研究需控制混淆变量、警惕选择偏差与样本量过小。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>比较方法是本课程的灵魂。政治学者通过「最不同—最大差异」或「最相似—最小差异」的设计选择比较对象：前者在差异巨大的国家（如英国与中国）中寻找共同规律，后者在相似国家（如墨西哥与尼日利亚，同为联邦制总统制发展中国家）中定位关键变量。六国覆盖议会君主立宪、社会主义、神权共和、联邦总统制与权力集中的半总统制等类型，为「政体类型如何影响治理绩效」等问题提供天然实验。考生需理解：比较不是罗列国别事实，而是围绕一个问题、用统一概念和可比证据做系统对照。</p>
+<p>考法上，概念应用题可能给出一个陌生国家的情境（如「某国议会通过对内阁的不信任案」），要求判断政体并预测后果；国家比较题要求比较两国制度差异并解释。数据题给出六国的投票率、女性议员比例或经济指标表格，要求识别模式、计算差值并推断。易混点在于把「描述差异」当成「比较分析」——高分答案必须有「解释为什么」这一层。证据意识也很关键：任何结论都要有具体国家的具体制度或数据支撑，避免空泛断言。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>比较研究设计：最相似设计 vs 最不同设计</code></div>
+<div>· <code>操作化定义：把抽象概念转化为可观察指标</code></div>
+<div>· <code>相关 vs 因果：控制变量与混淆因素</code></div>
+<div>· <code>证据类型：宪法条文 / 选举数据 / 民意调查 / 来源文本</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Defining Political Organizations <span class="cn">/ 政治组织的界定</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-1.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定国家、政府、政体与政治组织等核心概念，说明政治权力的组织化形式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治组织是为获取、行使与制约公共权力而形成的结构，包括政府、政党、利益集团与公民社会组织。</li>
+<li>政府是国家的正式制度机器，负责制定与执行具有约束力的集体决策。</li>
+<li>国家是拥有固定领土与人口、主张主权并垄断合法暴力的政治共同体。</li>
+<li>政体（regime）指权力组织与行使的制度安排，民主与威权是两大基本类型。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>概念澄清是比较政治的第一步。「国家」与「政府」不可混用：政府是轮流更迭的执政班子，国家是持续的制度实体；英国君主更替、内阁换届，但英国国家延续。「政体」又比政府更稳定，描述权力如何组织、如何更替的规则总和。六国中，英国的政体是议会制君主立宪，中国是人民代表大会制度下的社会主义国家，伊朗是神权与共和混合的伊斯兰共和国，这些标签描述的正是权力组织方式的根本差异。把表面上差异巨大的机构（如中国全国人大与英国议会）放在「立法机关」这一可比框架下，正是概念化的价值。</p>
+<p>易错点是把「政治组织」与「政府分支」等同。利益集团、政党、社会运动虽非国家机关，却深刻影响权力运行：墨西哥的 PRI 曾长期通过组织网络整合社会，尼日利亚的族群与宗教组织深刻影响选举动员。典型考法要求对陌生组织分类并判断其政治功能：旨在提名候选人、争夺执政权者为政党；旨在影响政策而不执政者为利益集团。论证题中，考生常用「国家的合法暴力垄断」解释为何某些政权能维持秩序而另一些陷入军阀化，体现概念从定义走向解释的进阶用法。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>国家 vs 政府 vs 政体：三层概念区分</code></div>
+<div>· <code>合法暴力垄断（韦伯）：国家的经典定义</code></div>
+<div>· <code>政党 / 利益集团 / 社会运动：非国家机关</code></div>
+<div>· <code>政体谱系：民主 — 混合 — 威权</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Democracy vs. Authoritarianism <span class="cn">/ 民主与威权</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-1.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分民主与威权政体的核心特征，并对六国作政体定位。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>民主的核心特征：自由公正选举、政治多元、权力制衡、公民自由与法治。</li>
+<li>威权政体权力集中、政治竞争受限、公民自由受压制，但可能保留选举等形式。</li>
+<li>「选举威权」「竞争性威权」「自由民主」「选举民主」等细分表明民主与威权是谱系而非简单二分。</li>
+<li>六国定位：英国自由民主；墨西哥、尼日利亚选举民主；俄罗斯竞争性威权；伊朗神权混合；中国社会主义制度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政体分类是比较政治的基石。民主的门槛不只是「举行选举」，而是选举是否自由公正、是否有真实政党竞争、权力是否受制度约束、公民基本自由是否得到保障。威权政体可能保留选举作为合法性装饰，但竞争受限、媒体受控。六国提供完整光谱：英国议会主权与和平轮替体现成熟自由民主；墨西哥 2000 年后实现政党轮替、尼日利亚 1999 年恢复多党选举，属选举民主；俄罗斯的选举竞争在媒体与制度约束下被大幅削弱；中国实行中国共产党领导的多党合作和政治协商制度，伊朗实行神权与共和结合的伊斯兰共和制，二者在权力来源与组织原则上与西式自由民主存在根本差异。</p>
+<p>典型考法根据线索判断政体并给出依据：若「反对党候选人被禁参选、国家媒体几乎只报道执政党」，应判为威权或竞争性威权，并援引竞争受限、媒体受控等证据。比较题可对比英国与俄罗斯的选举：都举行选举，但前者存在真实轮替与独立媒体，后者权力高度集中、竞争受限。易混点是把「有选举」等同于「民主」，或把所有非西方国家笼统归为威权。高分答案应使用细分概念，用六国具体制度事实支撑判断，避免简单贴标签。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>民主核心：自由公正选举 + 多元竞争 + 制衡 + 公民自由 + 法治</code></div>
+<div>· <code>威权特征：权力集中 + 竞争受限 + 自由压制</code></div>
+<div>· <code>混合政体谱系：自由民主 / 选举民主 / 竞争性威权 / 威权</code></div>
+<div>· <code>六国政体定位对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>Democratization <span class="cn">/ 民主化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>MPA-1.A, PAU-1.A, PAU-1.B, PAU-1.C, PAU-1.D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释民主化的含义、阶段、驱动因素及六国的民主化经验。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>民主化是从非民主政体向民主政体转型的过程，常经自由化、转型、巩固三个阶段。</li>
+<li>驱动因素包括经济发展、中产阶级壮大、公民社会压力、精英分裂与国际影响。</li>
+<li>转型路径多样：渐进改革、协商转型、突发崩溃后的制度重建，结局可能是巩固、倒退或僵持。</li>
+<li>六国经验：英国渐进扩展选举权；墨西哥 2000 年 PRI 下台；尼日利亚军人还政后多党竞争；俄罗斯转型后走向权力集中。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>民主化研究关注「为何转型」「如何转型」「能否巩固」三大问题。现代化理论认为经济发展与中产阶级壮大催生参与要求；转型学强调精英内部分裂、温和派与强硬派博弈，以及军队是否愿意交权。自由化（放松控制）常先于民主化（建立竞争规则），巩固则要求各派普遍接受规则、军队退出政治、法治运转。英国选举权经多次改革法案从 19 世纪逐步扩展到 20 世纪，是渐进民主化典型；墨西哥 2000 年反对党 PAN 候选人福克斯胜选、结束 PRI 长达 71 年执政，是竞争性转型案例；尼日利亚 1999 年军政府还政并颁布新宪法，开启第四共和国。</p>
+<p>俄罗斯经历提示转型并非线性：1990 年代的民主化在 2000 年代后转向权力集中与「主权民主」话语，说明转型可能倒退。论证题常要求解释「为何经济发展未必带来民主」或「公民社会对民主化的双重作用」——公民社会既能动员抗议推动开放，也可能被管控或利用。比较题可对比墨西哥与尼日利亚：同为发展中国家且经历转型，前者更平稳、制度更巩固，后者受族群分裂与腐败困扰。易混点是混淆「自由化」与「民主化」，或假定转型必然成功；高分答案须引入路径依赖、精英策略与制度设计等变量。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>民主化三阶段：自由化 → 转型 → 巩固</code></div>
+<div>· <code>驱动因素：经济 / 中产阶级 / 公民社会 / 精英分裂 / 国际压力</code></div>
+<div>· <code>渐进改革（英国） vs 竞争性转型（墨西哥） vs 军政府还政（尼日利亚）</code></div>
+<div>· <code>转型倒退：俄罗斯的权力集中</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Sources of Power and Authority <span class="cn">/ 权力与权威的来源</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-1.D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明权力与权威的区别及合法权威的主要来源类型。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>权力（power）是让他人服从的能力，权威（authority）是被认为正当、因而被自愿服从的权力。</li>
+<li>韦伯的权威类型学：传统型、法理型、魅力型（charismatic）。</li>
+<li>权力来源还包括武力、法律、民意、财富、知识与组织资源。</li>
+<li>六国对照：英国法理与传统兼备；中国强调党的领导与人民授权；伊朗兼具法理与宗教权威；俄罗斯倚重强力与法理权威。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>权力与权威的区分是政治社会学的起点。权力是「即使对方不愿意也能让其服从」的能力，权威则是「被认为正当而被自愿服从」的权力。韦伯的经典三分法——传统型（基于习俗，如世袭君主）、法理型（基于规则与法律程序，如现代官僚制）、魅力型（基于领袖感召力）——为分析统治基础提供工具。英国君主是传统型权威的残余，其实权已被法理型议会主权取代；中国的国家机构按宪法与法律组织，中国共产党的领导地位构成政治权威的核心来源；伊朗最高领袖的权威兼具宗教与法理色彩；俄罗斯的权力运作中强力部门与个人魅力型因素较为突出。</p>
+<p>考法常给出某国统治方式，要求判断权威类型并解释其稳定性。魅力型权威能快速动员，却面临「领袖退场后的继承危机」；法理型稳定但可能僵化；传统型抵抗力强但难适应快速变迁。比较题可对比英国（法理为主、传统为辅）与伊朗（神权与法理混合）的权威结构。易混点：把「权威」与「权力」当同义词，或把「合法性」与「权威来源」混为一谈——权威来源是合法性的基础，但合法性还涉及民众认可程度。论证题中善用韦伯类型学可显著提升理论深度。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>权力 vs 权威：强制 vs 正当性</code></div>
+<div>· <code>韦伯权威三分：传统型 / 法理型 / 魅力型</code></div>
+<div>· <code>权威来源：法律 / 民意 / 武力 / 传统 / 宗教 / 个人魅力</code></div>
+<div>· <code>魅力型权威的继承困境</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>Change in Power and Authority <span class="cn">/ 权力与权威的变迁</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-1.D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析权力与权威随制度、社会与经济变化而变迁的路径与六国例证。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>权力与权威并非静态：制度改革、经济变迁、社会运动、战争与危机都可能重塑权力格局。</li>
+<li>权威的侵蚀（合法性危机）可能引发动荡，权威的成功再造则维系稳定。</li>
+<li>权力再分配既可自上而下（改革、修宪），也可自下而上（革命、抗争）。</li>
+<li>六国例证：英国议会主权从君主手中夺取权力；中国 2018 年修宪调整国家主席任期规定；俄罗斯修宪延长总统任期；尼日利亚联邦与州权多次调整。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>权力变迁是比较政治的动态视角。英国通过 1688 年光荣革命确立议会主权、君主权力逐步虚化，是权力从君主向代议机构转移的经典案例，此后选举权扩展与上院改革继续重塑格局。俄罗斯在 2000 年代削弱地方自治、加强总统垂直权力，2020 年宪法修正案为现任领导人继续参选铺路，体现权力向行政核心集中与权威的法理再造。中国 2018 年宪法修正案取消国家主席、副主席连续任职不得超过两届的规定，是国家领导体制依宪法程序调整的实例。尼日利亚联邦与州权划分自独立以来多次变动，反映权力纵向再分配。</p>
+<p>题目常要求解释「为何某国权力结构在某时期剧变」，并区分制度性变迁（修宪、法律改革）与非制度性变迁（政变、革命）。论证题应把权力变迁与合法性、稳定性联系：当权威无法适应社会期待时可能爆发合法性危机；若制度能吸收新要求（如扩展选举权）则得以稳定。易混点是把「权力转移」与「权威丧失」等同——英国君主权力转给议会，国家权威反而增强。高分答案应同时指出变迁的动因、路径与后果。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>变迁动因：制度改革 / 经济变化 / 社会运动 / 危机战争</code></div>
+<div>· <code>路径：自上而下改革 vs 自下而上革命</code></div>
+<div>· <code>修宪案例：俄罗斯 2020 / 中国 2018</code></div>
+<div>· <code>权力集中 vs 权力分散（联邦与单一制维度）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>Federal and Unitary Systems <span class="cn">/ 联邦制与单一制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-2.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分联邦制与单一制的权力分配逻辑，并对六国作归类。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>联邦制中宪法在中央与次级单位（州、共和国）间划分权力，两级政府均有独立的权力来源。</li>
+<li>单一制中国家政府拥有最高权力，次级单位的权力来自中央授予，可被收回。</li>
+<li>现实中两者是连续谱，存在「准联邦」「权力下放」等混合形态。</li>
+<li>六国归类：墨西哥、尼日利亚、俄罗斯为联邦制；英国、中国、伊朗为单一制（英国有分权，中国有民族区域自治与特别行政区）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>联邦制与单一制描述权力在中央—地方之间的分配。联邦制国家（墨西哥、尼日利亚、俄罗斯）的宪法明确划分联邦与州/共和国的专属与共享权力，次级单位多有自己的宪法、议会与政府，联邦修宪往往需要次级单位参与同意。单一制国家（英国、中国、伊朗）的主权归于中央，地方权力来自中央授权。但两者并非截然对立：英国虽为单一制，却通过立法向苏格兰、威尔士、北爱尔兰下放（devolution）权力；中国单一制下设立民族自治区与特别行政区，享有一定自治权。考题常强调「名义制度」与「实际权力分布」的区别。</p>
+<p>典型考法给出权力安排，要求判断联邦或单一制并预测后果。联邦制适应地区多样性、为地方提供实验空间，但可能导致中央协调困难、地区矛盾激化（尼日利亚的族群—宗教—资源冲突即为例）；单一制决策效率高、一体性强，但可能忽视地方差异。比较题可对比尼日利亚与英国的纵向权力：都有地方自治安排，但前者基于宪法联邦制、后者基于议会授权的权力下放，法律基础与稳定性不同。易混点：把「联邦」误认为必然民主，或把「单一制」误认为必然威权——制度形式与政体类型是两个独立维度。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>联邦制：宪法分权 + 两级权力来源（墨西哥/尼日利亚/俄罗斯）</code></div>
+<div>· <code>单一制：中央授权 + 可收回（英国/中国/伊朗）</code></div>
+<div>· <code>权力下放 devolution（英国） vs 联邦制</code></div>
+<div>· <code>自治安排：民族区域自治 / 特别行政区（中国）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-8">
+<header><span class="tno">TOPIC 1.8</span><h3>Political Legitimacy <span class="cn">/ 政治合法性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-1.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政治合法性的含义、来源及其对政权稳定的意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>合法性是民众认可统治权利与制度安排的程度，是权威被自愿服从的基础。</li>
+<li>合法性来源包括程序合法性（依法产生）、绩效合法性（治理成效）、价值/意识形态合法性与传统合法性。</li>
+<li>合法性是「被认知」的——同一政权在不同群体中的合法性可能不同。</li>
+<li>六国对照：英国基于议会选举程序与长期绩效；中国强调党的领导、人民当家作主与依法治国的统一；伊朗兼具宗教与选举程序；尼日利亚受族群与地区分布影响。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>合法性（legitimacy）指「被统治者承认统治者的统治权利」。现代政治学区分程序合法性与绩效合法性：前者关注权力是否按既定规则（自由公正选举、宪法程序）产生，后者关注政府是否带来增长、安全与公共服务。六国各有侧重：英国高度依赖议会选举程序与长期治理绩效；中国的政治表述强调党的领导、人民当家作主与依法治国的有机统一，并以发展成就作为重要支撑；伊朗把宗教合法性与总统、议会选举的程序合法性结合；尼日利亚的合法性则深受南北、族群与宗教力量对比影响。</p>
+<p>考法常给出一个政权面临抗议或危机，要求分析其合法性来源及脆弱点。例如「经济增长放缓且选举被指舞弊」，应指出绩效合法性与程序合法性同时受损，从而解释动荡。比较题可对比英国与中国：都通过选举产生代议机关（英国下院、中国全国人大），但制度逻辑与合法性论证方式不同，须用「程序」「绩效」「价值」维度做结构化比较。易混点：把「合法性」等同于「法律上合规」——合法性是被认可的程度，不必然等于合法律性（legality）；依法产生的政府也可能因腐败而丧失合法性。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>合法性 vs 合法律性：被认可 vs 合乎法律</code></div>
+<div>· <code>合法性来源：程序 / 绩效 / 价值意识形态 / 传统</code></div>
+<div>· <code>合法性危机：绩效下滑 + 程序失信</code></div>
+<div>· <code>六国合法性基础对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-9">
+<header><span class="tno">TOPIC 1.9</span><h3>Sustaining Legitimacy <span class="cn">/ 维系合法性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-1.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明政权维持与再造合法性的策略及其制度与社会基础。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政权通过选举制度、法治、经济增长、公共服务、意识形态教育与民族认同维系合法性。</li>
+<li>公民社会、媒体与政党既可强化也可削弱合法性，取决于其独立性与国家关系。</li>
+<li>绩效依赖具有风险：经济危机可能迅速侵蚀绩效合法性。</li>
+<li>六国做法：英国靠议会选举与法治；中国靠发展绩效、制度完善与社会治理；俄罗斯强调主权民主与稳定；伊朗宗教叙事与选举并行。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>维系合法性是持续的政治工程。稳定的自由民主国家（如英国）依靠定期自由公正选举、独立司法与媒体、法治及长期经济绩效再生产合法性，具有较强的制度韧性与抗危机能力。中国的政治体制通过经济发展绩效、制度自我完善与思想政治教育等多重机制构建社会认同，把人民对美好生活的向往作为施政目标，形成绩效与价值并重的合法性叙事。俄罗斯在转型后强调「主权民主」与稳定秩序，将恢复大国地位作为合法性来源之一。伊朗以宗教权威与定期选举相结合，维持神权与共和两端之间的平衡。</p>
+<p>典型考法要求判断「哪项做法最能巩固政权合法性」，或解释「为何资源富足国家仍可能丧失合法性」。分析中要区分制度性维系（选举、法治）与工具性维系（宣传、压制、分配）。公民社会作用具有两面性：独立协会与媒体能监督权力、提升程序合法性；若被视为外部代理人或被严格管控，也可能引发反弹。比较题可对比英国与俄罗斯的媒体角色：前者第四权相对独立，后者受国家影响更大。易混点：把「维系合法性」与「压制异议」等同——压制短期有效却可能积累合法性赤字；高分答案应指出绩效依赖的脆弱性与制度韧性的价值。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>维系策略：选举 / 法治 / 绩效 / 意识形态 / 民族认同</code></div>
+<div>· <code>公民社会的双重角色：监督 vs 被管控</code></div>
+<div>· <code>绩效合法性的风险：经济危机放大脆弱性</code></div>
+<div>· <code>制度韧性 vs 压制性维稳</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-10">
+<header><span class="tno">TOPIC 1.10</span><h3>Political Stability <span class="cn">/ 政治稳定性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-1.C, PAU-3.E</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政治稳定的含义、影响因素及六国的稳定性差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治稳定指政治制度与秩序的持续、政府更替的制度化与冲突的和平解决。</li>
+<li>影响因素包括合法性、制度有效性、经济发展、社会分裂程度、军队角色与国际环境。</li>
+<li>稳定不等于无冲突，而在冲突能否被制度渠道吸收；不稳定表现为政变、内战、抗议浪潮或政府频繁更迭。</li>
+<li>六国对照：英国和平轮替；中国政治秩序长期稳定；尼日利亚政变史与安全挑战并存；俄罗斯权力集中下稳定与张力并存。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治稳定是合法性与制度有效性的综合结果。稳定政权能把社会冲突纳入制度化渠道——选举、议会辩论、司法裁决——从而避免暴力。英国通过和平政党轮替与成熟法治传统体现高度制度稳定；中国长期保持政治秩序与政策连续性，制度稳定性是其显著特征；尼日利亚历史上多次军事政变，第四共和国虽恢复多党选举，但族群、宗教冲突与腐败持续挑战稳定；俄罗斯在权力高度集中框架下实现秩序稳定，但制度化权力交接机制仍面临考验；墨西哥经历长期一党执政后完成政党轮替，制度化竞争选举成为稳定支柱。</p>
+<p>考法常要求区分「稳定」与「停滞」：稳定政体也能发生政策变迁，威权下的表面稳定可能掩盖深层矛盾。数据分析题可能给出六国政府更迭次数、抗议频率或治理指标排名，要求识别模式并联系制度因素。比较题可对比尼日利亚与墨西哥：同为联邦制总统制发展中国家，但墨西哥政党制度化程度更高、政权更替更规范。易混点：把「权力集中」等同于「稳定」——集中可能带来短期秩序，却因缺乏纠错与和平更替机制而积累长期风险。高分答案应综合合法性、制度化、社会分裂与国际环境多维分析。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>政治稳定 = 制度持续 + 和平更替 + 冲突制度化吸收</code></div>
+<div>· <code>影响因素：合法性 / 制度有效性 / 经济 / 分裂 / 军队 / 国际</code></div>
+<div>· <code>稳定 vs 停滞 vs 表面稳定</code></div>
+<div>· <code>六国稳定性对照</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>comparative politics</b></td><td>比较政治学</td><td>通过跨国比较研究政治现象、制度与行为的子学科。</td></tr>
+<tr><td class="en"><b>political organization</b></td><td>政治组织</td><td>为获取、行使或制约公共权力而形成的结构，含政府、政党、利益集团等。</td></tr>
+<tr><td class="en"><b>state</b></td><td>国家</td><td>拥有固定领土与人口、主张主权并垄断合法暴力的政治共同体。</td></tr>
+<tr><td class="en"><b>government</b></td><td>政府</td><td>制定与执行集体决策的正式制度机器，可更迭；区别于延续的国家。</td></tr>
+<tr><td class="en"><b>regime</b></td><td>政体</td><td>权力组织与行使的制度安排，民主与威权是两大基本类型。</td></tr>
+<tr><td class="en"><b>democracy</b></td><td>民主</td><td>以自由公正选举、多元竞争、权力制衡与公民自由为特征的政体。</td></tr>
+<tr><td class="en"><b>authoritarianism</b></td><td>威权主义</td><td>权力集中、政治竞争受限、公民自由受压制的政体。</td></tr>
+<tr><td class="en"><b>democratization</b></td><td>民主化</td><td>由非民主向民主转型的过程，常含自由化、转型与巩固阶段。</td></tr>
+<tr><td class="en"><b>power</b></td><td>权力</td><td>使他人服从的能力，不必然具有正当性。</td></tr>
+<tr><td class="en"><b>authority</b></td><td>权威</td><td>被认为正当而被自愿服从的权力。</td></tr>
+<tr><td class="en"><b>traditional / charismatic / legal-rational authority</b></td><td>传统型／魅力型／法理型权威</td><td>韦伯的三种合法权威类型。</td></tr>
+<tr><td class="en"><b>federalism</b></td><td>联邦制</td><td>宪法在中央与次级单位间分权，两级均有独立权力来源。</td></tr>
+<tr><td class="en"><b>unitary system</b></td><td>单一制</td><td>主权归中央，地方权力由中央授予并可收回。</td></tr>
+<tr><td class="en"><b>political legitimacy</b></td><td>政治合法性</td><td>民众认可统治权利与制度安排的程度。</td></tr>
+<tr><td class="en"><b>political stability</b></td><td>政治稳定性</td><td>制度与秩序持续、更替制度化、冲突可和平解决的状态。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 22–33%</span>
+<h2>Political Institutions<span class="cn">政治制度</span></h2>
+<p class="unit-meta">建议课时 ~16 课时 · 官方选择题权重 22–33% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元聚焦六国政府制度架构，是权重最高、最易出比较题的单元。2.1–2.2 比较议会制、总统制与半总统制；2.3–2.5 讨论行政机关结构、任期限制与罢免机制；2.6–2.7 比较立法机关及其独立性；2.8–2.9 比较司法机关及其独立性。学习关键在两条主线：行政—立法关系决定政府形式与稳定性；立法与司法的独立性是区分政体的重要制度标尺。六国案例高度可比：英国议会制，墨西哥与尼日利亚总统制，俄罗斯半总统制，中国人民代表大会制度下的行政与司法机关，伊朗神权框架下的总统与议会。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Parliamentary, Presidential, and Semi-Presidential Systems</td><td>议会制、总统制与半总统制</td><td><code>PAU-3.A</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Comparing Parliamentary, Presidential, and Semi- Presidential Systems</td><td>比较议会制、总统制与半总统制</td><td><code>PAU-3.B</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Executive Systems</td><td>行政机关制度</td><td><code>PAU-3.C</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Executive Term Limits</td><td>行政任期限制</td><td><code>PAU-3.C</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">Removal of Executives</td><td>行政首长的罢免</td><td><code>PAU-3.D</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Legislative Systems</td><td>立法机关制度</td><td><code>PAU-3.E</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Independent Legislatures</td><td>立法机关的独立性</td><td><code>PAU-3.F</code></td></tr>
+<tr><td><a href="#t2-2-8">2.8</a></td><td class="en">Judicial Systems</td><td>司法制度</td><td><code>PAU-3.G</code></td></tr>
+<tr><td><a href="#t2-2-9">2.9</a></td><td class="en">Independent Judiciaries</td><td>司法机关的独立性</td><td><code>IEF-1.A, LEG-2.A, LEG-2.B, PAU-3.H</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Parliamentary, Presidential, and Semi-Presidential Systems <span class="cn">/ 议会制、总统制与半总统制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义议会制、总统制与半总统制三种政府形式及其核心差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>议会制：行政首长由议会多数党产生、对议会负责，议会可将其罢免。</li>
+<li>总统制：总统由选民选举、任期固定，行政与立法相互独立，总统不能随意解散议会。</li>
+<li>半总统制：既有民选总统又有对议会负责的总理，权力在两者间分享。</li>
+<li>六国：英国议会制；墨西哥、尼日利亚总统制；俄罗斯半总统制；中国实行人民代表大会制度；伊朗为神权框架下的总统与议会混合。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三种政府形式的根本区别在于行政权的来源与存续方式。议会制中，选民选议会，议会多数党领袖出任首相/总理，行政机关从议会中产生并依赖其信任；英国君主任命下院多数党领袖为首相，是典型。总统制中，选民分别选出总统与议会，总统任期固定、不对议会负责，也不能被议会轻易罢免；墨西哥与尼日利亚的总统集国家元首与政府首脑于一身。半总统制（俄罗斯）兼有民选总统与对议会负责的总理，总统掌握国防、外交等「保留领域」，总理负责日常行政并需议会支持。中国行政机关由人民代表大会产生、对它负责、受它监督。</p>
+<p>易混点在于把「有议会」等同于「议会制」——几乎所有政体都有立法机关，关键在于行政首长如何产生、向谁负责。另一易错点是把半总统制与总统制混同：俄罗斯虽总统权力强大，但设有总理与国家杜马，总理任命需杜马批准。考法上，题目给出制度安排（如「总统可解散议会，议会可通过不信任案倒阁」），要求判断政府形式并预测权力冲突的后果。比较题常要求对比英国与墨西哥：前者行政与立法融合、决策高效但缺乏硬性制衡，后者分权制衡、稳定但可能出现僵局。论证题可讨论「何种政府形式更利于稳定」，须结合六国经验与合法性维度。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>议会制：行政源于议会 + 对议会负责（英国）</code></div>
+<div>· <code>总统制：固定任期 + 行政立法分立（墨西哥/尼日利亚）</code></div>
+<div>· <code>半总统制：总统 + 对议会负责的总理（俄罗斯）</code></div>
+<div>· <code>中国：人民代表大会制度下的行政产生方式</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Comparing Parliamentary, Presidential, and Semi- Presidential Systems <span class="cn">/ 比较议会制、总统制与半总统制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较三种政府形式在权力集中、稳定性与问责上的优劣。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>议会制权力集中、决策效率高、问责直接（可通过不信任案倒阁），但易被多数党主导。</li>
+<li>总统制权力分散、制衡充分、任期稳定，但易出现府院僵局。</li>
+<li>半总统制兼顾强力总统与议会问责，但总统与总理间的权力划分可能引发冲突。</li>
+<li>六国对照：英国议会制；墨西哥总统制强总统；俄罗斯半总统制总统主导；尼日利亚总统制但政党制度化较弱。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>制度比较需围绕「权力集中—制衡—问责—稳定」四个维度。议会制（英国）行政与立法多数合一，法案易通过、施政连贯，选民可通过更换执政党实现问责，但缺少对行政的刚性制衡，多数党可主导议程。总统制（墨西哥、尼日利亚）通过分权实现制衡，总统固定任期提供稳定，但府院分属不同政党时可能出现僵局；墨西哥历史上总统权力高度集中（presidencialismo），制衡相对薄弱。半总统制（俄罗斯）试图兼得强力领导与议会问责，但总统与总理的权力边界常成冲突源，实际运作中总统占主导。</p>
+<p>考法要求「比较两国行政—立法关系及其政治后果」。例如比较英国与墨西哥：英国首相来自议会多数，立法与行政高度一致，政策推行顺畅；墨西哥总统独立于国会，需争取国会支持，但凭借执政党优势仍能主导。比较题常要求「指出一种政府形式的优势并说明其代价」，高分答案采用辩证结构。易混点：把「权力集中」直接等同于「高效稳定」——议会制虽高效却可能因缺乏制衡而滋生多数专断，总统制虽制衡充分却可能因僵局导致瘫痪。论证题须结合六国经验，用具体制度事实而非抽象断言支撑。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>议会制：集中 / 高效 / 直接问责 vs 缺少刚性制衡</code></div>
+<div>· <code>总统制：制衡 / 稳定任期 vs 府院僵局</code></div>
+<div>· <code>半总统制：强力总统 + 议会问责 vs 权力边界冲突</code></div>
+<div>· <code>比较维度：权力集中 / 制衡 / 问责 / 稳定</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Executive Systems <span class="cn">/ 行政机关制度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较各国行政机关的组织结构、权力与角色。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>行政机关由行政首长与内阁组成，负责执行法律、管理日常行政与领导外交国防。</li>
+<li>议会制的内阁由议会议员组成、集体对议会负责；总统制的内阁由总统任命、通常不兼任议员。</li>
+<li>行政权力范围因政体而异：有的国家行政首长拥有广泛权力（如墨西哥总统），有的受议会约束（如英国首相依赖多数）。</li>
+<li>六国：英国首相与内阁集体负责；墨西哥与尼日利亚总统集元首与政府首脑；俄罗斯总统设总理与强力部门；中国国务院由全国人大产生并对其负责。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>行政机关是政策执行与国家治理的核心。议会制下，首相/总理与内阁来自议会多数党，内阁集体对议会负责，成员通常是议员；英国的内阁由下院多数党组成，首相依靠党纪与多数优势推行议程。总统制下，总统既是国家元首又是政府首脑，内阁成员由总统任命且不得兼任议员，以强化分权；墨西哥与尼日利亚的总统内阁体现这一逻辑，但墨西哥总统传统上权力集中。半总统制下，俄罗斯总统任命总理（需杜马批准），并直接掌管国防、外交与安全等「总统领域」，形成「双行政」格局。中国的国务院即中央人民政府，由全国人民代表大会产生，对它负责、受它监督，实行总理负责制。</p>
+<p>题目常给出某国内阁的组成或任命方式，要求判断政体并分析行政权强弱。比如「内阁成员必须是议会议员且集体对议会负责」指向议会制；「内阁由总统任命且不得兼任议员」指向总统制。比较题可对比英国与墨西哥的行政权：英国首相虽理论权力广泛，但受议会多数与党内约束；墨西哥总统凭借执政党优势与总统传统拥有更大自主权。易混点：把「行政首长的实际影响力」与「宪法赋予的正式权力」混淆——同为首脑，权力差异取决于政党制度与政治惯例。高分答案应结合正式规则与非正式惯例分析。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>议会制内阁：来自议会 + 集体负责（英国）</code></div>
+<div>· <code>总统制内阁：总统任命 + 不兼议员（墨西哥/尼日利亚）</code></div>
+<div>· <code>半总统制双行政：总统 + 总理（俄罗斯）</code></div>
+<div>· <code>中国：国务院由全国人大产生、对其负责</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Executive Term Limits <span class="cn">/ 行政任期限制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释行政任期限制的功能及六国的相关制度安排。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>任期限制通过限制连任次数防止权力个人化与终身执政，是民主问责的重要机制。</li>
+<li>议会制中行政首长的任期取决于议会信任与选举周期，通常无固定连任次数上限。</li>
+<li>总统制中常以宪法规定连任次数，但可通过修宪调整。</li>
+<li>六国：英国首相依议会信任、无硬性上限；墨西哥总统单一任期（六年，不得连任）；尼日利亚两届限制；俄罗斯通过修宪调整任期；中国 2018 年修宪取消国家主席连续任职不超过两届的规定。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>任期限制是制度设计中的「权力防火墙」。总统制国家（墨西哥、尼日利亚）普遍以宪法规定总统任期与连任次数：墨西哥总统任期六年且不得连任，反映对强总统传统的防范；尼日利亚总统最多两届。议会制国家（英国）的行政首长理论上可随议会多数多次连任，其权力受议会与选举周期约束，故通常不设硬性连任上限。俄罗斯的任期安排多次调整：梅德韦杰夫任内曾将总统任期由四年延至六年，2020 年宪法修正案又对既往任期作重新计算，为现任领导人再次参选提供可能。中国 2018 年宪法修正案取消了国家主席、副主席连续任职不得超过两届的规定。</p>
+<p>考法要求解释「任期限制如何影响权力集中与民主问责」，或判断某国修宪的意图。论证题中，考生常围绕「任期限制是防止权力个人化的屏障，还是限制选民选择权的束缚」展开正反论证。比较题可对比墨西哥（严格禁止连任）与尼日利亚（两届限制）的制度差异及其政治文化根源。易混点：把「任期限制」等同于「政权更替的保证」——即便有限制，执政党仍可通过推举代理人维持影响力（如墨西哥 PRI 时代的权力交接安排）。高分答案须区分法律限制与实际权力运作，并用六国修宪案例说明制度可被依法改变。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>任期限制功能：防止权力个人化 / 保障和平更替</code></div>
+<div>· <code>议会制：依议会信任、无硬性上限（英国）</code></div>
+<div>· <code>总统制：墨西哥单一任期 / 尼日利亚两届</code></div>
+<div>· <code>修宪调整：俄罗斯 2020 任期安排 / 中国 2018 取消连任届数限制</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>Removal of Executives <span class="cn">/ 行政首长的罢免</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较各国罢免行政首长的机制及其政治意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>议会制中，议会可通过不信任案或弹劾罢免首相/内阁，行政权依赖议会信任。</li>
+<li>总统制中，总统任期固定，罢免需经严格的弹劾程序（立法机关指控、另一机构审判定罪），门槛高。</li>
+<li>半总统制中，总统与总理的罢免机制不同，总理可被议会解职、总统难被罢免。</li>
+<li>六国：英国议会可通过不信任案倒阁；墨西哥、尼日利亚总统需经弹劾程序；俄罗斯总统罢免门槛极高；中国全国人大有权罢免国家主席。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>行政首长的罢免机制体现行政对谁负责。议会制（英国）中，若下院通过对政府的不信任案，内阁必须辞职或提请解散议会重新选举，因此行政权高度依赖议会多数支持，这是「议会主权」的直接体现。总统制（墨西哥、尼日利亚）中，总统固定任期，罢免须经弹劾：通常由立法机关提出指控、另一机构审判定罪，门槛很高，旨在保护行政独立但也使罢免极难实现。俄罗斯总统的罢免需国家杜马与联邦委员会等多重程序，实践中几无可能。中国宪法规定全国人民代表大会有权罢免国家主席，体现最高国家权力机关对行政首长的监督权。</p>
+<p>考法常给出「某国议会通过对行政首长的谴责案」，要求判断后果：在议会制下可能触发内阁辞职或提前大选，在总统制下则多为政治表态、不影响总统任期。比较题可对比英国与墨西哥：前者行政对议会负责、罢免相对容易，后者行政独立、罢免极难。易混点：把「不信任案」与「弹劾」混为一谈——前者是议会制下的政治问责工具，后者是总统制下的法律或准司法程序，二者门槛与后果不同。论证题可讨论「罢免机制松紧与政权稳定性的关系」，须用六国实例说明：过于容易的罢免可能导致政府频繁更迭，过于困难则可能使失职行政者长期留任。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>议会制：不信任案 / 倒阁（英国）</code></div>
+<div>· <code>总统制：弹劾 + 审判定罪，高门槛（墨西哥/尼日利亚）</code></div>
+<div>· <code>半总统制：总理可被解职、总统难被罢免（俄罗斯）</code></div>
+<div>· <code>中国：全国人大罢免权</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Legislative Systems <span class="cn">/ 立法机关制度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.E</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较各国立法机关的结构、权力与功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>立法机关的主要功能：制定法律、监督行政、代表选民、审批预算。</li>
+<li>一院制与两院制：两院制常设上院（如英国上议院、俄罗斯联邦委员会）与下院（如英国下议院、俄罗斯国家杜马），权力分配不一。</li>
+<li>议会制中立法机关与行政融合，总统制中立法独立于行政并制衡之。</li>
+<li>六国：英国两院制但上院权力有限、下院主导；墨西哥与尼日利亚两院制国会；俄罗斯两院制；中国全国人民代表大会为最高国家权力机关，实行一院制并设常委会。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>立法机关是代议政治的核心机构，承担立法、监督、代表与预算审批功能。两院制（英国、墨西哥、尼日利亚、俄罗斯）通常设下院（民选、权力较大）与上院（由贵族、地区代表或间接选举产生）。英国上议院由世袭与终身贵族组成，权力受法律限制，民选下议院主导立法；墨西哥参议院与众议院、尼日利亚国民议会两院在总统制下独立于行政；俄罗斯联邦委员会代表各联邦主体、国家杜马为下院。中国的全国人民代表大会是最高国家权力机关，实行一院制并设常务委员会，依法行使立法、决定、任免与监督权。</p>
+<p>题目常要求按结构（一院/两院）、权力（能否制衡行政）、代表方式（选区/比例代表）对立法机关分类。比较题可要求对比英国与俄罗斯的议会：英国下院多数党领袖自动成为首相，行政与立法融合；俄罗斯国家杜马虽独立选举产生，但总统可通过解散杜马、任命总理等方式施加影响。易混点：把「立法机关存在」等同于「立法独立」——权力集中政体也可能设有议会，但其立法与监督功能受行政或执政党主导。论证题可讨论「两院制是否提升立法质量」，须用六国经验说明上院可能代表地区利益、提供审慎审议，也可能造成效率低下与责任模糊。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>一院制 vs 两院制：上院（贵族/地区代表）与下院（民选）</code></div>
+<div>· <code>议会制立法与行政融合 vs 总统制分立制衡</code></div>
+<div>· <code>立法机关功能：立法 / 监督 / 代表 / 预算审批</code></div>
+<div>· <code>中国：全国人大为最高国家权力机关、设常委会</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Independent Legislatures <span class="cn">/ 立法机关的独立性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.F</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释立法机关独立性的含义及其影响因素。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>立法独立性指立法机关能自主立法、监督行政，不受行政或其他力量不当控制。</li>
+<li>影响因素：选举制度、政党纪律、行政与立法关系、宪法保障、政治文化。</li>
+<li>议会制中行政来自议会多数，立法独立性较弱；总统制中分权使立法相对独立，但政党仍可能主导。</li>
+<li>六国对照：英国下院因多数党纪律与行政融合独立性有限；墨西哥与尼日利亚国会宪法上独立但受执政党影响；俄罗斯杜马受行政影响较大；中国全国人大依法行使最高国家权力机关职权。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>立法独立性是区分「实质」与「形式」代议政治的重要标尺。一个议会若仅通过行政提交的法案、从不质疑预算或监督行政，其独立性就很弱。议会制国家（英国）行政与立法多数合一，多数党纪律严格，下院对政府的制衡主要通过执政党内部而非制度对抗实现，故常被评为独立性有限。总统制国家（墨西哥、尼日利亚）宪法分权赋予国会独立地位，但在墨西哥 PRI 长期执政时期国会多服从总统意志；尼日利亚国会则受族群与庇护网络影响。俄罗斯国家杜马在选举与立法上受行政与执政党「统一俄罗斯」的显著影响。</p>
+<p>考法常要求判断「某国立法机关能否有效监督行政」，并援引证据如议会是否独立发起立法、是否否决行政机关提案、质询是否频繁。比较题可比较英国与墨西哥立法机关的独立性：英国下院虽在法律上主权无限，但因党纪律与行政融合实际制衡有限；墨西哥国会宪法独立，但历史上受强总统制约。易混点：把「立法机关的权力大小」与「独立性」混淆——一个权力广泛的议会若被执政党完全控制，独立性仍很低。高分答案须区分制度上的独立与实际的独立，并用六国具体政治运作支撑。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>立法独立性：自主立法 + 监督行政</code></div>
+<div>· <code>影响因素：选举 / 党纪 / 行政关系 / 宪法 / 文化</code></div>
+<div>· <code>议会制独立性较弱（英国） vs 总统制宪法独立（墨西哥/尼日利亚）</code></div>
+<div>· <code>制度独立 vs 实际独立</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-8">
+<header><span class="tno">TOPIC 2.8</span><h3>Judicial Systems <span class="cn">/ 司法制度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-3.G</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较各国法院体系的结构、违宪审查与法官任命方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>法院体系的功能：裁决纠纷、解释法律、惩罚犯罪、保障权利。</li>
+<li>违宪审查模式：分散式（普通法院审查）与集中式（宪法法院或宪法委员会审查）。</li>
+<li>法官产生方式多样：选举、行政任命、议会批准、职业晋升，影响司法独立。</li>
+<li>六国：英国无单一成文宪法、违宪审查弱；墨西哥与尼日利亚最高法院有一定违宪审查权；俄罗斯设宪法法院；中国人民法院由人大产生、对它负责。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>司法体系研究法院的组织、管辖与法官产生方式。普通法系（英国及其前殖民地如尼日利亚）强调判例与对抗制，大陆法系（墨西哥、俄罗斯、中国）更重成文法。违宪审查方面，英国因无单一成文宪法且奉行议会主权，传统上法院无权推翻议会立法，2009 年设立最高法院后司法独立有所增强；墨西哥与尼日利亚的最高法院拥有一定违宪审查权；俄罗斯设有宪法法院处理宪法争议；中国人民法院是国家的审判机关，由人民代表大会产生、对它负责，依法独立行使审判权。法官产生方式直接影响司法独立程度。</p>
+<p>题目常给出某国法官任命方式或判决，要求判断司法独立性并联系政体。比较题可要求对比英国与中国司法：英国法官选任强调专业与独立、遵循先例，中国法院由人大产生、依法独立行使审判权并服务于法治建设，两者制度基础不同。易混点：把「司法审查」当作所有民主国家的标配——英国没有美国式强违宪审查，议会主权仍是原则；也不要把「法院存在」等同于「司法独立」。论证题可讨论「司法独立对民主与法治的意义」，须用六国具体制度说明：独立司法能约束行政、保障权利，但也可能与民选机构产生张力。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>普通法系（英国/尼日利亚） vs 大陆法系（墨西哥/俄罗斯/中国）</code></div>
+<div>· <code>违宪审查：议会主权（英国） vs 宪法法院/最高法院审查</code></div>
+<div>· <code>法官产生方式：选举 / 任命 / 职业晋升</code></div>
+<div>· <code>中国：人民法院由人大产生、依法独立行使审判权</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-9">
+<header><span class="tno">TOPIC 2.9</span><h3>Independent Judiciaries <span class="cn">/ 司法机关的独立性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-1.A, LEG-2.A, LEG-2.B, PAU-3.H</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释司法独立的含义、保障条件及其对合法性与公民权利的意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>司法独立指法院审理案件时不受行政、立法或私人力量不当干预。</li>
+<li>保障条件：法官任期与薪酬保障、独立预算、任命程序公正、职业伦理。</li>
+<li>司法独立与问责需平衡：独立过度可能缺乏监督，独立不足则可能沦为权力工具。</li>
+<li>六国对照：英国法官独立性较强；墨西哥、尼日利亚司法改革试图提升独立性但受腐败与政治影响；俄罗斯司法受行政影响较大；中国人民法院依法独立行使审判权并接受人大监督。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>司法独立是法治的支柱，指法院在审判时只服从法律，不受行政指令或政治压力左右。保障机制包括法官不可随意被免职、薪酬稳定、法院预算独立与公正的任命程序。英国法官享有较高独立性，1701 年《王位继承法》确立法官任期保障，常被视为司法独立的典范。墨西哥与尼日利亚在民主化后推动司法改革（如墨西哥 1994 年司法改革），试图摆脱行政控制，但腐败与有罪不罚现象仍削弱司法公信力。俄罗斯司法体系在强力国家建构中被认为受行政影响较大。中国宪法规定人民法院依法独立行使审判权，同时由人大产生、对人大负责、受人大监督。</p>
+<p>考法常要求判断「某国司法是否独立」并列出制度证据，如法官能否被行政随意免职、判决是否常被推翻。比较题可比较英国与尼日利亚的司法：英国制度成熟、独立性高；尼日利亚虽有仿效英美的制度设计，实际运作却受腐败与政治干预影响。易混点：把「司法独立」等同于「司法不受任何监督」——独立审判与司法问责（上诉机制、人大监督）并不矛盾。论证题可围绕「司法独立是民主的必要条件还是奢侈品」展开，须用六国证据说明：缺乏独立司法，选举争议与权利侵害难以获得公正裁决，政权合法性也会受损。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>司法独立：只服从法律 + 不受不当干预</code></div>
+<div>· <code>保障：任期 / 薪酬 / 预算 / 任命程序</code></div>
+<div>· <code>英国独立典范 vs 墨西哥尼日利亚改革困境 vs 俄罗斯行政影响</code></div>
+<div>· <code>独立 vs 问责：上诉机制 / 人大监督</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>parliamentary system</b></td><td>议会制</td><td>行政首长来自议会多数并对议会负责的政府形式。</td></tr>
+<tr><td class="en"><b>presidential system</b></td><td>总统制</td><td>总统由民选产生、任期固定、行政与立法分立的政府形式。</td></tr>
+<tr><td class="en"><b>semi-presidential system</b></td><td>半总统制</td><td>民选总统与对议会负责的总理分享行政权的政府形式。</td></tr>
+<tr><td class="en"><b>prime minister / premier</b></td><td>首相／总理</td><td>议会制或半总统制中领导政府的行政首长。</td></tr>
+<tr><td class="en"><b>cabinet</b></td><td>内阁</td><td>由行政首长领导、负责各部门政策的高级官员集体。</td></tr>
+<tr><td class="en"><b>head of state</b></td><td>国家元首</td><td>代表国家的象征性或实权首脑，如君主或总统。</td></tr>
+<tr><td class="en"><b>head of government</b></td><td>政府首脑</td><td>实际领导行政与政府工作的首长。</td></tr>
+<tr><td class="en"><b>term limits</b></td><td>任期限制</td><td>对行政首长连任次数的宪法或法律限制。</td></tr>
+<tr><td class="en"><b>impeachment</b></td><td>弹劾</td><td>立法机关对高级官员提出指控并审判的罢免程序。</td></tr>
+<tr><td class="en"><b>vote of no confidence</b></td><td>不信任案</td><td>议会表示对政府失去信任、可致内阁辞职的动议。</td></tr>
+<tr><td class="en"><b>legislature</b></td><td>立法机关</td><td>制定法律、监督行政、代表选民的国家机关。</td></tr>
+<tr><td class="en"><b>bicameralism</b></td><td>两院制</td><td>立法机关由上、下两院组成的制度。</td></tr>
+<tr><td class="en"><b>unicameralism</b></td><td>一院制</td><td>立法机关仅设一个议院的制度。</td></tr>
+<tr><td class="en"><b>judicial review</b></td><td>违宪审查</td><td>法院或宪法机构审查法律与行为是否合宪的权力。</td></tr>
+<tr><td class="en"><b>judicial independence</b></td><td>司法独立</td><td>法院审判不受行政与政治力量不当干预的原则。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 15–22%</span>
+<h2>Political Culture and Participation<span class="cn">政治文化与参与</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 15–22% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元从制度转向社会与公民，探讨政治文化、公民身份与政治参与。3.1–3.2 讨论公民社会与政治文化；3.3–3.4 分析意识形态、价值观与信念如何塑造政治行为；3.5–3.7 讨论政治参与的性质、影响因素及公民权利与自由；3.8–3.9 聚焦政治与社会分裂及其挑战。六国参与模式差异显著：英国公民社会成熟；墨西哥与尼日利亚受不平等与族群因素影响；俄罗斯公民社会空间受限；中国通过基层自治与协商民主实现有序参与；伊朗受宗教与政治规制。学习时应把「态度—价值—参与—分裂」连成分析链。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Civil Society</td><td>公民社会</td><td><code>IEF-1.A, IEF-1.B</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Political Culture</td><td>政治文化</td><td><code>IEF-1.C</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Political Ideologies</td><td>政治意识形态</td><td><code>IEF-1.C</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Political Values and Beliefs</td><td>政治价值观与信念</td><td><code>IEF-1.D</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Nature and Role of Political Participation</td><td>政治参与的性质与作用</td><td><code>DEM-1.A</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">Forces that Impact Political Participation</td><td>影响政治参与的力量</td><td><code>DEM-1.B</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">Civil Rights and Civil Liberties</td><td>公民权利与自由</td><td><code>DEM-1.C</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">Political and Social Cleavages</td><td>政治与社会分裂</td><td><code>LEG-2.A, LEG-2.B</code></td></tr>
+<tr><td><a href="#t3-3-9">3.9</a></td><td class="en">Challenges from Political and Social Cleavages</td><td>分裂带来的挑战</td><td><code>LEG-2.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Civil Society <span class="cn">/ 公民社会</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-1.A, IEF-1.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定公民社会及其在民主与威权政体中的不同角色。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>公民社会指独立于国家与市场的志愿性社团网络，如工会、教会、非政府组织与社区团体。</li>
+<li>功能：表达利益、提供公共服务、监督政府、促进社会整合与政治社会化。</li>
+<li>活跃的公民社会被视为民主的基石，但在威权政体中可能被压制、收编或管控。</li>
+<li>六国对照：英国公民社会发达；墨西哥和尼日利亚活跃但受不平等与暴力影响；俄罗斯非政府组织受严格规制；中国社会团体在法律框架内参与社会治理；伊朗受宗教与政治机构约束。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>公民社会（civil society）是国家与家庭、市场之间的公共领域，由自愿结社构成。托克维尔曾指出，活跃的社团能培养公民的合作习惯与公共精神，从而支撑民主。其经典功能包括：为公民提供参与渠道、聚合与表达利益、提供国家之外的公共服务（如慈善与教育）、监督权力并促进社会信任。六国差异显著：英国的工会、教会、专业协会与慈善组织历史悠久、运作独立；墨西哥与尼日利亚的公民社会在民主化后蓬勃发展，但受贫富差距、腐败与暴力困扰；俄罗斯对非政府组织（尤其接受境外资助者）实施严格登记与「外国代理人」制度；中国的社会组织在法律框架内参与基层治理与公共服务；伊朗的公民社会受宗教权威与政治机构的双重规制。</p>
+<p>考法要求判断某组织是否属于公民社会，并分析其对政权的影响。例如「独立工会组织罢工要求改善劳动条件」体现公民社会的利益表达功能。比较题可对比英国与俄罗斯：英国社团高度自主、能有效监督政府，俄罗斯社团受法律与行政限制、空间显著收窄。易混点：把公民社会与「反对派」等同——公民社会包含大量非政治性社团（如体育协会、慈善机构），并不必然对抗国家；也不要假定公民社会必然促进民主，某些社团可能宣扬排他性或暴力。论证题可讨论「公民社会是民主的充分条件还是必要条件」，须用六国证据说明其地位取决于国家与社会的关系。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>公民社会构成：工会 / 教会 / 非政府组织 / 社区团体</code></div>
+<div>· <code>功能：利益表达 / 服务提供 / 监督政府 / 政治社会化</code></div>
+<div>· <code>国家—社会关系：多元主义 vs 法团主义 vs 国家管控</code></div>
+<div>· <code>六国公民社会空间对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Political Culture <span class="cn">/ 政治文化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-1.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政治文化的含义、类型及其在六国的表现。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治文化是社会成员对政治现象的集体态度、信念与价值，塑造政治行为模式。</li>
+<li>阿尔蒙德与维巴的经典类型：村民型、臣民型、参与型政治文化。</li>
+<li>政治文化通过政治社会化（家庭、学校、媒体、同辈）代际传递。</li>
+<li>六国对照：英国有参与与信任制度的传统；墨西哥兼有天主教传统与对强人的期待；尼日利亚族群与宗教认同突出；俄罗斯强调强领导与国家稳定；中国强调集体利益、社会和谐与制度认同；伊朗以伊斯兰价值观为重要基础。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治文化指一个社会成员对政治体系、政治角色与政治行为的相对稳定的态度、信念与价值取向。阿尔蒙德与维巴在《公民文化》中区分三种理想类型：村民型（对政治几乎无认知与参与）、臣民型（知晓政治但被动服从）、参与型（积极认知并参与政治），现实政治文化常是三者混合。政治文化通过家庭、教育、媒体、宗教与社会交往等渠道政治社会化，代际传承并随变迁演化。六国图景多样：英国有较长参与型传统与对制度的信任；俄罗斯政治文化更强调强力领导、秩序与国家统一；伊朗深受伊斯兰教义与教法影响；中国政治文化强调集体利益、社会稳定与对国家发展道路的认同；尼日利亚的族群与宗教认同影响显著。</p>
+<p>考法要求根据描述判断政治文化类型，或解释「为何相同制度在不同国家运作效果不同」——政治文化是关键解释变量。例如同样实行联邦制，尼日利亚的族群政治使联邦制承载强烈的分配诉求，而墨西哥的联邦制运作逻辑不同。比较题可要求对比英国与俄罗斯的政治文化对参与的影响。易混点：把「政治文化」与「意识形态」混为一谈——政治文化是广泛而深层的态度倾向，意识形态是更系统、更明确的一套政治主张（见 3.3）。高分答案应注意政治文化并非静态，经济变迁、教育普及与代际更替都可能改变它。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>政治文化三类型：村民型 / 臣民型 / 参与型</code></div>
+<div>· <code>政治社会化渠道：家庭 / 学校 / 媒体 / 宗教 / 同辈</code></div>
+<div>· <code>政治文化 vs 意识形态：广泛态度 vs 系统主张</code></div>
+<div>· <code>六国政治文化对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Political Ideologies <span class="cn">/ 政治意识形态</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-1.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明主要政治意识形态的核心主张及六国的意识形态光谱。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>意识形态是系统化的政治信念体系，为权力分配、政府角色与社会秩序提供主张。</li>
+<li>主要意识形态：自由主义、保守主义、社会主义/共产主义、民族主义、民粹主义、宗教政治理念等。</li>
+<li>意识形态为政党与政策提供思想基础，也塑造公民的政治态度。</li>
+<li>六国对照：英国工党（社会民主）与保守党；墨西哥 PRI 的革命民族主义与 PAN 的保守主义；俄罗斯的保守主义与主权民主话语；中国的中国特色社会主义；伊朗的伊斯兰共和意识形态。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>意识形态是一套相对系统的政治价值与信念，回答「权力应如何分配」「政府在经济社会中应扮演何种角色」「理想社会秩序是什么」等根本问题。自由主义强调个人权利、有限政府与自由市场；保守主义重视传统、秩序与权威；社会主义/共产主义主张公有制、平等与国家主导的发展；民族主义强调民族共同体与自决；民粹主义把政治描绘为「纯洁人民」对抗「腐败精英」。六国光谱丰富：英国两大政党分别代表社会民主与保守主义；墨西哥 PRI 曾以革命民族主义与世俗主义为旗帜、PAN 更偏保守与天主教价值；俄罗斯官方强调保守主义、传统价值与「主权民主」；中国的意识形态基础是中国特色社会主义；伊朗以伊斯兰教法与教法学家治国的神权政治理念为核心。</p>
+<p>考法给出某政党或政治人物的言论，要求识别其意识形态并推断政策倾向。例如「强调市场自由、减税、传统家庭价值」通常指向保守主义。比较题可对比英国工党与保守党的意识形态差异及其政策含义。易混点：把「意识形态」与「政治文化」（3.2）混淆，或把「左/右」标签当作绝对标准——不同国家「左」「右」的具体内涵差异很大。论证题应说明意识形态如何为政党竞争提供纲领基础，并用六国实例展示意识形态随时代演变（如中国改革开放后的理论创新、墨西哥 PRI 的意识形态调整）。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>主要意识形态：自由主义 / 保守主义 / 社会主义 / 民族主义 / 民粹主义</code></div>
+<div>· <code>意识形态 vs 政治文化：系统主张 vs 广泛态度</code></div>
+<div>· <code>意识形态为政党纲领与政策提供基础</code></div>
+<div>· <code>六国意识形态光谱</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Political Values and Beliefs <span class="cn">/ 政治价值观与信念</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-1.D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析政治价值观与信念如何影响公民的政治态度与行为。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治价值观是关于「什么是好的政治与社会秩序」的持久信念，如对自由、平等、秩序、权威、宗教的态度。</li>
+<li>价值观影响投票选择、对政府的信任、对权利与权威的态度。</li>
+<li>价值观常通过政治社会化形成，并随代际与社会经济变化而演变。</li>
+<li>六国对照：英国重视法治、议会传统与个人自由；俄罗斯重视稳定、主权与强国；中国重视集体利益、社会和谐与发展；伊朗重视宗教价值与伊斯兰身份；墨西哥与尼日利亚中家庭、宗教与族群价值影响突出。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治价值观是公众对政治生活中「应当如何」的深层判断，例如对自由与秩序的权衡、对平等与效率的取舍、对权威的服从或质疑、对宗教在公共生活中角色的态度。这些价值观通过家庭、教育、宗教与媒体在政治社会化过程中形成，并深刻影响投票行为、政治信任与对特定政策的支持。六国价值图景各异：英国政治文化中有对法治、议会传统和个人自由的珍视；俄罗斯社会普遍重视国家稳定、主权与强国地位；中国强调集体利益、社会和谐与持续发展；伊朗以伊斯兰价值观为公共生活的重要基础；墨西哥与尼日利亚中，家庭、宗教与族群认同对政治态度影响显著。</p>
+<p>题目常要求从调查数据识别某国的主导价值，并解释其对政治行为的影响。例如「对权威高度尊重且重视秩序」的社会，公民更可能容忍强势行政、较少参与对抗性政治。比较题可要求分析价值观差异如何导致相同的制度在六国产生不同结果。易混点：把「价值观」与「意识形态」等同——价值观是更广泛、更分散的信念，意识形态则是将这些信念组织成系统纲领的体系（3.3）。高分答案须注意到价值观内部可能存在张力（如自由与平等之间的取舍），并指出价值观会随教育普及、城市化与代际更替而变化，避免静态化判断。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>核心政治价值：自由 / 平等 / 秩序 / 权威 / 宗教 / 集体</code></div>
+<div>· <code>形成渠道：政治社会化（家庭/学校/宗教/媒体）</code></div>
+<div>· <code>价值观影响：投票 / 信任 / 对权威态度</code></div>
+<div>· <code>价值张力：自由 vs 秩序 / 平等 vs 效率</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Nature and Role of Political Participation <span class="cn">/ 政治参与的性质与作用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-1.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明政治参与的形式、功能及其在民主政体中的核心作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治参与是公民影响政治决策与权力运作的行为，形式包括投票、竞选、示威、请愿、联系官员与参与社团。</li>
+<li>参与是民主的基石：赋予政府合法性、表达民意、约束权力、提升公民责任感。</li>
+<li>参与存在「常规—非常规」「制度内—制度外」的区分。</li>
+<li>六国对照：英国投票率稳定、渠道多元；墨西哥与尼日利亚参与活跃但受不平等与庇护关系影响；俄罗斯参与空间受限；中国通过选举、协商、基层自治与信访等制度实现有序参与。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治参与指公民为影响政治决策、权力运作或政策结果而采取的行动。常规参与包括投票、竞选、联系民选代表、参加政党或社团；非常规参与包括示威、罢工、请愿与网络动员。参与在民主中具有多重功能：为政权提供合法性、把民意输入决策、监督与约束权力、培养公民的政治效能感与责任感。六国参与形态差异显著：英国投票率长期稳定、参与渠道多元成熟；墨西哥与尼日利亚公民参与活跃，但贫困与不平等使部分群体声音被边缘化，庇护关系也影响参与质量；俄罗斯的参与空间受媒体管控与社团规制限制；中国通过人民代表大会选举、政治协商、基层群众自治与信访等制度安排实现有序政治参与。</p>
+<p>考法常要求对参与形式分类，并分析「参与率高低对民主合法性的意义」。例如「某国投票率骤降」可能反映政治疏离或对制度信心下降。比较题可对比英国与墨西哥的参与：前者制度化程度高、参与较为平等，后者政党轮替后参与热情高但受不平等制约。易混点：把「政治参与」等同于「投票」——投票只是参与的一种形式，示威、社团活动、网络行动同样重要；也不要假定参与越多越好，极端或暴力参与可能破坏稳定。论证题可讨论「高投票率是否必然意味着健康民主」，须用六国证据说明参与的质量（是否自由、平等、有信息基础）与数量同样重要。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>参与形式：投票 / 竞选 / 社团 / 示威 / 请愿 / 网络动员</code></div>
+<div>· <code>常规 vs 非常规参与；制度内 vs 制度外</code></div>
+<div>· <code>参与功能：合法性 / 民意输入 / 监督权力 / 公民教育</code></div>
+<div>· <code>中国：选举 + 协商 + 基层自治 + 信访的有序参与</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>Forces that Impact Political Participation <span class="cn">/ 影响政治参与的力量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-1.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析影响政治参与水平与形式的社会、经济与制度因素。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>影响因素：教育、收入与不平等、性别与年龄、族群与宗教、政党动员、选举制度、媒体与政治文化。</li>
+<li>社会经济地位越高者通常参与率越高，不平等会放大参与差距。</li>
+<li>选举制度（如是否强制投票、登记便利度）直接影响投票率。</li>
+<li>六国对照：英国社会经济与制度便利支撑高参与；墨西哥和尼日利亚不平等与庇护关系扭曲参与；俄罗斯媒体管控抑制独立动员；中国通过制度安排保障各阶层有序参与。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治参与的水平与形式受多重因素塑造。社会经济地位（教育、收入、职业）是最稳定的预测变量：资源越多、技能越高的公民越可能参与。人口特征如年龄、性别、族群与宗教也影响参与模式。制度因素同样关键：选举制度（比例代表制通常提高投票率）、选民登记便利度、是否强制投票，都会影响参与率。政党与社团的动员能力、媒体的独立性与政治文化中的参与规范也发挥重要作用。六国中，英国凭借较高教育水平、便利登记制度与参与型政治文化维持稳定投票率；墨西哥与尼日利亚的高不平等使贫困群体参与受限，庇护关系使选票常被用于换取短期利益；俄罗斯媒体受控与社团规制压缩了独立动员空间。</p>
+<p>题目常要求从数据中识别「哪些因素导致某国参与率下降或群体差异」，并区分个人层面与制度层面的解释。数据分析题可能给出六国投票率与教育、收入数据，要求计算相关性并谨慎推断（相关不等于因果）。比较题可要求解释「为何墨西哥投票率低于英国」，答案应结合不平等、政党制度与选举规则。易混点：把「强制投票」等同于「高质参与」——强制投票能提高投票率却不必然提升政治知情或参与质量。高分答案应区分「参与数量」与「参与质量」，并指出制度设计（如降低投票门槛、比例代表制）在提升参与平等性上的作用。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>个人因素：教育 / 收入 / 年龄 / 性别 / 族群宗教</code></div>
+<div>· <code>制度因素：选举制度 / 登记便利 / 强制投票 / 政党动员</code></div>
+<div>· <code>不平等放大参与差距；相关不等于因果</code></div>
+<div>· <code>参与数量 vs 参与质量</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>Civil Rights and Civil Liberties <span class="cn">/ 公民权利与自由</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-1.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分公民权利与自由，并比较六国的保障状况。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>公民权利是政府保障的平等对待权利（如选举权、平等保护）；公民自由是免受政府干涉的自由（言论、信仰、集会、出版）。</li>
+<li>权利与自由通常由宪法、法律与司法机关保障，但范围因政体而异。</li>
+<li>民主政体通常保障较强，但多数决也可能侵犯少数权利；威权政体常以法律名义限制权利自由。</li>
+<li>六国对照：英国靠普通法与《人权法》；墨西哥与尼日利亚宪法有保障但落实受腐败与暴力影响；俄罗斯以法律限制部分自由；中国宪法规定公民基本权利与义务并强调权利义务统一；伊朗以伊斯兰教法为边界。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>公民权利与公民自由是政治学中的一对关键概念。公民权利关注「政府应平等保障什么」，如投票权、法律面前平等、正当程序；公民自由关注「政府不得干涉什么」，如言论、出版、信仰、集会与结社自由。二者通常由宪法性文件、法律与独立司法共同保障。六国保障方式各异：英国依靠普通法传统、1998 年《人权法》与司法判例；墨西哥 1917 年宪法与尼日利亚 1999 年宪法均列有权利清单，但落实程度受腐败、暴力与制度能力制约；俄罗斯近年通过法律手段对媒体、集会与非政府组织活动施加限制；中国宪法第二章规定了公民的基本权利和义务，强调公民在行使自由和权利时不得损害国家、社会、集体的利益和其他公民的合法权利；伊朗的权利保障以伊斯兰教法与宪法框架为边界。</p>
+<p>考法要求区分「权利」与「自由」，或判断某国某项措施是否构成对公民自由的合理限制。比较题可要求对比英国与俄罗斯的言论自由：英国虽有诽谤法等限制，但总体保障较强；俄罗斯对媒体与网络言论的限制明显更多。易混点：把「宪法有保障条款」等同于「实际享有」——许多国家宪法列有权利清单，但实际落实取决于司法独立与法治水平（见 2.9）。论证题可讨论「权利自由是否可以被限制」，须引入「限制须依法、比例原则、保护少数」等分析框架，并用六国实例说明平衡权利与公共秩序的不同路径。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>公民权利 vs 公民自由：平等保障 vs 免于干涉</code></div>
+<div>· <code>保障机制：宪法 / 法律 / 独立司法</code></div>
+<div>· <code>权利清单 vs 实际落实：需司法与法治支撑</code></div>
+<div>· <code>六国权利自由保障对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>Political and Social Cleavages <span class="cn">/ 政治与社会分裂</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-2.A, LEG-2.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政治与社会分裂的来源及其对政治的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治/社会分裂是社会内部基于族群、宗教、语言、阶级、地区或城乡的持久性对立界线。</li>
+<li>分裂可能塑造政党制度、投票模式与政治冲突，是理解多国政治的关键变量。</li>
+<li>分裂若被制度有效管理（如联邦制、比例代表制、权力分享），可缓和冲突；若被激化则危及稳定。</li>
+<li>六国对照：英国有阶级与地区（苏格兰、北爱尔兰）分裂；尼日利亚南北与宗教、族群分裂突出；墨西哥有地区与贫富分裂；中国通过民族区域自治等制度处理民族关系；俄罗斯有中央—地方张力；伊朗有族群与教派差异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治与社会分裂指社会内部沿特定界线形成的持久对立，常见来源包括族群、宗教、语言、阶级、地区与城乡差异。分裂深刻影响政党制度与投票行为：选民往往按族群或宗教界线投票，政党也可能代表特定群体。利普哈特的「协和民主」理论认为，在深度分裂社会中，比例代表制、联邦制、权力分享与族群自治等制度能缓和冲突。六国分裂图景各异：英国的传统分裂是阶级，近年地区认同（苏格兰独立公投、北爱尔兰问题）上升；尼日利亚南北之间、穆斯林与基督徒之间、主要族群之间的分裂长期影响政治；墨西哥存在地区与贫富差距；俄罗斯有中央与民族共和国之间的张力；中国是统一的多民族国家，通过民族区域自治制度保障少数民族权益、促进民族团结；伊朗有库尔德、阿拉伯等族群与教派差异。</p>
+<p>考法要求从选举结果或地图数据识别分裂线，并解释其对政党制度的影响。例如「某国政党按宗教界线分布、选区高度同质」提示深分裂社会。比较题可对比尼日利亚与英国的阶级分裂：前者分裂更具族群—宗教—地区交叉性、更容易激化；后者以阶级为主、被两党制吸纳。易混点：把「分裂」等同于「冲突」——分裂是潜在的结构性差异，只有当精英动员或制度失灵时才演化为公开冲突。高分答案应指出制度设计在管理分裂中的关键作用，并用六国实例说明何种安排能缓和或加剧分裂。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>分裂来源：族群 / 宗教 / 语言 / 阶级 / 地区 / 城乡</code></div>
+<div>· <code>分裂影响：政党制度 / 投票模式 / 政治冲突</code></div>
+<div>· <code>协和民主：比例代表 / 联邦制 / 权力分享 / 自治</code></div>
+<div>· <code>六国分裂线对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-9">
+<header><span class="tno">TOPIC 3.9</span><h3>Challenges from Political and Social Cleavages <span class="cn">/ 分裂带来的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-2.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析分裂对稳定与民主治理的挑战及六国应对策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>深分裂可能带来政治暴力、政府不稳、族群动员与民主倒退。</li>
+<li>挑战程度取决于制度设计、精英行为、经济发展与国际因素。</li>
+<li>应对策略包括权力分享、联邦/分权、比例代表、民族自治与和解政策。</li>
+<li>六国对照：尼日利亚分裂考验联邦制与稳定；英国通过权力下放回应地区诉求；中国通过民族区域自治、支持民族地区发展与民族团结政策促进共同繁荣；俄罗斯以强力整合应对族群与地区挑战。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>深度分裂对政治稳定与民主治理构成多重挑战。分裂可能被政治精英工具化，通过煽动族群或宗教仇恨动员选票，导致暴力与政府不稳；在极端情形下，分裂国家可能滑向内战或解体。挑战的严重程度取决于制度能否吸纳分歧、精英是否选择合作、经济发展能否缩小群体差距，以及国际力量的干预。六国应对策略各异：尼日利亚依靠联邦制、「联邦配额」与地区轮换总统安排来平衡南北与族群利益，但腐败与资源争夺仍不断考验稳定；英国通过向苏格兰、威尔士、北爱尔兰下放权力回应地区自治诉求；中国通过民族区域自治制度、支持民族地区发展与促进民族团结的政策，维护国家统一与共同繁荣；俄罗斯以强化中央权威与垂直权力体系应对族群与地区挑战。</p>
+<p>考法常给出某国面临的族群或地区冲突情境，要求评估稳定风险并提出制度性应对。论证题可围绕「联邦制是缓解还是加剧分裂」展开正反论证，须用六国证据：尼日利亚的联邦制既提供群体代表也强化了族群身份。比较题可要求对比英国与尼日利亚的分裂管理：前者通过渐进权力下放与制度妥协相对平和，后者因资源与宗教因素更为剧烈。易混点：把「分裂的存在」直接等同于「暴力冲突」——许多多族群社会在良好制度下长期和平共处。高分答案应区分结构性分裂与实际冲突，并指出制度设计、领导力与经济条件在把分裂转化为可管理差异中的关键作用。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>分裂挑战：政治暴力 / 政府不稳 / 族群动员 / 民主倒退</code></div>
+<div>· <code>影响因素：制度设计 / 精英行为 / 经济 / 国际</code></div>
+<div>· <code>应对策略：权力分享 / 联邦分权 / 比例代表 / 民族自治 / 和解</code></div>
+<div>· <code>六国应对：尼日利亚联邦配额 / 英国权力下放 / 中国民族区域自治</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>civil society</b></td><td>公民社会</td><td>独立于国家与市场的志愿性社团网络。</td></tr>
+<tr><td class="en"><b>political culture</b></td><td>政治文化</td><td>社会成员对政治的相对稳定的态度、信念与价值。</td></tr>
+<tr><td class="en"><b>political socialization</b></td><td>政治社会化</td><td>政治态度与价值通过家庭、学校、媒体等渠道代际传递的过程。</td></tr>
+<tr><td class="en"><b>participant / subject / parochial culture</b></td><td>参与型／臣民型／村民型文化</td><td>阿尔蒙德与维巴提出的三种政治文化理想类型。</td></tr>
+<tr><td class="en"><b>political ideology</b></td><td>政治意识形态</td><td>系统化的政治信念体系，为权力与政府角色提供主张。</td></tr>
+<tr><td class="en"><b>liberalism</b></td><td>自由主义</td><td>强调个人权利、有限政府与自由市场的意识形态。</td></tr>
+<tr><td class="en"><b>conservatism</b></td><td>保守主义</td><td>重视传统、秩序与权威的意识形态。</td></tr>
+<tr><td class="en"><b>nationalism</b></td><td>民族主义</td><td>强调民族共同体、认同与自决的意识形态。</td></tr>
+<tr><td class="en"><b>populism</b></td><td>民粹主义</td><td>把政治描绘为纯洁人民对抗腐败精英的意识形态。</td></tr>
+<tr><td class="en"><b>political participation</b></td><td>政治参与</td><td>公民影响政治决策与权力运作的各种行为。</td></tr>
+<tr><td class="en"><b>clientelism</b></td><td>庇护主义</td><td>以选票或支持换取物质利益与恩惠的政治交换关系。</td></tr>
+<tr><td class="en"><b>civil rights</b></td><td>公民权利</td><td>政府应平等保障的权利，如选举权与平等保护。</td></tr>
+<tr><td class="en"><b>civil liberties</b></td><td>公民自由</td><td>免受政府干涉的自由，如言论、信仰与集会自由。</td></tr>
+<tr><td class="en"><b>political cleavage</b></td><td>政治分裂</td><td>社会内部沿族群、宗教、阶级等界线形成的持久对立。</td></tr>
+<tr><td class="en"><b>consociationalism</b></td><td>协和民主</td><td>通过权力分享、比例代表与自治管理深分裂社会的制度设计。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 13–18%</span>
+<h2>Party and Electoral Systems and Citizen Organizations<span class="cn">政党与选举制度及公民组织</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 13–18% · 共 6 个 Topic</p>
+<p class="unit-intro">本单元聚焦选举、政党与利益集团，是把公民与制度连接起来的关键环节。4.1–4.2 介绍选举制度与规则及其目标；4.3–4.4 分析政党制度及其整合与代表功能；4.5–4.6 讨论社会运动、利益集团及多元主义与法团主义。核心工具是「选举规则如何塑造政党制度」（杜瓦杰定律）与「利益如何被聚合与代表」。六国对比鲜明：英国 FPTP 孕育两党制；墨西哥与尼日利亚为混合制与多党制；俄罗斯为行政干预下的主导党体制；中国为中国共产党领导的多党合作和政治协商制度；伊朗设监护人审查的有限竞争选举。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Electoral Systems and Rules</td><td>选举制度与规则</td><td><code>DEM-2.A</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Objectives of Election Rules</td><td>选举规则的目标</td><td><code>DEM-2.B</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Political Party Systems</td><td>政党制度</td><td><code>PAU-4.A</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Role of Political Party Systems</td><td>政党制度的作用</td><td><code>PAU-4.B</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">Impact of Social Movements and Interest Groups</td><td>社会运动与利益集团的影响</td><td><code>IEF-2.A</code></td></tr>
+<tr><td><a href="#t4-4-6">4.6</a></td><td class="en">Pluralist and Corporatist Interests</td><td>多元主义与法团主义利益代表</td><td><code>IEF-2.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Electoral Systems and Rules <span class="cn">/ 选举制度与规则</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-2.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明主要选举制度与选区规则及其对代表结果的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>选举制度决定选票如何转化为席位，主要类型：单一选区相对多数制、比例代表制、混合制。</li>
+<li>FPTP 利于大党、可能产生「虚假多数」；PR 利于小党、产生多党制与联合政府。</li>
+<li>选区划分、得票门槛与选票结构也影响选举结果。</li>
+<li>六国：英国下院 FPTP；墨西哥与俄罗斯混合制；尼日利亚总统两轮制、议会 FPTP；中国直接选举与间接选举结合；伊朗设监护人审查。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>选举制度是民主的「规则引擎」，决定选票如何转化为议席与行政权。单一选区相对多数制（FPTP，英国下院）把全国分为若干选区，每区得票最多者当选，利于大党、常产生「虚假多数」（一党以不足半数选票获多数席位），但有利于形成稳定政府与明确的选区代表。比例代表制（PR，如墨西哥与俄罗斯的部分席位）按政党得票比例分配席位，利于小党进入议会、提升代表性，但易导致多党林立与联合政府不稳。混合制（墨西哥、俄罗斯）结合两者。总统选举方面，尼日利亚采用两轮制（首轮未过半则决选），墨西哥与俄罗斯为简单多数制。</p>
+<p>中国的选举制度以宪法和选举法为依据，采取直接选举与间接选举相结合的方式：县乡两级人大代表由选民直接选举产生，设区的市及以上人大代表与全国人大代表由下一级人大选举产生，体现人民代表大会制度这一根本政治制度。伊朗选举具有特殊性：总统与议会由选举产生，但候选人须经监护委员会审查，神权机构对选举具有把关权。考法要求根据选举结果计算席位、判断制度类型，或解释「为何某国小党难以崛起」。比较题可对比英国 FPTP 与墨西哥 PR 的政治后果。易混点：把「选举制度」与「政党制度」混同——前者是规则，后者是结果（见 4.3 杜瓦杰定律）。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>单一选区相对多数制 FPTP（英国）：大党受益 / 虚假多数</code></div>
+<div>· <code>比例代表制 PR：小党受益 / 联合政府</code></div>
+<div>· <code>混合制（墨西哥/俄罗斯）；尼日利亚总统两轮制</code></div>
+<div>· <code>中国：直接选举与间接选举结合；伊朗：监护人审查</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Objectives of Election Rules <span class="cn">/ 选举规则的目标</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-2.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释选举规则设计的目标及其在代表性与治理间的权衡。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>选举规则目标：代表性、竞争力、政府稳定、问责、少数群体代表、地区利益平衡。</li>
+<li>不同目标间存在权衡：PR 提升代表性却可能牺牲稳定；FPTP 提升稳定却牺牲代表性。</li>
+<li>选举规则可被执政者设计以巩固优势，如选区划分操纵、提高得票门槛。</li>
+<li>六国对照：英国规则强化稳定与选区联系；墨西哥兼顾地区与政党代表；尼日利亚平衡南北与族群；中国保障人民当家作主与广泛代表。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>选举规则并非中立的技术安排，而是体现特定价值目标的制度设计。主要目标包括：提升代表性与公平性（让各政党按支持度获得席位）、增强选举竞争力、保障政府稳定与可治理性、明确问责对象、保障少数群体或地区代表。这些目标之间存在张力：比例代表制提升代表性却可能导致联合政府不稳；FPTP 产生稳定的一党政府却可能造成「票席不符」与少数群体代表不足。选举规则也可能被执政力量策略性设计：通过不公正选区划分（gerrymandering）、提高政党得票门槛或限制竞选资源来巩固优势，从而削弱选举的竞争性。</p>
+<p>六国规则设计反映各自政治逻辑：英国 FPTP 强调选区代表与政府稳定；墨西哥混合制试图兼顾地方代表与政党比例；尼日利亚通过政党注册与「联邦配额」相关安排平衡南北与族群；俄罗斯的选举规则与媒体环境被批评为有利于执政党「统一俄罗斯」；中国的人民代表大会选举制度以宪法和选举法为依据，保障各阶层、各民族、各地区都有适当代表，体现人民当家作主与民主集中制原则。考法要求「指出某条选举规则的目标并评价其代价」。论证题可围绕「选举制度应在代表性与稳定间如何取舍」展开。易混点：把「规则目标」与「规则后果」混淆——设计目标未必等于实际效果。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>规则目标：代表性 / 竞争力 / 稳定 / 问责 / 少数代表</code></div>
+<div>· <code>目标权衡：PR 代表性 vs FPTP 稳定性</code></div>
+<div>· <code>策略性设计：选区划分 / 得票门槛 / 资源限制</code></div>
+<div>· <code>六国规则逻辑对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Political Party Systems <span class="cn">/ 政党制度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-4.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明政党制度的类型及其形成因素。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政党制度指政党数量与竞争格局：一党制、主导党制、两党制、多党制。</li>
+<li>杜瓦杰定律：单一选区相对多数制倾向产生两党制，比例代表制倾向产生多党制。</li>
+<li>政党制度受选举规则、社会分裂、历史传统与制度设计影响。</li>
+<li>六国：英国两党制；墨西哥从 PRI 主导党制转向多党制；尼日利亚政党制度化弱；俄罗斯主导党制；中国的新型政党制度；伊朗保守与改革派并存。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政党制度描述一个国家政党的数量与竞争结构。一党制中单一政党垄断权力；主导党制中一党长期执政但允许其他党存在（如墨西哥 PRI 1929–2000 年执政、俄罗斯「统一俄罗斯」）；两党制中两大党轮流执政（英国工党与保守党）；多党制中多个政党均有执政机会（尼日利亚）。杜瓦杰定律指出选举规则深刻塑造政党制度：FPTP 惩罚小党、产生两党制，PR 允许小党生存、产生多党制。中国实行中国共产党领导的多党合作和政治协商制度，中国共产党是执政党，八个民主党派是参政党，这是符合中国国情的新型政党制度。</p>
+<p>考法要求根据选举规则或选举结果判断政党制度类型，并用杜瓦杰定律解释。例如「某国长期由一党执政但存在多个小党」指向主导党制。比较题可对比英国两党制与尼日利亚多党制：前者稳定清晰，后者政党制度化弱、依赖族群与庇护网络。易混点：把「一党制」与「主导党制」混淆——前者禁止竞争，后者允许其他党存在但执政党凭优势长期主导；也不要把中国的情况简单归为「一党制」，中国实行的是中国共产党领导的多党合作和政治协商制度，民主党派依法参政。高分答案应结合选举规则、社会分裂与历史传统多因素分析。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>政党制度类型：一党制 / 主导党制 / 两党制 / 多党制</code></div>
+<div>· <code>杜瓦杰定律：FPTP 倾向两党制；PR 倾向多党制</code></div>
+<div>· <code>影响因素：选举规则 / 社会分裂 / 历史传统</code></div>
+<div>· <code>中国：中国共产党领导的多党合作和政治协商制度</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Role of Political Party Systems <span class="cn">/ 政党制度的作用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>PAU-4.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析政党制度在代表、整合与治理中的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政党功能：提名候选人、动员选民、聚合利益、组织政府、提供政治教育与整合社会。</li>
+<li>两党制利于政府稳定与明确问责，但可能忽视小众利益；多党制代表广泛但易政府不稳。</li>
+<li>主导党制可能提供稳定，但也可能削弱问责与竞争。</li>
+<li>六国对照：英国两党制整合阶级分歧并提供轮替；墨西哥主导党制曾整合多元利益但压制竞争；尼日利亚多党制代表广泛但政党脆弱；中国通过政治协商实现广泛参与与集中统一。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政党是连接公民与国家的核心纽带，承担多重功能：提名候选人、组织竞选、动员选民投票、聚合分散的社会利益、组织政府并协调立法与行政、为公民提供政治教育。两党制（英国）能把广泛社会分歧整合进两个大党，提供明确的执政替代与问责对象，政府较稳定，但小众利益可能被忽视。多党制（尼日利亚）代表面广、能反映多元利益，但政党制度化弱、联合政府脆弱、政府更迭频繁。主导党制（墨西哥 PRI 时期、俄罗斯）能提供长期稳定与政策连续性，但竞争不足、问责薄弱，容易滋生腐败。</p>
+<p>中国的政党制度具有独特功能：中国共产党作为执政党总揽全局，八个民主党派作为参政党通过人民政协等平台参与国家治理与政治协商，形成「共产党执政、多党派参政」的格局，有助于实现广泛代表与集中统一领导。考法要求评价「某政党制度的优点与代价」，或解释「政党制度如何影响政府稳定与民主质量」。比较题可对比英国与尼日利亚的政党制度对治理的影响。易混点：把「政党数量多」等同于「民主质量高」——尼日利亚多党林立却伴随政党脆弱与腐败；高分答案应强调政党制度化水平（组织的稳定性、纲领的清晰性、社会根基）比数量更重要。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>政党功能：提名 / 动员 / 利益聚合 / 组织政府 / 政治教育</code></div>
+<div>· <code>两党制：稳定问责 vs 忽视小众；多党制：广泛代表 vs 政府不稳</code></div>
+<div>· <code>主导党制：稳定 vs 问责薄弱</code></div>
+<div>· <code>中国：共产党执政、多党派参政、政治协商</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">TOPIC 4.5</span><h3>Impact of Social Movements and Interest Groups <span class="cn">/ 社会运动与利益集团的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-2.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析社会运动与利益集团对政治的影响方式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>利益集团是为影响政策而不直接执政的组织，策略包括游说、捐款、草根动员、诉讼与抗议。</li>
+<li>社会运动是持续的集体性诉求运动，常推动议题进入议程与社会价值变迁。</li>
+<li>两者都是公民社会的重要组成部分（见 3.1），但社会运动更强调体制外的集体行动。</li>
+<li>六国：英国工会与环保团体影响政策；墨西哥与尼日利亚的族群、宗教与商会团体；俄罗斯独立集团空间受限；中国通过群团组织与协商渠道表达诉求。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>利益集团与社会运动是利益表达与政治参与的重要载体。利益集团通过游说决策者、政治捐款、草根动员、法律诉讼与媒体宣传等方式影响政策，而不谋求直接执政；典型如英国的工会与环保组织。社会运动则是持续的集体行动，旨在挑战既有权力关系或推动特定议题（如民权、女权、环保），常采用示威、罢工与非暴力抵抗等体制外策略，能把新议题推上政治议程并改变社会价值。六国中，英国的工会与环保团体对工党政策有显著影响；墨西哥与尼日利亚的商会、族群与宗教团体深度参与政治，但影响力常与贫富和庇护关系挂钩；俄罗斯独立利益集团的活动空间受行政限制。</p>
+<p>中国的利益表达通过工会、共青团、妇联等群团组织以及人民政协、基层协商等制度化渠道进行，强调在既有制度框架内有序表达与协商共识。伊朗的宗教基金会与革命团体在政治中扮演重要角色。考法要求区分「利益集团」与「政党」（前者不执政、后者争夺执政权），并分析其影响策略。比较题可对比英国与俄罗斯的利益集团环境：前者多元开放，后者受国家管控。易混点：把社会运动等同于利益集团——社会运动更强调集体身份、价值诉求与体制外动员，利益集团更偏向具体政策游说。论证题可讨论「利益集团是促进民主参与还是加剧不平等」，须用六国证据说明资源差异如何塑造影响力。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>利益集团策略：游说 / 捐款 / 草根动员 / 诉讼 / 抗议</code></div>
+<div>· <code>社会运动：持续集体行动 / 议题倡导 / 价值变迁</code></div>
+<div>· <code>利益集团 vs 政党：不执政 vs 争夺执政</code></div>
+<div>· <code>六国利益表达渠道对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-6">
+<header><span class="tno">TOPIC 4.6</span><h3>Pluralist and Corporatist Interests <span class="cn">/ 多元主义与法团主义利益代表</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-2.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较多元主义与法团主义两种利益代表模式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>多元主义：多个利益集团自由竞争、开放进入，政府保持中立仲裁者角色。</li>
+<li>法团主义：国家认可并赋予少数垄断性团体代表地位，由其协调成员与国家谈判。</li>
+<li>两种模式在利益聚合方式、国家角色与代表性上不同，现实中常为混合。</li>
+<li>六国对照：英国偏多元主义但工会力量强；墨西哥与尼日利亚具法团与庇护色彩；俄罗斯国家主导利益代表；中国群团组织与协商机制；伊朗神权机构主导。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>多元主义与法团主义是两种经典的利益代表模式。多元主义假设多个利益集团自由进入、相互竞争，国家作为中立仲裁者在不同诉求间平衡，典型的多元主义社会如英国（虽有强大工会，但集团进入相对开放）。法团主义则认为国家主动认可少数具有垄断代表性的团体（如全国性工会、雇主协会），赋予其与政府谈判的正式地位，由其协调成员并协助政策执行，常见于欧洲大陆与拉美。六国中，墨西哥历史上 PRI 通过法团主义结构整合工会、农民与商业团体；尼日利亚的利益代表兼具法团与庇护色彩；俄罗斯呈现国家主导的利益代表格局。</p>
+<p>中国的利益表达具有组织化、制度化的特点：工会、共青团、妇联等群团组织作为党联系群众的桥梁，人民政协作为统一战线与协商民主的重要渠道，把不同方面的意见纳入政治过程，这与西方式的多元竞争或法团谈判均有所不同。伊朗则由神权机构与革命团体主导利益代表。考法要求根据描述判断利益代表模式：若「多个集团自由竞争、政府中立」指向多元主义；若「国家认可少数垄断团体、由其协调谈判」指向法团主义。比较题可对比英国与墨西哥的利益代表模式。易混点：把「法团主义」等同于「威权」——法团主义也可存在于民主国家。高分答案应指出模式是理想类型，现实常为混合。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>多元主义：开放竞争 + 国家中立仲裁（英国）</code></div>
+<div>· <code>法团主义：国家认可垄断团体 + 协调谈判（墨西哥历史）</code></div>
+<div>· <code>国家主导利益代表（俄罗斯/伊朗）</code></div>
+<div>· <code>中国：群团组织 + 人民政协的组织化协商表达</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electoral system</b></td><td>选举制度</td><td>把选票转化为席位与行政权的规则体系。</td></tr>
+<tr><td class="en"><b>first-past-the-post (plurality)</b></td><td>单一选区相对多数制</td><td>每选区得票最多者当选，利于大党的选举制度。</td></tr>
+<tr><td class="en"><b>proportional representation</b></td><td>比例代表制</td><td>按政党得票比例分配议席的选举制度。</td></tr>
+<tr><td class="en"><b>mixed electoral system</b></td><td>混合选举制</td><td>结合单一选区与比例代表元素的选举制度。</td></tr>
+<tr><td class="en"><b>runoff election</b></td><td>两轮决选</td><td>首轮未获过半则在前两名间再投票的选举方式。</td></tr>
+<tr><td class="en"><b>gerrymandering</b></td><td>选区划分操纵</td><td>为特定政党或群体谋利而划定不公正选区边界。</td></tr>
+<tr><td class="en"><b>party system</b></td><td>政党制度</td><td>一国政党的数量与竞争格局。</td></tr>
+<tr><td class="en"><b>Duverger's law</b></td><td>杜瓦杰定律</td><td>FPTP 倾向产生两党制、PR 倾向产生多党制的命题。</td></tr>
+<tr><td class="en"><b>dominant-party system</b></td><td>主导党制</td><td>一党长期执政但允许其他政党存在的格局。</td></tr>
+<tr><td class="en"><b>interest group</b></td><td>利益集团</td><td>为影响政策而不直接执政的组织。</td></tr>
+<tr><td class="en"><b>social movement</b></td><td>社会运动</td><td>持续的集体行动，旨在推动议题或改变权力关系。</td></tr>
+<tr><td class="en"><b>lobbying</b></td><td>游说</td><td>利益集团向决策者施加影响以塑造政策的活动。</td></tr>
+<tr><td class="en"><b>pluralism</b></td><td>多元主义</td><td>多个利益集团自由竞争、国家中立仲裁的利益代表模式。</td></tr>
+<tr><td class="en"><b>corporatism</b></td><td>法团主义</td><td>国家认可少数垄断团体并与其协商的利益代表模式。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 13–18%</span>
+<h2>Political and Economic Changes and Development<span class="cn">政治经济变化与发展</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 13–18% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元把视野扩展到全球与长期变迁，探讨全球化、市场力量、国际组织、工业化、人口与自然资源如何塑造六国政治。5.1–5.4 分析全球经济与技术力量的冲击、各国对市场力量的政治回应、全球化挑战与经济自由化政策；5.5–5.6 讨论国际与超国家组织及社会政策的调整；5.7–5.9 分别考察工业化与经济发展、人口变迁与自然资源的影响。5.9 作为全课总结，串联 20 个 LO，是综合性最强的 Topic。复习时应把「外部压力—国家回应—制度适应—发展结果」连成因果链，并熟练运用定量与比较分析。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Impact of Global Economic and Technological Forces</td><td>全球经济与技术力量的影响</td><td><code>IEF-3.A</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Political Responses to Global Market Forces</td><td>对全球市场力量的政治回应</td><td><code>IEF-3.B</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Challenges from Globalization</td><td>全球化带来的挑战</td><td><code>IEF-3.C</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Policies and Economic Liberalization</td><td>政策与经济自由化</td><td><code>IEF-3.D, IEF-3.E</code></td></tr>
+<tr><td><a href="#t5-5-5">5.5</a></td><td class="en">International and Supranational Organizations</td><td>国际与超国家组织</td><td><code>LEG-3.A</code></td></tr>
+<tr><td><a href="#t5-5-6">5.6</a></td><td class="en">Adaptation of Social Policies</td><td>社会政策的调整</td><td><code>LEG-3.B</code></td></tr>
+<tr><td><a href="#t5-5-7">5.7</a></td><td class="en">Impact of Industrialization and Economic Development</td><td>工业化与经济发展的影响</td><td><code>LEG-3.C</code></td></tr>
+<tr><td><a href="#t5-5-8">5.8</a></td><td class="en">Causes and Effects of Demographic Change</td><td>人口变迁的原因与影响</td><td><code>LEG-4.A</code></td></tr>
+<tr><td><a href="#t5-5-9">5.9</a></td><td class="en">Impact of Natural Resources</td><td>自然资源的影响</td><td><code>DEM-1.B, DEM-1.C, IEF-1.B, IEF-1.D, IEF-2.A, IEF-3.C, IEF-3.D, LEG-1.A, LEG-1.B, LEG-2.B, LEG-3.C, LEG-4.A, LEG-5.A, MPA-1.A, PAU-1.D, PAU-3.A, PAU-3.B, PAU-3.C, PAU-3.F, PAU-4.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Impact of Global Economic and Technological Forces <span class="cn">/ 全球经济与技术力量的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-3.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析全球经济与技术力量对国家主权、政策自主与政治的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球化通过贸易、投资、资本市场、跨国公司与信息技术把各国紧密相连。</li>
+<li>影响：削弱国家经济政策自主、加剧对外部市场依赖、改变社会结构、重塑信息流动。</li>
+<li>技术（互联网、社交媒体）既赋能公民参与与社会动员，也便利国家监控与信息管控。</li>
+<li>六国对照：英国金融全球整合；墨西哥与美市场绑定；尼日利亚依赖石油；俄罗斯受能源与制裁影响；中国融入供应链并推动技术自主；伊朗受制裁与技术限制。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球经济与技术力量是当代政治的重要外部驱动。贸易自由化、跨国投资、全球资本市场与供应链把各国经济紧密相连，使国家政策越来越受外部市场与资本流动制约。跨国公司、国际金融机构（IMF、世界银行）与贸易协定能显著影响一国的政策选择空间。信息技术尤其是互联网与社交媒体的普及，改变了政治中的信息流动：既能赋能公民动员与表达，也便利国家进行监控、宣传与信息管控。六国受影响方式各异：英国金融业高度融入全球市场；墨西哥经济通过 USMCA 与美国深度绑定；尼日利亚财政高度依赖石油出口；俄罗斯受能源价格波动与国际制裁影响；中国深度融入全球供应链并强调科技自主创新；伊朗长期受国际制裁与技术限制。</p>
+<p>考法要求分析「全球化如何削弱或重塑国家主权」，或判断某项政策是否是对外部压力的反应。数据分析题可能给出六国的贸易依存度、外资占比或互联网普及率，要求识别模式并联系政治后果。比较题可对比墨西哥与尼日利亚对外部市场的依赖：前者制造业嵌入北美供应链，后者依赖初级产品出口，脆弱性来源不同。易混点：把「全球化」等同于「西方化」或「同质化」——全球化也引发反弹（民族主义、贸易保护）与多样化回应。高分答案应区分经济、技术与文化维度，并指出国家并非被动接受者，而会主动调整政策以利用或抵御全球力量。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>全球化维度：贸易 / 投资 / 资本 / 供应链 / 技术</code></div>
+<div>· <code>影响：政策自主受限 / 社会结构变化 / 信息流动改变</code></div>
+<div>· <code>技术双刃剑：赋能动员 vs 便利监控</code></div>
+<div>· <code>六国外部依赖对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Political Responses to Global Market Forces <span class="cn">/ 对全球市场力量的政治回应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-3.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析各国对全球市场力量的政治回应策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国家回应策略：采纳自由市场改革、加强国家干预、产业保护、区域一体化或管制资本流动。</li>
+<li>回应受国内政治（政党、利益集团、选民）与国际约束共同塑造。</li>
+<li>新自由主义（私有化、放松管制、自由贸易）与保护主义是两种典型取向。</li>
+<li>六国对照：英国撒切尔式私有化；墨西哥 NAFTA 后开放；俄罗斯国家加强控制；中国改革开放与社会主义市场经济；尼日利亚依赖石油租金与 IMF 调整；伊朗进口替代。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>面对全球市场力量，各国政府采取不同策略。新自由主义取向强调私有化、放松管制、自由贸易与财政紧缩，英国撒切尔政府 1980 年代的改革是典型；墨西哥 1994 年加入 NAFTA 后深度开放贸易，制造业融入北美供应链。另一取向是国家干预与产业保护，通过补贴、关税与国有企业管理来缓冲外部冲击、扶持本土产业。俄罗斯在 1990 年代经历寡头资本主义后，2000 年代国家重新加强对能源与战略部门的控制。中国自 1978 年改革开放后逐步建立社会主义市场经济，既利用市场与外资发展经济，又保持国家在关键领域的调控与所有制主体地位。</p>
+<p>尼日利亚的回应长期受石油租金与国际货币基金组织（IMF）结构调整计划影响，经济多元化不足；伊朗在制裁背景下强调进口替代与「抵抗型经济」。考法要求把某国政策与全球压力对应，判断其取向（自由化 vs 保护/干预）。论证题可围绕「民主国家是否更倾向自由市场政策」展开，须用六国证据说明国内政治与国际约束的交织。比较题可对比英国与俄罗斯对市场力量的回应：前者市场化改革削弱工会力量，后者从自由化转向国家控制战略部门。易混点：把「经济自由化」等同于「政治自由化」——两者并无必然联系，六国经验提供多重印证。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>回应取向：新自由主义（私有化/自由贸易） vs 国家干预/保护主义</code></div>
+<div>· <code>影响因素：国内政治 + 国际约束</code></div>
+<div>· <code>六国：英国撒切尔改革 / 墨西哥 NAFTA / 俄罗斯再国有化 / 中国改革开放</code></div>
+<div>· <code>经济自由化不等同于政治自由化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Challenges from Globalization <span class="cn">/ 全球化带来的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-3.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析全球化带来的经济、社会、政治与文化挑战及六国的应对。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球化挑战：经济不平等、产业外移与失业、文化冲突、主权让渡、对外部冲击的脆弱性。</li>
+<li>全球化可能激化既有的社会分裂与身份政治，催生民族主义与反全球化运动。</li>
+<li>国家需在开放与保护、效率与公平之间权衡。</li>
+<li>六国对照：英国面临产业外移与地区不均；墨西哥受移民与贩毒困扰；尼日利亚资源诅咒与青年失业；俄罗斯受制裁与能源依赖；中国应对发展不平衡与技术限制；伊朗受制裁与社会压力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球化在带来增长与效率的同时，也制造多重挑战。经济层面，产业外移与资本流动可能造成某些地区失业与不平等加剧，触发对「赢家与输家」的政治争议。文化层面，全球信息与移民流动可能冲击本土认同，激化身份政治，催生民族主义与反全球化运动。政治层面，参与国际协定与超国家机构可能意味着部分主权让渡，引发「民主赤字」争议；对全球市场与供应链的依赖也放大了外部冲击的脆弱性。六国挑战各异：英国经历产业外移与地区发展不均；墨西哥面临移民、贩毒暴力与美墨关系压力；尼日利亚受「资源诅咒」与青年失业困扰；俄罗斯承受制裁与能源依赖；中国在快速发展中应对区域不平衡与外部技术限制；伊朗在制裁下面临经济与社会压力。</p>
+<p>考法要求识别「全球化的政治后果」并区分经济、社会、文化维度。数据分析题可能给出六国的基尼系数、贸易依存度或移民数据，要求分析不平等与外部依赖的关系。比较题可对比墨西哥与尼日利亚：前者受北美一体化与移民问题影响，后者受初级产品依赖与资源治理影响，挑战来源不同。易混点：把「全球化挑战」等同于「反全球化」——挑战本身是中性的结构性压力，各国的政治回应才决定是否走向保护主义或民族主义。高分答案应指出全球化的双重性（创造机会与制造脆弱），并用六国具体事实说明国家政策在调节这些挑战中的作用。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>挑战：不平等 / 产业外移 / 文化冲突 / 主权让渡 / 外部脆弱性</code></div>
+<div>· <code>后果：身份政治 / 民族主义 / 反全球化运动</code></div>
+<div>· <code>六国挑战对照</code></div>
+<div>· <code>全球化双重性：机会 vs 脆弱</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>Policies and Economic Liberalization <span class="cn">/ 政策与经济自由化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>IEF-3.D, IEF-3.E</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释经济自由化政策的内容、动因与政治后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>经济自由化政策包括私有化、贸易自由化、放松管制、财政紧缩与吸引外资。</li>
+<li>动因：国际金融机构压力、经济危机、提升效率与竞争力的目标。</li>
+<li>政治后果：可能引发社会抗议、改变利益格局、削弱国家能力或催生新的不平等。</li>
+<li>六国对照：英国撒切尔私有化；墨西哥 NAFTA 与能源改革；尼日利亚 IMF 调整与电信私有化；俄罗斯「休克疗法」；中国改革开放与加入 WTO；伊朗有限自由化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经济自由化是一组以减少国家干预、扩大市场作用为目标的政策，包括国有企业私有化、降低贸易壁垒、放松管制、财政紧缩与开放外资。其动因多样：20 世纪 80–90 年代许多发展中国家在债务危机压力下接受 IMF 与世行的结构调整计划；一些国家则出于提升效率与竞争力的自主改革目标。自由化常带来增长与效率，却也重新分配利益、冲击既有就业与社会保障，从而引发社会抗议与政治动荡。六国经验有别：英国撒切尔政府大规模私有化国企并削弱工会；墨西哥以 NAFTA 推动贸易开放并在能源领域引入市场机制；尼日利亚在 IMF 影响下推行结构调整与电信等行业私有化；俄罗斯 1990 年代的「休克疗法」导致经济剧变与寡头崛起。</p>
+<p>中国的改革开放走的是渐进式道路：从农村家庭联产承包责任制到设立经济特区、从价格双轨制到加入世界贸易组织，逐步建立社会主义市场经济体制，在扩大市场作用的同时保持国家对关键领域的掌控，区别于「休克疗法」的一次性激进转型。伊朗虽偶有自由化尝试，但受制裁与国内政治制约、成效有限。考法要求列举自由化政策内容、分析其政治社会后果，或比较不同国家的自由化路径。比较题可对比中国渐进改革与俄罗斯激进转型的不同结果。易混点：把「自由化」与「民主化」等同——经济自由化不必然带来政治民主化，六国经验提供多重反例。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>自由化政策：私有化 / 贸易开放 / 放松管制 / 财政紧缩 / 外资</code></div>
+<div>· <code>动因：IMF/世行压力 / 经济危机 / 效率目标</code></div>
+<div>· <code>后果：效率提升 vs 不平等与抗议；渐进（中国） vs 激进（俄罗斯）</code></div>
+<div>· <code>经济自由化不等同政治民主化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-5">
+<header><span class="tno">TOPIC 5.5</span><h3>International and Supranational Organizations <span class="cn">/ 国际与超国家组织</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-3.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明国际与超国家组织的类型、功能及其对成员国主权的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国际组织（如联合国、IMF、世界银行、WTO）由主权国家组成，协调国际合作与治理。</li>
+<li>超国家组织（如欧盟）具有一定超越成员国的决策权威，其规章可约束成员国。</li>
+<li>功能：提供信息、协调政策、分配资源、监督选举与人权、解决争端。</li>
+<li>六国对照：英国曾为欧盟成员国（2020 年退出）；墨西哥参与 USMCA 与 OAS；尼日利亚为非盟与 OPEC 成员；俄罗斯为安理会常任理事国并参与 BRICS；中国为安理会常任理事国、WTO 成员并推动「一带一路」与金砖合作；伊朗为 OPEC 成员但受制裁限制。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国际与超国家组织是全球治理的重要行为体。政府间国际组织（如联合国、IMF、世界银行、WTO）由主权国家组成，通过条约与决议协调国际合作、提供发展援助、监督宏观经济与贸易规则。超国家组织则拥有一定程度的独立决策权威，其规章可直接约束成员国——欧盟是最典型的例子。区域组织（如非盟、美洲国家组织 OAS、欧亚经济联盟）在地区治理中发挥作用。六国参与情况各异：英国曾长期为欧盟成员国并于 2020 年完成「脱欧」，体现对主权让渡的反弹；墨西哥参与 USMCA 与 OAS；尼日利亚是非洲联盟与 OPEC 成员；俄罗斯是联合国安理会常任理事国并参与金砖国家合作；中国是安理会常任理事国、WTO 成员，并推动「一带一路」倡议与金砖合作；伊朗为 OPEC 成员但受制裁制约。</p>
+<p>这些组织对成员国主权具有双重影响：一方面提供合作平台、提升治理能力、为小国提供话语权；另一方面其规则与条件性（如 IMF 贷款附带自由化条件）可能限制国家的政策自主，引发合法性争议。考法要求区分「国际组织」与「超国家组织」，或判断某组织属于政府间还是超国家性质。比较题可对比英国脱欧前后与欧盟的关系，说明主权让渡的政治争议。易混点：把「国际组织」等同于「超国家组织」——多数国际组织（联合国、WTO）不具超国家权威，其决议依赖成员国自愿执行；只有欧盟等少数具备超国家特征。高分答案应讨论全球治理与国家主权之间的张力。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>国际组织：联合国 / IMF / 世行 / WTO / OPEC</code></div>
+<div>· <code>超国家组织：欧盟（规章约束成员国）</code></div>
+<div>· <code>功能：协调 / 援助 / 监督 / 争端解决</code></div>
+<div>· <code>六国参与与主权让渡争议（英国脱欧）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-6">
+<header><span class="tno">TOPIC 5.6</span><h3>Adaptation of Social Policies <span class="cn">/ 社会政策的调整</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-3.B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析国家如何调整社会政策以应对全球化与经济变迁。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>社会政策包括教育、医疗、社会保障、住房与就业政策，是国家回应社会需求与缓解不平等的工具。</li>
+<li>全球化与经济变迁（产业外移、人口结构变化）迫使国家调整社会政策。</li>
+<li>调整方向可能是扩张福利、收紧福利或改革制度以提高效率。</li>
+<li>六国对照：英国 NHS 与福利改革；墨西哥有条件现金转移支付；尼日利亚覆盖有限；俄罗斯福利与人口政策；中国脱贫攻坚与社会保障体系建设；伊朗补贴改革。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>社会政策是国家回应社会需求、缓解不平等与维系合法性的重要工具，涵盖教育、医疗、社会保障、住房与就业政策。全球化带来的经济结构变迁、产业外移与人口结构变化，迫使各国不断调整社会政策。调整方向因政治经济条件而异：扩张型政策通过增加公共支出与福利覆盖来缓冲市场冲击；紧缩型政策则强调财政可持续与效率，可能削减福利。六国做法各异：英国建有全民医疗服务体系（NHS），福利国家经历多轮改革；墨西哥推行有条件现金转移支付项目（如 Oportunidades/Prospera）以缓解贫困；尼日利亚社会政策覆盖有限、受财政与治理能力制约；俄罗斯在社会福利与人口政策上持续调整；中国将脱贫攻坚作为重大战略，并加快建设覆盖城乡的社会保障体系；伊朗实施补贴改革并维持社会保障网络。</p>
+<p>考法要求把社会政策调整与经济压力、政治目标联系起来，判断其「扩张/紧缩/改革」取向。数据分析题可能给出六国的社会支出占 GDP 比重或贫困率，要求比较福利国家程度。比较题可对比英国与墨西哥的社会政策：前者为普惠型福利国家，后者以有针对性的反贫困项目为主。易混点：把「社会政策」等同于「经济政策」——前者关注再分配与社会保护，后者关注增长与效率；二者可能相互冲突（高福利与高竞争力的权衡）。高分答案应指出社会政策调整是政治选择，受政党意识形态、财政能力与外部压力共同塑造（呼应合法性维系，见 1.9）。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>社会政策领域：教育 / 医疗 / 社保 / 住房 / 就业</code></div>
+<div>· <code>调整取向：扩张福利 / 紧缩福利 / 制度改革</code></div>
+<div>· <code>六国：英国 NHS / 墨西哥有条件转移支付 / 中国脱贫攻坚与社保</code></div>
+<div>· <code>社会政策 vs 经济政策：再分配 vs 增长</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-7">
+<header><span class="tno">TOPIC 5.7</span><h3>Impact of Industrialization and Economic Development <span class="cn">/ 工业化与经济发展的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-3.C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析工业化与经济发展对政治结构和社会的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>工业化带来城市化、阶级结构变化（工人阶级与中产阶级壮大）、教育普及与社会流动。</li>
+<li>经济发展常与更高的政治参与要求、更复杂的治理需求相伴随，但未必线性导向民主。</li>
+<li>发展模式（出口导向、进口替代、资源依赖）影响社会结构与政治联盟。</li>
+<li>六国对照：英国最早工业化并形成成熟阶级政治；墨西哥进口替代后转向出口导向；尼日利亚依赖石油；俄罗斯重工业遗产与能源经济；中国快速工业化与城镇化；伊朗受制裁与结构制约。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>工业化与经济发展深刻重塑政治结构。工业化推动城市化、教育普及与社会流动，催生新的社会阶级（产业工人阶级与中产阶级），改变政治参与与政党代表的基础；现代化理论据此预期经济发展会带来更高的参与要求甚至民主化，但六国经验显示这一关系并非线性。发展模式也塑造政治联盟：出口导向型发展（如墨西哥后期、中国）依赖国际市场与制造业竞争力，进口替代型发展（如墨西哥早期、伊朗）强调保护本土工业，资源依赖型（如尼日利亚、俄罗斯）则使国家财政与政治受初级产品价格支配。英国作为最早工业化的国家，形成了以阶级为基础的两党政治与成熟的工会传统。</p>
+<p>中国自改革开放以来实现快速工业化与大规模城镇化，经济结构从农业为主转向制造业与服务业为主，社会结构发生深刻变化，国家治理也随之不断调整。俄罗斯继承苏联重工业遗产，经济高度依赖能源出口；尼日利亚工业化程度较低、青年失业问题突出；伊朗的工业化受制裁与结构性制约。考法要求分析「经济发展如何改变社会结构与政治诉求」，或解释「为何经济增长不必然带来民主」。比较题可对比中国与尼日利亚的发展路径及其政治影响。易混点：把「经济发展」等同于「民主化」——经济发展可能强化威权国家的绩效合法性与治理能力。高分答案应区分发展的经济、社会与政治后果，避免简单决定论。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>工业化后果：城市化 / 阶级结构变化 / 教育普及 / 社会流动</code></div>
+<div>· <code>发展模式：出口导向 / 进口替代 / 资源依赖</code></div>
+<div>· <code>经济发展与民主化非线性关系</code></div>
+<div>· <code>六国发展路径：英国先发 / 中国快速工业化 / 尼日利亚资源依赖</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-8">
+<header><span class="tno">TOPIC 5.8</span><h3>Causes and Effects of Demographic Change <span class="cn">/ 人口变迁的原因与影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>LEG-4.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人口变迁的动因及其政治经济影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人口变迁的动因：生育率、死亡率、移民、年龄结构、城市化与教育水平。</li>
+<li>影响：劳动力供给、社会保障负担、代际政治差异、族群与宗教构成变化、选举格局。</li>
+<li>老龄化与青年人口膨胀对政策提出不同挑战。</li>
+<li>六国对照：英国老龄化与移民塑造多元社会；墨西哥青年人口与向美移民；尼日利亚青年膨胀与高生育率；俄罗斯人口萎缩与老龄化；中国老龄化与生育率下降；伊朗年轻且高教育人口。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口变迁是长期而深远的政治经济变量。生育率下降与预期寿命延长导致人口老龄化，增加养老金与医疗等社会保障负担，并改变选民结构（老年选民更关注福利与稳定）；而高生育率与青年人口膨胀则可能带来「人口红利」，也可能因就业不足而加剧社会不满与政治动荡。移民改变人口的族群、宗教与语言构成，影响政党联盟与身份政治，既带来劳动力与文化活力，也可能引发融入争议的反弹。六国分化明显：英国面临老龄化与移民塑造的多元社会；墨西哥有庞大青年人口并长期向美国移民；尼日利亚生育率高、青年人口急剧膨胀；俄罗斯面临人口萎缩与老龄化；中国生育率下降、老龄化加速；伊朗拥有年轻且受教育程度较高的人口。</p>
+<p>考法要求从人口金字塔或统计数据识别人口趋势，并推断其政治经济后果。数据分析题可能给出六国年龄中位数、生育率或移民数据，要求比较并联系政策挑战（如养老负担与青年就业）。比较题可对比尼日利亚与中国的人口结构：前者青年膨胀带来就业与稳定压力，后者老龄化带来社保挑战。易混点：把「人口红利」等同于「自动的经济增长」——红利能否兑现取决于教育、就业与制度条件。高分答案应指出人口变迁是中长期变量，其政治影响通过代际结构、选举格局与政策需求传导，并避免人口决定论。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>动因：生育率 / 死亡率 / 移民 / 年龄结构 / 城市化</code></div>
+<div>· <code>影响：劳动力 / 社保负担 / 代际政治 / 族群宗教构成 / 选举</code></div>
+<div>· <code>老龄化 vs 青年膨胀的不同挑战</code></div>
+<div>· <code>六国人口结构对照</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-9">
+<header><span class="tno">TOPIC 5.9</span><h3>Impact of Natural Resources <span class="cn">/ 自然资源的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>DEM-1.B, DEM-1.C, IEF-1.B, IEF-1.D, IEF-2.A, IEF-3.C, IEF-3.D, LEG-1.A, LEG-1.B, LEG-2.B, LEG-3.C, LEG-4.A, LEG-5.A, MPA-1.A, PAU-1.D, PAU-3.A, PAU-3.B, PAU-3.C, PAU-3.F, PAU-4.A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>综合运用全课程概念，分析自然资源对六国政治、经济与发展的复杂影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自然资源（石油、天然气、矿产、土地）既可能带来财富与发展，也可能引发「资源诅咒」。</li>
+<li>「资源诅咒」指资源依赖导致经济单一、腐败、寻租、冲突与治理恶化。</li>
+<li>资源影响国家与社会关系、中央与地方分配、对外政策与地缘政治。</li>
+<li>这是全课综合 Topic，需调用权力、合法性、参与、制度、全球化等多重概念（对应 20 个 LO）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>自然资源对政治的影响具有双重性。资源禀赋可能为国家带来巨额收入、支撑公共服务与发展，但也可能触发「资源诅咒」：经济过度依赖初级产品出口、价格波动剧烈、寻租与腐败滋生、制度问责弱化，甚至加剧地区与族群争夺资源的冲突。资源收入的分配还深刻影响中央—地方关系与国家—社会关系：资源丰富的地区可能要求更大自治或更高分成；政府可能凭借资源收入摆脱税收依赖，从而弱化对公民的问责（即「食利国家」效应）。六国中，尼日利亚的石油财富长期未能转化为广泛发展，反而伴随腐败与族群冲突；俄罗斯经济高度依赖油气出口，资源收入支撑其国家能力与国际影响力。</p>
+<p>中国资源需求巨大、进口依赖度高，资源安全成为其外交与战略的重要考量；墨西哥是重要石油生产国，石油收入与国家财政紧密相关；英国北海油气资源曾带来可观收入并引发地区（苏格兰）政治争议；伊朗经济高度依赖石油出口，制裁对其资源收入造成严重冲击。作为全课综合 Topic，5.9 把权力来源、合法性维系、政治参与、制度设计、全球力量与社会政策等线索汇于一处。考法常以论证题出现，要求用多国证据论证「资源是祝福还是诅咒」。高分答案应避免决定论，强调制度质量、治理能力与政策选择在把资源转化为发展成果中的关键作用，并呼应六国具体经验。</p>
+</div>
+<div class="figure"><b>关键概念与案例 / Key Concepts &amp; Cases</b>
+<div>· <code>资源双重性：发展财富 vs 资源诅咒</code></div>
+<div>· <code>资源诅咒机制：经济单一 / 寻租腐败 / 问责弱化 / 冲突</code></div>
+<div>· <code>食利国家效应：资源收入削弱税收问责</code></div>
+<div>· <code>六国资源政治（尼日利亚石油 / 俄罗斯油气 / 墨西哥 / 伊朗 / 英国北海 / 中国资源安全）与综合：对应 20 个 LO</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>globalization</b></td><td>全球化</td><td>贸易、投资、信息与技术把各国紧密相连的过程。</td></tr>
+<tr><td class="en"><b>economic liberalization</b></td><td>经济自由化</td><td>减少国家干预、扩大市场作用的政策取向。</td></tr>
+<tr><td class="en"><b>privatization</b></td><td>私有化</td><td>把国有企业或资产转为私人所有的政策。</td></tr>
+<tr><td class="en"><b>structural adjustment</b></td><td>结构调整</td><td>IMF 与世行贷款附带的自由化与紧缩改革要求。</td></tr>
+<tr><td class="en"><b>international organization</b></td><td>国际组织</td><td>由主权国家组成、协调国际合作的机构。</td></tr>
+<tr><td class="en"><b>supranational organization</b></td><td>超国家组织</td><td>拥有超越成员国权威、规章可约束成员国的机构。</td></tr>
+<tr><td class="en"><b>European Union</b></td><td>欧盟</td><td>最具超国家特征的区域一体化组织。</td></tr>
+<tr><td class="en"><b>resource curse</b></td><td>资源诅咒</td><td>资源依赖导致经济单一、腐败与治理恶化的现象。</td></tr>
+<tr><td class="en"><b>rentier state</b></td><td>食利国家</td><td>主要依靠外部资源收入而非税收维持的国家。</td></tr>
+<tr><td class="en"><b>industrialization</b></td><td>工业化</td><td>制造业在经济中比重上升、社会结构随之变迁的过程。</td></tr>
+<tr><td class="en"><b>economic development</b></td><td>经济发展</td><td>产出增长、生活水平提高与经济结构升级的过程。</td></tr>
+<tr><td class="en"><b>demographic change</b></td><td>人口变迁</td><td>生育率、死亡率、年龄结构与移民等人口特征的变化。</td></tr>
+<tr><td class="en"><b>aging population</b></td><td>人口老龄化</td><td>老年人口比重上升、劳动年龄人口比重下降的趋势。</td></tr>
+<tr><td class="en"><b>social policy</b></td><td>社会政策</td><td>教育、医疗、社保等再分配与社会保护政策。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对：<br><br>
+<strong>1. EK 未逐条双列。</strong>比较政府 CED 不设独立编号的 Essential Knowledge 条目，必备知识融入 LO 描述与配套说明之中，因此本册「ek」栏统一留空，「核心知识」为对 LO 与 CED 说明的中文教学性归纳，并非官方逐句翻译。<br><br>
+<strong>2. 六国案例为教学性梳理。</strong>各国制度细节、年代与事件依据课程通行表述整理，具体国别细节、数据与时点请以 CED 原文及官方勘误为准；本册客观介绍各国政治制度与政治行为，不对任何国家作价值判断。<br><br>
+<strong>3. 样题与评分细则未收录。</strong>CED 附录的 Sample Exam Questions 与 Scoring Guidelines 未纳入；FRQ 四种题型名称、时长与分值已按 Exam Information 表格录入，但具体评分要点未提供。<br><br>
+<strong>4. 课堂活动与教学建议未逐条收录。</strong>Suggested Skills、Unit at a Glance 完整表格、Instructional Approaches 与各类课堂活动示例未逐条照搬。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>6. LO 编号来源。</strong>各 Topic 的 LO 编号由从官方 PDF 文本中按「字母加短横线加数字加句点加字母」模式正则提取（见 compgov_lo_map.json），个别 Topic 对应多个 LO 已全部列出；LO 归属以 CED 原文为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Comparative Government and Politics · 依据 College Board《AP® Comparative Government and Politics Course and Exam Description》（Effective Fall 2026，V.1）整理</footer>
+</body>
+</html>

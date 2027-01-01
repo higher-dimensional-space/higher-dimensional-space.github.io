@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 计算机科学A（Java）逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+    <svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Computer Science A 2025 · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Computer Science A<br>Course and Exam Description》（© 2025, V.1）整理<br>共 4 个单元 · 53 个 Topic · 71 条 LO · 187 条 EK</div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="toc"><h4>目 录</h4><div class="grp"><a href="#intro">导读 · 课程与考试结构</a><a class="sub" href="#intro">- 考试形式与分值</a><a class="sub" href="#intro">- 计算思维实践与权重</a><a class="sub" href="#intro">- 单元权重地图</a><a class="sub" href="#intro">- FRQ 任务说明</a><a class="sub" href="#intro">- 备考策略</a></div><div class="grp"><a href="#u1">Unit 1 · 对象与方法的使用</a><a class="sub" href="#t1-1">· Topic 1.1 算法、编程与编译器导论</a><a class="sub" href="#t1-2">· Topic 1.2 变量与数据类型</a><a class="sub" href="#t1-3">· Topic 1.3 表达式与输出</a><a class="sub" href="#t1-4">· Topic 1.4 赋值语句与输入</a><a class="sub" href="#t1-5">· Topic 1.5 类型转换与变量的取值范围</a><a class="sub" href="#t1-6">· Topic 1.6 复合赋值运算符</a><a class="sub" href="#t1-7">· Topic 1.7 应用程序接口（API）与类库</a><a class="sub" href="#t1-8">· Topic 1.8 用注释进行文档化</a><a class="sub" href="#t1-9">· Topic 1.9 方法签名</a><a class="sub" href="#t1-10">· Topic 1.10 调用类方法</a><a class="sub" href="#t1-11">· Topic 1.11 Math 类</a><a class="sub" href="#t1-12">· Topic 1.12 对象：类的实例</a><a class="sub" href="#t1-13">· Topic 1.13 对象的创建与存储（实例化）</a><a class="sub" href="#t1-14">· Topic 1.14 调用实例方法</a><a class="sub" href="#t1-15">· Topic 1.15 字符串操作</a></div><div class="grp"><a href="#u2">Unit 2 · 选择与迭代</a><a class="sub" href="#t2-1">· Topic 2.1 含选择与重复的算法</a><a class="sub" href="#t2-2">· Topic 2.2 布尔表达式</a><a class="sub" href="#t2-3">· Topic 2.3 if 语句</a><a class="sub" href="#t2-4">· Topic 2.4 嵌套 if 语句</a><a class="sub" href="#t2-5">· Topic 2.5 复合布尔表达式</a><a class="sub" href="#t2-6">· Topic 2.6 比较布尔表达式</a><a class="sub" href="#t2-7">· Topic 2.7 while 循环</a><a class="sub" href="#t2-8">· Topic 2.8 for 循环</a><a class="sub" href="#t2-9">· Topic 2.9 实现选择与迭代算法</a><a class="sub" href="#t2-10">· Topic 2.10 实现字符串算法</a><a class="sub" href="#t2-11">· Topic 2.11 嵌套迭代</a><a class="sub" href="#t2-12">· Topic 2.12 非形式化运行时间分析</a></div><div class="grp"><a href="#u3">Unit 3 · 类的创建</a><a class="sub" href="#t3-1">· Topic 3.1 抽象与程序的设计</a><a class="sub" href="#t3-2">· Topic 3.2 程序设计的影响</a><a class="sub" href="#t3-3">· Topic 3.3 类的结构剖析</a><a class="sub" href="#t3-4">· Topic 3.4 构造方法</a><a class="sub" href="#t3-5">· Topic 3.5 方法：如何编写</a><a class="sub" href="#t3-6">· Topic 3.6 方法：传递与返回对象引用</a><a class="sub" href="#t3-7">· Topic 3.7 类变量与类方法</a><a class="sub" href="#t3-8">· Topic 3.8 作用域与访问</a><a class="sub" href="#t3-9">· Topic 3.9 this 关键字</a></div><div class="grp"><a href="#u4">Unit 4 · 数据集合</a><a class="sub" href="#t4-1">· Topic 4.1 数据收集相关的伦理与社会问题</a><a class="sub" href="#t4-2">· Topic 4.2 数据集使用导论</a><a class="sub" href="#t4-3">· Topic 4.3 数组的创建与访问</a><a class="sub" href="#t4-4">· Topic 4.4 数组遍历</a><a class="sub" href="#t4-5">· Topic 4.5 实现数组算法</a><a class="sub" href="#t4-6">· Topic 4.6 使用文本文件</a><a class="sub" href="#t4-7">· Topic 4.7 包装类</a><a class="sub" href="#t4-8">· Topic 4.8 ArrayList 方法</a><a class="sub" href="#t4-9">· Topic 4.9 ArrayList 遍历</a><a class="sub" href="#t4-10">· Topic 4.10 实现 ArrayList 算法</a><a class="sub" href="#t4-11">· Topic 4.11 二维数组的创建与访问</a><a class="sub" href="#t4-12">· Topic 4.12 二维数组遍历</a><a class="sub" href="#t4-13">· Topic 4.13 实现二维数组算法</a><a class="sub" href="#t4-14">· Topic 4.14 搜索算法</a><a class="sub" href="#t4-15">· Topic 4.15 排序算法</a><a class="sub" href="#t4-16">· Topic 4.16 递归</a><a class="sub" href="#t4-17">· Topic 4.17 递归搜索与排序</a></div></nav>
+<main>
+<section class="unit" id="intro" style="background:var(--card)">
+  <h2 class="sec">导读 · 课程与考试结构</h2>
+  <div class="card">
+    <h3 class="subsec">一、考试形式与分值</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Section</th><th>题型</th><th>题数</th><th>占比</th><th>时长</th></tr></thead>
+      <tbody><tr><td><strong>Section I</strong></td><td>Multiple-choice（单选题）</td><td>42 题</td><td>55%</td><td>90 分钟</td></tr><tr><td><strong>Section II</strong></td><td>Free-response（自由作答）</td><td>4 题</td><td>45%</td><td>90 分钟</td></tr>
+        <tr><td colspan="2"><strong>合计</strong></td><td><strong>46 题</strong></td><td><strong>100%</strong></td><td><strong>3 小时（180 分钟）</strong></td></tr>
+      </tbody></table></div>
+    <p class="small" style="margin-top:8px">总时长 3 小时，共 42 道单选题 + 4 道自由作答（FRQ）。<strong>计算器政策：</strong>AP CSA 为代码读写类考试，不涉及数值计算，College Board 不在考试中提供计算器；考试在 MCQ 与 FRQ 两部分均向考生提供 <strong>Java Quick Reference（JQR）</strong>，列出可用的类与方法签名（如 Math、String、ArrayList 方法）。本手册中的权重/时长均如实摘录自 CED，PDF 未明确“禁止携带计算器”字样，但考试性质无需计算器。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">二、计算思维实践（Computational Thinking Practices）及权重</h3>
+    <p class="small">AP CSA 的每道考题都对应一个“学习目标（LO）”与一个“技能（Skill）”。技能分为 5 类实践，下方为其多选题（MCQ）部分的近似权重：</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>实践编号</th><th>名称</th><th>MCQ 权重</th></tr></thead>
+      <tbody><tr><td><span class="badge pPOL" style="background:#7B3FE4">1</span> Practice 1 · Design Code（设计代码）</td><td>Design Code（设计代码）</td><td><strong>2–10%</strong></td></tr><tr><td><span class="badge pPOL" style="background:#7B3FE4">2</span> Practice 2 · Develop Code（开发代码）</td><td>Develop Code（开发代码）</td><td><strong>22–38%</strong></td></tr><tr><td><span class="badge pPOL" style="background:#7B3FE4">3</span> Practice 3 · Analyze Code（分析代码）</td><td>Analyze Code（分析代码）</td><td><strong>37–53%</strong></td></tr><tr><td><span class="badge pPOL" style="background:#7B3FE4">4</span> Practice 4 · Document Code and Computing Systems（记录代码与计算系统）</td><td>Document Code and Computing Systems（记录代码与计算系统）</td><td><strong>10–15%</strong></td></tr><tr><td><span class="badge pPOL" style="background:#7B3FE4">5</span> Practice 5 · Use Computers Responsibly（负责任地使用计算机）</td><td>Use Computers Responsibly（负责任地使用计算机）</td><td><strong>2–10%</strong></td></tr></tbody></table></div>
+    <p class="small" style="margin-top:6px">技能代号一览（真题会按这些技能配对考查）：1.A 设计方案；2.A 实现算法、2.B 数据抽象、2.C 过程抽象；3.A 执行顺序判定结果、3.B 数据抽象代码判定、3.C 过程抽象代码判定、3.D 解释/修正错误；4.A 描述行为、4.B 描述初始条件；5.A 计算的社会影响。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">三、各单元权重地图（MCQ 近似权重 · 以 PDF 为准）</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>单元</th><th>名称</th><th>MCQ 权重</th><th>建议课时</th></tr></thead>
+      <tbody><tr><td><strong>Unit 1</strong></td><td>Using Objects and Methods<br><span class="cn" style="color:#C2255C">对象与方法的使用</span></td><td><strong>15–25%</strong></td><td>~32–34</td></tr><tr><td><strong>Unit 2</strong></td><td>Selection and Iteration<br><span class="cn" style="color:#C2255C">选择与迭代</span></td><td><strong>25–35%</strong></td><td>~29–31</td></tr><tr><td><strong>Unit 3</strong></td><td>Class Creation<br><span class="cn" style="color:#C2255C">类的创建</span></td><td><strong>10–18%</strong></td><td>~20–22</td></tr><tr><td><strong>Unit 4</strong></td><td>Data Collections<br><span class="cn" style="color:#C2255C">数据集合</span></td><td><strong>30–40%</strong></td><td>~50–52</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:6px">注：AP CSA 2025 版 CED 将课程重组为 <strong>4 个单元</strong>（不同于旧版的 10 单元结构），本手册严格按 2025 PDF 的 4 单元组织。四个单元主题依次覆盖：对象与方法的使用 → 选择与迭代 → 类的创建 → 数据集合。</p>
+  </div>
+  <div class="card">
+    <h3 class="subsec">四、FRQ 任务说明</h3>
+    <p class="small">FRQ 四题全部考查<strong>计算思维实践 2：Develop Code</strong>（技能 2.A / 2.B / 2.C），需在给定类/规格下手写方法或类：</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>题目</th><th>任务</th><th>分值</th><th>说明</th></tr></thead>
+      <tbody><tr><td><strong>Question 1</strong></td><td>Methods and Control Structures（方法与控制结构）</td><td>7 分</td><td>写一个给定类的两个方法或一个构造器+一个方法；Part A 需含条件/循环，Part B 需调用 String 方法。</td></tr><tr><td><strong>Question 2</strong></td><td>Class Design（类的设计）</td><td>7 分</td><td>按规格设计并实现一个类（含类头、实例变量、构造器、方法），可能包含第二个类。</td></tr><tr><td><strong>Question 3</strong></td><td>Data Analysis with ArrayList（ArrayList 数据分析）</td><td>5 分</td><td>在给定类里写一个操作 ArrayList 数据的方法。</td></tr><tr><td><strong>Question 4</strong></td><td>2D Array（二维数组）</td><td>6 分</td><td>在给定类里写一个操作二维数组数据的方法。</td></tr></tbody></table></div>
+  </div>
+  <div class="card">
+    <h3 class="subsec">五、备考策略</h3>
+    <ul class="tight">
+      <li><strong>代码追踪（tracing）是基本功：</strong>选择题大量考查“给定代码输出什么 / 某变量最终值”，平时要多在纸上手算每一步，尤其注意 int 除法截断、短路求值、字符串不可变、引用共享等陷阱。</li>
+      <li><strong>掌握 JQR：</strong>Math、String、ArrayList 的可用方法都在 Java Quick Reference 上，考前务必背熟签名与返回类型，FRQ 第一、三、四题高度依赖它们。</li>
+      <li><strong>四题 FRQ 模板化训练：</strong>Q1 练“调用 String 方法 + 条件/循环”；Q2 练“写封装良好的类（private 属性 + public 构造器/方法 + getter/setter）”；Q3 练“ArrayList 遍历算法”；Q4 练“2D array 嵌套遍历”。</li>
+      <li><strong>重视概念性单元：</strong>Unit 1 的编译/错误类型、Unit 3 的抽象/封装/static、Unit 4 的算法偏见与数据质量，常以选择题或背景题出现，不能只刷题不背概念。</li>
+      <li><strong>时间分配：</strong>Unit 4 权重最高（30–40%）且内容最多，应投入最多课时；Unit 2（25–35%）是“写算法”的核心，需大量练习循环与边界条件。</li>
+    </ul>
+  </div>
+</section>
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 1</span>
+    <h2>Using Objects and Methods<span class="cn">对象与方法的使用</span></h2>
+    <p class="unit-meta">单选题权重：<strong>15–25%</strong>｜建议课时：<strong>~32–34</strong>｜Topic 数：<strong>15</strong></p>
+    <p class="unit-intro">本单元是整门 AP CSA 的“Java 入门与地基”：先建立算法/编译器/错误类型的宏观认识，再系统学习三种基本类型（int/double/boolean）、变量、表达式、赋值、类型转换、输出，最后过渡到“用对象”的核心范式——API 与类库、注释与文档、方法签名、类方法(Math)、对象与引用、构造器、实例方法，以及 String 的不可变特性。它强调的是“读懂并调用已有代码”，为后续所有单元铺垫。考试上，Unit 1 内容高度依赖代码追踪（tracing）与 FRQ 第一题（Methods and Control Structures，涉及调用 String 方法）。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（15 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:70px">Topic</th><th style="width:18%">建议技能</th><th style="width:20%">LO 编号</th><th>中文标题 / 核心内容</th></tr></thead><tbody><tr><td><strong>1.1</strong></td><td>1.A</td><td class="en">1.1.A, 1.1.B, 1.1.C</td><td>算法、编程与编译器导论</td></tr><tr><td><strong>1.2</strong></td><td>1.A, 2.A</td><td class="en">1.2.A, 1.2.B</td><td>变量与数据类型</td></tr><tr><td><strong>1.3</strong></td><td>2.A, 3.A, 3.D</td><td class="en">1.3.A, 1.3.B, 1.3.C</td><td>表达式与输出</td></tr><tr><td><strong>1.4</strong></td><td>2.A, 4.A</td><td class="en">1.4.A, 1.4.B</td><td>赋值语句与输入</td></tr><tr><td><strong>1.5</strong></td><td>2.A, 4.A</td><td class="en">1.5.A, 1.5.B</td><td>类型转换与变量的取值范围</td></tr><tr><td><strong>1.6</strong></td><td>3.A</td><td class="en">1.6.A</td><td>复合赋值运算符</td></tr><tr><td><strong>1.7</strong></td><td>4.A</td><td class="en">1.7.A</td><td>应用程序接口（API）与类库</td></tr><tr><td><strong>1.8</strong></td><td>4.B</td><td class="en">1.8.A</td><td>用注释进行文档化</td></tr><tr><td><strong>1.9</strong></td><td>3.C</td><td class="en">1.9.A, 1.9.B</td><td>方法签名</td></tr><tr><td><strong>1.10</strong></td><td>2.C, 3.C, 3.D</td><td class="en">1.10.A</td><td>调用类方法</td></tr><tr><td><strong>1.11</strong></td><td>2.C, 4.A</td><td class="en">1.11.A</td><td>Math 类</td></tr><tr><td><strong>1.12</strong></td><td>4.A</td><td class="en">1.12.A, 1.12.B</td><td>对象：类的实例</td></tr><tr><td><strong>1.13</strong></td><td>2.B</td><td class="en">1.13.A, 1.13.B, 1.13.C</td><td>对象的创建与存储（实例化）</td></tr><tr><td><strong>1.14</strong></td><td>2.C, 3.C</td><td class="en">1.14.A</td><td>调用实例方法</td></tr><tr><td><strong>1.15</strong></td><td>2.C, 3.C, 4.A, 4.B</td><td class="en">1.15.A</td><td>字符串操作</td></tr></tbody></table></div></details>
+  <article class="topic" id="t1-1">
+    <header><span class="tno">Topic 1.1</span><h3>Introduction  to Algorithms,  Programming,  and Compilers<span class="cn"> · 算法、编程与编译器导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.1.A</p><p class="enline en">Represent patterns and 
+algorithms found in everyday 
+life using written language or 
+diagrams.</p><p class="cnline">用书面语言或图示来表示日常生活中发现的模式与算法。</p></div><div class="kcwrap"><p class="kcid">1.1.B</p><p class="enline en">Explain the code compilation 
+and execution process.</p><p class="cnline">解释代码的编译与执行过程。</p></div><div class="kcwrap"><p class="kcid">1.1.C</p><p class="enline en">Identify types of 
+programming errors.</p><p class="cnline">识别编程错误的类型。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.1.A.1</p><p class="enline en">Algorithms define step-by-step processes 
+to follow when completing a task or solving a 
+problem. These algorithms can be represented 
+using written language or diagrams.</p><p class="cnline">算法定义了完成任务或解决问题时所要遵循的、一步一步的过程。这些算法可以用书面语言或图示来表示。</p></div><div class="kcwrap"><p class="kcid">1.1.A.2</p><p class="enline en">Sequencing defines an order for when steps in 
+a process are completed. Steps in a process 
+are completed one at a time.</p><p class="cnline">顺序（sequencing）定义了过程中各步骤完成的先后次序；过程中的步骤一次只完成一个。</p></div><div class="kcwrap"><p class="kcid">1.1.B.1</p><p class="enline en">Code can be written in any text editor; however, 
+an integrated development environment (IDE) 
+is often used to write programs because it 
+provides tools for a programmer to write, 
+compile, and run code.</p><p class="cnline">代码可以用任何文本编辑器编写；但通常会使用集成开发环境（IDE）来编写程序，因为它为程序员提供了编写、编译与运行代码的工具。</p></div><div class="kcwrap"><p class="kcid">1.1.B.2</p><p class="enline en">A compiler checks code for some errors. Errors 
+detectable by the compiler need to be fixed 
+before the program can be run.</p><p class="cnline">编译器会检查代码中的某些错误。编译器能检测到的错误必须在程序运行前被修正。</p></div><div class="kcwrap"><p class="kcid">1.1.C.1</p><p class="enline en">A syntax error is a mistake in the program 
+where the rules of the programming language 
+are not followed. These errors are detected by 
+the compiler.</p><p class="cnline">语法错误是指程序中没有遵循编程语言规则的错误。这类错误会被编译器检测到。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>算法 ≠ 程序：</strong>算法是“解决问题的步骤描述”，与具体语言无关（可用自然语言或流程图表示）；程序是算法用某种编程语言（如 Java）写成、可被计算机执行的具体实现。考题常让你把生活场景抽象成算法步骤。</li><li><strong>编译与运行两阶段：</strong><code>.java</code> 源文件先由编译器（compiler）翻译成平台无关的字节码 <code>.class</code>，再由 JVM 执行。编译期能捕获<strong>语法错误</strong>，这类错误不修好就无法运行。</li><li><strong>三类错误的区分（考试高频）：</strong>①语法错误（syntax error）——违反语言规则，编译期发现；②运行时错误（runtime error）——编译通过但运行崩溃，如除零 <code>ArithmeticException</code>、<code>NullPointerException</code>；③逻辑错误（logic error）——能编译能运行，但结果不对，编译器无能为力。</li><li><strong>IDE 的作用：</strong>集成开发环境把编辑、编译、运行、调试集中在一起，提高开发效率；但考试手写代码时也要会脱离 IDE 在纸上追踪（trace）代码。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-2">
+    <header><span class="tno">Topic 1.2</span><h3>Variables and  Data Types<span class="cn"> · 变量与数据类型</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span><span class="badge-skill">2.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.A,2.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.2.A</p><p class="enline en">Identify the most appropriate 
+data type category for a 
+particular specification.</p><p class="cnline">为某一特定需求识别最合适的数据类型类别。</p></div><div class="kcwrap"><p class="kcid">1.2.B</p><p class="enline en">Develop code to declare 
+variables to store numbers 
+and Boolean values.</p><p class="cnline">编写代码声明变量，以存储数值与布尔值。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.2.A.1</p><p class="enline en">A data type is a set of values and a 
+corresponding set of operations on those 
+values. Data types can be categorized as either 
+primitive or reference.</p><p class="cnline">数据类型是一组值，以及对这些值的一组相应操作。数据类型可分为基本类型（primitive）或引用类型（reference）。</p></div><div class="kcwrap"><p class="kcid">1.2.A.2</p><p class="enline en">The primitive data types used in this course 
+define the set of values and corresponding 
+operations on those values for numbers and 
+Boolean values.</p><p class="cnline">本课程使用的基本数据类型定义了数值与布尔值这两类值，以及针对它们的相应操作。</p></div><div class="kcwrap"><p class="kcid">1.2.A.3</p><p class="enline en">A reference type is used to define objects that 
+are not primitive types.</p><p class="cnline">引用类型用于定义那些不属于基本类型的对象。</p></div><div class="kcwrap"><p class="kcid">1.2.B.1</p><p class="enline en">The three primitive data types used in this 
+course are int, double, and boolean. 
+An int value is an integer. A double 
+value is a real number. A boolean value is 
+either true or false.</p><p class="cnline">本课程使用的三种基本数据类型是 <code>int</code>、<code>double</code> 和 <code>boolean</code>。<code>int</code> 值是整数，<code>double</code> 值是实数，<code>boolean</code> 值非 <code>true</code> 即 <code>false</code>。</p></div><div class="kcwrap"><p class="kcid">1.2.B.2</p><p class="enline en">A variable is a storage location that holds a 
+value, which can change while the program 
+is running. Every variable has a name and an 
+associated data type. A variable of a primitive 
+type holds a primitive value from that type.</p><p class="cnline">变量是一个可存储值的内存位置，其值在程序运行期间可以改变。每个变量都有名字和关联的数据类型。基本类型的变量持有该类型的一个基本值。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—The other five primitive data types (long, short, byte, float, and char) are outside the scope of the AP Computer Science A course and exam.</div><div class="excl">ECLUSION STATEMENT—The other five primitive data types (long, short, byte, float, and char) are outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>基本类型 vs 引用类型：</strong>本课程的三种基本类型是 <code>int</code>（整数）、<code>double</code>（实数）、<code>boolean</code>（true/false）；其余所有对象（如 <code>String</code>）都是引用类型。基本类型存“值本身”，引用类型存“指向对象的内存地址”。</li><li><strong>变量声明格式：</strong><code>类型 变量名;</code> 例如 <code>int count; double price; boolean done;</code>。每个变量都有名字和关联类型，基本类型变量持有该类型的一个值。</li><li><strong>考试排除项：</strong>另外五种基本类型 <code>long/short/byte/float/char</code> 不在 AP CSA 范围内（不包括 <code>char</code>！字符串用 <code>String</code>，不是 <code>char</code>）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-3">
+    <header><span class="tno">Topic 1.3</span><h3>Expressions  and Output<span class="cn"> · 表达式与输出</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.3.A</p><p class="enline en">Develop code to generate 
+output and determine 
+the result that would be 
+displayed.</p><p class="cnline">编写代码产生输出，并判定将要显示的结果。</p></div><div class="kcwrap"><p class="kcid">1.3.B</p><p class="enline en">Develop code to utilize string 
+literals and determine the 
+result of using string literals.</p><p class="cnline">编写代码使用字符串字面量，并判定使用字符串字面量的结果。</p></div><div class="kcwrap"><p class="kcid">1.3.C</p><p class="enline en">Develop code for arithmetic 
+expressions and determine 
+the result of these 
+expressions.</p><p class="cnline">编写算术表达式的代码，并判定这些表达式的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.3.A.1</p><p class="enline en">System.out.print and System.out.
+println display information on the computer 
+display. System.out.println moves 
+the cursor to a new line after the information has 
+been displayed, while System.out.print 
+does not.</p><p class="cnline"><code>System.out.print</code> 与 <code>System.out.println</code> 在计算机显示屏上输出信息。<code>println</code> 在输出后把光标移到下一行，而 <code>print</code> 不会。</p></div><div class="kcwrap"><p class="kcid">1.3.B.1</p><p class="enline en">A literal is the code representation of a fixed 
+value.</p><p class="cnline">字面量（literal）是某个固定值在代码中的表示形式。</p></div><div class="kcwrap"><p class="kcid">1.3.B.2</p><p class="enline en">A string literal is a sequence of characters 
+enclosed in double quotes.</p><p class="cnline">字符串字面量是一串用双引号括起来的字符。</p></div><div class="kcwrap"><p class="kcid">1.3.B.3</p><p class="enline en">Escape sequences are special sequences of 
+characters that can be included in a string. 
+They start with a \ and have a special 
+meaning in Java. Escape sequences used 
+in this course include double quote \", 
+backslash \\, and newline \n.</p><p class="cnline">转义序列是可以出现在字符串中的特殊字符序列，以反斜杠 <code>\</code> 开头并在 Java 中有特殊含义。本课程用到的转义序列包括双引号 <code>\"</code>、反斜杠 <code>\\</code> 和换行符 <code>\n</code>。</p></div><div class="kcwrap"><p class="kcid">1.3.C.1</p><p class="enline en">Arithmetic expressions, which consist of 
+numeric values, variables, and operators, 
+include expressions of type int and 
+double.</p><p class="cnline">算术表达式由数值、变量和运算符组成，包含 <code>int</code> 类型和 <code>double</code> 类型的表达式。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>输出区别：</strong><code>print</code> 不换行、<code>println</code> 换行。多个 <code>print</code> 会连在一起显示，常配合字符串拼接 <code>+</code> 使用。</li><li><strong>字符串字面量与转义：</strong>用双引号括起的文本是字符串字面量；反斜杠开头的转义序列 <code>\n</code>（换行）、<code>\"</code>（双引号本身）、<code>\\</code>（反斜杠本身）在字符串中有特殊含义。</li><li><strong>算术表达式类型：</strong>当操作数都是 <code>int</code> 时结果为 <code>int</code>（整数除法舍去小数）；只要出现一个 <code>double</code>，整体提升为 <code>double</code>。</li><li><strong>常见坑：</strong><code>5 / 2</code> 等于 <code>2</code>（不是 2.5），要想得 <code>2.5</code> 需写成 <code>5.0 / 2</code> 或 <code>5 / 2.0</code>。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-4">
+    <header><span class="tno">Topic 1.4</span><h3>Assignment  Statements and Input<span class="cn"> · 赋值语句与输入</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.4.A</p><p class="enline en">Develop code for assignment 
+statements with expressions 
+and determine the value that 
+is stored in the variable as a 
+result of these statements.</p><p class="cnline">编写带表达式的赋值语句，并判定语句执行后变量中存储的值。</p></div><div class="kcwrap"><p class="kcid">1.4.B</p><p class="enline en">Develop code to read input.</p><p class="cnline">编写代码读取输入。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.4.A.1</p><p class="enline en">Every variable must be assigned a value 
+before it can be used in an expression. That 
+value must be from a compatible data type. A 
+variable is initialized the first time it is assigned 
+a value. Reference types can be assigned a 
+new object or null if there is no object. 
+The literal null is a special value used to 
+indicate that a reference is not associated with 
+any object.</p><p class="cnline">每个变量在被用于表达式之前必须被赋值，且该值的数据类型必须兼容。变量第一次被赋值时称为被初始化。引用类型可以被赋为一个新对象，或在无对象时被赋为 <code>null</code>。<code>null</code> 是一个特殊值，表示引用没有关联任何对象。</p></div><div class="kcwrap"><p class="kcid">1.4.A.2</p><p class="enline en">The assignment operator = allows a program 
+to initialize or change the value stored in a 
+variable. The value of the expression on the 
+right is stored in the variable on the left.</p><p class="cnline">赋值运算符 <code>=</code> 让程序初始化或改变变量中存储的值：右侧表达式的值被存入左侧变量。</p></div><div class="kcwrap"><p class="kcid">1.4.A.3</p><p class="enline en">During execution, an expression is evaluated 
+to produce a single value. The value of an 
+expression has a type based on the evaluation 
+of the expression.</p><p class="cnline">执行期间，表达式被求值以产生单一的值；该值的类型由表达式的求值结果决定。</p></div><div class="kcwrap"><p class="kcid">1.4.B.1</p><p class="enline en">Input can come in a variety of forms, such as 
+tactile, audio, visual, or text. The Scanner 
+class is one way to obtain text input from the 
+keyboard.</p><p class="cnline">输入可以有多种形式，如触觉、音频、视觉或文本。<code>Scanner</code> 类是从键盘获取文本输入的一种方式。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—The use of assignment operators inside expressions (e.g., a = b = 4; or a[i += 5]) is outside the scope of the AP Computer Science A course and exam.</div><div class="excl">ECLUSION STATEMENT—Any specific form of input from the user is outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>赋值语义：</strong><code>=</code> 是“把右边表达式求值后存入左边变量”，与数学中等号含义不同；左边必须是可赋值的变量（lvalue）。</li><li><strong>初始化与 null：</strong>变量第一次被赋值时完成初始化；引用类型未指向对象时可赋 <code>null</code>。<code>null</code> 表示“没有引用任何对象”，对其调用方法会抛异常。</li><li><strong>输入：</strong>考试常用 <code>Scanner</code> 从键盘读文本输入；但“具体某种用户输入形式”不在考试范围，理解概念即可。</li><li><strong>排除项：</strong>在表达式内部嵌入赋值（如 <code>a = b = 4;</code> 或 <code>a[i += 5]</code>）不在范围。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-5">
+    <header><span class="tno">Topic 1.5</span><h3>Casting and Range  of Variables<span class="cn"> · 类型转换与变量的取值范围</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.5.A</p><p class="enline en">Develop code to cast 
+primitive values to different 
+primitive types in arithmetic 
+expressions and determine 
+the value that is produced as 
+a result.</p><p class="cnline">编写代码在算术表达式中把基本类型值强制转换为其他基本类型，并判定所产生的值。</p></div><div class="kcwrap"><p class="kcid">1.5.B</p><p class="enline en">Describe conditions when an 
+integer expression evaluates 
+to a value out of range.</p><p class="cnline">描述整数表达式求值结果超出取值范围的情形。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.5.A.1</p><p class="enline en">The casting operators (int) and 
+(double) can be used to convert from a 
+double value to an int value (or vice versa).</p><p class="cnline">强制转换运算符 <code>(int)</code> 与 <code>(double)</code> 可用于把 <code>double</code> 值转换为 <code>int</code> 值（或反之）。</p></div><div class="kcwrap"><p class="kcid">1.5.A.2</p><p class="enline en">Casting a double value to an int value 
+causes the digits to the right of the decimal 
+point to be truncated.</p><p class="cnline">把 <code>double</code> 值强制转换为 <code>int</code> 值时，小数点右侧的数字被截断（直接舍去）。</p></div><div class="kcwrap"><p class="kcid">1.5.A.3</p><p class="enline en">Some code causes int values to be 
+automatically cast (widened) to double 
+values.</p><p class="cnline">某些代码会使 <code>int</code> 值被自动强制转换（加宽，widening）为 <code>double</code> 值。</p></div><div class="kcwrap"><p class="kcid">1.5.A.4</p><p class="enline en">Values of type double can be rounded to 
+the nearest integer by (int) (x + 0.5) 
+for non-negative numbers or 
+(int)(x - 0.5) for negative numbers.</p><p class="cnline"><code>double</code> 类型的值可以通过 <code>(int)(x + 0.5)</code>（非负数）或 <code>(int)(x - 0.5)</code>（负数）取整到最近的整数。</p></div><div class="kcwrap"><p class="kcid">1.5.B.1</p><p class="enline en">The constant Integer.MAX_VALUE 
+holds the value of the largest possible int 
+value. The constant Integer.MIN_VALUE 
+holds the value of the smallest possible int 
+value.</p><p class="cnline">常量 <code>Integer.MAX_VALUE</code> 持有最大可能的 <code>int</code> 值；<code>Integer.MIN_VALUE</code> 持有最小可能的 <code>int</code> 值。</p></div><div class="kcwrap"><p class="kcid">1.5.B.2</p><p class="enline en">Integer values in Java are represented by 
+values of type int, which are stored using a 
+finite amount (4 bytes) of memory. Therefore, 
+an int value must be in the range from 
+Integer.MIN_VALUE to 
+Integer.MAX_VALUE inclusive.</p><p class="cnline">Java 中的整数用 <code>int</code> 类型表示，并以有限内存（4 字节）存储，因此 <code>int</code> 值必须落在 <code>Integer.MIN_VALUE</code> 到 <code>Integer.MAX_VALUE</code>（含）的范围内。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>显式强制转换：</strong><code>(int)x</code> 把 <code>double</code> 转 <code>int</code>（截断小数，不是四舍五入）；<code>(double)n</code> 把 <code>int</code> 转 <code>double</code>。</li><li><strong>自动加宽：</strong>当 <code>int</code> 出现在需要 <code>double</code> 的语境时会自动转成 <code>double</code>，不会丢信息；反之（窄化）必须显式强转。</li><li><strong>取整技巧：</strong>对非负数 <code>(int)(x + 0.5)</code> 约等于四舍五入；负数用 <code>(int)(x - 0.5)</code>。</li><li><strong>溢出范围：</strong><code>int</code> 范围固定为 <code>Integer.MIN_VALUE</code>(-2³¹) 到 <code>Integer.MAX_VALUE</code>(2³¹-1)；超过即整数溢出，结果会“绕回”，是常见逻辑错误来源。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-6">
+    <header><span class="tno">Topic 1.6</span><h3>Compound Assignment  Operators<span class="cn"> · 复合赋值运算符</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.6.A</p><p class="enline en">Develop code for assignment 
+statements with compound 
+assignment operators and 
+determine the value that is 
+stored in the variable as a 
+result.</p><p class="cnline">编写使用复合赋值运算符的赋值语句，并判定结果存入变量的值。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.6.A.1</p><p class="enline en">Compound assignment operators +=, −=, 
+*=, /=, and %= can be used in place of the 
+assignment operator in numeric expressions. 
+A compound assignment operator performs 
+the indicated arithmetic operation between 
+the value on the left and the value on the right 
+and then assigns the result to the variable on 
+the left.</p><p class="cnline">复合赋值运算符 <code>+=</code>、<code>-=</code>、<code>*=</code>、<code>/=</code> 和 <code>%=</code> 可在数值表达式中替代赋值运算符。它先对左右两值做相应算术运算，再把结果赋给左侧变量。</p></div><div class="kcwrap"><p class="kcid">1.6.A.2</p><p class="enline en">The post-increment operator ++ and post-
+decrement operator -- are used to add 1 
+or subtract 1 from the stored value of a 
+numeric variable. The new value is assigned to 
+the variable.</p><p class="cnline">后置自增运算符 <code>++</code> 与后置自减运算符 <code>--</code> 用于给数值变量存储的值加 1 或减 1，并把新值赋回该变量。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—The use of increment and decrement operators in prefix form (e.g., ++x) is outside the scope of the AP Computer Science A course and exam. The use of increment and decrement operators inside other expressions (e.g., arr[x++]) is outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>复合赋值：</strong><code>x += 3</code> 等价于 <code>x = x + 3</code>，同样适用于 <code>-= *= /= %=</code>。</li><li><strong>后置 ++/--：</strong><code>x++</code> 先用原值参与表达式、再把 x 加 1（先用后加）；考试只考后置形式，前置 <code>++x</code> 不在范围。</li><li><strong>典型陷阱：</strong>在 <code>arr[i++] = arr[i++]</code> 这类复杂表达式中因求值顺序产生的歧义不在考试范围，但务必弄清 <code>x = x++;</code> 这种先用后加后再被覆盖的情况（结果 x 不变）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-7">
+    <header><span class="tno">Topic 1.7</span><h3>Application Program  Interface (API)  and Libraries<span class="cn"> · 应用程序接口（API）与类库</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.7.A</p><p class="enline en">Identify the attributes and 
+behaviors of a class found in 
+the libraries contained in an 
+API.</p><p class="cnline">识别 API 所包含类库中的某个类的属性与行为。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.7.A.1</p><p class="enline en">Libraries are collections of classes. An 
+application programming interface (API)  
+specification informs the programmer how to 
+use those classes. Documentation found in 
+API specifications and libraries is essential to 
+understanding the attributes and behaviors of 
+a class defined by the API. A class defines a 
+specific reference type. Classes in the APIs and 
+libraries are grouped into packages. Existing 
+classes and class libraries can be utilized to 
+create objects.</p><p class="cnline">类库是类的集合。应用程序接口（API）规范告诉程序员如何使用这些类。API 规范与类库中的文档对于理解类所定义的属性与行为至关重要。类定义了一种特定的引用类型；API 中的类按包（package）分组；已有的类与类库可被用来创建对象。</p></div><div class="kcwrap"><p class="kcid">1.7.A.2</p><p class="enline en">Attributes refer to the data related to the class 
+and are stored in variables. Behaviors refer to 
+what instances of the class can do (or what can 
+be done with them) and are defined by methods.</p><p class="cnline">属性（attributes）指与类相关的、存储在变量中的数据；行为（behaviors）指类的实例能够做什么（或可对它们做什么），由方法定义。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>API 与类库：</strong>类库是类的集合，API 文档说明如何使用这些类。考试会提供 Java Quick Reference（JQR）列出可用的类与方法。</li><li><strong>属性 vs 行为：</strong>属性 = 数据（变量），行为 = 能做的事（方法）。读 API 文档时先找类名，再看它的构造器与可用方法签名。</li><li><strong>包（package）：</strong>如 <code>java.lang</code> 默认导入；<code>java.util</code>（含 <code>Scanner</code>、<code>ArrayList</code>）需 <code>import</code>。考题中用户自定义类也会随题给出。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-8">
+    <header><span class="tno">Topic 1.8</span><h3>Documentation  with Comments<span class="cn"> · 用注释进行文档化</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.8.A</p><p class="enline en">Describe the functionality 
+and use of code through 
+comments.</p><p class="cnline">通过注释描述代码的功能与用法。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.8.A.1</p><p class="enline en">Comments are written for both the original 
+programmer and other programmers to 
+understand the code and its functionality, 
+but are ignored by the compiler and are not 
+executed when the program is run. Three types 
+of comments in Java include /* */, which 
+generates a block of comments; //, which 
+generates a comment on one line; and 
+/** */, which are Javadoc comments and 
+are used to create API documentation.</p><p class="cnline">注释是写给原作者和其他程序员以便理解代码及其功能的，但会被编译器忽略，程序运行时也不会被执行。Java 的三类注释：<code>/* */</code> 生成块注释，<code>//</code> 生成单行注释，<code>/** */</code> 是 Javadoc 注释，用于生成 API 文档。</p></div><div class="kcwrap"><p class="kcid">1.8.A.2</p><p class="enline en">A precondition is a condition that must be 
+true just prior to the execution of a method in 
+order for it to behave as expected. There is 
+no expectation that the method will check to 
+ensure preconditions are satisfied.</p><p class="cnline">前置条件（precondition）是在方法执行前一刻必须为真的条件，方法才可能按预期工作；并不要求方法去检查前置条件是否满足。</p></div><div class="kcwrap"><p class="kcid">1.8.A.3</p><p class="enline en">A postcondition is a condition that must 
+always be true after the execution of a method. 
+Postconditions describe the outcome of the 
+execution in terms of what is being returned or 
+the current value of the attributes of an object.</p><p class="cnline">后置条件（postcondition）是方法执行后必须始终为真的条件，它用返回值或对象属性的当前值来描述执行结果。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>三种注释：</strong><code>//</code> 单行、<code>/* */</code> 多行、<code>/** */</code> Javadoc（可生成 API 文档）。注释不参加编译、不影响运行。</li><li><strong>前置/后置条件：</strong>前置条件是“方法调用前必须成立”的条件；后置条件是“方法结束后必然成立”的条件。写方法说明时用它们界定契约，方法本身通常不检查前置条件。</li><li><strong>考试关联：</strong>FRQ 的评分常看你是否写注释说明方法的功能与假设（对应技能 4.B）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-9">
+    <header><span class="tno">Topic 1.9</span><h3>Method Signatures<span class="cn"> · 方法签名</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.C</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.9.A</p><p class="enline en">Identify the correct 
+method to call based on 
+documentation and method 
+signatures.</p><p class="cnline">根据文档与方法签名，识别应调用的正确方法。</p></div><div class="kcwrap"><p class="kcid">1.9.B</p><p class="enline en">Describe how to call 
+methods.</p><p class="cnline">描述如何调用方法。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.9.A.1</p><p class="enline en">A method is a named block of code that 
+only runs when it is called. A block of code is 
+any section of code that is enclosed in 
+braces. Procedural abstraction allows a 
+programmer to use a method by knowing what 
+the method does even if they do not know how 
+the method was written.</p><p class="cnline">方法（method）是一个有名字的代码块，只有在被调用时才运行。代码块（block）是任何用花括号括起来的代码段。过程抽象（procedural abstraction）让程序员只需知道方法“做什么”，而不必知道它“怎么做”就能使用它。</p></div><div class="kcwrap"><p class="kcid">1.9.A.2</p><p class="enline en">A parameter is a variable declared in the 
+header of a method or constructor and can 
+be used inside the body of the method. This 
+allows values or arguments to be passed and 
+used by a method or constructor. A method 
+signature for a method with parameters 
+consists of the method name and the ordered 
+list of parameter types. A method signature for 
+a method without parameters consists of the 
+method name and an empty parameter list.</p><p class="cnline">参数（parameter）是在方法或构造器头部声明的变量，可在方法体内使用，从而把值或实参传入方法或构造器。带参方法的签名由方法名与参数类型的有序列表组成；无参方法的签名由方法名与空参数列表组成。</p></div><div class="kcwrap"><p class="kcid">1.9.B.1</p><p class="enline en">A void method does not have a return value 
+and is therefore not called as part of an 
+expression.</p><p class="cnline"><code>void</code> 方法没有返回值，因此不能作为表达式的一部分被调用。</p></div><div class="kcwrap"><p class="kcid">1.9.B.2</p><p class="enline en">A non-void method returns a value that is the 
+same type as the return type in the header. To 
+use the return value when calling a non-void 
+method, it must be stored in a variable or used 
+as part of an expression.</p><p class="cnline">非 <code>void</code> 方法返回一个与该头部返回类型相同的值；要在调用时使用该返回值，必须把它存入变量或作为表达式的一部分。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>方法签名 = 方法名 + 参数类型列表：</strong>例如 <code>int max(int a, int b)</code> 的签名是 <code>max(int, int)</code>。仅凭签名即可调用方法，不必知道内部实现——这就是过程抽象。</li><li><strong>参数（parameter）vs 实参（argument）：</strong>参数是方法头部声明的变量，实参是调用时传入的具体值。</li><li><strong>void 与非 void：</strong><code>void</code> 方法无返回值，不能写 <code>int x = doSomething();</code>；非 <code>void</code> 方法必须返回与声明类型一致的值，且返回值要被接收或参与表达式。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-10">
+    <header><span class="tno">Topic 1.10</span><h3>Calling Class Methods<span class="cn"> · 调用类方法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.10.A</p><p class="enline en">Develop code to call class 
+methods and determine the 
+result of those calls.</p><p class="cnline">编写代码调用类方法，并判定这些调用的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.10.A.1</p><p class="enline en">Class methods are associated with the class, 
+not instances of the class. Class methods 
+include the keyword static in the header 
+before the method name.</p><p class="cnline">类方法（class methods）与类关联，而不是与类的实例关联；其头部方法名前带有 <code>static</code> 关键字。</p></div><div class="kcwrap"><p class="kcid">1.10.A.2</p><p class="enline en">Class methods are typically called using the 
+class name along with the dot operator. When 
+the method call occurs in the defining class, 
+the use of the class name is optional in the call.</p><p class="cnline">类方法通常用类名加圆点运算符来调用；当方法调用发生在定义该类的类内部时，类名可以省略。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>类方法（静态方法）：</strong>头部带 <code>static</code>，属于类本身而非某个对象；调用时用 <code>类名.方法名()</code>，如 <code>Math.abs(-3)</code>。</li><li><strong>类名可省略的情形：</strong>若调用发生在定义该静态方法的类内部，可省略类名直接写方法名。</li><li><strong>与实例方法对比：</strong>实例方法必须先有对象才能调用（<code>obj.method()</code>），类方法不需要对象。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-11">
+    <header><span class="tno">Topic 1.11</span><h3>Math Class<span class="cn"> · Math 类</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.11.A</p><p class="enline en">Develop code to write 
+expressions that incorporate 
+calls to built-in mathematical 
+libraries and determine the 
+value that is produced as a 
+result.</p><p class="cnline">编写结合了内建数学类库调用的表达式，并判定所产生的值。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.11.A.1</p><p class="enline en">The Math class is part of the java.lang 
+package. Classes in the java.lang package 
+are available by default.</p><p class="cnline"><code>Math</code> 类属于 <code>java.lang</code> 包，该包中的类默认可用。</p></div><div class="kcwrap"><p class="kcid">1.11.A.2</p><p class="enline en">The Math class contains only class 
+methods. The following Math class 
+methods—including what they do and when 
+they are used—are part of the Java Quick 
+Reference:</p><p class="cnline"><code>Math</code> 类只包含类方法；下列 <code>Math</code> 类方法（及其作用与用法）属于 Java Quick Reference。</p></div><div class="kcwrap"><p class="kcid">1.11.A.3</p><p class="enline en">The values returned from Math.random() 
+can be manipulated using arithmetic and 
+casting operators to produce a random int 
+or double in a defined range based on 
+specified criteria. Each endpoint of the range 
+can be inclusive, meaning the value is included, 
+or exclusive, meaning the value is not included.</p><p class="cnline"><code>Math.random()</code> 的返回值可借助算术与强制转换运算符，按指定标准产生某一范围内的随机 <code>int</code> 或 <code>double</code>；范围的两端可以是包含的（inclusive）或不包含的（exclusive）。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>Math 类的常用方法（须熟记，考试给 JQR）：</strong><code>Math.abs</code>、<code>Math.pow</code>、<code>Math.sqrt</code>、<code>Math.floor</code>、<code>Math.ceil</code>、<code>Math.round</code>、<code>Math.min</code>、<code>Math.max</code>、<code>Math.random</code>。</li><li><strong>随机整数区间：</strong><code>(int)(Math.random() * n)</code> 产生 <code>[0, n)</code> 的整数；要得到 <code>[a, b]</code> 含两端，用 <code>(int)(Math.random() * (b - a + 1)) + a</code>。</li><li><strong>类型注意：</strong><code>Math.random()</code> 返回 <code>double</code>，乘 <code>n</code> 后再强转为 <code>int</code> 会截断小数。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-12">
+    <header><span class="tno">Topic 1.12</span><h3>Objects: Instances  of Classes<span class="cn"> · 对象：类的实例</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.12.A</p><p class="enline en">Explain the relationship 
+between a class and an 
+object.</p><p class="cnline">解释类与对象之间的关系。</p></div><div class="kcwrap"><p class="kcid">1.12.B</p><p class="enline en">Develop code to declare 
+variables to store reference 
+types.</p><p class="cnline">编写代码声明变量以存储引用类型。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.12.A.1</p><p class="enline en">An object is a specific instance of a class 
+with defined attributes. A class is the formal 
+implementation, or blueprint, of the attributes 
+and behaviors of an object.</p><p class="cnline">对象（object）是类的一个具体实例，具有确定的属性；类（class）是对象属性与行为的正式实现（蓝图）。</p></div><div class="kcwrap"><p class="kcid">1.12.A.2</p><p class="enline en">A class hierarchy can be developed by 
+putting common attributes and behaviors 
+of related classes into a single class called a 
+superclass. Classes that extend a superclass, 
+called subclasses, can draw upon the existing 
+attributes and behaviors of the superclass 
+without replacing these in the code. This 
+creates an inheritance relationship from the 
+subclasses to the superclass.</p><p class="cnline">把相关类的共同属性与行为放入一个称为超类（superclass）的类中，即可建立类层次结构；扩展超类的类称为子类（subclasses），它们可复用超类已有的属性与行为而无需重写——这形成了从子类到超类的继承（inheritance）关系。</p></div><div class="kcwrap"><p class="kcid">1.12.A.3</p><p class="enline en">All classes in Java are subclasses of the 
+Object class.</p><p class="cnline">Java 中所有类都是 <code>Object</code> 类的子类。</p></div><div class="kcwrap"><p class="kcid">1.12.B.1</p><p class="enline en">A variable of a reference type holds an object 
+reference, which can be thought of as the 
+memory address of that object.</p><p class="cnline">引用类型的变量持有一个对象引用，可理解为该对象的内存地址。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—Designing and implementing inheritance relationships are outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>类与对象：</strong>类是蓝图，对象是按蓝图造出的具体实例；一个类可创建无数对象，每个对象有自己的一组属性值。</li><li><strong>引用类型的变量：</strong>存的是“地址”而非对象本身；多个引用可指向同一对象（共享）。</li><li><strong>继承关系（了解即可）：</strong>子类复用超类属性与行为；所有类都是 <code>Object</code> 的子类。但“设计与实现继承关系”不在考试范围（属排除项）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-13">
+    <header><span class="tno">Topic 1.13</span><h3>Object Creation and  Storage (Instantiation)<span class="cn"> · 对象的创建与存储（实例化）</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.13.A</p><p class="enline en">Identify, using its signature, 
+the correct constructor being 
+called.</p><p class="cnline">借助签名识别正在被调用的正确构造方法（构造器）。</p></div><div class="kcwrap"><p class="kcid">1.13.B</p><p class="enline en">Develop code to declare 
+variables of the correct types 
+to hold object references.</p><p class="cnline">编写代码声明正确类型的变量来持有对象引用。</p></div><div class="kcwrap"><p class="kcid">1.13.C</p><p class="enline en">Develop code to create 
+an object by calling a 
+constructor.</p><p class="cnline">编写代码通过调用构造方法创建对象。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.13.A.1</p><p class="enline en">A class contains constructors that are called 
+to create objects. They have the same name as 
+the class.</p><p class="cnline">类包含被称为构造方法（constructors）的成员，用于创建对象；它们与类同名。</p></div><div class="kcwrap"><p class="kcid">1.13.A.2</p><p class="enline en">A constructor signature consists of the 
+constructor’s name, which is the same as the 
+class name, and the ordered list of parameter 
+types. The parameter list, in the header of a 
+constructor, lists the types of the values that 
+are passed and their variable names.</p><p class="cnline">构造器签名由构造器名（与类名相同）和参数类型的有序列表组成；位于构造器头部的参数列表列出了所传值的类型及其变量名。</p></div><div class="kcwrap"><p class="kcid">1.13.A.3</p><p class="enline en">Constructors are said to be overloaded when 
+there are multiple constructors with different 
+signatures.</p><p class="cnline">当存在多个签名不同的构造器时，称构造器被重载（overloaded）。</p></div><div class="kcwrap"><p class="kcid">1.13.B.1</p><p class="enline en">A variable of a reference type holds an object 
+reference or, if there is no object, null.</p><p class="cnline">引用类型的变量持有一个对象引用；若无对象，则为 <code>null</code>。</p></div><div class="kcwrap"><p class="kcid">1.13.C.1</p><p class="enline en">An object is typically created using the 
+keyword new followed by a call to one of the 
+class’s constructors.</p><p class="cnline">对象通常通过使用 <code>new</code> 关键字并调用该类的某个构造器来创建。</p></div><div class="kcwrap"><p class="kcid">1.13.C.2</p><p class="enline en">Parameters allow constructors to accept 
+values to establish the initial values of the 
+attributes of the object.</p><p class="cnline">参数使构造器能够接收值，以建立对象属性的初始值。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>构造器：</strong>与类同名、无返回类型（连 <code>void</code> 都没有），用于初始化对象；通过 <code>new 类名(实参)</code> 调用。</li><li><strong>签名与重载：</strong>构造器签名 = 名字 + 参数类型列表；同一类可有多个参数列表不同的构造器（重载），编译器按实参类型选择。</li><li><strong>默认构造器：</strong>若类没写任何构造器，Java 提供一个无参默认构造器，并把属性设为默认值。一旦写了任意构造器，默认构造器就不再自动提供。</li><li><strong>引用与 null：</strong>声明引用变量时可先不指向对象（值为 <code>null</code>），随后用 <code>new</code> 创建对象赋值给它。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-14">
+    <header><span class="tno">Topic 1.14</span><h3>Calling Instance  Methods<span class="cn"> · 调用实例方法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.14.A</p><p class="enline en">Develop code to call instance 
+methods and determine the 
+result of these calls.</p><p class="cnline">编写代码调用实例方法，并判定这些调用的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.14.A.1</p><p class="enline en">Instance methods are called on objects of the 
+class. The dot operator is used along with the 
+object name to call instance methods.</p><p class="cnline">实例方法（instance methods）在类的对象上调用，使用圆点运算符配合对象名来调用。</p></div><div class="kcwrap"><p class="kcid">1.14.A.2</p><p class="enline en">A method call on a null reference will result 
+in a NullPointerException.</p><p class="cnline">对 <code>null</code> 引用的任何方法调用都会导致 <code>NullPointerException</code>。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>实例方法调用：</strong><code>对象名.方法名(实参)</code>，如 <code>str.length()</code>。必须先有对象才能调用。</li><li><strong>NullPointerException：</strong>对 <code>null</code> 引用调用任何实例方法都会崩溃；考试常考“什么情况下引用为 null”。</li><li><strong>与类方法区别：</strong>实例方法操作具体对象的状态，类方法（static）不依赖对象。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t1-15">
+    <header><span class="tno">Topic 1.15</span><h3>String Manipulation<span class="cn"> · 字符串操作</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C,4.A,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">1.15.A</p><p class="enline en">Develop code to create 
+string objects and determine 
+the result of creating and 
+combining strings.</p><p class="cnline">编写代码创建字符串对象，并判定创建与拼接字符串的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">1.15.A.1</p><p class="enline en">A String object represents a sequence 
+of characters and can be created by using a 
+string literal or by calling the String class 
+constructor.</p><p class="cnline"><code>String</code> 对象表示字符序列，可以用字符串字面量或调用 <code>String</code> 类构造器来创建。</p></div><div class="kcwrap"><p class="kcid">1.15.A.2</p><p class="enline en">The String class is part of the java.lang 
+package. Classes in the java.lang package 
+are available by default.</p><p class="cnline"><code>String</code> 类属于 <code>java.lang</code> 包，默认可用。</p></div><div class="kcwrap"><p class="kcid">1.15.A.3</p><p class="enline en">A String object is immutable, meaning 
+once a String object is created, its 
+attributes cannot be changed. Methods called 
+on a String object do not change the 
+content of the String object.</p><p class="cnline"><code>String</code> 对象是不可变（immutable）的：一旦创建，其属性便不能被改变；对 <code>String</code> 对象调用的方法不会修改其内容。</p></div><div class="kcwrap"><p class="kcid">1.15.A.4</p><p class="enline en">Two String objects can be concatenated 
+together or combined using the + or += 
+operator, resulting in a new String object. 
+A primitive value can be concatenated with 
+a String object. This causes the implicit 
+conversion of the primitive value to a String 
+object.</p><p class="cnline">两个 <code>String</code> 对象可用 <code>+</code> 或 <code>+=</code> 拼接，产生一个新的 <code>String</code> 对象；基本类型值也可与 <code>String</code> 对象拼接，这会隐式地把基本值转换为 <code>String</code>。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>String 不可变：</strong>任何看似“修改”字符串的操作（如拼接、<code>toUpperCase</code>）都返回一个全新的 <code>String</code> 对象，原对象不变。</li><li><strong>拼接：</strong><code>+</code> 把两个 <code>String</code> 合成新串；基本类型与 <code>String</code> 拼接时会被隐式转为字符串（如 <code>"score: " + 90</code> 得到 <code>"score: 90"</code>）。</li><li><strong>考试重点：</strong>FRQ 第一题（Methods and Control Structures）必考调用 <code>String</code> 方法（如 <code>substring</code>、<code>indexOf</code>、<code>length</code>、<code>charAt</code>），需熟记 JQR 列表。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 1 · 对象与方法的使用 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td><code>algorithm</code></td><td>算法</td><td>解决问题的、与语言无关的步骤化描述；可用自然语言或流程图表示。</td></tr><tr><td><code>program</code></td><td>程序</td><td>用某种编程语言写成的、可被计算机执行的算法实现。</td></tr><tr><td><code>compiler</code></td><td>编译器</td><td>把源代码翻译成字节码并检测语法错误的工具。</td></tr><tr><td><code>IDE</code></td><td>集成开发环境</td><td>集编辑、编译、运行、调试于一体的开发工具。</td></tr><tr><td><code>syntax error</code></td><td>语法错误</td><td>违反语言规则、编译期即可发现的错误。</td></tr><tr><td><code>runtime error</code></td><td>运行时错误</td><td>编译通过但运行期间崩溃的错误，如除零、空指针。</td></tr><tr><td><code>logic error</code></td><td>逻辑错误</td><td>能运行但结果错误、编译器无法发现的错误。</td></tr><tr><td><code>data type</code></td><td>数据类型</td><td>一组值及其上的一组操作；分基本类型与引用类型。</td></tr><tr><td><code>primitive type</code></td><td>基本类型</td><td>直接存值，本课程含 int、double、boolean。</td></tr><tr><td><code>reference type</code></td><td>引用类型</td><td>存对象的内存地址，如 String 与自定义类。</td></tr><tr><td><code>variable</code></td><td>变量</td><td>有名字、有关联类型、可改变存储值的内存位置。</td></tr><tr><td><code>literal</code></td><td>字面量</td><td>固定值在代码中的直接表示，如 5、3.14、true。</td></tr><tr><td><code>string literal</code></td><td>字符串字面量</td><td>用双引号括起的字符序列。</td></tr><tr><td><code>escape sequence</code></td><td>转义序列</td><td>以反斜杠开头的特殊字符，如 \n、\"、\\。</td></tr><tr><td><code>assignment operator</code></td><td>赋值运算符</td><td>=，把右侧求值结果存入左侧变量。</td></tr><tr><td><code>null</code></td><td>空引用</td><td>特殊值，表示引用未关联任何对象。</td></tr><tr><td><code>API</code></td><td>应用程序接口</td><td>说明如何使用类库的规范文档。</td></tr><tr><td><code>library / package</code></td><td>类库 / 包</td><td>类的集合；包是按功能分组的命名空间。</td></tr><tr><td><code>class</code></td><td>类</td><td>对象属性与行为的蓝图（模板）。</td></tr><tr><td><code>object / instance</code></td><td>对象 / 实例</td><td>按类创建出来的具体实体。</td></tr><tr><td><code>constructor</code></td><td>构造方法</td><td>与类同名、用于初始化对象、用 new 调用。</td></tr><tr><td><code>instance method</code></td><td>实例方法</td><td>必须在对象上调用、可访问对象状态的方法。</td></tr><tr><td><code>static / class method</code></td><td>静态（类）方法</td><td>带 static、属于类本身、用类名调用的方法。</td></tr><tr><td><code>method signature</code></td><td>方法签名</td><td>方法名加参数类型的有序列表，用于识别方法。</td></tr><tr><td><code>parameter / argument</code></td><td>参数 / 实参</td><td>方法头部声明的变量 / 调用时传入的具体值。</td></tr><tr><td><code>procedural abstraction</code></td><td>过程抽象</td><td>只知方法“做什么”即可使用，不关心“怎么做”。</td></tr><tr><td><code>comment</code></td><td>注释</td><td>被编译器忽略、用于说明代码的文本。</td></tr><tr><td><code>precondition / postcondition</code></td><td>前置 / 后置条件</td><td>方法调用前必须成立 / 调用后必然成立的条件。</td></tr><tr><td><code>immutable</code></td><td>不可变</td><td>创建后状态不可更改，如 String、Integer、Double。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u2">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 2</span>
+    <h2>Selection and Iteration<span class="cn">选择与迭代</span></h2>
+    <p class="unit-meta">单选题权重：<strong>25–35%</strong>｜建议课时：<strong>~29–31</strong>｜Topic 数：<strong>12</strong></p>
+    <p class="unit-intro">本单元在 Unit 1 的基础上引入“决策与重复”：先用顺序/选择/重复三大构件描述算法，再用关系与逻辑运算符构造布尔表达式，接着用 if / if-else / 嵌套 if 实现分支，用 while / for 实现循环，并讨论复合布尔、布尔等价（德摩根）、对象引用比较、嵌套迭代与运行时间分析。这是“写算法”的主战场，也是占比最高的单元（25–35%）。选择题几乎必考代码追踪与边界条件。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（12 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:70px">Topic</th><th style="width:18%">建议技能</th><th style="width:20%">LO 编号</th><th>中文标题 / 核心内容</th></tr></thead><tbody><tr><td><strong>2.1</strong></td><td>1.A</td><td class="en">2.1.A</td><td>含选择与重复的算法</td></tr><tr><td><strong>2.2</strong></td><td>3.A</td><td class="en">2.2.A</td><td>布尔表达式</td></tr><tr><td><strong>2.3</strong></td><td>2.A, 3.A, 4.A</td><td class="en">2.3.A</td><td>if 语句</td></tr><tr><td><strong>2.4</strong></td><td>2.A, 4.A</td><td class="en">2.4.A</td><td>嵌套 if 语句</td></tr><tr><td><strong>2.5</strong></td><td>2.A, 3.A</td><td class="en">2.5.A</td><td>复合布尔表达式</td></tr><tr><td><strong>2.6</strong></td><td>2.A, 3.A</td><td class="en">2.6.A, 2.6.B</td><td>比较布尔表达式</td></tr><tr><td><strong>2.7</strong></td><td>2.A, 3.A, 4.B</td><td class="en">2.7.A, 2.7.B</td><td>while 循环</td></tr><tr><td><strong>2.8</strong></td><td>2.A, 3.A, 3.D</td><td class="en">2.8.A</td><td>for 循环</td></tr><tr><td><strong>2.9</strong></td><td>2.A, 3.A, 4.A</td><td class="en">2.9.A</td><td>实现选择与迭代算法</td></tr><tr><td><strong>2.10</strong></td><td>2.C, 3.C, 3.D</td><td class="en">2.10.A</td><td>实现字符串算法</td></tr><tr><td><strong>2.11</strong></td><td>2.A, 3.D, 4.B</td><td class="en">2.11.A</td><td>嵌套迭代</td></tr><tr><td><strong>2.12</strong></td><td>4.A</td><td class="en">2.12.A</td><td>非形式化运行时间分析</td></tr></tbody></table></div></details>
+  <article class="topic" id="t2-1">
+    <header><span class="tno">Topic 2.1</span><h3>Algorithms with  Selection and  Repetition<span class="cn"> · 含选择与重复的算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.1.A</p><p class="enline en">Represent patterns and 
+algorithms that involve 
+selection and repetition 
+found in everyday life using 
+written language or diagrams.</p><p class="cnline">用书面语言或图示来表示日常生活中涉及选择与重复的算法模式。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.1.A.1</p><p class="enline en">The building blocks of algorithms include 
+sequencing, selection, and repetition.</p><p class="cnline">算法的三大构件是顺序（sequencing）、选择（selection）和重复（repetition）。</p></div><div class="kcwrap"><p class="kcid">2.1.A.2</p><p class="enline en">Algorithms can contain selection, through 
+decision making, and repetition, via looping.</p><p class="cnline">算法可通过决策包含选择，并通过循环包含重复。</p></div><div class="kcwrap"><p class="kcid">2.1.A.3</p><p class="enline en">Selection occurs when a choice of how the 
+execution of an algorithm will proceed is based 
+on a true or false decision.</p><p class="cnline">选择（selection）发生在算法执行走向依据一个真/假决策而定之时。</p></div><div class="kcwrap"><p class="kcid">2.1.A.4</p><p class="enline en">Repetition is when a process repeats itself until 
+a desired outcome is reached.</p><p class="cnline">重复（repetition）是指一个过程不断自我重复，直到达到期望的结果。</p></div><div class="kcwrap"><p class="kcid">2.1.A.5</p><p class="enline en">The order in which sequencing, selection, and 
+repetition are used contributes to the outcome 
+of the algorithm.</p><p class="cnline">顺序、选择、重复被使用的次序会影响算法的最终结果。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>三大构件：</strong>顺序（依次执行）、选择（if/else 分支）、重复（循环）是构造一切算法的基石。考题可能给生活场景（如自动售货机、红绿灯）让你抽象成这三类结构的组合。</li><li><strong>顺序影响结果：</strong>同样的语句，先判断后循环与先循环后判断结果可能完全不同（如 do-while vs while 的思想，虽然考试主要考 while/for）。</li><li><strong>与 Unit 1 衔接：</strong>本单元把 Unit 1 的“表达式与输出”升级为带决策与循环的完整算法。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-2">
+    <header><span class="tno">Topic 2.2</span><h3>Boolean Expressions<span class="cn"> · 布尔表达式</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.2.A</p><p class="enline en">Develop code to create 
+Boolean expressions with 
+relational operators and 
+determine the result of these 
+expressions.</p><p class="cnline">编写代码用关系运算符创建布尔表达式，并判定这些表达式的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.2.A.1</p><p class="enline en">Values can be compared using the relational 
+operators == and != to determine whether 
+the values are the same. With primitive types, 
+this compares the actual primitive values. With 
+reference types, this compares the object</p><p class="cnline">值可用关系运算符 <code>==</code> 和 <code>!=</code> 比较是否相同。对基本类型比较的是实际值；对引用类型比较的是对象引用。</p></div><div class="kcwrap"><p class="kcid">2.2.A.2</p><p class="enline en">Numeric values can be compared using the 
+relational operators &lt;, &gt;, &lt;=, and &gt;= to 
+determine the relationship between the values.</p><p class="cnline">数值可用关系运算符 <code>&lt;</code>、<code>&gt;</code>、<code>&lt;=</code>、<code>&gt;=</code> 比较大小关系。</p></div><div class="kcwrap"><p class="kcid">2.2.A.3</p><p class="enline en">An expression involving relational operators 
+evaluates to a Boolean value.</p><p class="cnline">含关系运算符的表达式求值结果是一个布尔值。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>关系运算符：</strong><code>== != &lt; &gt; &lt;= &gt;=</code> 的结果都是 <code>boolean</code>。</li><li><strong>基本类型 vs 引用类型的 ==：</strong>对 <code>int</code> 等比较“值是否相等”；对对象（如 <code>String</code>）比较“是否指向同一对象”，不是内容比较——比较字符串内容要用 <code>equals</code>。</li><li><strong>典型题型：</strong>给出若干变量，让你写出判定条件（如“当 x 在 1 到 10 之间且 y 不为 0”）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-3">
+    <header><span class="tno">Topic 2.3</span><h3>if Statements<span class="cn"> · if 语句</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.3.A</p><p class="enline en">Develop code to represent 
+branching logical processes 
+by using selection 
+statements and determine 
+the result of these processes.</p><p class="cnline">编写代码用选择语句表示分支逻辑过程，并判定这些过程的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.3.A.1</p><p class="enline en">Selection statements change the sequential 
+execution of statements.</p><p class="cnline">选择语句改变了语句的顺序执行流程。</p></div><div class="kcwrap"><p class="kcid">2.3.A.2</p><p class="enline en">An if statement is a type of selection 
+statement that affects the flow of control by 
+executing different segments of code based on
+the value of a Boolean expression.</p><p class="cnline"><code>if</code> 语句是一种选择语句，它依据布尔表达式的值执行不同的代码段，从而改变控制流。</p></div><div class="kcwrap"><p class="kcid">2.3.A.3</p><p class="enline en">A one-way selection (if statement) is used 
+when there is a segment of code to execute 
+under a certain condition. In this case, the body 
+is executed only when the Boolean expression 
+is true.</p><p class="cnline">单向选择（if 语句）用于“在某条件下执行一段代码”的情形：仅当布尔表达式为 true 时才执行语句体。</p></div><div class="kcwrap"><p class="kcid">2.3.A.4</p><p class="enline en">A two-way selection (if-else statement) 
+is used when there are two segments of 
+code—one to be executed when the Boolean 
+expression is true and another segment 
+for when the Boolean expression is false. 
+In this case, the body of the if is executed 
+when the Boolean expression is true, and 
+the body of the else is executed when the 
+Boolean expression is false.</p><p class="cnline">双向选择（if-else 语句）用于“两种情形下各执行一段代码”：表达式为 true 时执行 if 体，为 false 时执行 else 体。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>if 与 if-else：</strong>单向只在条件真时做事；双向条件假时也有事做。考试常考“补全分支”或“预测输出”。</li><li><strong>花括号：</strong>单条语句可省略 <code>{}</code>，但多语句必须用块；遗漏花括号是高频错误。</li><li><strong>控制流改变：</strong>选择语句让程序不再纯顺序执行，是“分支逻辑”的核心。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-4">
+    <header><span class="tno">Topic 2.4</span><h3>Nested if Statements<span class="cn"> · 嵌套 if 语句</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.4.A</p><p class="enline en">Develop code to represent 
+nested branching logical 
+processes and determine the 
+result of these processes.</p><p class="cnline">编写代码表示嵌套的分支逻辑过程，并判定这些过程的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.4.A.1</p><p class="enline en">Nested if statements consist of if, 
+if-else, or if-else-if statements 
+within if, if-else, or if-else-if 
+statements.</p><p class="cnline">嵌套 if 语句是指 if、if-else 或 if-else-if 语句出现在另一个 if、if-else 或 if-else-if 之中。</p></div><div class="kcwrap"><p class="kcid">2.4.A.2</p><p class="enline en">The Boolean expression of the inner 
+nested if statement is evaluated 
+only if the Boolean expression of the 
+outer if statement evaluates to true.</p><p class="cnline">内层嵌套 if 的布尔表达式，仅在外层 if 的布尔表达式为 true 时才会被求值。</p></div><div class="kcwrap"><p class="kcid">2.4.A.3</p><p class="enline en">A multiway selection (if-else-if) is 
+used when there are a series of expressions 
+with different segments of code for each 
+condition. Multiway selection is performed 
+such that no more than one segment 
+of code is executed based on the first 
+expression that evaluates to true. If no 
+expression evaluates to true and there is 
+a trailing else statement, then the body of 
+the else is executed.</p><p class="cnline">多路选择（if-else-if）用于一系列“每个条件对应一段代码”的情形：按第一个为 true 的表达式最多执行一段代码；若无一为 true 且存在结尾 else，则执行 else 体。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>嵌套执行规则：</strong>内层条件仅在外层为 true 时才被检查；这决定哪些分支可达。</li><li><strong>多路选择 if-else-if：</strong>从上到下，第一个为 true 的分支执行后整体跳出；因此分支顺序很关键（更具体的条件要放在前面）。</li><li><strong>常见错误：</strong>多个独立 <code>if</code> 与 <code>if-else-if</code> 链语义不同——前者可能执行多段，后者最多执行一段。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-5">
+    <header><span class="tno">Topic 2.5</span><h3>Compound Boolean  Expressions<span class="cn"> · 复合布尔表达式</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.5.A</p><p class="enline en">Develop code to represent 
+compound Boolean 
+expressions and determine 
+the result of these 
+expressions.</p><p class="cnline">编写代码表示复合布尔表达式，并判定这些表达式的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.5.A.1</p><p class="enline en">Logical operators ! (not), &amp;&amp; (and), and || 
+(or) are used with Boolean expressions. The 
+expression !a evaluates to true if a is 
+false and evaluates to false otherwise. 
+The expression a &amp;&amp; b evaluates to true 
+if both a and b are true and evaluates to 
+false otherwise. The expression a || b 
+evaluates to true if a is true, b is 
+true, or both, and evaluates to false 
+otherwise. The order of precedence for 
+evaluating logical operators is ! (not), &amp;&amp; 
+(and), then || (or). An expression involving 
+logical operators evaluates to a Boolean value.</p><p class="cnline">逻辑运算符 <code>!</code>（非）、<code>&amp;&amp;</code>（与）、<code>||</code>（或）用于布尔表达式。优先级为 <code>!</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code>；含逻辑运算符的表达式求值结果为布尔值。</p></div><div class="kcwrap"><p class="kcid">2.5.A.2</p><p class="enline en">Short-circuit evaluation occurs when the result 
+of a logical operation using &amp;&amp; or || can 
+be determined by evaluating only the first 
+Boolean expression. In this case, the second 
+Boolean expression is not evaluated.</p><p class="cnline">短路求值（short-circuit evaluation）：当用 <code>&amp;&amp;</code> 或 <code>||</code> 的逻辑运算结果仅凭第一个布尔表达式即可确定时，第二个表达式不会被求值。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>逻辑运算符：</strong><code>&amp;&amp;</code>（与）、<code>||</code>（或）、<code>!</code>（非）；优先级 <code>!</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code>。</li><li><strong>短路求值：</strong><code>a &amp;&amp; b</code> 中若 a 为 false，b 不求值；<code>a || b</code> 中若 a 为 true，b 不求值。这既是性能优化，也常考“第二个方法是否会被调用”。</li><li><strong>德摩根定律：</strong>取反并交换 <code>&amp;&amp;</code>/<code>||</code>；用于把复杂条件改写或证等价，是 2.6 的基础。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-6">
+    <header><span class="tno">Topic 2.6</span><h3>Comparing Boolean  Expressions<span class="cn"> · 比较布尔表达式</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.6.A</p><p class="enline en">Compare equivalent Boolean 
+expressions.</p><p class="cnline">比较等价的布尔表达式。</p></div><div class="kcwrap"><p class="kcid">2.6.B</p><p class="enline en">Develop code to compare 
+object references using 
+Boolean expressions and 
+determine the result of these 
+expressions.</p><p class="cnline">编写代码用布尔表达式比较对象引用，并判定这些表达式的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.6.A.1</p><p class="enline en">Two Boolean expressions are equivalent if 
+they evaluate to the same value in all cases. 
+Truth tables can be used to prove Boolean 
+expressions are equivalent.</p><p class="cnline">两个布尔表达式若在所有情况下都得到相同的值，则它们是<strong>等价的</strong>；可用真值表证明。</p></div><div class="kcwrap"><p class="kcid">2.6.A.2</p><p class="enline en">De Morgan’s law can be applied to Boolean 
+expressions to create equivalent Boolean 
+expressions. Under De Morgan’s law, the 
+Boolean expression !(a &amp;&amp; b) is 
+equivalent to !a || !b and the Boolean 
+expression !(a || b) is equivalent 
+to !a &amp;&amp; !b.</p><p class="cnline">德摩根定律（De Morgan’s law）：<code>!(a &amp;&amp; b)</code> 等价于 <code>!a || !b</code>，<code>!(a || b)</code> 等价于 <code>!a &amp;&amp; !b</code>。</p></div><div class="kcwrap"><p class="kcid">2.6.B.1</p><p class="enline en">Two different variables can hold references 
+to the same object. Object references can be 
+compared using == and !=.</p><p class="cnline">两个不同的变量可持有对同一对象的引用；对象引用可用 <code>==</code> 和 <code>!=</code> 比较。</p></div><div class="kcwrap"><p class="kcid">2.6.B.2</p><p class="enline en">An object reference can be compared 
+with null, using == or !=, to determine 
+if the reference actually references an object.</p><p class="cnline">对象引用可用 <code>==</code> 或 <code>!=</code> 与 <code>null</code> 比较，以判断它是否真正引用了某个对象。</p></div><div class="kcwrap"><p class="kcid">2.6.B.3</p><p class="enline en">Classes often define their own
+method, which can be used to specify the 
+criteria for equivalency for two objects of the 
+class. The equivalency of two objects is most 
+often determined using attributes from the two 
+objects.</p><p class="cnline">类通常定义自己的方法（如 <code>equals</code>）来规定两个对象等价的标准，通常基于两对象的属性判定。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—Overriding the equals method is outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>等价布尔式：</strong>用真值表或德摩根定律判断两式是否在所有输入下结果相同。</li><li><strong>对象引用比较：</strong><code>==</code> 对对象比的是“是否同一个对象”；内容相等用 <code>equals</code>（考试不要求你重写 equals，但要知道用它）。</li><li><strong>与 null 比较：</strong><code>obj == null</code> 判断引用是否为空，是避免 <code>NullPointerException</code> 的常用前置检查。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-7">
+    <header><span class="tno">Topic 2.7</span><h3>while Loops<span class="cn"> · while 循环</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.7.A</p><p class="enline en">Identify when an iterative 
+process is required to 
+achieve a desired result.</p><p class="cnline">识别何时需要迭代过程才能得到期望结果。</p></div><div class="kcwrap"><p class="kcid">2.7.B</p><p class="enline en">Develop code to represent 
+iterative processes 
+using while loops and 
+determine the result of these 
+processes.</p><p class="cnline">编写代码用 while 循环表示迭代过程，并判定这些过程的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.7.A.1</p><p class="enline en">Iteration is a form of repetition. Iteration 
+statements change the flow of control by 
+repeating a segment of code zero or more 
+times as long as the Boolean expression 
+controlling the loop evaluates to true.</p><p class="cnline">迭代（iteration）是重复的一种形式；迭代语句通过“在控制循环的布尔表达式为 true 时重复执行一段代码零次或多次”来改变控制流。</p></div><div class="kcwrap"><p class="kcid">2.7.A.2</p><p class="enline en">An infinite loop occurs when the Boolean 
+expression in an iterative statement always 
+evaluates to true.</p><p class="cnline">当迭代语句中的布尔表达式恒为 true 时，会发生无限循环（infinite loop）。</p></div><div class="kcwrap"><p class="kcid">2.7.A.3</p><p class="enline en">The loop body of an iterative statement will 
+not execute if the Boolean expression initially 
+evaluates to false.</p><p class="cnline">若布尔表达式初始即为 false，则迭代语句的循环体一次也不会执行。</p></div><div class="kcwrap"><p class="kcid">2.7.A.4</p><p class="enline en">Off by one errors occur when the iteration 
+statement loops one time too many or one time 
+too few.</p><p class="cnline">差一错误（off-by-one error）发生在循环多执行一次或少执行一次时。</p></div><div class="kcwrap"><p class="kcid">2.7.B.1</p><p class="enline en">A while loop is a type of iterative 
+statement. In while loops, the Boolean 
+expression is evaluated before each iteration 
+of the loop body, including the first. When the 
+expression evaluates to true, the loop body 
+is executed. This continues until the Boolean 
+expression evaluates to false, whereupon 
+the iteration terminates.</p><p class="cnline"><code>while</code> 循环在每次（含第一次）执行循环体前先求值布尔表达式；为 true 才执行，直到为 false 时终止。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>while 语义：</strong>先判后做，可能一次都不执行；适合“不知道要循环几次”的场景（如读取输入直到满足条件）。</li><li><strong>无限循环：</strong>循环体内没有改变使条件变 false 的变量，就会永远执行——务必在循环内更新控制变量。</li><li><strong>差一错误：</strong>边界条件（如 <code>&lt;=</code> 与 <code>&lt;</code>）差一点就多/少一轮，是考试与调试的重点。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-8">
+    <header><span class="tno">Topic 2.8</span><h3>for Loops<span class="cn"> · for 循环</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.8.A</p><p class="enline en">Develop code to represent 
+iterative processes 
+using for loops and 
+determine the result of these 
+processes.</p><p class="cnline">编写代码用 for 循环表示迭代过程，并判定这些过程的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.8.A.1</p><p class="enline en">A
+loop is a type of iterative statement. 
+There are three parts in a for loop header: 
+the initialization, the Boolean expression, and 
+the update.</p><p class="cnline"><code>for</code> 循环头部含三部分：初始化、布尔表达式、更新。</p></div><div class="kcwrap"><p class="kcid">2.8.A.2</p><p class="enline en">In a for loop, the initialization statement is 
+only executed once before the first Boolean 
+expression evaluation. The variable being 
+initialized is referred to as a loop control 
+variable. The Boolean expression is evaluated 
+immediately after the loop control variable is 
+initialized and then following each execution of 
+the increment statement until it is false. In 
+each iteration, the update is executed after the 
+entire loop body is executed and before the 
+Boolean expression is evaluated again.</p><p class="cnline">在 for 循环中，初始化语句只执行一次；被初始化的变量称为循环控制变量。布尔表达式在初始化后立即求值，并在每次更新语句执行后再次求值。更新在循环体执行完毕后、下一次布尔求值之前执行。</p></div><div class="kcwrap"><p class="kcid">2.8.A.3</p><p class="enline en">A for loop can be rewritten into an 
+equivalent while loop (and vice versa).</p><p class="cnline">for 循环可改写成等价的 while 循环（反之亦然）。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>for 循环三段：</strong><code>for (初始化; 条件; 更新)</code>。初始化只做一次，之后“判条件→执行体→更新→再判”。</li><li><strong>循环控制变量：</strong>惯用 <code>i</code>，遍历数组时 <code>i</code> 从 0 到 <code>length-1</code>。</li><li><strong>与 while 互转：</strong>任何 for 都能写成等价的 while；考试可能让你改写或比较二者行为。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-9">
+    <header><span class="tno">Topic 2.9</span><h3>Implementing Selection  and Iteration Algorithms<span class="cn"> · 实现选择与迭代算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.A</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.A,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.9.A</p><p class="enline en">Develop code for standard 
+and original algorithms 
+(without data structures) and 
+determine the result of these 
+algorithms.</p><p class="cnline">编写代码实现标准与原创算法（不含数据结构），并判定这些算法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.9.A.1</p><p class="enline en">There are standard algorithms to:  There are standard algorithms to: identify if an integer is or is not evenly divisible by another integer; identify the individual digits in an integer; determine the frequency with which a specific criterion is met; determine a minimum or maximum value; compute a sum or average.</p><p class="cnline">存在下列标准算法（不含数据结构）：判断一个整数能否被另一个整数整除；提取整数中的各个数位；统计满足某条件的频次；求最小值或最大值；计算总和或平均值。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准算法（无数据结构）：</strong>整除判定（<code>n % k == 0</code>）、取数位（反复 <code>%10</code> 与 <code>/10</code>）、计数、最大/最小值、求和/平均值。</li><li><strong>写法范式：</strong>累加用 <code>sum += x</code>，计数用 <code>count++</code>，最值用“先假设第一个是极值再逐个比较”。</li><li><strong>与后续衔接：</strong>Unit 4 会把同样的思路推广到数组 / ArrayList 上。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-10">
+    <header><span class="tno">Topic 2.10</span><h3>Implementing String  Algorithms<span class="cn"> · 实现字符串算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.10.A</p><p class="enline en">Develop code for standard 
+and original algorithms that 
+involve strings and determine 
+the result of these algorithms.</p><p class="cnline">编写代码实现涉及字符串的标准与原创算法，并判定这些算法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.10.A.1</p><p class="enline en">There are standard string algorithms to:  There are standard string algorithms to: find if one or more substrings have a particular property; determine the number of substrings that meet specific criteria; create a new string with the characters reversed.</p><p class="cnline">存在下列标准字符串算法：判断一个或多个子串是否具有某性质；统计满足特定条件的子串个数；创建一个字符顺序反转的新字符串。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准字符串算法：</strong>判断子串性质、统计符合某条件的子串个数、把字符串反转（<code>charAt</code> 从尾到头拼接）。</li><li><strong>工具：</strong><code>length()</code>、<code>charAt(i)</code>、<code>substring</code>、<code>indexOf</code>、<code>toUpperCase</code> 等（考试给 JQR）。</li><li><strong>不可变提示：</strong>反转等操作必须新建 <code>String</code>，不能直接“修改”原串。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-11">
+    <header><span class="tno">Topic 2.11</span><h3>Nested Iteration<span class="cn"> · 嵌套迭代</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.A</span><span class="badge-skill">3.D</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.A,3.D,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.11.A</p><p class="enline en">Develop code to represent 
+nested iterative processes 
+and determine the result of 
+these processes.</p><p class="cnline">编写代码表示嵌套的迭代过程，并判定这些过程的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.11.A.1</p><p class="enline en">Nested iteration statements are iteration 
+statements that appear in the body of another 
+iteration statement. When a loop is nested 
+inside another loop, the inner loop must 
+complete all its iterations before the outer loop 
+can continue to its next iteration.</p><p class="cnline">嵌套迭代语句是指出现在另一个迭代语句体内的迭代语句。内层循环必须在其外层循环进入下一次迭代前，把自己所有迭代都执行完。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>嵌套循环的执行量：</strong>外层每轮，内层都完整跑一遍；总次数约为两层次数之积。</li><li><strong>典型用途：</strong>二维数组遍历、打印乘法表、两两比较元素。</li><li><strong>易错：</strong>内层循环的初始化（如 <code>j=0</code>）要放在外层循环体内，否则只初始化一次。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t2-12">
+    <header><span class="tno">Topic 2.12</span><h3>Informal Run-Time  Analysis<span class="cn"> · 非形式化运行时间分析</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">2.12.A</p><p class="enline en">Calculate statement 
+execution counts and 
+informal run-time comparison 
+of iterative statements.</p><p class="cnline">计算语句执行次数，并对迭代语句做非形式化的运行时间比较。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">2.12.A.1</p><p class="enline en">A statement execution count indicates the 
+number of times a statement is executed by 
+the program. Statement execution counts are 
+often calculated informally through tracing and 
+analysis of the iterative statements.</p><p class="cnline">语句执行次数（statement execution count）表示某语句被程序执行的次数；通常通过对迭代语句的追踪与分析来非形式化地计算。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>语句执行次数：</strong>通过追踪循环，估算某语句被执行多少次（如嵌套循环体执行 n² 次）。</li><li><strong>非正式运行时间：</strong>不要求大 O 严格证明，但能比较“哪个算法随着输入增大变慢得更快”，理解线性 vs 二次增长即可。</li><li><strong>考试语境：</strong>常出现在选择题，让你判断哪个选项算法更高效。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 2 · 选择与迭代 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td><code>sequencing</code></td><td>顺序</td><td>算法中步骤一次完成一个的先后次序。</td></tr><tr><td><code>selection</code></td><td>选择</td><td>依据真/假决策决定算法走向的结构（if/else）。</td></tr><tr><td><code>repetition / iteration</code></td><td>重复 / 迭代</td><td>循环执行一段代码直到满足停止条件。</td></tr><tr><td><code>Boolean expression</code></td><td>布尔表达式</td><td>求值结果为 true 或 false 的表达式。</td></tr><tr><td><code>relational operator</code></td><td>关系运算符</td><td>== != &lt; &gt; &lt;= &gt;=，用于比较值。</td></tr><tr><td><code>logical operator</code></td><td>逻辑运算符</td><td>! &amp;&amp; ||，用于组合布尔表达式。</td></tr><tr><td><code>short-circuit evaluation</code></td><td>短路求值</td><td>逻辑运算结果可定后不再求值第二个操作数。</td></tr><tr><td><code>De Morgan’s law</code></td><td>德摩根定律</td><td>取反时 &amp;&amp; 与 || 互换：!(a&amp;&amp;b)=!a||!b。</td></tr><tr><td><code>if / if-else</code></td><td>if / if-else</td><td>单向 / 双向选择语句，改变控制流。</td></tr><tr><td><code>nested if</code></td><td>嵌套 if</td><td>选择语句出现在另一选择语句体内。</td></tr><tr><td><code>while loop</code></td><td>while 循环</td><td>先判条件、可能零次执行的迭代语句。</td></tr><tr><td><code>for loop</code></td><td>for 循环</td><td>头部含初始化/条件/更新的迭代语句。</td></tr><tr><td><code>loop control variable</code></td><td>循环控制变量</td><td>控制 for 循环起止的变量（常称 i）。</td></tr><tr><td><code>infinite loop</code></td><td>无限循环</td><td>条件恒真、永不终止的循环。</td></tr><tr><td><code>off-by-one error</code></td><td>差一错误</td><td>循环多/少执行一轮的边界错误。</td></tr><tr><td><code>nested iteration</code></td><td>嵌套迭代</td><td>循环出现在另一循环体内。</td></tr><tr><td><code>statement execution count</code></td><td>语句执行次数</td><td>某语句在程序中被执行的总次数。</td></tr><tr><td><code>equivalent (Boolean)</code></td><td>（布尔）等价</td><td>在所有输入下结果相同的布尔表达式。</td></tr><tr><td><code>truth table</code></td><td>真值表</td><td>枚举所有输入以判定布尔式等价性的表。</td></tr><tr><td><code>standard algorithm</code></td><td>标准算法</td><td>课程明确列出的通用算法（如求最值、求和）。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u3">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 3</span>
+    <h2>Class Creation<span class="cn">类的创建</span></h2>
+    <p class="unit-meta">单选题权重：<strong>10–18%</strong>｜建议课时：<strong>~20–22</strong>｜Topic 数：<strong>9</strong></p>
+    <p class="unit-intro">本单元从“使用对象”转向“设计对象”：先讲抽象（数据抽象与过程抽象）与程序的社会/伦理影响，再系统剖析一个类的结构——封装与可见性、构造器与对象状态、方法的编写（void/非void、return、getter/setter）、对象引用的传递与返回、static 类变量与类方法、作用域与遮蔽、this 关键字。它是 FRQ 第二题（Class Design）的直接对应单元，要求你从规格写出一个完整、封装良好的类。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（9 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:70px">Topic</th><th style="width:18%">建议技能</th><th style="width:20%">LO 编号</th><th>中文标题 / 核心内容</th></tr></thead><tbody><tr><td><strong>3.1</strong></td><td>1.A</td><td class="en">3.1.A</td><td>抽象与程序的设计</td></tr><tr><td><strong>3.2</strong></td><td>5.A</td><td class="en">3.2.A</td><td>程序设计的影响</td></tr><tr><td><strong>3.3</strong></td><td>1.A, 2.B</td><td class="en">3.3.A</td><td>类的结构剖析</td></tr><tr><td><strong>3.4</strong></td><td>2.B, 3.B</td><td class="en">3.4.A</td><td>构造方法</td></tr><tr><td><strong>3.5</strong></td><td>2.C, 3.C, 3.D, 4.B</td><td class="en">3.5.A</td><td>方法：如何编写</td></tr><tr><td><strong>3.6</strong></td><td>2.C, 4.A</td><td class="en">3.6.A</td><td>方法：传递与返回对象引用</td></tr><tr><td><strong>3.7</strong></td><td>2.C, 3.B</td><td class="en">3.7.A, 3.7.B</td><td>类变量与类方法</td></tr><tr><td><strong>3.8</strong></td><td>3.B, 3.D, 4.A</td><td class="en">3.8.A</td><td>作用域与访问</td></tr><tr><td><strong>3.9</strong></td><td>2.B</td><td class="en">3.9.A</td><td>this 关键字</td></tr></tbody></table></div></details>
+  <article class="topic" id="t3-1">
+    <header><span class="tno">Topic 3.1</span><h3>Abstraction and  Program Design<span class="cn"> · 抽象与程序的设计</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.1.A</p><p class="enline en">Represent the design of a 
+program by using natural 
+language or creating 
+diagrams that indicate the 
+classes in the program and 
+the data and procedural 
+abstractions found in 
+each class by including all 
+attributes and behaviors.</p><p class="cnline">用自然语言或图示来表现一个程序的设计，图示须表明程序中的各个类，以及每个类里的数据与过程抽象（含全部属性与行为）。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.1.A.1</p><p class="enline en">Abstraction is the process of reducing 
+complexity by focusing on the main idea. By 
+hiding details irrelevant to the question at 
+hand and bringing together related and useful 
+details, abstraction reduces complexity and 
+allows one to focus on the idea.</p><p class="cnline">抽象（abstraction）是通过聚焦主干思想来降低复杂度的过程：隐藏与当前问题无关的细节，并把相关有用的细节聚合起来。</p></div><div class="kcwrap"><p class="kcid">3.1.A.2</p><p class="enline en">Data abstraction provides a separation 
+between the abstract properties of a data type 
+and the concrete details of its representation. 
+Data abstraction manages complexity by giving 
+data a name without referencing the specific 
+details of the representation. Data can take the 
+form of a single variable or a collection of data, 
+such as in a class or a set of data.</p><p class="cnline">数据抽象（data abstraction）把数据类型的抽象属性与其表示的具体细节分离开来，仅给数据一个名字而不涉及具体表示。数据可以是单个变量，也可以是类或数据集这样的数据集合。</p></div><div class="kcwrap"><p class="kcid">3.1.A.3</p><p class="enline en">An attribute is a type of data abstraction that 
+is defined in a class outside any method or 
+constructor. An instance variable is an attribute 
+whose value is unique to each instance of the 
+class. A class variable is an attribute shared by 
+all instances of the class.</p><p class="cnline">属性（attribute）是在类中、任何方法或构造器之外定义的、一种数据抽象。实例变量（instance variable）是每个对象各自独有的属性；类变量（class variable）是被类的所有实例共享的属性。</p></div><div class="kcwrap"><p class="kcid">3.1.A.4</p><p class="enline en">Procedural abstraction provides a name 
+for a process and allows a method to be 
+used only knowing what it does, not how it 
+does it. Through method decomposition, a 
+programmer breaks down larger behaviors of 
+the class into smaller behaviors by creating 
+methods to represent each individual smaller 
+behavior. A procedural abstraction may extract 
+shared features to generalize functionality 
+instead of duplicating code. This allows for 
+code reuse, which helps manage complexity.</p><p class="cnline">过程抽象（procedural abstraction）为一个过程命名，使人只需知道方法“做什么”而不必知道“怎么做”就能使用它。通过<strong>方法分解（method decomposition）</strong>，程序员把类的较大行为拆成较小行为，各自写成方法。过程抽象可提取共性以复用代码、管理复杂度。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>抽象是核心思想：</strong>隐藏无关细节、保留主干，从而管理复杂度。数据抽象（类/变量）与过程抽象（方法）是面向对象的两大支柱。</li><li><strong>属性 vs 实例变量 vs 类变量：</strong>属性是类的特征；实例变量每个对象各一份；类变量（static）全类共享一份。考试要能区分三者。</li><li><strong>方法分解：</strong>把一个大功能拆成多个小方法，既清晰又便于复用（DRY 原则）。FRQ 第二题（Class Design）就是让你从规格设计类及其方法。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-2">
+    <header><span class="tno">Topic 3.2</span><h3>Impact of Program  Design<span class="cn"> · 程序设计的影响</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">5.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">5.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.2.A</p><p class="enline en">Explain the social and ethical 
+implications of computing 
+systems.</p><p class="cnline">解释计算系统带来的社会与伦理影响。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.2.A.1</p><p class="enline en">System reliability refers to the program being 
+able to perform its tasks as expected under 
+stated conditions without failure. Programmers 
+should make an effort to maximize system 
+reliability by testing the program with a variety 
+of conditions.</p><p class="cnline">系统可靠性（system reliability）指程序能在规定条件下按预期完成任务而不失败；程序员应通过多样条件的测试尽量提高可靠性。</p></div><div class="kcwrap"><p class="kcid">3.2.A.2</p><p class="enline en">The creation of programs has impacts on 
+society, the economy, and culture. These 
+impacts can be both beneficial and harmful. 
+Programs meant to fill a need or solve a 
+problem can have unintended harmful effects 
+beyond their intended use.</p><p class="cnline">程序的创建对社会、经济、文化都有影响，可能有益也可能有害；旨在满足需求或解决问题的程序，可能产生超出预期的有害副作用。</p></div><div class="kcwrap"><p class="kcid">3.2.A.3</p><p class="enline en">Legal issues and intellectual property concerns 
+arise when creating programs. Programmers 
+often reuse code written by others and 
+published as open source and free to use. 
+Incorporation of code that is not published 
+as open source requires the programmer to 
+obtain permission and often purchase the code 
+before integrating it into their program.</p><p class="cnline">创建程序时会涉及法律与知识产权问题：程序员常复用他人以开源形式发布、可自由使用的代码；集成非开源代码前必须获得许可，通常还需付费。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>社会/伦理维度：</strong>这是 AP CSA 唯一明确考“非技术”的单元；关注程序对社会的利弊、可靠性与知识产权（开源 vs 商用许可）。</li><li><strong>与技能 5.A 对应：</strong>解释计算技术对社会、经济、文化的影响，选择题与 FRQ 背景题都可能涉及。</li><li><strong>可靠性：</strong>多条件测试提高可靠性；考试选择题常给一段有隐患的代码让你指出其社会/伦理风险。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-3">
+    <header><span class="tno">Topic 3.3</span><h3>Anatomy of a Class<span class="cn"> · 类的结构剖析</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.A</span><span class="badge-skill">2.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.A,2.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.3.A</p><p class="enline en">Develop code to designate 
+access and visibility 
+constraints to classes, data, 
+constructors, and methods.</p><p class="cnline">编写代码为类、数据、构造器和方法指定访问与可见性约束。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.3.A.1</p><p class="enline en">Data encapsulation is a technique in which 
+the implementation details of a class are 
+kept hidden from external classes. The 
+keywords public and private affect 
+the access of classes, data, constructors, and 
+methods. The keyword private restricts 
+access to the declaring class, while the 
+keyword public allows access from 
+classes outside the declaring class.</p><p class="cnline">数据封装（data encapsulation）是一种把类的实现细节对外部类隐藏的技术。<code>public</code> 与 <code>private</code> 关键词影响类、数据、构造器、方法的访问：<code>private</code> 限制为仅声明类内部可访问，<code>public</code> 允许外部类访问。</p></div><div class="kcwrap"><p class="kcid">3.3.A.2</p><p class="enline en">In this course, classes are always 
+designated public and are declared with 
+the keyword class.</p><p class="cnline">本课程中，类总是被声明为 <code>public</code>，并用 <code>class</code> 关键词声明。</p></div><div class="kcwrap"><p class="kcid">3.3.A.3</p><p class="enline en">In this course, constructors are always 
+designated public.</p><p class="cnline">本课程中，构造器总是被声明为 <code>public</code>。</p></div><div class="kcwrap"><p class="kcid">3.3.A.4</p><p class="enline en">Instance variables belong to the object, and 
+each object has its own copy of the variable.</p><p class="cnline">实例变量（instance variables）属于对象，每个对象都有自己的一份拷贝。</p></div><div class="kcwrap"><p class="kcid">3.3.A.5</p><p class="enline en">Access to attributes should be kept internal to 
+the class in order to accomplish encapsulation. 
+Therefore, it is good programming practice 
+to designate the instance variables for these 
+attributes as private unless the class 
+specification states otherwise.</p><p class="cnline">为达成封装，对属性的访问应保持在类内部。因此良好的做法是把这些属性对应的实例变量声明为 <code>private</code>，除非类规范另有说明。</p></div><div class="kcwrap"><p class="kcid">3.3.A.6</p><p class="enline en">Access to behaviors can be internal or 
+external to the class. Methods designated 
+as public can be accessed internally 
+or externally to a class, whereas methods 
+designated as private can only be 
+accessed internally to the class.</p><p class="cnline">对行为的访问可以是类内部或类外部。声明为 <code>public</code> 的方法类内外皆可调，声明为 <code>private</code> 的方法仅类内可调用。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>封装与可见性：</strong>用 <code>private</code> 隐藏属性、用 <code>public</code> 暴露必要行为，是良好 OOP 的基石。本课程实例变量通常 <code>private</code>。</li><li><strong>固定规则：</strong>类总是 <code>public</code>，构造器总是 <code>public</code>；方法可 public 也可 private。</li><li><strong>考试模板：</strong>FRQ Class Design 要求你写出一个含 <code>private</code> 实例变量、<code>public</code> 构造器与方法的完整类。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-4">
+    <header><span class="tno">Topic 3.4</span><h3>Constructors<span class="cn"> · 构造方法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.4.A</p><p class="enline en">Develop code to declare 
+instance variables for the 
+attributes to be initialized in 
+the body of the constructors 
+of a class.</p><p class="cnline">编写代码声明实例变量，以在类的构造器体内被初始化。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.4.A.1</p><p class="enline en">An object’s state refers to its attributes and 
+their values at a given time and is defined by 
+instance variables belonging to the object. 
+This defines a has-a relationship between the 
+object and its instance variables.</p><p class="cnline">对象的状态（state）指其在某一时刻的属性及其取值，由属于该对象的实例变量定义，体现对象与实例变量之间的“has-a（拥有）”关系。</p></div><div class="kcwrap"><p class="kcid">3.4.A.2</p><p class="enline en">A constructor is used to set the initial state of 
+an object, which should include initial values 
+for all instance variables. When a constructor is 
+called, memory is allocated for the object and 
+the associated object reference is returned. 
+Constructor parameters, if specified, provide 
+data to initialize instance variables.</p><p class="cnline">构造器用于设定对象的初始状态（应包括所有实例变量的初值）；调用构造器时为对象分配内存并返回对应的对象引用。若有构造器参数，它们提供初始化实例变量的数据。</p></div><div class="kcwrap"><p class="kcid">3.4.A.3</p><p class="enline en">When a mutable object is a constructor 
+parameter, the instance variable should be 
+initialized with a copy of the referenced object. 
+In this way, the instance variable does not hold 
+a reference to the original object, and methods 
+are prevented from modifying the state of the 
+original object.</p><p class="cnline">当构造器参数是可变（mutable）对象时，实例变量应使用该对象的副本初始化，从而使实例变量不持有原对象的引用，避免方法修改原对象状态。</p></div><div class="kcwrap"><p class="kcid">3.4.A.4</p><p class="enline en">When no constructor is written, Java provides 
+a no-parameter constructor, and the instance 
+variables are set to default values according to 
+the data type of the attribute. This constructor 
+is called the default constructor.</p><p class="cnline">若未写任何构造器，Java 提供一个无参构造器，实例变量按数据类型设为默认值，这称为<strong>默认构造器（default constructor）</strong>。</p></div><div class="kcwrap"><p class="kcid">3.4.A.5</p><p class="enline en">The default value for an attribute of 
+type int is 0. The default value of 
+an attribute of type double is 0.0. 
+The default value of an attribute of 
+type boolean is false. The default 
+value of a reference type is null.</p><p class="cnline"><code>int</code> 属性默认 0，<code>double</code> 默认 0.0，<code>boolean</code> 默认 false，引用类型默认 <code>null</code>。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>构造器职责：</strong>初始化对象全部状态；没有返回值类型（连 void 都不写）；用 <code>new</code> 调用并返回引用。</li><li><strong>默认构造器：</strong>只要没写任何构造器，Java 才提供无参默认构造器并赋默认值；一旦写了构造器，默认的就不再自动存在。</li><li><strong>可变对象参数：</strong>若构造器接收如 <code>String</code> 以外的可变对象，应复制一份，防止外部后续修改影响内部状态（防御性编程）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-5">
+    <header><span class="tno">Topic 3.5</span><h3>Methods: How to  Write Them<span class="cn"> · 方法：如何编写</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span><span class="badge-skill">3.D</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C,3.D,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.5.A</p><p class="enline en">Develop code to define 
+behaviors of an object 
+through methods written in a 
+class using primitive values 
+and determine the result of 
+calling these methods.</p><p class="cnline">编写代码，用基本类型值在类中定义对象的行为（方法），并判定调用这些方法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.5.A.1</p><p class="enline en">A void method does not return a value. Its 
+header contains the keyword void before 
+the method name.</p><p class="cnline"><code>void</code> 方法不返回值，其头部方法名前写 <code>void</code>。</p></div><div class="kcwrap"><p class="kcid">3.5.A.2</p><p class="enline en">A non-void method returns a single value. Its 
+header includes the return type in place of the 
+keyword void.</p><p class="cnline">非 <code>void</code> 方法返回单一值，头部用返回类型替代 <code>void</code>。</p></div><div class="kcwrap"><p class="kcid">3.5.A.3</p><p class="enline en">In non-void methods, a return expression 
+compatible with the return type is evaluated, 
+and the value is returned. This is referred to as 
+return by value.</p><p class="cnline">在非 <code>void</code> 方法中，对与返回类型兼容的返回表达式求值后返回该值，称为<strong>按值返回（return by value）</strong>。</p></div><div class="kcwrap"><p class="kcid">3.5.A.4</p><p class="enline en">The return keyword is used to return the 
+flow of control to the point where the method 
+or constructor was called. Any code that is 
+sequentially after a return statement will never 
+be executed. Executing a return statement 
+inside a selection or iteration statement will 
+halt the statement and exit the method or 
+constructor.</p><p class="cnline"><code>return</code> 关键词把控制流交还给调用处；<code>return</code> 之后的代码永不会执行。在选代/迭代语句中执行 <code>return</code> 会中止该语句并退出方法或构造器。</p></div><div class="kcwrap"><p class="kcid">3.5.A.5</p><p class="enline en">An accessor method allows objects of 
+other classes to obtain a copy of the value 
+of instance variables or class variables. An 
+accessor method is a non-void method.</p><p class="cnline">访问器（accessor method）让其他类的对象获取实例变量或类变量的值的副本；它是非 <code>void</code> 方法（常称 getter）。</p></div><div class="kcwrap"><p class="kcid">3.5.A.6</p><p class="enline en">A mutator (modifier) method is a method that 
+changes the values of the instance variables 
+or class variables. A mutator method is often a 
+void method.</p><p class="cnline">修改器（mutator / modifier method）是改变实例变量或类变量值的方法，常是 <code>void</code> 方法（常称 setter）。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>void vs 非 void：</strong>void 不返回值，非 void 必须 return 一个兼容类型的值。</li><li><strong>return 的行为：</strong>return 立即交还控制流，其后代码不可达；在分支/循环里 return 会直接退出方法。</li><li><strong>getter / setter：</strong>accessor 返回属性副本，mutator 修改属性；这是封装的标准访问接口，FRQ 必写。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-6">
+    <header><span class="tno">Topic 3.6</span><h3>Methods: Passing and  Returning References  of an Object<span class="cn"> · 方法：传递与返回对象引用</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.6.A</p><p class="enline en">Develop code to define 
+behaviors of an object 
+through methods written in a 
+class using object references 
+and determine the result of 
+calling these methods.</p><p class="cnline">编写代码，用对象引用在类中定义对象的行为（方法），并判定调用这些方法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.6.A.1</p><p class="enline en">When an argument is an object reference, 
+the parameter is initialized with a copy of 
+that reference; it does not create a new 
+independent copy of the object. If the 
+parameter refers to a mutable object, the 
+method or constructor can use this reference 
+to alter the state of the object. It is good 
+programming practice to not modify mutable 
+objects that are passed as parameters unless 
+required in the specification.</p><p class="cnline">当实参是对象引用时，参数被初始化为该引用的副本，并不会创建对象的新独立拷贝。若参数指向可变对象，方法或构造器可用此引用改变对象状态。除非规范需要，最好不要修改作为参数的可变对象。</p></div><div class="kcwrap"><p class="kcid">3.6.A.2</p><p class="enline en">When the return expression evaluates to an 
+object reference, the reference is returned, not 
+a reference to a new copy of the object.</p><p class="cnline">当返回表达式求值得到一个对象引用时，返回的是该引用，而非对象新拷贝的引用。</p></div><div class="kcwrap"><p class="kcid">3.6.A.3</p><p class="enline en">Methods cannot access the private data and 
+methods of a parameter that holds a reference 
+to an object unless the parameter is the same 
+type as the method’s enclosing class.</p><p class="cnline">除非参数的类型与方法所在类相同，否则方法不能访问持有对象引用的参数的私有数据与方法。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>引用传递的真相：</strong>Java 总是“按值传递”，但对象参数传的是“引用的副本”——仍指向同一对象，因此方法内对该可变对象的修改会影响原对象。</li><li><strong>返回引用：</strong>返回对象时返回的是引用（不是拷贝）；要让调用者拿到的对象独立于内部，需返回副本。</li><li><strong>私有访问限制：</strong>除非参数类型与当前类相同，否则不能访问参数的私有成员——这是封装的硬性约束。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-7">
+    <header><span class="tno">Topic 3.7</span><h3>Class Variables  and Methods<span class="cn"> · 类变量与类方法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.7.A</p><p class="enline en">Develop code to define 
+behaviors of a class through 
+class methods.</p><p class="cnline">编写代码通过类方法定义类的行为。</p></div><div class="kcwrap"><p class="kcid">3.7.B</p><p class="enline en">Develop code to declare the 
+class variables that belong to 
+the class.</p><p class="cnline">编写代码声明属于类的类变量。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.7.A.1</p><p class="enline en">Class methods cannot access or change the 
+values of instance variables or call instance 
+methods without being passed an instance of 
+the class via a parameter.</p><p class="cnline">类方法（class methods）若未被传入类的实例（通过参数），就不能访问或修改实例变量的值，也不能调用实例方法。</p></div><div class="kcwrap"><p class="kcid">3.7.A.2</p><p class="enline en">Class methods can access or change the 
+values of class variables and can call other 
+class methods.</p><p class="cnline">类方法可以访问或修改类变量的值，也可以调用其他类方法。</p></div><div class="kcwrap"><p class="kcid">3.7.B.1</p><p class="enline en">Class variables belong to the class, with all 
+objects of a class sharing a single copy of the 
+class variable. Class variables are designated 
+with the static keyword before the 
+variable type.</p><p class="cnline">类变量（class variables）属于类，类的所有对象共享同一份拷贝；声明时在类型前加 <code>static</code>。</p></div><div class="kcwrap"><p class="kcid">3.7.B.2</p><p class="enline en">Class variables that are designated public 
+are accessed outside of the class by using the 
+class name and the dot operator, since they are 
+associated with a class, not objects of a class.</p><p class="cnline">声明为 <code>public</code> 的类变量，因属于类而非对象，在类外通过类名加圆点运算符访问。</p></div><div class="kcwrap"><p class="kcid">3.7.B.3</p><p class="enline en">When a variable is declared final, its value 
+cannot be modified.</p><p class="cnline">变量被声明为 <code>final</code> 时，其值不可被修改（常量）。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>static 两用：</strong>static 变量（类变量，全类共享）与 static 方法（类方法，无 this、不能访问实例成员）。</li><li><strong>类方法限制：</strong>没有对象就无法访问实例变量/实例方法，除非通过参数传入对象。</li><li><strong>final 常量：</strong><code>static final</code> 常用于定义类级常量（如 <code>Math.PI</code> 的思路）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-8">
+    <header><span class="tno">Topic 3.8</span><h3>Scope and Access<span class="cn"> · 作用域与访问</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.B,3.D,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.8.A</p><p class="enline en">Explain where variables can 
+be used in the code.</p><p class="cnline">解释变量在代码中可被使用的位置。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.8.A.1</p><p class="enline en">Local variables are variables declared in the 
+headers or bodies of blocks of code. Local 
+variables can only be accessed in the block in 
+which they are declared. Since constructors 
+and methods are blocks of code, parameters to 
+constructors or methods are also considered 
+local variables. These variables may only 
+be used within the constructor or method 
+and cannot be declared to be public or 
+private.</p><p class="cnline">局部变量（local variables）是在代码块（含构造器、方法）头部或体内声明的变量，只能在该块内访问；构造器/方法的参数也算局部变量，不能被声明为 public/private。</p></div><div class="kcwrap"><p class="kcid">3.8.A.2</p><p class="enline en">When there is a local variable or parameter 
+with the same name as an instance variable, 
+the variable name will refer to the local variable 
+instead of the instance variable within the body 
+of the constructor or method.</p><p class="cnline">当局部变量/参数与实例变量同名时，在构造器/方法体内该名字指的是局部变量（这称为<strong>遮蔽，shadowing</strong>），要用 <code>this.x</code> 才能访问实例变量。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>作用域规则：</strong>局部变量（含参数）只在声明它们的块内有效；不能给它们加 public/private。</li><li><strong>变量遮蔽：</strong>当参数名与实例变量同名，块内名字指局部变量；用 <code>this.name</code> 才指实例变量——这是 FRQ 高频坑。</li><li><strong>考试关联：</strong>构造器里常写 <code>this.x = x;</code> 来消除歧义。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t3-9">
+    <header><span class="tno">Topic 3.9</span><h3>this Keyword<span class="cn"> · this 关键字</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">3.9.A</p><p class="enline en">Develop code for expressions 
+that are self-referencing and 
+determine the result of these 
+expressions.</p><p class="cnline">编写涉及“自我引用”的表达式，并判定这些表达式的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">3.9.A.1</p><p class="enline en">Within an instance method or a constructor, 
+the keyword this acts as a special variable 
+that holds a reference to the current object—
+the object whose method or constructor is 
+being called.</p><p class="cnline">在实例方法或构造器内，<code>this</code> 是一个特殊变量，持有对“当前对象”（正在调用该方法的对象）的引用。</p></div><div class="kcwrap"><p class="kcid">3.9.A.2</p><p class="enline en">The keyword this can be used to pass the 
+current object as an argument in a method call.</p><p class="cnline"><code>this</code> 可用来把当前对象作为实参传入方法调用。</p></div><div class="kcwrap"><p class="kcid">3.9.A.3</p><p class="enline en">Class methods do not have a this 
+reference.</p><p class="cnline">类方法（static）没有 <code>this</code> 引用。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>this 的含义：</strong>指向“正在调用方法的当前对象”，在实例方法/构造器中可用。</li><li><strong>典型用途：</strong>①区分同名参数与实例变量（<code>this.x = x</code>）；②把当前对象作为参数传出（如回调、注册）。</li><li><strong>类方法中无 this：</strong>static 方法不与任何对象绑定，故不能使用 <code>this</code>，也不能直接访问实例成员。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 3 · 类的创建 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td><code>abstraction</code></td><td>抽象</td><td>隐藏无关细节、聚焦主干以降低复杂度。</td></tr><tr><td><code>data abstraction</code></td><td>数据抽象</td><td>将数据类型的属性与其具体表示分离。</td></tr><tr><td><code>procedural abstraction</code></td><td>过程抽象</td><td>只知方法用途即可使用，不关心实现。</td></tr><tr><td><code>method decomposition</code></td><td>方法分解</td><td>把大类行为拆成多个小方法。</td></tr><tr><td><code>attribute</code></td><td>属性</td><td>类中定义的、类或对象的特征（数据）。</td></tr><tr><td><code>instance variable</code></td><td>实例变量</td><td>每个对象各自拥有的属性（非 static）。</td></tr><tr><td><code>class variable</code></td><td>类变量</td><td>用 static 声明、全类对象共享的属性。</td></tr><tr><td><code>state (of object)</code></td><td>对象状态</td><td>对象在某一时刻全部属性及其取值。</td></tr><tr><td><code>has-a relationship</code></td><td>has-a 关系</td><td>对象拥有其实例变量体现的所属关系。</td></tr><tr><td><code>encapsulation</code></td><td>封装</td><td>用 private/public 隐藏实现、控制访问。</td></tr><tr><td><code>public / private</code></td><td>公开 / 私有</td><td>访问修饰符，控制类内外的可见性。</td></tr><tr><td><code>default constructor</code></td><td>默认构造器</td><td>未写构造器时 Java 提供的无参构造器。</td></tr><tr><td><code>accessor / mutator</code></td><td>访问器 / 修改器</td><td>getter（返回值）/ setter（改值）方法。</td></tr><tr><td><code>return by value</code></td><td>按值返回</td><td>非 void 方法返回表达式求得的单一值。</td></tr><tr><td><code>local variable</code></td><td>局部变量</td><td>在代码块/方法/构造器内声明的变量。</td></tr><tr><td><code>shadowing</code></td><td>变量遮蔽</td><td>局部变量与实例变量同名时局部优先。</td></tr><tr><td><code>this</code></td><td>this 引用</td><td>实例方法/构造器中指向当前对象的特殊变量。</td></tr><tr><td><code>static / final</code></td><td>静态 / 终态</td><td>static 属类、final 值不可改。</td></tr><tr><td><code>system reliability</code></td><td>系统可靠性</td><td>程序按规定条件稳定完成任务的能力。</td></tr><tr><td><code>intellectual property</code></td><td>知识产权</td><td>代码复用涉及的许可与版权问题。</td></tr></tbody></table></div></div>
+  </div>
+</section><section class="unit" id="u4">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 4</span>
+    <h2>Data Collections<span class="cn">数据集合</span></h2>
+    <p class="unit-meta">单选题权重：<strong>30–40%</strong>｜建议课时：<strong>~50–52</strong>｜Topic 数：<strong>17</strong></p>
+    <p class="unit-intro">本单元是占比最重（30–40%）也最实用的部分：先讨论数据收集中的伦理与数据集概念，然后依次掌握数组（一维/二维）的创建、访问、遍历与标准算法，ArrayList 的方法与遍历，文本文件读取，包装类与自动装箱，最后是搜索（线性/二分）与排序（选择/插入/归并）以及递归。它直接对应 FRQ 第三题（Data Analysis with ArrayList）与第四题（2D Array），是拿分关键。</p>
+  </div>
+  <div class="unit-body">
+  <details class="glance"><summary>单元总览表 Unit at a Glance（17 个 Topic）</summary><div class="tbl-scroll"><table><thead><tr><th style="width:70px">Topic</th><th style="width:18%">建议技能</th><th style="width:20%">LO 编号</th><th>中文标题 / 核心内容</th></tr></thead><tbody><tr><td><strong>4.1</strong></td><td>1.B, 5.A</td><td class="en">4.1.A, 4.1.B, 4.1.C</td><td>数据收集相关的伦理与社会问题</td></tr><tr><td><strong>4.2</strong></td><td>1.B</td><td class="en">4.2.A</td><td>数据集使用导论</td></tr><tr><td><strong>4.3</strong></td><td>2.B, 3.B</td><td class="en">4.3.A</td><td>数组的创建与访问</td></tr><tr><td><strong>4.4</strong></td><td>2.B, 3.B, 3.D</td><td class="en">4.4.A</td><td>数组遍历</td></tr><tr><td><strong>4.5</strong></td><td>2.B, 3.B, 3.D, 4.A</td><td class="en">4.5.A</td><td>实现数组算法</td></tr><tr><td><strong>4.6</strong></td><td>2.C, 3.C, 4.B</td><td class="en">4.6.A</td><td>使用文本文件</td></tr><tr><td><strong>4.7</strong></td><td>2.B</td><td class="en">4.7.A</td><td>包装类</td></tr><tr><td><strong>4.8</strong></td><td>2.B, 3.B, 3.D</td><td class="en">4.8.A</td><td>ArrayList 方法</td></tr><tr><td><strong>4.9</strong></td><td>2.B, 3.D, 4.A</td><td class="en">4.9.A</td><td>ArrayList 遍历</td></tr><tr><td><strong>4.10</strong></td><td>2.B, 3.B, 3.D, 4.A</td><td class="en">4.10.A</td><td>实现 ArrayList 算法</td></tr><tr><td><strong>4.11</strong></td><td>2.B, 3.B</td><td class="en">4.11.A</td><td>二维数组的创建与访问</td></tr><tr><td><strong>4.12</strong></td><td>2.B, 3.B, 3.D</td><td class="en">4.12.A</td><td>二维数组遍历</td></tr><tr><td><strong>4.13</strong></td><td>3.B, 3.D, 4.A</td><td class="en">4.13.A</td><td>实现二维数组算法</td></tr><tr><td><strong>4.14</strong></td><td>2.B, 3.B, 4.A</td><td class="en">4.14.A</td><td>搜索算法</td></tr><tr><td><strong>4.15</strong></td><td>3.B, 4.A, 4.B</td><td class="en">4.15.A</td><td>排序算法</td></tr><tr><td><strong>4.16</strong></td><td>3.C, 4.A, 4.B</td><td class="en">4.16.A</td><td>递归</td></tr><tr><td><strong>4.17</strong></td><td>4.A, 4.B</td><td class="en">4.17.A, 4.17.B, 4.17.C</td><td>递归搜索与排序</td></tr></tbody></table></div></details>
+  <article class="topic" id="t4-1">
+    <header><span class="tno">Topic 4.1</span><h3>Ethical and Social Issues  Around Data Collection<span class="cn"> · 数据收集相关的伦理与社会问题</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.B</span><span class="badge-skill">5.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.B,5.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.1.A</p><p class="enline en">Explain the risks to privacy 
+from collecting and storing 
+personal data on computer 
+systems.</p><p class="cnline">解释在计算机系统上收集与存储个人数据带来的隐私风险。</p></div><div class="kcwrap"><p class="kcid">4.1.B</p><p class="enline en">Explain the importance of 
+recognizing data quality and 
+potential issues when using a 
+data set.</p><p class="cnline">解释在使用数据集时认识数据质量与潜在问题的重要性。</p></div><div class="kcwrap"><p class="kcid">4.1.C</p><p class="enline en">Identify an appropriate data 
+set to use in order to solve a 
+problem or answer a specific 
+question.</p><p class="cnline">为解决问题或回答特定问题，识别应使用哪一份合适的数据集。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.1.A.1</p><p class="enline en">When using a computer, personal privacy 
+is at risk. When developing new programs, 
+programmers should attempt to safeguard 
+the personal privacy of the user.</p><p class="cnline">使用计算机时，个人隐私面临风险；开发新程序时，程序员应努力保护用户的个人隐私。</p></div><div class="kcwrap"><p class="kcid">4.1.B.1</p><p class="enline en">Algorithmic bias describes systemic and 
+repeated errors in a program that create unfair 
+outcomes for a specific group of users.</p><p class="cnline">算法偏见（algorithmic bias）指程序中系统性、反复出现的错误，给特定用户群体带来不公平的结果。</p></div><div class="kcwrap"><p class="kcid">4.1.B.2</p><p class="enline en">Programmers should be aware of the data set 
+collection method and the potential for bias 
+when using this method before using the data 
+to extrapolate new information or drawing 
+conclusions.</p><p class="cnline">程序员在使用某数据收集方法之前，应意识到该方法及潜在偏见，再据此推演新信息或下结论。</p></div><div class="kcwrap"><p class="kcid">4.1.B.3</p><p class="enline en">Some data sets are incomplete or contain 
+inaccurate data. Using such data in the 
+development or use of a program can cause 
+the program to work incorrectly or inefficiently.</p><p class="cnline">有些数据集不完整或含不准确数据；在开发或使用程序时采用此类数据，会使程序错误或低效。</p></div><div class="kcwrap"><p class="kcid">4.1.C.1</p><p class="enline en">Contents of a data set might be related to 
+a specific question or topic and might not 
+be appropriate to give correct answers or 
+extrapolate information for a different question 
+or topic.</p><p class="cnline">数据集的内容可能只与特定问题/主题相关，未必能正确回答或推演另一个不同的问题/主题。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>隐私风险：</strong>在计算机上收集/存储个人数据会带来隐私暴露风险；程序员有义务在设计中保护用户隐私（如最小化收集、加密）。</li><li><strong>算法偏见：</strong>训练/采集数据有偏，会导致程序对特定群体不公平；使用数据前要先认识其收集方式与潜在偏见。</li><li><strong>数据质量问题：</strong>数据集可能不完整或不准确，据此得出的结论会误导；且数据集只针对其采集主题有效，不能随意套用到别的问题。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-2">
+    <header><span class="tno">Topic 4.2</span><h3>Introduction to  Using Data Sets<span class="cn"> · 数据集使用导论</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">1.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">1.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.2.A</p><p class="enline en">Represent patterns and 
+algorithms that involve data 
+sets found in everyday life 
+using written language or 
+diagrams.</p><p class="cnline">用书面语言或图示来表示日常生活中涉及数据集的模式与算法。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.2.A.1</p><p class="enline en">A data set is a collection of specific pieces of 
+information or data.</p><p class="cnline">数据集（data set）是若干特定信息或数据的集合。</p></div><div class="kcwrap"><p class="kcid">4.2.A.2</p><p class="enline en">Data sets can be manipulated and analyzed to 
+solve a problem or answer a question. When 
+analyzing data sets, values within the set are 
+accessed and utilized one at a time and then 
+processed according to the desired outcome.</p><p class="cnline">数据集可被操作与分析以解决问题或回答问题；分析时按期望结果逐个访问并处理其中的值。</p></div><div class="kcwrap"><p class="kcid">4.2.A.3</p><p class="enline en">Data can be represented in a diagram by using 
+a chart or table. This visual can be used to plan 
+the algorithm that will be used to manipulate 
+the data.</p><p class="cnline">数据可用图表或表格表示，这种可视化有助于规划将要用来处理数据的算法。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>数据集概念：</strong>数据集是若干数据/信息的集合，是 Unit 4 的主线（数组、ArrayList、文本文件都是它的载体）。</li><li><strong>处理范式：</strong>逐个访问并处理元素 → 得到期望结果；常用图表规划算法。</li><li><strong>与后续衔接：</strong>本 Topic 为 4.3 起的数组/ArrayList 遍历与算法做铺垫。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-3">
+    <header><span class="tno">Topic 4.3</span><h3>Array Creation  and Access<span class="cn"> · 数组的创建与访问</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.3.A</p><p class="enline en">Develop code used to 
+represent collections of 
+related data using one-
+dimensional (1D) array 
+objects.</p><p class="cnline">编写代码用一维（1D）数组对象表示相关数据的集合。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.3.A.1</p><p class="enline en">An array stores multiple values of the same 
+type. The values can be either primitive values 
+or object references.</p><p class="cnline">数组（array）存储多个相同类型的值，这些值既可以是基本值，也可以是对象引用。</p></div><div class="kcwrap"><p class="kcid">4.3.A.2</p><p class="enline en">The length of an array is established at the 
+time of creation and cannot be changed. The 
+length of an array can be accessed through 
+the length attribute.</p><p class="cnline">数组的长度在创建时确定且不可更改；可通过 <code>length</code> 属性访问其长度。</p></div><div class="kcwrap"><p class="kcid">4.3.A.3</p><p class="enline en">When an array is created using the 
+keyword new, all of its elements are 
+initialized to the default values for the element 
+data type. The default value for int is 0, 
+for double is 0.0, for boolean is 
+false, and for a reference type is null.</p><p class="cnline">用 <code>new</code> 创建数组时，所有元素被初始化为该元素类型的默认值：<code>int</code> 为 0，<code>double</code> 为 0.0，<code>boolean</code> 为 false，引用类型为 <code>null</code>。</p></div><div class="kcwrap"><p class="kcid">4.3.A.4</p><p class="enline en">Initializer lists can be used to create and 
+initialize arrays.</p><p class="cnline">可用初始化列表（initializer list）来创建并初始化数组。</p></div><div class="kcwrap"><p class="kcid">4.3.A.5</p><p class="enline en">Square brackets [] are used to access and 
+modify an element in a 1D array using an index.</p><p class="cnline">用方括号 <code>[]</code> 通过下标（index）访问与修改一维数组的元素。</p></div><div class="kcwrap"><p class="kcid">4.3.A.6</p><p class="enline en">The valid index values for an array 
+are 0 through one less than the length 
+of the array, inclusive. Using an index 
+value outside of this range will result in an 
+ArrayIndexOutOfBoundsException.</p><p class="cnline">数组的有效下标范围是 0 到 length-1（含）。使用此范围之外的下标会引发 <code>ArrayIndexOutOfBoundsException</code>。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>数组本质：</strong>同类型元素的定长容器，可存基本值或对象引用；长度创建时固定（<code>length</code> 只读）。</li><li><strong>创建方式：</strong><code>int[] a = new int[5];</code> 或 <code>int[] a = {1,2,3};</code>（初始化列表）。</li><li><strong>下标从 0 开始：</strong>合法范围是 <code>0..length-1</code>，越界抛 <code>ArrayIndexOutOfBoundsException</code>——考试高频错误。</li><li><strong>默认值：</strong>new 出来的数组元素自动初始化（int 0、double 0.0、boolean false、引用 null）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-4">
+    <header><span class="tno">Topic 4.4</span><h3>Array Traversals<span class="cn"> · 数组遍历</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.4.A</p><p class="enline en">Develop code used to 
+traverse the elements in a 
+1D array and determine the 
+result of these traversals.</p><p class="cnline">编写代码遍历一维数组中的元素，并判定这些遍历的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.4.A.1</p><p class="enline en">Traversing an array is when repetition 
+statements are used to access all or an 
+ordered sequence of elements in an array.</p><p class="cnline">遍历数组（traversing an array）是指用重复语句访问数组中所有元素或一个有序子序列。</p></div><div class="kcwrap"><p class="kcid">4.4.A.2</p><p class="enline en">Traversing an array with an indexed for loop 
+or while loop requires elements to be 
+accessed using their indices.</p><p class="cnline">用带下标的 for 循环或 while 循环遍历数组时，需通过下标访问元素。</p></div><div class="kcwrap"><p class="kcid">4.4.A.3</p><p class="enline en">An enhanced for loop header 
+includes a variable, referred to as the 
+enhanced for loop variable. For each 
+iteration of the enhanced for loop, the 
+enhanced for loop variable is assigned a 
+copy of an element without using its index.</p><p class="cnline">增强 for 循环（enhanced for）头部含一个变量（称为增强 for 循环变量）；每次迭代它被赋以某个元素的副本，而不使用下标。</p></div><div class="kcwrap"><p class="kcid">4.4.A.4</p><p class="enline en">Assigning a new value to the enhanced for 
+loop variable does not change the value stored 
+in the array.</p><p class="cnline">给增强 for 循环变量赋新值，不会改变数组中存储的值。</p></div><div class="kcwrap"><p class="kcid">4.4.A.5</p><p class="enline en">When an array stores object references, the 
+attributes can be modified by calling methods 
+on the enhanced for loop variable. This 
+does not change the object references stored 
+in the array.</p><p class="cnline">当数组存储对象引用时，可通过在增强 for 循环变量上调用方法来修改对象属性，但这不会改变数组中所存的对象引用。</p></div><div class="kcwrap"><p class="kcid">4.4.A.6</p><p class="enline en">Code written using an enhanced for loop to 
+traverse elements in an array can be rewritten 
+using an indexed for loop or a while 
+loop.</p><p class="cnline">用增强 for 循环遍历数组的代码，可改写成带下标的 for 循环或 while 循环。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>三种遍历：</strong>下标 for、while、增强 for（<code>for (int x : arr)</code>）。增强 for 拿的是元素副本，改它不影响数组。</li><li><strong>增强 for 局限：</strong>不能按下标改值、不能反向、不能删元素；需要改值或下标时用下标 for。</li><li><strong>对象数组：</strong>元素若是对象引用，增强 for 变量可调用方法改对象内部状态（引用不变）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-5">
+    <header><span class="tno">Topic 4.5</span><h3>Implementing Array  Algorithms<span class="cn"> · 实现数组算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,3.D,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.5.A</p><p class="enline en">Develop code for standard 
+and original algorithms 
+for a particular context or 
+specification that involves 
+arrays and determine the 
+result of these algorithms.</p><p class="cnline">编写代码实现针对特定情境或规格、涉及数组的标准与原创算法，并判定其结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.5.A.1</p><p class="enline en">There are standard algorithms that utilize array 
+traversals to:  There are standard algorithms that utilize array traversals to: determine a minimum or maximum value; compute a sum or average; determine if at least one element has a particular property; determine if all elements have a particular property; determine the number of elements having a particular property; access all consecutive pairs of elements; determine the presence or absence of duplicate elements; shift or rotate elements left or right; reverse the order of the elements.</p><p class="cnline">存在下列利用数组遍历的标准算法：求最小值/最大值；计算总和/平均值；判断是否存在至少一个元素满足某性质；判断是否所有元素都满足某性质；统计满足某性质的元素个数；访问所有相邻元素对；判断是否存在重复元素；向左/右平移或旋转元素；反转元素次序。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准数组算法（必会）：</strong>最值、求和/平均、计数、存在性（any/all）、相邻对、去重判断、平移/旋转、反转。</li><li><strong>范式：</strong>遍历时维护累加器/计数器/极值变量。例如求平均值要先求和再除以 length。</li><li><strong>考试重点：</strong>FRQ 第三题（Data Analysis with ArrayList）就是这类算法的 ArrayList 版。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-6">
+    <header><span class="tno">Topic 4.6</span><h3>Using Text Files<span class="cn"> · 使用文本文件</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.C</span><span class="badge-skill">3.C</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.C,3.C,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.6.A</p><p class="enline en">Develop code to read data 
+from a text file.</p><p class="cnline">编写代码从文本文件读取数据。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.6.A.1</p><p class="enline en">A file is storage for data that persists when the 
+program is not running. The data in a file can be 
+retrieved during program execution.</p><p class="cnline">文件（file）是程序未运行时也能持久保存数据的存储；程序执行期间可取回其中的数据。</p></div><div class="kcwrap"><p class="kcid">4.6.A.2</p><p class="enline en">A file can be connected to the program using 
+the File and Scanner classes.</p><p class="cnline">可用 <code>File</code> 类与 <code>Scanner</code> 类把文件连接到程序。</p></div><div class="kcwrap"><p class="kcid">4.6.A.3</p><p class="enline en">A file can be opened by creating a File 
+object, using the name of the file as the 
+argument of the constructor.</p><p class="cnline">可用 <code>File</code> 构造器（以文件名为参数）打开文件。</p></div><div class="kcwrap"><p class="kcid">4.6.A.4</p><p class="enline en">When using the File class, it is 
+required to indicate what to do if the 
+file with the provided name cannot be 
+opened. One way to accomplish this is to 
+add throws IOException to the 
+header of the method that uses the file. If the 
+file name is invalid, the program will terminate.</p><p class="cnline">使用 <code>File</code> 类时必须指明：若无法以给定名字打开文件该怎么办；一种做法是在使用该文件的方法头部加 <code>throws IOException</code>，文件名无效时程序将终止。</p></div><div class="kcwrap"><p class="kcid">4.6.A.5</p><p class="enline en">The File and IOException classes 
+are part of the java.io package. An 
+import statement must be used to make 
+these classes available for use in the program.</p><p class="cnline"><code>File</code> 类与 <code>IOException</code> 类属于 <code>java.io</code> 包，需要用 <code>import</code> 语句导入。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>文件读入：</strong>用 <code>File</code> + <code>Scanner</code> 连接文件；方法头部加 <code>throws IOException</code> 处理打不开的情况。</li><li><strong>包导入：</strong><code>File</code>、<code>IOException</code> 在 <code>java.io</code>，需 <code>import</code>。</li><li><strong>考试定位：</strong>属了解层面，可能出现在选择题背景或简单 FRQ 片段；重点理解“文件持久化”概念。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-7">
+    <header><span class="tno">Topic 4.7</span><h3>Wrapper Classes<span class="cn"> · 包装类</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.7.A</p><p class="enline en">Develop code to use 
+Integer and Double 
+objects from their primitive 
+counterparts and determine 
+the result of using these 
+objects.</p><p class="cnline">编写代码从基本类型使用 Integer 与 Double 对象，并判定使用这些对象的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.7.A.1</p><p class="enline en">The Integer class and Double class 
+are part of the java.lang package. An 
+Integer object is immutable, meaning once 
+an Integer object is created, its attributes 
+cannot be changed. A Double object is 
+immutable, meaning once a Double object 
+is created, its attributes cannot be changed.</p><p class="cnline"><code>Integer</code> 类与 <code>Double</code> 类属于 <code>java.lang</code> 包，默认可用；二者都是不可变的（创建后属性不可改）。</p></div><div class="kcwrap"><p class="kcid">4.7.A.2</p><p class="enline en">Autoboxing is the automatic conversion that 
+the Java compiler makes between primitive 
+types and their corresponding object wrapper 
+classes. This includes converting an int to 
+an Integer and a double to a Double. 
+The Java compiler applies autoboxing when a 
+primitive value is:  The Java compiler applies autoboxing when a primitive value is passed as a parameter to a method that expects an object of the corresponding wrapper class, or assigned to a variable of the corresponding wrapper class.</p><p class="cnline">自动装箱（autoboxing）是编译器在基本类型与其对应包装类之间做的自动转换（int↔Integer、double↔Double）；当基本值被传给期望对应包装类对象的方法参数，或被赋给对应包装类变量时，编译器会应用自动装箱。</p></div><div class="kcwrap"><p class="kcid">4.7.A.3</p><p class="enline en">Unboxing is the automatic conversion that the 
+Java compiler makes from the wrapper class 
+to the primitive type. This includes converting 
+an Integer to an int and a Double 
+to a double. The Java compiler applies 
+unboxing when a wrapper class object is:  The Java compiler applies unboxing when a wrapper class object is passed as a parameter to a method that expects a value of the corresponding primitive type, or assigned to a variable of the corresponding primitive type.</p><p class="cnline">自动拆箱（unboxing）是编译器从包装类到基本类型的自动转换；当包装类对象被传给期望对应基本类型的方法参数，或被赋给对应基本类型变量时，编译器会应用自动拆箱。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>为什么需要包装类：</strong>泛型（如 <code>ArrayList&lt;Integer&gt;</code>）不能放基本类型，必须装箱为 <code>Integer</code>/<code>Double</code>。</li><li><strong>自动装箱/拆箱：</strong>编译器在基本类型与包装类间自动转换（赋值时、传参时）；<code>Integer</code>/<code>Double</code> 都不可变。</li><li><strong>注意：</strong>大量装箱有微小性能开销；且 <code>Integer</code> 用 <code>==</code> 比较的是引用，内容比较仍应谨慎（考试更关注 ArrayList 泛型）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-8">
+    <header><span class="tno">Topic 4.8</span><h3>ArrayList Methods<span class="cn"> · ArrayList 方法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.8.A</p><p class="enline en">Develop code for collections 
+of related objects using 
+ArrayList objects and 
+determine the result of calling 
+methods on these objects.</p><p class="cnline">编写代码用 ArrayList 对象表示相关对象的集合，并判定调用其方法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.8.A.1</p><p class="enline en">An ArrayList object is mutable in size 
+and contains object references.</p><p class="cnline"><code>ArrayList</code> 对象大小可变，且包含对象引用。</p></div><div class="kcwrap"><p class="kcid">4.8.A.2</p><p class="enline en">The ArrayList constructor 
+ArrayList() constructs an empty list.</p><p class="cnline">构造器 <code>ArrayList()</code> 构造一个空列表。</p></div><div class="kcwrap"><p class="kcid">4.8.A.3</p><p class="enline en">Java allows the generic type 
+ArrayList&lt;E&gt;, where the type parameter 
+E specifies the type of the elements. 
+When ArrayList&lt;E&gt; is specified, 
+the types of the reference parameters and 
+return type when using the ArrayList 
+methods are type E. ArrayList&lt;E&gt; is 
+preferred over ArrayList. For example, 
+ArrayList&lt;String&gt; names = new 
+ArrayList&lt;String&gt;(); allows the 
+compiler to find errors that would otherwise be 
+found at run-time.</p><p class="cnline">Java 允许泛型 <code>ArrayList&lt;E&gt;</code>，类型参数 E 指定元素类型；指定后，方法参数与返回类型均为 E。<code>ArrayList&lt;E&gt;</code> 优于原始 <code>ArrayList</code>，可在编译期发现错误。</p></div><div class="kcwrap"><p class="kcid">4.8.A.4</p><p class="enline en"></p><p class="cnline">（位置保留；ArrayList 方法见 4.8.A.5。）</p></div><div class="kcwrap"><p class="kcid">4.8.A.5</p><p class="enline en"> The following ArrayList methods are part of the Java Quick Reference: int size() returns the number of elements in the list; boolean add(E obj) appends obj to end of list and returns true; void add(int index, E obj) inserts obj at position index (0 &lt;= index &lt;= size), moving elements at position index and higher to the right; E get(int index) returns the element at position index; E set(int index, E obj) replaces the element at position index with obj and returns the previously stored element; E remove(int index) removes the element at position index, moving later elements left, and returns the removed element. The indices for an ArrayList start at 0 and end at size - 1.</p><p class="cnline">下列 ArrayList 方法属于 Java Quick Reference：<code>int size()</code> 返回元素个数；<code>boolean add(E obj)</code> 在末尾追加并返回 true；<code>void add(int index, E obj)</code> 在 index 处插入（0≤index≤size）并右移后续元素；<code>E get(int index)</code> 返回该位置元素；<code>E set(int index, E obj)</code> 替换并返回原元素；<code>E remove(int index)</code> 移除该位置元素并左移后续元素、返回被移除者。ArrayList 下标从 0 到 size-1。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>ArrayList 优势：</strong>大小可变、只存对象引用，弥补数组定长的不足。</li><li><strong>熟记 JQR 方法：</strong><code>size()</code>、<code>add(E)</code>、<code>add(int,E)</code>、<code>get(int)</code>、<code>set(int,E)</code>、<code>remove(int)</code>；下标 0..size-1。</li><li><strong>泛型优先：</strong><code>ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();</code> 能在编译期发现类型错误。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-9">
+    <header><span class="tno">Topic 4.9</span><h3>ArrayList Traversals<span class="cn"> · ArrayList 遍历</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.D</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.D,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.9.A</p><p class="enline en">Develop code used to traverse the elements in an ArrayList and determine the result of these traversals.</p><p class="cnline">编写代码遍历 ArrayList 中的元素，并判定这些遍历的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.9.A.2</p><p class="enline en">Deleting elements during a traversal of an 
+ArrayList requires the use of special 
+techniques to avoid skipping elements.</p><p class="cnline">在遍历 ArrayList 时删除元素需使用特殊技巧，以避免跳过元素。</p></div><div class="kcwrap"><p class="kcid">4.9.A.3</p><p class="enline en">Attempting to access an index value 
+outside of its range will result in an 
+IndexOutOfBoundsException.</p><p class="cnline">试图访问范围之外的下标会引发 <code>IndexOutOfBoundsException</code>。</p></div><div class="kcwrap"><p class="kcid">4.9.A.4</p><p class="enline en">Changing the size of an ArrayList 
+while traversing it using an enhanced 
+for loop can result in a 
+ConcurrentModificationException. 
+Therefore, when using an enhanced for 
+loop to traverse an ArrayList, you should 
+not add or remove elements.</p><p class="cnline">用增强 for 循环遍历 ArrayList 时改变其大小，会引发 <code>ConcurrentModificationException</code>；因此用增强 for 遍历时不要增删元素。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>遍历 ArrayList：</strong>同样有下标 for、增强 for、while；增强 for 拿元素副本。</li><li><strong>删除陷阱：</strong>正向下标遍历时删除元素会使后续元素左移、导致跳过下一个；标准做法是反向遍历删除，或用迭代器。</li><li><strong>并发修改异常：</strong>用增强 for 遍历时增删元素会抛 <code>ConcurrentModificationException</code>，应避免。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-10">
+    <header><span class="tno">Topic 4.10</span><h3>Implementing  ArrayList Algorithms<span class="cn"> · 实现 ArrayList 算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,3.D,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.10.A</p><p class="enline en">Develop code for standard 
+and original algorithms 
+for a particular context or 
+specification that involve 
+ArrayList objects and 
+determine the result of these 
+algorithms.</p><p class="cnline">编写代码实现针对特定情境或规格、涉及 ArrayList 对象的标准与原创算法，并判定其结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.10.A.1</p><p class="enline en">There are standard ArrayList algorithms 
+that utilize traversals to:</p><p class="cnline">存在下列利用遍历的 ArrayList 标准算法；有些算法需要同时遍历多个 String、数组或 ArrayList 对象。</p></div><div class="kcwrap"><p class="kcid">4.10.A.2</p><p class="enline en">Some algorithms require multiple String,
+array, or ArrayList objects to be 
+traversed simultaneously.</p><p class="cnline">有些算法要求同时遍历多个 String、数组或 ArrayList 对象。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准 ArrayList 算法：</strong>与数组版一致（最值、求和、计数、存在性、相邻对、去重、平移、反转），只是把下标访问换成 <code>get(i)</code>。</li><li><strong>多容器同时遍历：</strong>有些算法需同时遍历多个集合（如比较两个 ArrayList）。</li><li><strong>FRQ Q3 核心：</strong>本题就是让你在给定类里写一个操作 ArrayList 的方法。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-11">
+    <header><span class="tno">Topic 4.11</span><h3>2D Array Creation  and Access<span class="cn"> · 二维数组的创建与访问</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.11.A</p><p class="enline en">Develop code used to 
+represent collections of 
+related data using two-
+dimensional (2D) array 
+objects.</p><p class="cnline">编写代码用二维（2D）数组对象表示相关数据的集合。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.11.A.1</p><p class="enline en">A 2D array is stored as an array of arrays. 
+Therefore, the way 2D arrays are created and 
+indexed is similar to 1D array objects. The 
+size of a 2D array is established at the time of 
+creation and cannot be changed. 2D arrays can 
+store either primitive data or object reference 
+data.</p><p class="cnline">二维数组被存储为“数组的数组”，因此其创建与下标方式与一维数组相似；大小在创建时确定且不可更改；可存基本数据或对象引用。</p></div><div class="kcwrap"><p class="kcid">4.11.A.2</p><p class="enline en">When a 2D array is created using the 
+keyword new, all of its elements are 
+initialized to the default values for the element 
+data type. The default value for int is 0, 
+for double is 0.0, for boolean is 
+false, and for a reference type is null.</p><p class="cnline">用 <code>new</code> 创建二维数组时，所有元素被初始化为元素类型的默认值（int 0、double 0.0、boolean false、引用 null）。</p></div><div class="kcwrap"><p class="kcid">4.11.A.3</p><p class="enline en">The initializer list used to create and initialize a 
+2D array consists of initializer lists that represent 
+1D arrays; for example, int[][] arr2D = 
+{ {1, 2, 3}, {4, 5, 6} };.</p><p class="cnline">创建并初始化二维数组的初始化列表由代表一维数组的初始化列表组成，如 <code>int[][] arr2D = { {1,2,3}, {4,5,6} };</code>。</p></div><div class="kcwrap"><p class="kcid">4.11.A.4</p><p class="enline en">The square brackets [row][col] are used 
+to access and modify an element in a 2D array. 
+For the purposes of the exam, when accessing 
+the element at arr[first][second], 
+the first index is used for rows, the second 
+index is used for columns.</p><p class="cnline">用方括号 <code>[行][列]</code> 访问与修改二维数组元素；考试中 <code>arr[first][second]</code> 中 first 为行、second 为列。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—Nonrectangular 2D array objects are outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>二维数组 = 数组的数组：</strong><code>int[][] m = new int[3][4];</code> 表示 3 行 4 列；也可写成“不规则”但考试只考矩形。</li><li><strong>创建与初始化：</strong><code>int[][] m = { {1,2,3}, {4,5,6} };</code>。默认值规则同一维。</li><li><strong>下标：</strong><code>m[row][col]</code>；考试中 first 为行、second 为列；越界同样抛异常。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-12">
+    <header><span class="tno">Topic 4.12</span><h3>2D Array Traversals<span class="cn"> · 二维数组遍历</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,3.D</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.12.A</p><p class="enline en">Develop code used to 
+traverse the elements in a 
+2D array and determine the 
+result of these traversals.</p><p class="cnline">编写代码遍历二维数组中的元素，并判定这些遍历的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.12.A.1</p><p class="enline en">Nested iteration statements are used to 
+traverse and access all or an ordered sequence 
+of elements in a 2D array. Since 2D arrays 
+are stored as arrays of arrays, the way 2D 
+arrays are traversed using for loops and 
+enhanced for loops is similar to 1D array 
+objects. Nested iteration statements can be 
+written to traverse the 2D array in row-major 
+order, column-major order, or a uniquely 
+defined order. Row-major order refers to an 
+ordering of 2D array elements where traversal 
+occurs across each row, whereas column-
+major order traversal occurs down each 
+column.</p><p class="cnline">嵌套迭代语句用于遍历并访问二维数组的全部或有序子序列。因二维数组是“数组的数组”，其用 for 与增强 for 的遍历方式与一维数组相似。嵌套迭代可按行主序（row-major）、列主序（column-major）或自定义顺序遍历；行主序横向遍历每行，列主序纵向遍历每列。</p></div><div class="kcwrap"><p class="kcid">4.12.A.2</p><p class="enline en">The outer loop of a nested enhanced for 
+loop used to traverse a 2D array traverses the 
+rows. Therefore, the enhanced for loop 
+variable must be the type of each row, which 
+is a 1D array. The inner loop traverses a single 
+row. Therefore, the inner enhanced for 
+loop variable must be the same type as the 
+elements stored in the 1D array. Assigning a 
+new value to the enhanced for loop variable 
+does not change the value stored in the array.</p><p class="cnline">用于遍历二维数组的嵌套增强 for 中，外层循环遍历“行”，故外层变量类型应为一维数组；内层循环遍历单行，故内层变量类型应与一维数组元素相同。给增强 for 变量赋新值不改变数组中所存值。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>嵌套遍历：</strong>外层走行、内层走列；可按行主序（外层行）或列主序（外层列）。</li><li><strong>增强 for 双层：</strong>外层变量类型是“一维数组”，内层变量类型是元素类型。</li><li><strong>FRQ Q4 核心：</strong>本题要求你在给定类里写一个操作 2D array 的方法，遍历是基本功。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-13">
+    <header><span class="tno">Topic 4.13</span><h3>Implementing 2D  Array Algorithms<span class="cn"> · 实现二维数组算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">3.D</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.B,3.D,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.13.A</p><p class="enline en">Develop code for standard 
+and original algorithms 
+for a particular context or 
+specification that involves 
+2D arrays and determine the 
+result of these algorithms.</p><p class="cnline">编写代码实现针对特定情境或规格、涉及二维数组的标准与原创算法，并判定其结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.13.A.1</p><p class="enline en">There are standard algorithms that utilize 2D 
+array traversals to:  There are standard algorithms that utilize 2D array traversals to: determine a minimum or maximum value of all the elements or for a designated row, column, or other subsection; compute a sum or average of all the elements or for a designated row, column, or other subsection; determine if at least one element has a particular property in the entire 2D array or for a designated row, column, or other subsection; determine if all elements have a particular property; determine the number of elements having a particular property; access all consecutive pairs of elements; determine the presence or absence of duplicate elements; shift or rotate elements in a row left or right or in a column up or down; reverse the order of the elements in a row or column.</p><p class="cnline">存在下列利用二维数组遍历的标准算法：求全部或指定行/列/子块的最值；求全部或指定区域的总和/平均值；判断全部或指定区域内是否存在至少一个/全部元素满足某性质；统计满足某性质的元素个数；访问所有相邻元素对；判断指定区域内是否存在重复元素；在行内左右或在列内上下平移/旋转；反转某行或某列的元素次序。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>标准 2D 算法：</strong>指定行/列/子块的最值、总和/平均、存在性、计数、相邻对、去重、平移/旋转、反转。</li><li><strong>子块处理：</strong>常考“只处理第 k 行”或“主对角线”，注意下标边界。</li><li><strong>与一维对应：</strong>把一维遍历套进两层循环即可。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-14">
+    <header><span class="tno">Topic 4.14</span><h3>Searching Algorithms<span class="cn"> · 搜索算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">2.B</span><span class="badge-skill">3.B</span><span class="badge-skill">4.A</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">2.B,3.B,4.A</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.14.A</p><p class="enline en">Develop code used for linear 
+search algorithms to search 
+for specific information in a 
+collection and determine the 
+results of executing a search.</p><p class="cnline">编写代码实现线性搜索算法，在集合中查找特定信息，并判定执行搜索的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.14.A.1</p><p class="enline en">Linear search algorithms are standard 
+algorithms that check each element in order 
+until the desired value is found or all elements 
+in the array or ArrayList have been 
+checked. Linear search algorithms can begin 
+the search process from either end of the array 
+or ArrayList.</p><p class="cnline">线性搜索（linear search）是标准算法：按顺序检查每个元素，直到找到目标或查完所有元素；可从数组或 ArrayList 的任一端开始。</p></div><div class="kcwrap"><p class="kcid">4.14.A.2</p><p class="enline en">When applying linear search algorithms to 2D 
+arrays, each row must be accessed then linear 
+search applied to each row of the 2D array.</p><p class="cnline">把线性搜索用于二维数组时，必须先访问每一行，再对每行分别做线性搜索。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>线性搜索：</strong>顺序比对，找到或查完为止；可从任一端开始；时间复杂度 O(n)。</li><li><strong>二维数组：</strong>先逐行、再对每行线性搜索。</li><li><strong>适用：</strong>无序数据只能用线性搜索；有序数据才用二分。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-15">
+    <header><span class="tno">Topic 4.15</span><h3>Sorting Algorithms<span class="cn"> · 排序算法</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.B</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.B,4.A,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.15.A</p><p class="enline en">Determine the result of 
+executing each step of 
+sorting algorithms to sort the 
+elements of a collection.</p><p class="cnline">判定排序算法每步执行的结果，以对集合元素排序。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.15.A.1</p><p class="enline en">Selection sort and insertion sort are iterative 
+sorting algorithms that can be used to sort 
+elements in an array or ArrayList.</p><p class="cnline">选择排序（selection sort）与插入排序（insertion sort）是可对数组或 ArrayList 元素排序的迭代排序算法。</p></div><div class="kcwrap"><p class="kcid">4.15.A.2</p><p class="enline en">Selection sort repeatedly selects the smallest 
+(or largest) element from the unsorted portion 
+of the list and swaps it into its correct (and final) 
+position in the sorted portion of the list.</p><p class="cnline">选择排序反复从“未排序部分”选出最小（或最大）元素，将其交换到“已排序部分”的正确（最终）位置。</p></div><div class="kcwrap"><p class="kcid">4.15.A.3</p><p class="enline en">Insertion sort inserts an element from the 
+unsorted portion of a list into its correct (but 
+not necessarily final) position in the sorted 
+portion of the list by shifting elements of the 
+sorted portion to make room for the new 
+element.</p><p class="cnline">插入排序把一个来自未排序部分的元素，通过移动已排序部分的元素腾出位置，插入到已排序部分的某个正确（但不一定是最终）位置。</p></div></div>
+      
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>选择排序：</strong>反复挑未排序部分的最小/最大放到已排序末尾；不稳定但简单。</li><li><strong>插入排序：</strong>把元素插入已排序部分的正确位置；对近乎有序的数据高效。</li><li><strong>考试要求：</strong>只要能逐步推导出每轮结果（追踪），不必手写明整套排序代码（写排序代码不在范围）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-16">
+    <header><span class="tno">Topic 4.16</span><h3>Recursion<span class="cn"> · 递归</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">3.C</span><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">3.C,4.A,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.16.A</p><p class="enline en">Determine the result of 
+calling recursive methods.</p><p class="cnline">判定调用递归方法的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.16.A.1</p><p class="enline en">A recursive method is a method that calls itself. 
+Recursive methods contain at least one base 
+case, which halts the recursion, and at least 
+one recursive call. Recursion is another form of 
+repetition.</p><p class="cnline">递归方法（recursive method）是调用自身的方法；它至少含一个终止递归的基准情形（base case）和至少一次递归调用。递归是重复的另一种形式。</p></div><div class="kcwrap"><p class="kcid">4.16.A.2</p><p class="enline en">Each recursive call has its own set of local 
+variables, including the parameters. Parameter 
+values capture the progress of a recursive 
+process, much like loop control variable values 
+capture the progress of a loop.</p><p class="cnline">每次递归调用都有自己的一组局部变量（含参数）；参数值记录递归进展，正如循环控制变量记录循环的进展。</p></div><div class="kcwrap"><p class="kcid">4.16.A.3</p><p class="enline en">Any recursive solution can be replicated 
+through the use of an iterative approach and 
+vice versa.</p><p class="cnline">任何递归解法都能用迭代方式重写，反之亦然。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—Writing recursive code is outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>递归三要素：</strong>基准情形（base case，终止）、递归调用（缩小问题）、向基准逼近。</li><li><strong>每次调用独立：</strong>各自的局部变量/参数，互不影响——这是理解递归的关键。</li><li><strong>递归 = 重复：</strong>任何递归都能改成迭代；考试主要考“追踪递归调用结果”，不要求你写递归代码（属排除项）。</li></ul></div>
+    </div>
+  </article><article class="topic" id="t4-17">
+    <header><span class="tno">Topic 4.17</span><h3>Recursive Searching  and Sorting<span class="cn"> · 递归搜索与排序</span></h3></header>
+    <div class="tbody">
+      <div class="row2"><div><span class="kLab">建议技能 Suggested Skills</span><p><span class="badge-skill">4.A</span><span class="badge-skill">4.B</span></p></div><div><span class="kLab">考试技能映射</span><p class="small">4.A,4.B</p></div></div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4><div class="kcwrap"><p class="kcid">4.17.A</p><p class="enline en">Determine the result 
+of executing recursive 
+algorithms that use strings or 
+collections.</p><p class="cnline">判定使用字符串或集合的递归算法的执行结果。</p></div><div class="kcwrap"><p class="kcid">4.17.B</p><p class="enline en">Determine the result of each 
+iteration of a binary search 
+algorithm used to search for 
+information in a collection.</p><p class="cnline">判定在集合中查找信息的二分搜索算法每次迭代的结果。</p></div><div class="kcwrap"><p class="kcid">4.17.C</p><p class="enline en">Determine the result of each 
+iteration of the merge sort 
+algorithm when used to sort a 
+collection.</p><p class="cnline">判定归并排序算法在对集合排序时每次迭代的结果。</p></div></div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4><div class="kcwrap"><p class="kcid">4.17.A.1</p><p class="enline en">Recursion can be used to traverse 
+String objects, arrays, and ArrayList 
+objects.</p><p class="cnline">递归可用于遍历 String、数组与 ArrayList 对象。</p></div><div class="kcwrap"><p class="kcid">4.17.B.1</p><p class="enline en">Data must be in sorted order to use the binary 
+search algorithm. Binary search starts at the 
+middle of a sorted array or ArrayList and 
+eliminates half of the array or ArrayList 
+in each recursive call until the desired value is 
+found or all elements have been eliminated.</p><p class="cnline">使用二分搜索（binary search）前数据必须已排序；它从已排序数组/ArrayList 的中间开始，每次递归排除一半，直到找到目标或元素全部被排除。</p></div><div class="kcwrap"><p class="kcid">4.17.B.2</p><p class="enline en">Binary search is typically more efficient than 
+linear search.</p><p class="cnline">二分搜索通常比线性搜索更高效。</p></div><div class="kcwrap"><p class="kcid">4.17.B.3</p><p class="enline en">The binary search algorithm can be written 
+either iteratively or recursively.</p><p class="cnline">二分搜索既可迭代也可递归地编写。</p></div><div class="kcwrap"><p class="kcid">4.17.C.1</p><p class="enline en">Merge sort is a recursive sorting algorithm 
+that can be used to sort elements in an array 
+or ArrayList.</p><p class="cnline">归并排序（merge sort）是一种可对数组或 ArrayList 元素排序的递归排序算法。</p></div></div>
+      <div class="blk"><h4 class="nt">排除声明 Exclusion Statement</h4><div class="excl">ECLUSION STATEMENT—Search algorithms other than linear and binary search are outside the scope of the AP Computer Science A course and exam.</div><div class="excl">ECLUSION STATEMENT—Sorting algorithms other than selection, insertion, and merge sort are outside the scope of the AP Computer Science A course and exam.</div></div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4><ul class="tight"><li><strong>递归遍历：</strong>可用递归遍历 String/数组/ArrayList，但考试重在“判定结果”而非书写。</li><li><strong>二分搜索：</strong>前提是有序；每次砍掉一半，效率高于线性搜索；可迭代可递归。</li><li><strong>归并排序：</strong>递归地分治再合并；考试要求能逐步推导每轮结果。</li><li><strong>排除项：</strong>除线性、二分搜索与选择/插入/归并排序之外的算法不在范围。</li></ul></div>
+    </div>
+  </article>
+  <div class="terms"><h3 class="subsec">Unit 4 · 数据集合 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody><tr><td><code>data set</code></td><td>数据集</td><td>若干特定数据/信息的集合，是 Unit 4 的主线。</td></tr><tr><td><code>array</code></td><td>数组</td><td>定长、同类型元素的容器，下标从 0 开始。</td></tr><tr><td><code>length (array)</code></td><td>数组长度</td><td>创建时固定、只读的属性 length。</td></tr><tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>数组下标越界异常</td><td>使用 0..length-1 之外下标时抛出。</td></tr><tr><td><code>initializer list</code></td><td>初始化列表</td><td>{ } 内直接给出数组初值的写法。</td></tr><tr><td><code>traversal</code></td><td>遍历</td><td>用循环访问集合中全部或有序子序列元素。</td></tr><tr><td><code>enhanced for loop</code></td><td>增强 for 循环</td><td>for(Type x : coll)，取元素副本、无下标。</td></tr><tr><td><code>ArrayList</code></td><td>动态数组</td><td>大小可变、只存对象引用的列表（泛型）。</td></tr><tr><td><code>generic type ArrayList&lt;E&gt;</code></td><td>泛型ArrayList</td><td>指定元素类型 E 的 ArrayList，编译期检错。</td></tr><tr><td><code>wrapper class</code></td><td>包装类</td><td>Integer/Double 等，把基本类型当对象（不可变）。</td></tr><tr><td><code>autoboxing / unboxing</code></td><td>自动装箱 / 拆箱</td><td>编译器在基本类型与包装类间自动转换。</td></tr><tr><td><code>add / get / set / remove</code></td><td>增/取/改/删</td><td>ArrayList 的核心方法（见 JQR）。</td></tr><tr><td><code>IndexOutOfBoundsException</code></td><td>索引越界异常</td><td>访问 ArrayList 非法下标时抛出。</td></tr><tr><td><code>ConcurrentModificationException</code></td><td>并发修改异常</td><td>增强 for 遍历时增删元素触发。</td></tr><tr><td><code>2D array</code></td><td>二维数组</td><td>数组的数组，用 [行][列] 访问。</td></tr><tr><td><code>row-major / column-major</code></td><td>行主序 / 列主序</td><td>先横扫每行 / 先纵扫每列的遍历顺序。</td></tr><tr><td><code>linear search</code></td><td>线性搜索</td><td>顺序比对，O(n)，适用于无序数据。</td></tr><tr><td><code>binary search</code></td><td>二分搜索</td><td>针对有序数据、每次排除一半，O(log n)。</td></tr><tr><td><code>selection sort</code></td><td>选择排序</td><td>反复挑极值放到已排序端。</td></tr><tr><td><code>insertion sort</code></td><td>插入排序</td><td>把元素插入已排序部分正确位置。</td></tr><tr><td><code>merge sort</code></td><td>归并排序</td><td>递归分治再合并的排序算法。</td></tr><tr><td><code>recursive method</code></td><td>递归方法</td><td>调用自身、含基准情形的方法。</td></tr><tr><td><code>base case</code></td><td>基准情形</td><td>使递归终止的条件分支。</td></tr><tr><td><code>algorithmic bias</code></td><td>算法偏见</td><td>数据/程序偏差导致的不公平结果。</td></tr><tr><td><code>File / Scanner (IO)</code></td><td>文件 / 扫描器</td><td>java.io 中读取文本文件的类。</td></tr></tbody></table></div></div>
+  </div>
+</section>
+</main>
+</div>
+<div class="hidden-dl">
+  <a download href="#" onclick="return false;">可 下 载</a>
+</div>
+<footer class="foot">
+大维空间 Higher-Dimensional Space · 本页为基于 College Board 官方 CED（AP CSA 2025, V.1）的结构化解读，LO/EK 编号与英文原文取自该 PDF；中文精讲、详解与拓展、术语表为据此所作的整理，不属于官方逐字文本
+</footer>
+</body>
+</html>

@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 商业与个人理财逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Business with Personal Finance · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Business with Personal Finance<br>Course and Exam Description》（Effective Fall 2026，V.1）整理<br>共 5 个单元 · 31 个 Topic · 5 大 Skill Category · 商业与个人理财</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 企业、竞争与新创意</a>
+<a class="sub" href="#t1-1-1">1.1 什么是企业？</a>
+<a class="sub" href="#t1-1-2">1.2 市场与竞争优势</a>
+<a class="sub" href="#t1-1-3">1.3 PESTEL 因素与商业环境</a>
+<a class="sub" href="#t1-1-4">1.4 商业创意如何产生？</a>
+<a class="sub" href="#t1-1-5">1.5 愿景</a>
+<a class="sub" href="#t1-1-6">1.6 商业伦理</a>
+<a class="sub" href="#t1-1-7">1.7 组织、角色与职责</a>
+<a class="sub" href="#t1-1-8">1.8 供应链</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 市场营销</a>
+<a class="sub" href="#t2-2-1">2.1 面向顾客的营销</a>
+<a class="sub" href="#t2-2-2">2.2 消费者行为</a>
+<a class="sub" href="#t2-2-3">2.3 市场研究</a>
+<a class="sub" href="#t2-2-4">2.4 产品</a>
+<a class="sub" href="#t2-2-5">2.5 价格</a>
+<a class="sub" href="#t2-2-6">2.6 分销地点与渠道</a>
+<a class="sub" href="#t2-2-7">2.7 促销与营销传播</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 个人储蓄借贷 / 企业财务与会计</a>
+<a class="sub" href="#t3-3-1">3.1 为未来购买而储蓄</a>
+<a class="sub" href="#t3-3-2">3.2 借贷、信用与债务</a>
+<a class="sub" href="#t3-3-3">3.3 会计与财务管理</a>
+<a class="sub" href="#t3-3-4">3.4 企业费用</a>
+<a class="sub" href="#t3-3-5">3.5 金融资本</a>
+<a class="sub" href="#t3-3-6">3.6 损益表</a>
+<a class="sub" href="#t3-3-7">3.7 资产负债表与净资产</a>
+<a class="sub" href="#t3-3-8">3.8 现金流量表</a>
+<a class="sub" href="#t3-3-9">3.9 伦理与财务报告</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 管理与战略</a>
+<a class="sub" href="#t4-4-1">4.1 管理与领导力</a>
+<a class="sub" href="#t4-4-2">4.2 用 KPI 评估绩效</a>
+<a class="sub" href="#t4-4-3">4.3 战略与决策</a>
+<a class="sub" href="#t4-4-4">4.4 战略框架：波特五力与 SWOT 分析</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 个人目标、预算与投资</a>
+<a class="sub" href="#t5-5-1">5.1 税收、净收入与预算</a>
+<a class="sub" href="#t5-5-2">5.2 管理个人风险</a>
+<a class="sub" href="#t5-5-3">5.3 为教育、住房与退休目标储蓄投资</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Business with Personal Finance（AP 商业与个人理财）</strong>是 College Board 面向高中学生开设的大学先修商业课程，相当于美国大学一学期的「商业导论 + 个人理财」组合课。课程把两条主线编织在一起：一条是企业如何识别机会、组织资源、营销产品、管理团队并做出战略决策；另一条是个人如何储蓄、借贷、预算、管理风险并为教育、住房与退休目标投资。两条主线共享同一个核心——<strong>在资源有限、环境不确定的条件下做权衡取舍</strong>。<br><br>
+课程框架由三层构成：<strong>5 大单元（Units）→ 31 个 Topic → 5 项 Skill Category（技能类别）</strong>。官方强调「5 Skill Categories + Business Cases + 商业案例贯穿」的教学结构：技能类别用于描述学生应逐步养成的能力，商业案例（business cases）则把抽象概念放入真实或仿真企业情境中反复操练。5 项技能类别依次为 Concept Application（概念应用）、Entrepreneurship（创业）、Decision Making（决策）、Communication（沟通）、Collaboration（协作）。值得注意的是，官方 CED 的 Topic 页主要按「Topic + 配套 Business Case」组织，并未像其他 AP 学科那样逐 Topic 列出标准 LO 数字编号，因此本册各 Topic 的「Skill」栏为依据内容所作的归纳性标注，理由见各 Topic 详解与文末「范围说明与缺口」。<br><br>
+考试总时长 <strong>2 小时 40 分钟</strong>。Section I 为 60 道选择题（70 分钟，占 60%），全部为题组式（set-based），覆盖 Unit 1–4，其中穿插 12–15 道个人理财题；Section II 为 4 道自由反应题（90 分钟，占 40%），依次为 Business Canvas Project Exam-Day Validation（15%，25 分钟）、Personal Finance（5%）、Business Concept Application（5%）、Business Decision（15%，含 15 分钟阅读时间）。Unit 5 按官方说明可在考前或考后讲授，不单独计入选择题权重，但其个人理财内容贯穿 Unit 1–4 并以 FRQ 第 2 题形式考查。<br><br>
+<strong>体例与阅读建议：</strong>本册按官方 5 个单元、31 个 Topic 逐条展开，每 Topic 给出官方英文标题、中文译名、关联技能、中文学习目标、核心知识要点、两段详解（含原理、计算或案例、易混点与典型考法）、关键概念与公式，每单元末附核心术语中英对照表。阅读时建议先看导读与「各单元官方考试权重」建立骨架，再读单元导语与 Topic 总览表，最后逐 Topic 精读。损益表、资产负债表、现金流量表的勾稽关系，复利与现值计算，以及 SWOT、波特五力、4P 等框架，是 FRQ 高频考点，建议结合具体数字反复演练。所有中文详解为教学性拓展，英文标题以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>2 小时 40 分钟</strong>（2 hours and 40 minutes），分为 Section I 选择题与 Section II 自由反应题两部分。</td></tr>
+<tr><td>Section I · 选择题 / Multiple-Choice</td><td>60 道单项选择题，<strong>70 分钟</strong>，占总分 <strong>60%</strong>；题目均为题组式（set-based），覆盖 Unit 1–4，并含 12–15 道个人理财题（约占 20–25% 权重）。</td></tr>
+<tr><td>Section II · 自由反应题 / Free-Response</td><td>4 道 FRQ，<strong>90 分钟</strong>，占总分 <strong>40%</strong>。依次为：Question 1 Business Canvas Project Exam-Day Validation（15%，25 分钟）、Question 2 Personal Finance（5%，建议 12–13 分钟）、Question 3 Business Concept Application（5%，建议 12–13 分钟）、Question 4 Business Decision（15%，建议约 40 分钟含 15 分钟阅读期）；Section IIB 三题合计 65 分钟。</td></tr>
+<tr><td>五大技能类别 / Skill Categories</td><td>Skill 1 Concept Application（概念应用，选择题权重 45–55%）· Skill 2 Entrepreneurship（创业，5–15%）· Skill 3 Decision Making（决策，25–35%）· Skill 4 Communication（沟通，5–15%）· Skill 5 Collaboration（协作）。选择题考查 Skill 1–4，FRQ 亦以 Skill 1–4 为主。</td></tr>
+<tr><td>各单元权重 / Unit Weighting</td><td>Unit 1 企业、竞争与新创意 20–30% · Unit 2 市场营销 20–30% · Unit 3 个人储蓄借贷与企业财务会计 25–35% · Unit 4 管理与战略 15–20%。Unit 5 不在 AP 考试中单独计分。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；5 分为最高等级，多数大学对 4/5 分授予学分或先修豁免。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Businesses, Competition, and New Ideas</td><td><b>企业、竞争与新创意</b></td><td>20–30%</td><td>~37 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Marketing</td><td><b>市场营销</b></td><td>20–30%</td><td>~34 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Personal Saving and Borrowing / Business Finance and Accounting</td><td><b>个人储蓄借贷 / 企业财务与会计</b></td><td>25–35%</td><td>~35 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Management and Strategy</td><td><b>管理与战略</b></td><td>15–20%</td><td>~30 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Personal Goals, Budgeting, and Investing</td><td><b>个人目标、预算与投资</b></td><td>20–30%</td><td>~24 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>概念应用</b></td><td class="en">Concept Application</td><td>解释商业与个人理财的概念、原理与策略，并应用于具体情境。1.A 描述概念与策略；1.B 解读定量与定性商业及财务数据并做必要计算；1.C 用概念解释企业与个人为何追求特定目标、战略与行动。</td></tr>
+<tr><td><b>创业</b></td><td class="en">Entrepreneurship</td><td>识别市场机会并开发、检验针对该机会的产品创意。2.A 识别客户问题、需求或欲望并提出产品创意；2.B 提出并检验商业假设以迭代改进创意；2.C 说明创意的合意性、可行性与可经营性。</td></tr>
+<tr><td><b>决策</b></td><td class="en">Decision Making</td><td>描述机会或问题并推荐行动方案。3.A 描述影响企业或个人的内部、市场与外部因素；3.B 说明可利用机会或解决问题的行动路径；3.C 建立决策标准并系统评估备选方案；3.D 推荐明确方案并以推理与证据支撑。</td></tr>
+<tr><td><b>沟通</b></td><td class="en">Communication</td><td>为特定受众与目的创作真实的沟通内容。4.A 以准确、精确、易懂的格式呈现商业与个人财务数据（数据可视化与财务报表）；4.B 创作面向特定受众的商业沟通材料（问卷、商业画布、路演）。</td></tr>
+<tr><td><b>协作</b></td><td class="en">Collaboration</td><td>与他人协作并领导他人完成目标或任务。5.A 制定与愿景、使命、目标一致的清晰共享团队目标；5.B 界定成员角色与职责；5.C 制定并实施激励个人与团队的策略；5.D 履行团队约定的交付成果。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 20–30%</span>
+<h2>Businesses, Competition, and New Ideas<span class="cn">企业、竞争与新创意</span></h2>
+<p class="unit-meta">建议课时 ~37 课时 · 官方选择题权重 20–30% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元是全课程的起点，回答三个根本问题：企业为何存在、如何在竞争中取胜、外部环境与创意如何塑造商业。1.1–1.2 界定企业本质与竞争优势；1.3 用 PESTEL 扫描宏观环境；1.4–1.5 讨论创意来源与愿景引领；1.6–1.7 讨论商业伦理及组织角色；1.8 剖析供应链。官方配套案例包括 Bombas、Incredible Health、Corley Plumbing、Beekeeper's Daughter 与 Pearson 1860，覆盖初创企业与成熟公司。学习重点是建立「价值创造—竞争优势—外部环境—组织落地」的分析链条，并能把概念应用、创业与决策技能对应到具体商业情境。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>关联技能 / 案例</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">What Is a Business?</td><td>什么是企业？</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Markets and Competitive Advantage</td><td>市场与竞争优势</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">PESTEL Factors and the Business Environment</td><td>PESTEL 因素与商业环境</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">How Do Business Ideas Originate?</td><td>商业创意如何产生？</td><td><code>2 Entrepreneurship</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Vision</td><td>愿景</td><td><code>2 Entrepreneurship</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Business Ethics</td><td>商业伦理</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">Organization, Roles, and Responsibilities</td><td>组织、角色与职责</td><td><code>5 Collaboration</code></td></tr>
+<tr><td><a href="#t1-1-8">1.8</a></td><td class="en">Supply Chains</td><td>供应链</td><td><code>1 Concept Application</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>What Is a Business? <span class="cn">/ 什么是企业？</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定企业的本质、常见形式与目标，说明企业如何通过价值创造在市场中运作。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>企业是为满足客户需求并获取收入而组织起来的经济实体，通过提供商品或服务创造价值。</li>
+<li>常见形式包括独资企业、合伙制、公司与有限责任公司，在责任承担、税收与融资能力上差异显著。</li>
+<li>企业的核心目标通常是利润与长期生存，但须兼顾利益相关者、社会责任与可持续发展。</li>
+<li>收入减去费用得到利润；持续创造正现金流比账面利润更关乎企业存亡。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>理解企业要从「价值创造」入手：它把土地、劳动、资本与企业家才能组合起来，产出顾客愿意付费的商品或服务。以 Bombas 为例，这家袜子公司把「每卖出一双就捐出一双」的社会使命嵌入商业模式，同时打动消费者与投资人，说明现代企业既追求利润，也把社会价值内化进经营。独资企业经营简单但业主承担无限责任；公司制可发行股票融资、股东以出资额为限担责，却面临双重征税与委托代理问题。考生应能从一段商业描述中辨识企业形式，并推断其融资渠道与责任边界。</p>
+<p>概念应用题常给出陌生企业情境，要求判断其目标、形式与约束。易混点是把「企业」与「企业目标」混为一谈，或把所有组织都当作逐利机构——非营利组织与合作社同属广义企业，只是目标不同。FRQ 第 3 题（商业概念应用）可能要求用收入—成本—利润框架解释一家企业为何「增收不增利」：答案须指出成本上升快于收入、定价低于边际成本或固定成本摊薄不足。答题要避免空喊「要盈利」，而应用边际贡献、规模经济、现金流等具体概念支撑判断。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>利润 = 总收入 − 总费用</code></div>
+<div>· <code>边际贡献 = 单价 − 单位变动成本</code></div>
+<div>· <code>盈亏平衡销量 = 固定成本 ÷ 单位边际贡献</code></div>
+<div>· <code>企业形式：独资 / 合伙 / 公司 / 有限责任公司</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Markets and Competitive Advantage <span class="cn">/ 市场与竞争优势</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释市场的供求机制，区分主要竞争战略并说明企业如何获得可持续竞争优势。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>市场由买方与卖方构成，价格通过供求互动形成，反映资源的稀缺程度。</li>
+<li>竞争优势指企业相对于对手的有利条件，来源包括成本领先、差异化与聚焦（集中化）。</li>
+<li>可持续竞争优势要求独特资源难以被模仿或替代（资源基础观）。</li>
+<li>市场结构从完全竞争、垄断竞争、寡头到垄断，竞争强度递增。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>竞争优势是战略管理的核心概念。波特提出三大通用战略：成本领先（如大型零售商靠规模压低单位成本）、差异化（如 Apple 靠设计与生态形成溢价）、集中化（聚焦特定细分市场）。Incredible Health 通过护士招聘平台聚焦医疗人力这一细分痛点，以精准匹配形成差异化，正是集中化与差异化结合的实例。资源基础观进一步指出，可持续优势来自有价值、稀缺、难以模仿、不可替代的资源（VRIN），品牌、专利、数据网络效应都属此类。考生需理解：低价不等于成本领先，只有当低成本来源难以被复制时才构成优势。</p>
+<p>考法上，题目可能描述两家企业并问谁更具竞争优势及其来源。易混点是把「市场份额大」直接等同于「竞争优势」——规模只是可能的来源，若缺乏效率或差异化仍会被颠覆。FRQ 第 4 题（商业决策）常要求在成本领先与差异化间权衡，考生须建立决策标准（如利润潜力、进入壁垒、与目标客户契合度）再评估。另一常见考点是市场结构判断：进入壁垒高、卖方集中即为寡头或垄断，定价权随之增强。答题时应把「优势来源—可持续性—对绩效影响」写成完整因果链。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>三大通用战略：成本领先 / 差异化 / 集中化</code></div>
+<div>· <code>VRIN：有价值 / 稀缺 / 难模仿 / 难替代</code></div>
+<div>· <code>市场结构：完全竞争 → 垄断竞争 → 寡头 → 垄断</code></div>
+<div>· <code>单位成本 = 总成本 ÷ 产量（规模经济来源）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>PESTEL Factors and the Business Environment <span class="cn">/ PESTEL 因素与商业环境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用 PESTEL 六因素扫描企业外部环境，识别机会与威胁并说明其对决策的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>PESTEL 指政治（Political）、经济（Economic）、社会（Social）、技术（Technological）、环境（Environmental）、法律（Legal）六类宏观因素。</li>
+<li>外部环境变化既可能创造机会，也可能构成威胁，是企业战略决策的输入。</li>
+<li>PESTEL 与 SWOT 互补：PESTEL 梳理外部，SWOT 中的机会与威胁即来源于此。</li>
+<li>因素彼此关联，如技术进步可能同时引发法律监管与社会伦理讨论。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>PESTEL 是扫描宏观环境的标准工具。政治因素包括政权稳定性与贸易政策；经济因素含利率、通胀、汇率与消费者信心；社会因素涉及人口结构与价值观变迁；技术因素关乎创新与自动化；环境因素覆盖气候与可持续发展；法律因素含监管与合规要求。以 Corley Plumbing 与 Malama ia Floral Design 为例，前者受建筑法规与经济周期影响明显，后者则受季节、消费偏好与本地竞争左右。PESTEL 的价值在于「穷尽而不遗漏」：它迫使决策者系统审视六大维度，避免只盯着眼前竞争者而忽略监管或技术拐点。</p>
+<p>典型考法给出一个行业背景，要求用 PESTEL 分类具体事件并指出对某企业的影响方向。易混点是把内部因素（如管理团队能力）误归入 PESTEL——内部因素属于 SWOT 的优势劣势，不属于宏观环境。FRQ 第 4 题常要求「描述外部因素如何创造机会或问题」，对应 Skill 3.A，高分答案须做到「因素—变化—对收入或成本的具体影响」三步到位，而非罗列六个字母。另需注意 PESTEL 是归纳性框架，同一事件（如数据新规）可同时归入法律与技术两类，答题时说明归类理由比纠结唯一答案更重要。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>PESTEL 六维：政治 / 经济 / 社会 / 技术 / 环境 / 法律</code></div>
+<div>· <code>PESTEL → SWOT：外部因素映射为机会与威胁</code></div>
+<div>· <code>机会：有利外部变化；威胁：不利外部变化</code></div>
+<div>· <code>情境分析 = 因素识别 + 影响方向 + 应对建议</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>How Do Business Ideas Originate? <span class="cn">/ 商业创意如何产生？</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>2 Entrepreneurship</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明商业创意的常见来源，并解释如何用问题—需求—方案逻辑识别市场机会。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>商业创意常源于未满足的客户问题、需求或欲望，以及对现有产品的改进。</li>
+<li>创意来源还包括个人经验、技术突破、市场缝隙与政策变化。</li>
+<li>创意须经检验：合意性（desirability）、可行性（feasibility）、可经营性（viability）缺一不可。</li>
+<li>假设检验（hypothesis testing）用最小可行产品收集证据，降低试错成本。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>创业的起点是「问题」而非「点子」。Malama ia Floral Design 的案例显示，创业者从本地花艺交付的真实痛点出发，逐步迭代出产品与服务组合。创意来源多样：创始人的亲身经历（痛点即机会）、新技术诞生（创造全新供给）、监管或人口结构变化（产生新需求）。识别机会的关键是把它表述为可检验的假设，例如「目标顾客愿意为快速配送支付溢价」。随后用最小可行产品（MVP）或小范围试验收集数据，验证合意性（顾客是否想要）、可行性（技术上能否做）、可经营性（商业上能否赚钱）。这一循环体现了 Skill 2 的创业思维。</p>
+<p>考法上，题目可能给出一个模糊创意，要求指出它回应了什么客户需求、应检验哪些假设。易混点是把「我觉得这是个好点子」当作市场机会——创业强调证据而非直觉，未经检验的假设不能称为机会。FRQ 第 1 题（商业画布验证）直接考查：考生要说明如何用假设检验的结果修正商业画布，并解释某项创业常见挑战（如资金不足、竞争加剧）如何威胁创意的可经营性。答题时应使用具体指标（转化率、复购率、单位经济模型）说明检验结果，避免停留在「做问卷调查」这种泛泛表述。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>机会 = 未满足需求 + 可行的解决方案</code></div>
+<div>· <code>创意三问：合意性 / 可行性 / 可经营性</code></div>
+<div>· <code>MVP 最小可行产品：快速检验核心假设</code></div>
+<div>· <code>假设检验循环：提出假设 → 收集证据 → 迭代</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Vision <span class="cn">/ 愿景</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>2 Entrepreneurship</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分使命与愿景，说明清晰愿景如何引导目标设定与战略决策。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>使命陈述（mission）说明企业当下存在的目的与业务范围；愿景陈述（vision）描绘未来期望达到的状态。</li>
+<li>清晰愿景为组织提供方向、凝聚共识，并作为目标与决策的筛选标准。</li>
+<li>愿景应具体、可延展且与挑战性目标相匹配，避免空洞口号。</li>
+<li>愿景由领导者提出，但需通过沟通内化为团队成员的共享目标。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>使命与愿景常被混用，但功能不同：使命回答「我们是谁、现在做什么」，愿景回答「我们想成为什么」。Beekeeper's Daughter 以鲜明的产品理念与品牌叙事贯穿经营，体现了愿景如何外化为顾客可感知的价值主张。好的愿景既是「北极星」也是「过滤器」：它帮助管理层在众多机会中取舍，例如拒绝与长期定位不符的短期订单。愿景还必须向下拆解为可执行的战略目标与 KPI，否则只是墙上标语。在团队层面，愿景通过沟通转化为成员共享的目标（对应 Skill 5.A），从而把个人努力汇聚到同一方向。</p>
+<p>典型考法给出一段企业陈述，要求判断其属于使命还是愿景，并评价陈述是否有效。易混点是把具体数字目标（如「三年营收翻倍」）当成愿景——那是战略目标，愿景更侧重长期的身份与图景。FRQ 中若要求「说明愿景如何影响决策」，高分答案应写出机制：愿景 → 决策标准 → 方案筛选 → 资源配置，而非笼统说「愿景很重要」。另一常见考点是愿景与组织文化的关系：愿景提供方向，文化提供行为规范，两者共同塑造员工决策方式。答题时结合案例中的具体措辞分析，比抽象定义更能得分。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>使命 = 当下目的；愿景 = 未来自我图景</code></div>
+<div>· <code>愿景 → 目标 → KPI → 决策标准的传导链</code></div>
+<div>· <code>SMART 目标：具体 / 可衡量 / 可达 / 相关 / 有时限</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>Business Ethics <span class="cn">/ 商业伦理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释商业伦理的作用，能识别伦理困境并用结构化方法做出负责任决策。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>商业伦理是指导企业与个人决策的道德原则，涉及诚信、公平、责任与透明。</li>
+<li>伦理困境常表现为短期利益与长期声誉、股东利益与其他利益相关者之间的冲突。</li>
+<li>常见决策框架包括功利主义（最大多数人利益）、权利论与义务论。</li>
+<li>合规不等于合乎伦理；伦理要求往往高于法律底线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>伦理决策是 Skill 3 在价值层面的体现。企业面对的伦理问题包括利益冲突、虚假宣传、数据隐私、员工待遇与环境责任。分析时可用三类视角：功利主义权衡各方总效用、权利论尊重个体基本权利、义务论强调规则与意图本身。例如发现产品存在轻微缺陷时，继续销售可保短期利润（功利主义的狭隘算法），但隐瞒信息侵犯消费者知情权、违背诚信义务，且一旦曝光将重创品牌。伦理与法律的区别是关键：某些行为合法却不可接受，企业若只守法律底线仍可能失去社会许可（social license to operate）。</p>
+<p>考法常给出一个两难情境，要求识别其中的伦理问题并推荐行动。易混点是把伦理问题简化为「是否违法」——许多伦理困境中双方都不违法，需要在价值间取舍。FRQ 第 4 题若涉及伦理维度，评分看重「建立决策标准」这一步：考生应提出标准（如法律合规、利益相关者影响、长期声誉、透明度），逐项比较方案，再给出有推理支撑的建议。答题要避免道德说教，应落到具体后果与可操作的缓解措施，例如召回、披露、建立举报机制等。把伦理纳入而非排除在商业逻辑之外，是高分答案的标志。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>伦理视角：功利主义 / 权利论 / 义务论</code></div>
+<div>· <code>合规 ≠ 合乎伦理</code></div>
+<div>· <code>利益相关者分析：识别受影响各方及权衡</code></div>
+<div>· <code>伦理决策步骤：识别问题 → 列标准 → 评估 → 决策 → 反思</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>Organization, Roles, and Responsibilities <span class="cn">/ 组织、角色与职责</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>5 Collaboration</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明组织结构类型与角色职责划分，理解授权与协作对绩效的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>组织结构界定部门划分、指挥链、管理跨度与汇报关系，常见类型有职能制、事业部制与矩阵制。</li>
+<li>角色与职责的清晰界定减少重复与推诿，是团队协作（Skill 5.B）的基础。</li>
+<li>授权（delegation）指把决策权与职责下放，既提升效率也培养下属。</li>
+<li>组织文化由共享价值观与规范构成，深刻影响员工行为与变革接受度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>组织结构决定「谁向谁汇报、谁负责什么」。职能制按营销、财务、生产等专业划分，效率高但部门间易形成孤岛；事业部制按产品或地区划分，灵活但可能重复资源；矩阵制兼具两条汇报线，适合复杂项目却易引发角色冲突。管理跨度（span of control）指一名管理者直接下属人数，跨度过大削弱指导，过小则层级臃肿。授权不是甩锅：有效的授权同时下放权力与明确责任，并配套问责机制。Beekeeper's Daughter 这类成长型企业往往经历从创始人亲力亲为到引入职能分工的转型，组织设计的挑战正在于此。</p>
+<p>考法上，题目可能描述某公司沟通迟缓、职责重叠，要求诊断组织结构问题并提出改进。易混点是把「授权」与「放弃控制」等同——授权仍要求管理者设定目标、提供资源并监督结果。FRQ 中若考查团队协作，应结合 Skill 5：制定共享目标、界定角色、激励成员、履行交付。另一个高频考点是「集中化 vs 分权化」的权衡：集中化保证一致性与控制，分权化提升响应速度与本地适应性。答题时应结合情境（如企业规模、环境变化速度）给出有条件的判断，而非断言某一种结构普遍最优。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>管理跨度 = 直接下属人数</code></div>
+<div>· <code>指挥链：从高层到基层的正式汇报路径</code></div>
+<div>· <code>授权 = 下放权力 + 明确责任 + 配套问责</code></div>
+<div>· <code>组织结构：职能制 / 事业部制 / 矩阵制</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-8">
+<header><span class="tno">TOPIC 1.8</span><h3>Supply Chains <span class="cn">/ 供应链</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述供应链各环节，解释供应链决策如何影响成本、质量与风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>供应链涵盖从原材料采购、生产、仓储、物流到最终交付消费者的完整网络。</li>
+<li>供应链管理追求在成本、速度、质量与韧性之间取得平衡。</li>
+<li>库存持有成本与缺货成本存在权衡，安全库存用于缓冲需求波动。</li>
+<li>供应链中断（自然灾害、地缘冲突、供应商破产）是重大运营风险。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>供应链是「把正确产品以正确成本在正确时间送到正确地点」的系统工程。Pearson 1860 这类制造企业的案例说明，采购、生产排程、库存与配送环环相扣：任一环节的延误都会沿链条放大（牛鞭效应）。管理中的核心权衡是库存：持有过多库存占用资金并产生仓储与损耗成本，过少则面临缺货与失去销售的风险，因而需要安全库存与再订货点模型。准时制（JIT）通过精简库存降低成本，却削弱了对中断的缓冲——这正是效率与韧性之间的经典取舍。</p>
+<p>典型考法给出供应链中断情境，要求分析影响并提出缓解策略。易混点是把供应链理解为单纯的「物流运输」——它同时涉及采购策略、供应商关系、库存政策与信息流转。FRQ 第 4 题可能要求在「单一低成本供应商」与「多源采购」之间决策，考生应建立标准（单位成本、供应可靠性、中断风险、转换成本）逐项比较。高分答案还会提到供应链可视化与备份方案的价值。答题时把「环节—成本或风险—缓解措施」串联成因果链，并适当引用定量指标（如库存周转率、缺货率），比空谈「加强管理」更具说服力。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>库存周转率 = 销售成本 ÷ 平均库存</code></div>
+<div>· <code>再订货点 = 平均日需求 × 提前期 + 安全库存</code></div>
+<div>· <code>持有成本 vs 缺货成本：库存权衡</code></div>
+<div>· <code>牛鞭效应：需求波动沿供应链放大</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Business</b></td><td>企业</td><td>为创造价值并获取收入而组织的经济实体，可采用独资、合伙、公司等形式。</td></tr>
+<tr><td class="en"><b>Competitive Advantage</b></td><td>竞争优势</td><td>企业相对对手的有利条件，来源包括成本领先、差异化与集中化。</td></tr>
+<tr><td class="en"><b>Market</b></td><td>市场</td><td>由买方与卖方构成、通过供求互动决定价格与交易的系统。</td></tr>
+<tr><td class="en"><b>PESTEL</b></td><td>宏观环境分析</td><td>政治、经济、社会、技术、环境、法律六类外部因素的分析框架。</td></tr>
+<tr><td class="en"><b>Mission Statement</b></td><td>使命陈述</td><td>说明企业存在目的与当前业务范围的正式表述。</td></tr>
+<tr><td class="en"><b>Vision Statement</b></td><td>愿景陈述</td><td>描绘企业未来期望状态、用于凝聚共识与引导决策的表述。</td></tr>
+<tr><td class="en"><b>Stakeholder</b></td><td>利益相关者</td><td>受企业活动影响或能影响企业的个人与群体，如员工、顾客、股东与社区。</td></tr>
+<tr><td class="en"><b>Business Ethics</b></td><td>商业伦理</td><td>指导企业决策与行为的道德原则，强调诚信、公平与责任。</td></tr>
+<tr><td class="en"><b>Organizational Structure</b></td><td>组织结构</td><td>部门划分、指挥链与管理跨度的制度安排。</td></tr>
+<tr><td class="en"><b>Supply Chain</b></td><td>供应链</td><td>从原材料到最终交付消费者的采购、生产、仓储与物流网络。</td></tr>
+<tr><td class="en"><b>Market Opportunity</b></td><td>市场机会</td><td>尚未被充分满足的客户需求或可被开发的市场空白。</td></tr>
+<tr><td class="en"><b>Corporate Social Responsibility</b></td><td>企业社会责任</td><td>企业在创造利润之外对社会与环境承担的自愿性义务。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 20–30%</span>
+<h2>Marketing<span class="cn">市场营销</span></h2>
+<p class="unit-meta">建议课时 ~34 课时 · 官方选择题权重 20–30% · 共 7 个 Topic</p>
+<p class="unit-intro">本单元聚焦企业如何把价值传递给顾客，是营销组合（4P）与消费者行为的系统展开。2.1–2.2 讲市场细分、目标定位与消费者决策；2.3 讲市场研究如何支撑决策；2.4–2.7 依次拆解产品、价格、渠道与促销。官方案例含 Token of Trust、Gong cha、New Coke、siggi's、Sega、Stanley 与 Hestia Construction，其中「新可乐」是营销研究误判的经典反面教材。关键在于把 4P 视为相互制约的整体：定价须考虑顾客感知价值、渠道可达性与竞争态势，促销须与品牌定位一致。本单元主要对应概念应用与沟通技能，并大量考查数据解读。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>关联技能 / 案例</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Marketing to Customers</td><td>面向顾客的营销</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Consumer Behavior</td><td>消费者行为</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Market Research</td><td>市场研究</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Product</td><td>产品</td><td><code>2 Entrepreneurship</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">Price</td><td>价格</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Place and Channels</td><td>分销地点与渠道</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Promotion and Marketing Communications</td><td>促销与营销传播</td><td><code>4 Communication</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Marketing to Customers <span class="cn">/ 面向顾客的营销</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释市场细分、目标市场选择与定位（STP），说明以顾客为中心的营销逻辑。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>营销的核心是创造、沟通、交付并交换对顾客有价值的产品或服务。</li>
+<li>STP 框架：市场细分（Segmentation）→ 目标市场选择（Targeting）→ 市场定位（Positioning）。</li>
+<li>细分变量包括人口、地理、心理与行为维度；目标市场选择须评估规模与盈利性。</li>
+<li>定位通过在顾客心智中占据差异化位置，使品牌区别于竞争者。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>营销不是「把东西卖出去」，而是「先理解需求，再创造并传递价值」。STP 是其骨架：先把异质市场按人口、地理、心理、行为变量切成同质子群，再评估各子群的规模、增长与盈利性并选定目标，最后设计差异化定位。Token of Trust 的案例说明，聚焦特定信任诉求的顾客群体并清晰定位，能比大众化宣传更有效。定位常用感知图（perceptual map）表达，即在「价格—质量」等维度上寻找竞争空白。价值主张则回答「顾客为何选你而非对手」，是连接 STP 与 4P 的桥梁。</p>
+<p>考法上，题目可能给出顾客数据，要求选择细分变量或判断目标市场是否具吸引力。易混点是把「市场细分」与「目标市场选择」混为一谈——前者是切分，后者是取舍。FRQ 第 3 题（商业概念应用）常要求解释某企业如何定位以应对竞争，高分答案应写出 STP 链条：细分的依据、为何选该目标、差异化定位的具体内容。数据题可能给出年龄、收入与购买频次表，要求识别最有价值细分并计算其占比。答题要用具体数据支撑，避免使用「年轻人更喜欢」这类无依据的泛化结论。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>STP：细分 → 目标 → 定位</code></div>
+<div>· <code>市场细分变量：人口 / 地理 / 心理 / 行为</code></div>
+<div>· <code>价值主张 = 目标顾客 + 差异化利益 + 理由</code></div>
+<div>· <code>感知图：在关键维度上定位品牌</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Consumer Behavior <span class="cn">/ 消费者行为</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述消费者购买决策过程，解释心理、社会与文化因素对购买的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>消费者决策过程通常为：需求认知 → 信息搜索 → 方案评估 → 购买决策 → 购后评价。</li>
+<li>影响因素包括文化、社会阶层、参照群体、家庭、动机、感知、学习与态度。</li>
+<li>消费者可能受认知偏差与情绪驱动，未必总能做出「理性最优」选择。</li>
+<li>认知失调（购后后悔）是企业需通过售后沟通加以缓解的现象。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>消费者行为研究「人为何买、如何买、买后如何」。经典决策链从需求认知开始：实际状态与理想状态的差距触发搜索，消费者在可得方案间比较，做出购买并进入购后评价。Gong cha 通过口味定制与社交场景营造影响消费者的感知与动机；New Coke 则因忽视消费者对经典配方的情感依恋而遭遇强烈抵制，说明态度与习惯的力量常超过理性口味测试。影响购买的因素分三层：文化（价值观与习俗）、社会（参照群体与家庭）、个人心理（动机、感知、学习、态度）。理解这些有助于解释为何「更好喝」未必带来「更愿买」。</p>
+<p>典型考法给出消费者调查或失败案例，要求解释行为背后的因素。易混点是把消费者当成完全理性的「经济人」——现实中禀赋效应、从众、锚定等偏差普遍存在。FRQ 第 3 题可能要求用消费者行为原理解释营销活动成败，答案应点明具体因素（如参照群体影响、认知失调、情感依恋）及作用机制。数据题常给出满意度或品牌偏好调查，要求识别模式并提出营销启示。答题要把「因素—心理机制—行为结果」写成因果链，并引用材料中的具体证据，避免只贴「消费者偏好变了」这类空泛标签。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>决策五阶段：需求认知 → 搜索 → 评估 → 购买 → 购后</code></div>
+<div>· <code>影响因素：文化 / 社会 / 个人 / 心理</code></div>
+<div>· <code>认知失调：购后对选择合理性的不安</code></div>
+<div>· <code>参照群体：影响个体态度的他人群体</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Market Research <span class="cn">/ 市场研究</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分一手与二手数据，说明市场研究流程及其在决策中的作用与局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一手数据由研究者直接收集（问卷、访谈、观察、实验）；二手数据来自既有资料（行业报告、统计数据）。</li>
+<li>研究流程：界定问题 → 设计研究 → 收集数据 → 分析 → 形成建议。</li>
+<li>抽样须具代表性，样本偏差与问题措辞偏差会扭曲结论。</li>
+<li>研究为决策提供证据但不能替代判断，须结合情境与成本考量。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>市场研究是把「不确定的猜测」转化为「有依据的判断」的过程。New Coke 的失败是教科书级案例：公司在盲测中得到偏好新配方的结论，却忽略了测试未覆盖情感依恋与品牌身份，也忽视了消费者「不愿改变」的惯性，最终被迫恢复经典配方。这提醒我们，研究设计必须与研究问题匹配：盲测适合比较口味，却无法测量情感忠诚。一手数据针对性强但成本高，二手数据获取快但可能过时或不完全贴合。抽样代表性、问卷措辞、回答偏差都会影响信度与效度，研究者必须警惕「数字看起来精确却答非所问」。</p>
+<p>考法上，题目常给出一项研究的描述，要求指出其局限或改进设计。易混点是把「样本量大」等同于「研究可靠」——大样本若存在系统性偏差，结论依然错误（New Coke 的调查样本并不小）。FRQ 第 3 题可能要求解释市场研究如何帮助做出战略决策并说明风险，高分答案应体现「研究问题—方法—局限—对决策的影响」的完整链条。数据题可能给出调查百分比，要求计算并按细分解读。答题时应强调研究是决策的输入而非替代品，结合 Skill 3.C 的决策标准说明如何把证据纳入方案评估。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>一手数据 vs 二手数据</code></div>
+<div>· <code>研究流程：问题 → 设计 → 收集 → 分析 → 建议</code></div>
+<div>· <code>样本代表性 + 问题措辞 = 数据质量关键</code></div>
+<div>· <code>信度（一致性） vs 效度（测得对）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Product <span class="cn">/ 产品</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>2 Entrepreneurship</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明产品的核心、实际与延伸层次，解释产品组合与生命周期管理。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>产品包含核心利益、实际产品与延伸产品三个层次。</li>
+<li>产品组合指企业提供产品线的宽度、长度与深度；产品生命周期含引入、成长、成熟、衰退四阶段。</li>
+<li>品牌、包装与差异化赋予产品感知价值，品牌资产带来溢价能力。</li>
+<li>新产品开发需经创意筛选、概念测试、试销与商业化等阶段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>营销学中的「产品」远超实体物品：核心利益是顾客真正购买的价值（如「清凉解渴」），实际产品是具体功能与形式，延伸产品含售后、保修与品牌体验。siggi's 以高蛋白、低糖的差异化定位在酸奶市场立足，说明产品差异化须落到可感知的属性与清晰的价值主张。产品生命周期各阶段营销策略不同：引入期重在认知与试用，成长期重在份额与渠道扩张，成熟期重在差异化与防守，衰退期则考虑收割或退出。品牌资产是长期积累的无形价值，它使顾客愿意为熟悉的品牌支付溢价，并降低新产品的推广成本。</p>
+<p>考法上，题目可能给出产品销售数据，要求判断所处生命周期阶段并建议策略。易混点是把「销量下降」一律判为衰退——暂时的下滑可能是竞争或季节性波动，须结合品类趋势判断。FRQ 第 1 题（商业画布验证）常围绕产品创意展开，考生要说明如何用假设检验验证产品是否被市场接受。答题应把「生命周期阶段 — 目标 — 营销策略」对应起来，并引用具体数据（增长率、利润率、市场份额）。对于新产品开发，高分答案会强调早筛早停以降低失败成本，而不是等到上市才发现需求不足。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>产品三层次：核心利益 / 实际产品 / 延伸产品</code></div>
+<div>· <code>产品生命周期：引入 → 成长 → 成熟 → 衰退</code></div>
+<div>· <code>品牌资产 = 品牌认知 + 联想 + 感知质量 + 忠诚</code></div>
+<div>· <code>产品线宽度 / 长度 / 深度</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>Price <span class="cn">/ 价格</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释主要定价方法、需求价格弹性与心理定价，说明定价对利润的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>定价方法包括成本加成定价、需求导向定价与竞争导向定价。</li>
+<li>需求价格弹性衡量需求量对价格变动的敏感程度，弹性大于 1 时降价可增加总收入。</li>
+<li>心理定价（如 9.99 元）与撇脂、渗透定价是常见策略。</li>
+<li>价格须覆盖成本并反映顾客感知价值，同时考虑竞争与渠道利益。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>定价直接决定单位边际贡献，是利润最敏感的杠杆之一。成本加成定价在单位成本上加固定百分比，简单但忽视需求；需求导向定价依据顾客愿付价格；竞争导向定价参照对手（如 Sega 在游戏机市场的定价博弈）。需求价格弹性 = 需求量变动百分比 ÷ 价格变动百分比：当弹性绝对值大于 1（富有弹性），降价带来的销量增长可抵消单价下降、总收入上升；缺乏弹性时则相反。撇脂定价先定高价收割早期采用者再逐步降价，渗透定价则以低价快速抢占份额。定价还须给渠道留出利润空间，否则分销激励不足。</p>
+<p>典型考法给出价格与销量数据，要求计算弹性并预测调价对收入的影响。易混点是把「降价一定增加销量」当作真理——缺乏弹性时降价反而减少总收入，且可能引发价格战。FRQ 第 4 题常要求在「高价差异化」与「低价渗透」之间决策，考生应建立标准（目标客群价格敏感度、成本结构、竞争反应、品牌定位）逐项比较。计算题要注意弹性用百分比而非绝对值直接比较，并区分「收入」与「利润」——收入上升不等于利润上升，还须扣减变动与固定成本。答题应把弹性结论与具体数字结合。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>需求价格弹性 = 需求量变动% ÷ 价格变动%</code></div>
+<div>· <code>成本加成价格 = 单位成本 × (1 + 加成率)</code></div>
+<div>· <code>边际贡献 = 价格 − 单位变动成本</code></div>
+<div>· <code>总收入 = 价格 × 销量</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Place and Channels <span class="cn">/ 分销地点与渠道</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明分销渠道类型与渠道管理，解释渠道选择对可达性与客户体验的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>分销渠道指产品从生产者转移到消费者的路径，含直接渠道与间接渠道。</li>
+<li>渠道成员包括批发商、零售商、经销商与物流服务商，各自承担不同功能。</li>
+<li>密集分销、选择性分销与独家分销适用于不同产品与目标。</li>
+<li>全渠道（omnichannel）整合线上与线下，追求一致的顾客体验。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>「place」解决的是「顾客在哪里能买到」的问题。直接渠道（品牌官网、直营店）控制力强、利润留存高，但覆盖有限；间接渠道借助批发商与零售商快速铺货，却让渡部分利润与控制权。Stanley 的爆红既靠产品创新，也靠精准选择渠道与社交种草形成可达性。渠道强度选择取决于产品类型：日用品适合密集分销（随处可买），专业品适合选择性分销，奢侈品适合独家分销以维持稀缺感。全渠道零售把线上便捷与线下体验融合，要求库存与信息在各触点一致，否则会造成价格冲突与顾客困惑。</p>
+<p>考法上，题目可能给出产品特性与目标客户，要求选择合适的分销策略。易混点是把「渠道越多越好」——过度铺货可能稀释品牌定位、引发渠道冲突并抬高管理成本。FRQ 第 3 题常要求解释渠道决策如何帮助企业达成目标，高分答案应写出「产品与客群特征—渠道选择—可达性与成本—对销售的影响」的逻辑。数据题可能给出各渠道的转化率与成本，要求计算渠道效率并推荐资源分配。答题时要体现渠道与 4P 其他要素的联动：高端定位配独家渠道，低价渗透配密集渠道，避免各要素相互矛盾。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>渠道类型：直接 vs 间接</code></div>
+<div>· <code>分销强度：密集 / 选择性 / 独家</code></div>
+<div>· <code>渠道利润率 = 零售价 − 批发价</code></div>
+<div>· <code>全渠道：线上线下体验一致</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Promotion and Marketing Communications <span class="cn">/ 促销与营销传播</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>4 Communication</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明促销组合要素与整合营销传播，能针对不同受众设计恰当沟通内容。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>促销组合含广告、人员推销、销售促进、公共关系与直复营销。</li>
+<li>整合营销传播（IMC）要求各触点传递一致的品牌信息。</li>
+<li>沟通须明确目标受众、核心信息与期望行动（AIDA：注意—兴趣—欲望—行动）。</li>
+<li>数字营销（社交媒体、内容营销、 influencer）强调可测量与互动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>促销的本质是「有目的地沟通」。Hestia Construction 的案例说明，即使是传统行业，清晰的价值传达与可信的证据也能显著影响客户决策。促销组合各工具各有所长：广告覆盖广但成本高，人员推销适合复杂或高价产品，销售促进（折扣、赠品）短期刺激明显但可能损害品牌，公共关系建立长期信任，直复营销可精准衡量响应。整合营销传播强调所有触点「用一个声音说话」，避免官网、社媒与门店信息相互矛盾。AIDA 模型描述沟通效果层级：先吸引注意，再激发兴趣与欲望，最后促成行动，这为设计信息与衡量效果提供框架。</p>
+<p>考法上，题目可能给出目标受众与预算，要求选择促销工具并说明理由。易混点是把「促销」等同于「打折」——价格刺激只是销售促进一种，品牌建设与长期关系同样重要。FRQ 中若考查沟通技能（Skill 4），评分看重「受众—目的—信息—渠道—格式」的匹配：为特定受众创作恰当、准确、易获取的内容，并以可视化或规范格式呈现数据。答题应指出如何衡量沟通效果（触达率、转化率、品牌提及度），而非只描述活动内容。把促销决策与定位、目标客群挂钩，体现 4P 的整体一致性，是高分关键。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>促销组合：广告 / 人员推销 / 销售促进 / 公关 / 直复</code></div>
+<div>· <code>AIDA：注意 → 兴趣 → 欲望 → 行动</code></div>
+<div>· <code>IMC 整合营销传播：一致的品牌声音</code></div>
+<div>· <code>触达率 / 转化率：沟通效果指标</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Marketing</b></td><td>市场营销</td><td>创造、沟通、交付并交换对顾客有价值的产品或服务的过程。</td></tr>
+<tr><td class="en"><b>Segmentation, Targeting, Positioning</b></td><td>市场细分、目标选择与定位</td><td>STP 框架：切分市场、选择目标子群、在顾客心智中确立差异化位置。</td></tr>
+<tr><td class="en"><b>Target Market</b></td><td>目标市场</td><td>企业选择重点服务的特定顾客群体。</td></tr>
+<tr><td class="en"><b>Consumer Behavior</b></td><td>消费者行为</td><td>消费者在需求认知、信息搜索、购买与购后评价中的心理与社会过程。</td></tr>
+<tr><td class="en"><b>Market Research</b></td><td>市场研究</td><td>系统收集、分析市场与消费者信息以支持决策的过程。</td></tr>
+<tr><td class="en"><b>Primary Data</b></td><td>一手数据</td><td>研究者直接从研究对象收集的原始数据，如问卷与访谈。</td></tr>
+<tr><td class="en"><b>Secondary Data</b></td><td>二手数据</td><td>利用他人已收集整理的既有资料，如行业报告与统计数据。</td></tr>
+<tr><td class="en"><b>Marketing Mix (4P)</b></td><td>营销组合（4P）</td><td>产品、价格、渠道、促销四类可控营销要素的组合。</td></tr>
+<tr><td class="en"><b>Product Life Cycle</b></td><td>产品生命周期</td><td>产品经历引入、成长、成熟与衰退的阶段序列。</td></tr>
+<tr><td class="en"><b>Price Elasticity of Demand</b></td><td>需求价格弹性</td><td>需求量变动百分比与价格变动百分比之比，衡量价格敏感度。</td></tr>
+<tr><td class="en"><b>Brand Equity</b></td><td>品牌资产</td><td>由认知、联想、感知质量与忠诚构成的品牌无形价值。</td></tr>
+<tr><td class="en"><b>Promotion Mix</b></td><td>促销组合</td><td>广告、人员推销、销售促进、公关与直复营销等沟通工具的搭配。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 25–35%</span>
+<h2>Personal Saving and Borrowing / Business Finance and Accounting<span class="cn">个人储蓄借贷 / 企业财务与会计</span></h2>
+<p class="unit-meta">建议课时 ~35 课时 · 官方选择题权重 25–35% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元是全书分量最重、官方权重最高（25–35%）的一章，且结构特殊：官方明确分为 Part 1（Personal Saving and Borrowing，个人储蓄与借贷，含 3.1–3.2）与 Part 2（Business Finance and Accounting，企业财务与会计，含 3.3–3.9），Topic 编号连续为 3.1–3.9。Part 1 讲复利、现值、信用与债务；Part 2 从会计与财务管理切入费用、资本，再逐一精讲损益表、资产负债表、现金流量表与财务报告伦理。配套案例有 DK Coffee Lab（分三部分）、Hershey、DCH、AANE 与 Yardley。重点是把「资产 = 负债 + 净资产」与三表勾稽关系打通，并理解个人理财决策与企业财务决策共享的「权衡当前与未来」逻辑。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>关联技能 / 案例</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Saving for Future Purchases</td><td>为未来购买而储蓄</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Borrowing, Credit, and Debt</td><td>借贷、信用与债务</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Accounting and Financial Management</td><td>会计与财务管理</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Business Expenses</td><td>企业费用</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Financial Capital</td><td>金融资本</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">The Income Statement</td><td>损益表</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">The Balance Sheet and Net Worth</td><td>资产负债表与净资产</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">The Cash Flow Statement</td><td>现金流量表</td><td><code>1 Concept Application</code></td></tr>
+<tr><td><a href="#t3-3-9">3.9</a></td><td class="en">Ethics and Financial Reporting</td><td>伦理与财务报告</td><td><code>3 Decision Making</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Saving for Future Purchases <span class="cn">/ 为未来购买而储蓄</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用单利、复利与现值概念，解释储蓄目标规划与货币时间价值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>单利仅对本金计息（I = P × r × t）；复利对本金与累计利息计息，产生指数增长。</li>
+<li>现值（PV）把未来金额按折现率折算到今天，终值（FV）把今天金额推算到未来。</li>
+<li>复利频率越高、时间越长，终值越大；72 法则可估算本金翻倍所需年数。</li>
+<li>储蓄目标规划须明确目标金额、期限、收益率与每期所需储蓄额。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>货币时间价值是个人理财的基石。单利 I = P × r × t 线性增长，复利 A = P(1+r)^n 则指数增长——差别在「利滚利」。例如 10000 元按 6% 年复利 10 年约为 17908 元，而单利仅 16000 元，差额来自利息再投资。现值 PV = FV ÷ (1+r)^n 回答「为了 n 年后得到某笔钱，今天需存多少」，是教育金、购房首付规划的核心工具。72 法则给出近似翻倍年数约等于 72 ÷ 年利率百分数，便于快速心算。理解这些工具，才能把「我想未来买什么」转化为「现在每月该存多少」的可执行计划。</p>
+<p>考法上，FRQ 第 2 题（个人理财）常给出目标金额、期限与利率，要求计算现值或每期储蓄并解释策略。易混点是把名义利率与实际利率混淆——通胀会侵蚀购买力，实际利率约等于名义利率减通胀率。计算时还要核对复利频率：年复利、月复利的期数与每期利率不同。答题须展示公式、代入与单位，不能只给结果。高分答案还会比较「现在多存」与「延后少存」的权衡，并说明收益率的微小差异经长期复利被放大，强调尽早开始储蓄的价值。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>单利 I = P × r × t</code></div>
+<div>· <code>复利终值 A = P(1+r)^n</code></div>
+<div>· <code>现值 PV = FV ÷ (1+r)^n</code></div>
+<div>· <code>72 法则：翻倍年数 ≈ 72 ÷ 年利率%</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Borrowing, Credit, and Debt <span class="cn">/ 借贷、信用与债务</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释信用与债务成本，比较贷款方案并说明理性借贷与偿债规划。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>信用使消费者今 consumption 未来偿还，成本以利率与费用体现。</li>
+<li>APR（年化百分率）反映含费用的年度融资成本，是跨方案比较的标准指标。</li>
+<li>分期偿还贷款中，早期还款更多用于付息、后期更多用于还本（摊销）。</li>
+<li>债务负担率与信用评分影响借款资格与利率；过度负债挤出储蓄与目标达成。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>借贷的本质是「用未来的钱满足当前需求」，代价是利息与费用。比较贷款不能只看月供，须看 APR（含手续费的年化成本）与总还款额。等额本息摊销中，每月还款额固定，但早期利息占比高、本金还得慢，这与很多人的直觉相反。信用评分由还款记录、负债率、信用历史长度等构成，评分高者获得更低利率。FRQ 第 2 题常给出两份贷款方案（如不同利率与期限），要求计算总利息并推荐方案，这正对应 Skill 3 的决策标准与比较。理性借贷要求把月供纳入预算，并确保应急金不被债务挤占。</p>
+<p>易混点：把「月供低」误当成「成本低」——期限拉长会降低月供却可能大幅增加总利息。另一个常见错误是忽视复利对债务的放大：信用卡最低还款会让余额长期滚动，实际成本远高于名义利率。答题时要用具体数字算清总利息与总还款，再结合情境（收入稳定性、其他目标）给出建议。高分答案会提到「先还高息债」的策略，以及再融资或提前还款对总成本的影响，体现把数学计算转化为个人财务决策的能力。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>APR ≈ 年度总成本 ÷ 贷款本金</code></div>
+<div>· <code>等额本息月供 = P × r ÷ [1 − (1+r)^(−n)]</code></div>
+<div>· <code>总利息 = 月供 × 期数 − 本金</code></div>
+<div>· <code>债务负担率 = 月债务还款 ÷ 月收入</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Accounting and Financial Management <span class="cn">/ 会计与财务管理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明会计恒等式与三大报表的作用，理解财务管理在资源配置中的角色。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>会计恒等式：资产 = 负债 + 所有者权益（净资产），是复式记账与资产负债表的基础。</li>
+<li>复式记账要求每笔交易至少影响两个账户，借贷金额始终相等。</li>
+<li>财务管理关注资金筹集（融资）与资金投放（投资）及营运资金管理。</li>
+<li>三大报表（损益表、资产负债表、现金流量表）从不同角度反映企业经营状况。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>会计是「商业的语言」。会计恒等式资产 = 负债 + 所有者权益贯穿全部账务：企业拥有的资源（资产）要么来自债权人（负债），要么来自所有者（权益）。复式记账让每笔交易在两个账户同时记录且借贷平衡，从而自我校验。财务管理则回答两个问题：钱从哪里来（债务或股权融资）、钱往哪里投（长期资产与营运资金）。DK Coffee Lab 这类案例把记账、报表与决策串起来：从记录日常交易到生成报表，再到用数据评估经营，体现会计信息如何支撑管理。理解恒等式是读懂三大报表的前提。</p>
+<p>考法上，题目可能给出若干交易，要求判断对资产、负债、权益的影响或验证恒等式是否平衡。易混点是把「支出」与「费用」等同：资本性支出形成资产、当期费用才进入损益表，这直接影响利润与现金流的不同步。FRQ 第 3 题可能给出数据要求用会计恒等式推断缺失项目（如已知资产与负债求权益）。答题要逐笔分析交易对各要素的增减方向，保持借贷相等。高分答案会指出会计信息的局限性——历史成本计量、需要判断与估计，因此报表数字并非绝对精确，须结合附注与管理层讨论解读。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>会计恒等式：资产 = 负债 + 所有者权益</code></div>
+<div>· <code>复式记账：每笔交易借贷必相等</code></div>
+<div>· <code>营运资金 = 流动资产 − 流动负债</code></div>
+<div>· <code>ROI = 收益 ÷ 投资 × 100%</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Business Expenses <span class="cn">/ 企业费用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分固定成本与变动成本，解释成本性态对利润与决策的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>固定成本不随产量变化（如租金），变动成本随产量成比例变化（如原材料）。</li>
+<li>混合成本兼具固定与变动成分；总成本 = 固定成本 + 单位变动成本 × 产量。</li>
+<li>毛利 = 收入 − 销售成本；营业利润 = 毛利 − 营业费用。</li>
+<li>区分可控与不可控成本有助于责任中心考核与短期决策。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>成本性态是理解利润行为的关键。固定成本（租金、管理人员薪酬）在一定产量范围内不随产量变化，变动成本（原材料、计件工资）则随产量成比例增减。DK Coffee Lab Part 1 的案例可用来拆解一家咖啡企业的成本结构：房租与设备属固定，咖啡豆与杯具属变动。这一区分直接决定边际贡献与盈亏平衡点：单价减单位变动成本得单位边际贡献，乘以销量覆盖固定成本后即为利润。短期决策中，固定成本常是「沉没」的，不应影响是否接受追加订单的判断——只要价格高于单位变动成本即可增加利润。</p>
+<p>考法上，题目可能给出成本数据，要求计算盈亏平衡点或评价一项特殊订单。易混点是把平均成本当成决策依据而忽略增量分析：是否接单看的是增量收入与增量成本，而非「是否覆盖全部平均成本」。FRQ 第 4 题可能要求在扩大产量与控制成本之间权衡，考生应建立标准（边际贡献、产能约束、固定成本分摊）再评估。计算题要清楚区分销售成本（直接材料与人工）与营业费用（营销、管理），二者在损益表上分列。答题用具体数字呈现边际贡献与盈亏平衡销量，比泛谈「控制成本」更有力。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>总成本 = 固定成本 + 单位变动成本 × 产量</code></div>
+<div>· <code>单位边际贡献 = 单价 − 单位变动成本</code></div>
+<div>· <code>盈亏平衡销量 = 固定成本 ÷ 单位边际贡献</code></div>
+<div>· <code>毛利 = 收入 − 销售成本</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Financial Capital <span class="cn">/ 金融资本</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较债务与股权融资，解释资本成本与融资决策对控制权与风险的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>金融资本是企业长期资金，主要来源为债务融资与股权融资。</li>
+<li>债务需还本付息但不稀释控制权；股权无需偿还但稀释所有权并分享利润。</li>
+<li>资本成本是投资者要求的回报率，用于评估投资项目是否创造价值。</li>
+<li>财务杠杆放大收益也放大风险，负债率越高财务风险越大。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>企业筹集长期资金的两条主路是借款（债务）与发行股票（股权）。DK Coffee Lab Part 2 可用来演示扩张融资的选择：举债能保持控制权、利息还有税盾效应，但必须按期还本付息，现金流紧张时风险陡增；发行股票无需偿还，却稀释原有股东权益并需分享未来利润。资本成本是投资者要求的回报率，企业只有把资金投入回报高于资本成本的项目才创造价值，这正是 NPV 决策的基础。财务杠杆（负债）会放大股东收益的波动：经营好时借债提升 ROE，经营差时加速亏损。</p>
+<p>考法上，题目常给出两种融资方案，要求比较利弊并推荐。易混点是把「股权融资免费」——股权同样有成本，即股东要求的回报与稀释代价。FRQ 第 4 题（商业决策）适合考查此点：考生应建立标准（融资成本、控制权影响、偿债风险、现金流匹配）逐项评估再给建议。高分答案会结合企业生命周期：早期现金流不稳定宜少负债，成熟稳定企业可适度举债。计算可能涉及简单资本成本或杠杆对收益的影响，答题要展示假设与推理，避免断言「负债一定不好」或「股权一定更优」。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>资本成本（简化）= 债务成本 × 债务比重 + 股权成本 × 股权比重</code></div>
+<div>· <code>财务杠杆：负债增加放大 ROE 波动</code></div>
+<div>· <code>NPV > 0 表示项目回报超过资本成本</code></div>
+<div>· <code>税盾效应：利息可税前扣除</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>The Income Statement <span class="cn">/ 损益表</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解读损益表结构，计算毛利、营业利润与净利润并分析盈利能力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>损益表反映一定会计期间的经营成果：收入 → 销售成本 → 毛利 → 营业费用 → 营业利润 → 税费 → 净利润。</li>
+<li>权责发生制下，收入在服务完成或商品交付时确认，而非收到现金时。</li>
+<li>毛利率 = 毛利 ÷ 收入；净利率 = 净利润 ÷ 收入，衡量不同层次盈利能力。</li>
+<li>损益表是「时期」报表，需与资产负债表、现金流量表交叉验证。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>损益表（利润表）回答「这段时间赚了多少钱」。其结构自上而下：销售收入减销售成本得毛利，再减营销与管理等营业费用得营业利润，加减其他收支并扣税后得净利润。Hershey 案例可用来练习从披露数据中还原这一链条并计算各项利润率。关键在权责发生制：收入在赚取时确认（如已交付但尚未收款），费用在发生时配比确认，因此净利润与现金流入并不相等。毛利率反映产品本身的盈利空间，净利率则包含费用与税负的全部影响，二者差距揭示费用控制水平。</p>
+<p>考法上，题目给出简化损益表，要求计算缺失项目或评价盈利能力变化。易混点是把「收入增长」等同于「利润增长」——若成本费用增长更快，利润反而下降（呼应 1.1 的增收不增利）。FRQ 第 3 题可能给出两期数据，要求计算毛利率与净利率并解释变动原因（如原料涨价、促销支出增加）。答题要展示计算公式、代入过程，并把数字变化与可能的经营原因对应。高分答案会提醒权责发生制局限：净利润为正也可能现金流为负，故须结合现金流量表判断企业真实健康度。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>毛利 = 收入 − 销售成本</code></div>
+<div>· <code>营业利润 = 毛利 − 营业费用</code></div>
+<div>· <code>净利润 = 营业利润 − 税费 ± 其他收支</code></div>
+<div>· <code>毛利率 = 毛利 ÷ 收入；净利率 = 净利润 ÷ 收入</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>The Balance Sheet and Net Worth <span class="cn">/ 资产负债表与净资产</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解读资产负债表结构，计算净资产与关键财务比率并评估偿债能力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>资产负债表反映某一时点的财务状况，分资产、负债与所有者权益三部分。</li>
+<li>资产按流动性排列：流动资产（现金、应收、存货）在前，长期资产在后；负债按到期日排列。</li>
+<li>净资产（所有者权益）= 资产 − 负债，代表所有者对企业剩余权益。</li>
+<li>流动比率与速动比率衡量短期偿债能力；资产负债率衡量财务杠杆。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>资产负债表是「时点」快照，遵循资产 = 负债 + 所有者权益。DCH 与 DK Coffee Lab Part 3 案例可用于练习读表：左侧（或上半部）列资产，按流动性从现金、应收账款、存货到固定资产；另一侧列负债（流动负债与长期负债）与所有者权益。净资产是资产扣除负债后的余额，属于所有者。比率分析让数字说话：流动比率 = 流动资产 ÷ 流动负债，大于 1 表示短期资产覆盖短期债务；速动比率扣除存货更保守；资产负债率 = 总负债 ÷ 总资产，越高财务风险越大。但这些基准因行业而异，须与同业和自身历史比较。</p>
+<p>考法上，题目给出资产负债表，要求计算净资产或比率并评价财务健康。易混点是把「资产多」等同于「财务好」——若资产多由高负债支撑，净资产可能很薄且风险高。FRQ 第 3 题可能要求用比率诊断企业问题并建议改进（如降低存货、偿还短期债）。计算要严格区分流动与非流动项目。高分答案会指出资产负债表的局限：资产多按历史成本计量、部分无形资产未入账、且只是某一时点状态，须结合损益表与现金流量表并参考附注，才能对企业状况做全面判断。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>资产 = 负债 + 所有者权益</code></div>
+<div>· <code>净资产 = 资产 − 负债</code></div>
+<div>· <code>流动比率 = 流动资产 ÷ 流动负债</code></div>
+<div>· <code>速动比率 = (流动资产 − 存货) ÷ 流动负债</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>The Cash Flow Statement <span class="cn">/ 现金流量表</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>1 Concept Application</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明现金流量表的三大活动类别，解释净利润与经营现金流的差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>现金流量表分经营活动、投资活动与筹资活动三类现金流。</li>
+<li>经营现金流反映主营业务现金收支，是判断企业「自我造血」能力的核心。</li>
+<li>净利润按权责发生制，经营现金流按收付实现制，二者差额来自应收应付与非现金项目。</li>
+<li>自由现金流 ≈ 经营现金流 − 资本支出，衡量可自由支配的现金。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现金流量表回答「现金到底从哪来、到哪去」。AANE 案例可用于追踪三类活动：经营活动含销售收款与供应商付款，投资活动含购置或出售长期资产，筹资活动含借款、还款与股权融资。净利润与经营现金流常不一致：赊销让收入与利润上升却未收现，折旧是非现金费用却减少利润——这些调节项解释了差额。一家企业可能「账面盈利、现金枯竭」，原因多为应收账款高企或存货积压，最终因无法支付到期债务而陷入危机。自由现金流（经营现金流减资本支出）衡量企业在维持资产后可供支配的现金，是估值与分红能力的基础。</p>
+<p>考法上，题目给出简化现金流量表或净利润与现金流数据，要求计算某项活动现金流并解释差异。易混点是把「投资活动现金流为负」当成坏事——成长期企业购置设备导致投资现金流出属正常，关键看经营现金流是否健康。FRQ 第 3 题可能要求结合三表判断企业短期生存能力，高分答案会联立：损益表看盈利、资产负债表看结构、现金流量表看现金，三者互相印证。答题要逐项归类现金流方向，并用具体数字说明净利润到经营现金流的调节过程，避免笼统说「现金流很重要」。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>经营现金流：主营业务现金收支</code></div>
+<div>· <code>投资现金流：长期资产买卖</code></div>
+<div>· <code>筹资现金流：借款 / 还款 / 股权融资</code></div>
+<div>· <code>自由现金流 = 经营现金流 − 资本支出</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-9">
+<header><span class="tno">TOPIC 3.9</span><h3>Ethics and Financial Reporting <span class="cn">/ 伦理与财务报告</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释财务报告的真实公允要求，识别常见盈余管理手法并说明伦理责任。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>财务报告的目标是向使用者提供真实、公允、可比的财务信息。</li>
+<li>常见不当手法包括提前确认收入、隐藏费用、表外融资与激进会计估计。</li>
+<li>会计准则（如 GAAP / IFRS）与审计旨在提高信息可靠性，仍需职业判断。</li>
+<li>管理层、董事会与审计师各负受托责任，操纵报表损害投资者与市场信任。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>财务报告伦理关乎市场信任。Yardley 案例可用于讨论当管理层面临业绩压力时，如何在「如实反映」与「粉饰报表」之间抉择。常见操纵包括：在商品未交付时提前确认收入、把当期费用资本化以抬高利润、通过特殊目的实体把负债移到表外、利用折旧年限或坏账准备等估计「平滑」利润。这些做法往往在形式上不违反规则，却扭曲了经济实质。会计准则与独立审计旨在提高可靠性，但准则留有判断空间，审计也非万能，因此最终依赖管理层的职业操守与治理机制。财务信息的真实性直接决定资本配置效率。</p>
+<p>考法上，题目可能给出一种会计处理，要求判断其是否恰当并说明对报表使用者的影响。易混点是把「合法」等同于「合乎伦理」——许多激进处理游走在灰色地带。FRQ 第 4 题若涉及财务伦理，考生应建立决策标准（真实性、对利益相关者影响、法律合规、长期声誉）逐项评估再推荐。高分答案会指出财务操纵的后果链：短期美化利润 → 误导投资者 → 一旦暴露引发信任危机、股价暴跌乃至法律责任。答题要落到具体对象（投资者、债权人、员工）与可操作的治理措施（审计委员会、内控、举报机制）。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>真实公允：财务信息应如实反映经济实质</code></div>
+<div>· <code>收入确认原则：赚取且可实现时确认</code></div>
+<div>· <code>盈余管理：利用判断空间调节利润</code></div>
+<div>· <code>受托责任：管理层对所有者负诚信义务</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Compound Interest</b></td><td>复利</td><td>对本金和累计利息一并计息，产生指数增长，终值 A = P(1+r)^n。</td></tr>
+<tr><td class="en"><b>Present Value</b></td><td>现值</td><td>将未来金额按折现率折算到当前时点的价值。</td></tr>
+<tr><td class="en"><b>APR</b></td><td>年化百分率</td><td>包含费用的年度融资成本，便于比较不同贷款方案。</td></tr>
+<tr><td class="en"><b>Amortization</b></td><td>摊销</td><td>分期偿还贷款中本金与利息逐期清偿的过程。</td></tr>
+<tr><td class="en"><b>Net Worth</b></td><td>净资产</td><td>资产减去负债后的余额，即所有者权益。</td></tr>
+<tr><td class="en"><b>Accounting Equation</b></td><td>会计恒等式</td><td>资产 = 负债 + 所有者权益，是复式记账的基础。</td></tr>
+<tr><td class="en"><b>Double-Entry Bookkeeping</b></td><td>复式记账</td><td>每笔交易在两个账户以相等金额记录，保持借贷平衡。</td></tr>
+<tr><td class="en"><b>Income Statement</b></td><td>损益表</td><td>反映一定期间收入、费用与利润的时期报表。</td></tr>
+<tr><td class="en"><b>Balance Sheet</b></td><td>资产负债表</td><td>反映某一时点资产、负债与所有者权益的报表。</td></tr>
+<tr><td class="en"><b>Cash Flow Statement</b></td><td>现金流量表</td><td>按经营、投资、筹资三类列示现金流入流出的报表。</td></tr>
+<tr><td class="en"><b>Working Capital</b></td><td>营运资金</td><td>流动资产减流动负债，衡量短期运营资金余量。</td></tr>
+<tr><td class="en"><b>Depreciation</b></td><td>折旧</td><td>将固定资产成本在使用寿命内系统分摊为非现金费用。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 15–20%</span>
+<h2>Management and Strategy<span class="cn">管理与战略</span></h2>
+<p class="unit-meta">建议课时 ~30 课时 · 官方选择题权重 15–20% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元把视角从单项职能转向全局：管理者如何组织团队、衡量绩效并做出战略选择。4.1 讲管理与领导的区别；4.2 讲 KPI 的设计与使用；4.3 讲结构化决策流程；4.4 讲 Porter 五力与 SWOT 两大战略框架。官方案例 Assort Health、Canva、BREAUX Capital、ExpressionMed、Crepes &amp; Waffles 与 Square Meal Feeds 覆盖初创与成长期企业。核心在于把「诊断—决策—落地」串成闭环：先用五力与 SWOT 诊断外部机会威胁与内部优劣势，再用决策标准筛选方案，最后用 KPI 跟踪执行。本单元主要对应决策与协作领导技能。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>关联技能 / 案例</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Management and Leadership</td><td>管理与领导力</td><td><code>5 Collaboration</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Evaluating Performance Using KPIs</td><td>用 KPI 评估绩效</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Strategy and Decision Making</td><td>战略与决策</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Strategic Frameworks: Porter’s Five Forces and SWOT Analysis</td><td>战略框架：波特五力与 SWOT 分析</td><td><code>3 Decision Making</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Management and Leadership <span class="cn">/ 管理与领导力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>5 Collaboration</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分管理与领导职能，说明领导风格与团队激励对绩效的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>管理含计划、组织、领导与控制四大职能；领导侧重影响与激励他人实现共同目标。</li>
+<li>领导风格包括指令型、民主型、放任型与变革型，效果取决于情境与团队成熟度。</li>
+<li>激励理论如马斯洛需求层次、赫茨伯格双因素与期望理论解释员工动力来源。</li>
+<li>有效沟通、授权与团队建设是管理者协调资源达成目标的关键手段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>管理与领导相关而不同：管理强调秩序与效率（计划、组织、控制），领导强调方向与感召（描绘愿景、激励追随）。Assort Health 与 Canva 的案例显示，成长型企业既需要流程化管理保证执行，也需要变革型领导凝聚团队应对快速变化。领导风格无绝对优劣：指令型适合新手或危机，民主型提升参与感与创意，放任型适合高度自主的专家团队。激励方面，赫茨伯格双因素理论提醒：薪酬、工作条件等保健因素只能防不满，成就感、认可与责任等激励因素才能真正激发投入。理解这些有助于解释为何「加薪未必提升士气」。</p>
+<p>考法上，题目可能给出某团队士气低落或效率不高的情境，要求诊断管理或领导问题并提出改进。易混点是把「管理者」与「领导者」完全对立——现实中二者常由同一人承担，关键是具体情境下侧重哪种行为。FRQ 若考查协作技能（Skill 5），高分答案应体现：制定共享目标、界定角色职责、实施激励策略、跟进交付成果。答题要把理论落到具体措施（如参与式决策、认可机制、清晰反馈），并结合团队成熟度与任务性质说明为何选择某种风格，避免只给理论标签而不解释机制。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>管理四职能：计划 / 组织 / 领导 / 控制</code></div>
+<div>· <code>领导风格：指令 / 民主 / 放任 / 变革</code></div>
+<div>· <code>马斯洛需求层次：生理 → 安全 → 归属 → 尊重 → 自我实现</code></div>
+<div>· <code>赫茨伯格：保健因素 vs 激励因素</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Evaluating Performance Using KPIs <span class="cn">/ 用 KPI 评估绩效</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释 KPI 的设计原则与使用方式，能用关键指标评估目标达成并指导决策。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>KPI（关键绩效指标）是衡量战略目标达成程度的可量化指标。</li>
+<li>好的 KPI 应遵循 SMART 原则并与战略重点对齐，数量宜精不宜多。</li>
+<li>领先指标（如客户获取数）预测未来结果，滞后指标（如利润）反映已发生结果。</li>
+<li>指标须防止「为指标而指标」的短视行为，并关注指标之间的平衡。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>KPI 把抽象战略转化为可跟踪的数字。BREAUX Capital 案例可用于说明如何为投资与运营设定关键指标：收入增长、客户留存、单位经济模型等。设计 KPI 要对齐战略——若目标是提升盈利，核心指标应是利润率或边际贡献而非单纯营收。SMART 原则确保指标具体可衡量、可实现、相关且有时限。领先指标（网站流量、试用转化）能提前预警，滞后指标（净利润、市场份额）确认结果，二者搭配使用。但指标会塑造行为：只考核客服通话数量可能导致草率挂断，因此需平衡质量与数量指标，并定期审视指标是否仍与战略一致。</p>
+<p>考法上，题目可能给出一组指标与战略描述，要求判断哪些 KPI 合适或计算指标值并解读。易混点是把「可测量的都当 KPI」——关键在「关键」，指标须真正驱动目标，过多指标会稀释焦点。FRQ 第 4 题可能要求用 KPI 数据支持一项商业决策，考生应把指标变化与原因、与决策建议连成因果链。数据题要会计算常见指标（客户留存率、转化率、坪效等）并与基准比较。高分答案会指出指标局限：单一指标易被操纵、外部因素影响可比性，因此应结合定性信息与其他指标综合判断，体现 Skill 3.C 的系统评估。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>SMART：具体 / 可衡量 / 可达 / 相关 / 有时限</code></div>
+<div>· <code>客户留存率 = 期末留存客户 ÷ 期初客户 × 100%</code></div>
+<div>· <code>转化率 = 完成目标行为数 ÷ 触达数 × 100%</code></div>
+<div>· <code>领先指标 vs 滞后指标</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Strategy and Decision Making <span class="cn">/ 战略与决策</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用结构化决策流程，建立决策标准并比较备选方案以给出有依据的建议。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>战略决策关注长期方向资源配置；结构化流程提高决策质量与可辩护性。</li>
+<li>PACED 流程：明确问题（Problem）、列出备选（Alternatives）、设定标准（Criteria）、评估（Evaluate）、决策（Decision）。</li>
+<li>决策标准应反映目标与约束，并可按重要性加权。</li>
+<li>推荐方案须以场景中的推理与证据支撑，并说明取舍与风险。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>决策是管理的核心，FRQ 第 4 题（Business Decision）专门考查此能力。ExpressionMed 情境可演示 PACED 流程：先界定「是否推出新产品线」这一问题，再列出备选方案（推出、延后、合作），设定标准（预期利润、所需投资、市场契合度、风险），逐项评估后推荐并论证。建立标准是得分关键：标准必须从题干的目标与约束出发，而非凭空罗列；重要标准可加权以反映优先级。评估要逐方案对照每条标准，用场景中的定量与非定量信息作证据。最后给出明确推荐，并以推理与证据支撑，而非模棱两可。</p>
+<p>易混点是把「列出方案」当成「完成决策」——高分要求明确推荐并说明为何优于替代方案。另一常见失误是标准与题目目标脱节，例如目标是「提升长期客户忠诚」却只按「短期成本最低」评估。PACED 中的「评估」应体现权衡：没有方案在所有标准上都最优，正是取舍产生决策难点。答题要把结构写清楚（问题—备选—标准—评估—推荐），每一步都引用题干证据。高分答案还会指出关键假设与不确定性，并说明在信息变化时应如何调整决策，展现成熟的判断力而非机械套用模板。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>PACED：问题 / 备选 / 标准 / 评估 / 决策</code></div>
+<div>· <code>加权评分：方案得分 = Σ(标准权重 × 该标准评分)</code></div>
+<div>· <code>决策标准应与目标及约束直接对齐</code></div>
+<div>· <code>推荐 = 明确选择 + 推理 + 证据</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Strategic Frameworks: Porter’s Five Forces and SWOT Analysis <span class="cn">/ 战略框架：波特五力与 SWOT 分析</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用波特五力分析行业吸引力，用 SWOT 整合内外因素并提出战略建议。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>波特五力：供应商议价能力、买方议价能力、新进入者威胁、替代品威胁、现有竞争者 rivalry。</li>
+<li>五力越强，行业平均盈利能力越低；分析旨在识别结构性机会与威胁。</li>
+<li>SWOT 整合内部优势（S）与劣势（W）、外部机会（O）与威胁（T）。</li>
+<li>TOWS 矩阵把内外因素交叉，生成 SO / ST / WO / WT 四类战略。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>五力与 SWOT 是战略分析的两大支柱。Crepes &amp; Waffles 与 Square Meal Feeds 案例可用于练习：五力分析行业结构——供应商集中则议价力强、买方集中则压价、进入壁垒低则新进入者威胁大、替代品多则定价受限、竞争激烈则利润被侵蚀。五力决定行业「平均利润池」。SWOT 则把外部环境（机会、威胁，来自 PESTEL 与五力）与内部条件（优势、劣势，如品牌、技术、成本）合于一表。TOWS 矩阵进一步把因素交叉：用优势把握机会（SO）、用优势抵御威胁（ST）、借机会弥补劣势（WO）、防守劣势与威胁（WT），从而生成可执行战略。</p>
+<p>考法上，题目可能给出行业与企业信息，要求用五力判断吸引力或用 SWOT 提出战略。易混点是把 SWOT 做成简单罗列而不做交叉与建议——高分必须落到战略含义。五力分析中要避免「所有力都强」的泛泛判断，须用题干具体证据（如供应商数量、进入壁垒高低）逐力论证。FRQ 第 4 题常要求整合框架：先用五力或 SWOT 诊断，再用决策标准选方案，形成「分析—战略—决策」闭环。答题要把每个因素与具体情境绑定，并说明它如何导向某项战略建议，而非孤立地列出四个字母或五个力。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>波特五力：供应商 / 买方 / 新进入者 / 替代品 / 现有竞争者</code></div>
+<div>· <code>五力强 → 行业盈利潜力低</code></div>
+<div>· <code>SWOT：优势 / 劣势（内部）+ 机会 / 威胁（外部）</code></div>
+<div>· <code>TOWS：SO / ST / WO / WT 四类战略</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Management</b></td><td>管理</td><td>通过计划、组织、领导与控制协调资源以实现组织目标的过程。</td></tr>
+<tr><td class="en"><b>Leadership</b></td><td>领导力</td><td>影响并激励他人朝共同目标努力的能力。</td></tr>
+<tr><td class="en"><b>KPI</b></td><td>关键绩效指标</td><td>衡量战略目标达成程度的可量化指标，应遵循 SMART 原则。</td></tr>
+<tr><td class="en"><b>Leading Indicator</b></td><td>领先指标</td><td>可预测未来结果的指标，如客户获取数。</td></tr>
+<tr><td class="en"><b>Lagging Indicator</b></td><td>滞后指标</td><td>反映已发生结果的指标，如净利润。</td></tr>
+<tr><td class="en"><b>PACED Decision Making</b></td><td>PACED 决策法</td><td>按问题、备选、标准、评估、决策五步结构化决策的流程。</td></tr>
+<tr><td class="en"><b>Decision-Making Criteria</b></td><td>决策标准</td><td>用于系统评估备选方案依据的尺度，应与目标对齐。</td></tr>
+<tr><td class="en"><b>SWOT Analysis</b></td><td>SWOT 分析</td><td>整合内部优势劣势与外部机会威胁的战略分析框架。</td></tr>
+<tr><td class="en"><b>Porter's Five Forces</b></td><td>波特五力</td><td>分析供应商、买方、新进入者、替代品与现有竞争者的行业结构框架。</td></tr>
+<tr><td class="en"><b>TOWS Matrix</b></td><td>TOWS 矩阵</td><td>将内外因素交叉生成 SO、ST、WO、WT 四类战略的工具。</td></tr>
+<tr><td class="en"><b>Delegation</b></td><td>授权</td><td>把决策权与职责下放给下属并配套问责的管理行为。</td></tr>
+<tr><td class="en"><b>Organizational Culture</b></td><td>组织文化</td><td>组织成员共享的价值观、信念与行为规范。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 20–30%</span>
+<h2>Personal Goals, Budgeting, and Investing<span class="cn">个人目标、预算与投资</span></h2>
+<p class="unit-meta">建议课时 ~24 课时 · 官方选择题权重 20–30% · 共 3 个 Topic</p>
+<p class="unit-intro">本单元把理财视角落到个人一生的目标：工作收入、税收、预算、风险管理与长期投资。5.1 讲从税前收入到净收入再到预算；5.2 讲风险识别与保险等管理工具；5.3 讲为教育、住房与退休三大目标储蓄投资。官方说明本单元可在 AP 考试前或后讲授，不单独计入考试权重，但其个人理财内容贯穿 Unit 1–4，并以 FRQ 第 2 题形式考查。核心是建立「目标—预算—应急金—分散投资—复利增长」的个人财务框架，并能用具体数字做储蓄计划与 ROI 计算。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>关联技能 / 案例</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Taxes, Net Income, and Budgeting</td><td>税收、净收入与预算</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Managing Personal Risk</td><td>管理个人风险</td><td><code>3 Decision Making</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Saving and Investing for Education, Housing, and Retirement Goals</td><td>为教育、住房与退休目标储蓄投资</td><td><code>3 Decision Making</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Taxes, Net Income, and Budgeting <span class="cn">/ 税收、净收入与预算</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分总收入与净收入，计算税后收入并制定平衡的收支预算。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>总收入（gross income）为税前全部收入；净收入（net income）为扣除税费后的实得收入。</li>
+<li>常见税种含所得税、社保税与消费税；边际税率适用于相应收入区间。</li>
+<li>预算按收入减去固定支出与可变支出，盈余用于储蓄投资，赤字则需调整。</li>
+<li>量入为出、优先储蓄（先付给自己）与应急金是稳健预算的原则。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>理财规划从弄清「真正到手多少钱」开始。总收入是税前全部报酬，净收入还要扣除联邦与州所得税、社保等。边际税率只适用于落入该区间的那部分收入，而非全部收入——这是常见误解。预算把净收入分配到固定支出（房租、贷款月供）、可变支出（餐饮、娱乐）与储蓄投资。50/30/20 法则提供简易框架：50% 用于必要开支、30% 用于想要、20% 用于储蓄与偿债。预算的意义在于把模糊的「钱去哪了」变成可控的分配决策，并为目标融资。应急金通常存 3–6 个月必要开支，防止意外支出打乱计划或迫使高息借贷。</p>
+<p>考法上，FRQ 第 2 题常给出某人的收入、支出与目标，要求计算净收入、判断收支差额并提出调整建议。易混点是把「净收入」与企业损益表的「净利润」混用——个人净收入是税后实得。计算边际税要分段累加，不能简单地用最高税率乘全部收入。答题要展示计算并据此给出具体建议（如削减某类可变支出、提高储蓄率）。高分答案会把预算与目标挂钩：说明增加的储蓄如何流向应急金或投资账户，并指出预算需要定期复核以应对收入或支出变化，体现动态调整的思维。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>净收入 = 总收入 − 税费</code></div>
+<div>· <code>边际税率：仅对落入该区间的收入适用</code></div>
+<div>· <code>盈余 = 净收入 − 总支出</code></div>
+<div>· <code>50/30/20：必要 / 想要 / 储蓄偿债</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Managing Personal Risk <span class="cn">/ 管理个人风险</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别个人面临的风险，说明保险等风险管理工具与应急金的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>个人风险包括健康、意外、财产、责任与寿命（收入中断）风险。</li>
+<li>风险管理四步：识别 → 评估（概率与损失）→ 选择工具 → 监控调整。</li>
+<li>保险通过缴费把大额不确定损失转移给保险公司，核心是风险转移而非投资。</li>
+<li>免赔额、自我保险与应急金是自负风险的方式，需与保险搭配。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>风险管理的目标是用可承受的成本防范毁灭性损失。个人面临的风险包括疾病、意外、财产损毁、责任诉讼与过早死亡导致的收入中断。处理风险的策略有四种：规避（不从事高风险活动）、降低（装烟雾报警器）、转移（买保险）、自留（用应急金承担小额损失）。保险的本质是风险转移与损失分摊：投保人交保费，把小概率大损失换成了确定的小额支出。理解免赔额与保费的关系很重要：免赔额越高，保费越低，但自付部分越多。应急金则是「自我保险」的第一道防线，用于覆盖免赔额与短期收入中断。</p>
+<p>考法上，题目可能描述某人财务状况，要求识别其主要风险并建议合适的保险或防范措施。易混点是把保险当投资——多数保险的目的是保障而非增值，把保障型产品当投资常导致保障不足且费用高昂。FRQ 第 2 题若涉及风险管理，考生应建立决策标准（潜在损失大小、发生概率、可承受程度、成本）再评估工具。高分答案会强调「先保大风险、后理小风险」：优先覆盖可能致人破产的大额风险（重疾、责任），小额损失用应急金自留。答题要结合具体情境给出可操作建议，而非笼统说「买保险」，并说明每项选择的代价与权衡。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>风险管理：规避 / 降低 / 转移 / 自留</code></div>
+<div>· <code>保费 vs 免赔额：负相关</code></div>
+<div>· <code>应急金 = 3–6 个月必要开支</code></div>
+<div>· <code>期望损失 = 损失金额 × 发生概率</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Saving and Investing for Education, Housing, and Retirement Goals <span class="cn">/ 为教育、住房与退休目标储蓄投资</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Skill Category</span>Skill <code>3 Decision Making</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>针对教育、住房与退休目标，运用复利、分散化与投资回报概念制定长期储蓄投资策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>不同目标期限不同：教育金中期、购房中短期、退休长期，策略应匹配期限与风险承受力。</li>
+<li>分散化通过持有多类资产降低非系统性风险，但不消除市场风险。</li>
+<li>投资回报来源包括利息、股息与资本增值；风险与预期回报通常正相关。</li>
+<li>复利与时间是长期投资最强大的盟友，尽早开始并再投资回报效果显著。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>目标导向投资的核心是「期限决定策略」。购房首付属中短期目标，流动性优先，宜选低波动、易变现的储蓄或短债；退休是数十年长期目标，可承受更多权益资产以换取更高预期回报；教育金居中，可随子女年龄增长逐步降低风险。分散化通过跨资产类别、行业与地区配置，降低单一资产特有的非系统性风险，但无法消除影响所有资产的市场风险。投资回报由利息、股息与资本增值构成，高预期回报通常伴随高波动。复利让「时间」成为最宝贵的变量：同样的月投入，越早开始，终值差距越大。</p>
+<p>考法上，FRQ 第 2 题常给出多个目标、期限与预期收益率，要求计算所需储蓄或预测终值并解释策略。易混点是把「分散化」误解为保证不亏——它只降低可分散风险，不能免除市场整体下跌。计算要正确区分复利频率与目标年限，并核对收益率假设是否合理。高分答案会把每个目标与合适的工具、期限、风险水平对应，说明为何短期目标不宜承担高波动。答题应强调「匹配」原则：资金期限与投资流动性匹配、风险承受力与波动匹配，并用具体数字展示复利效果，避免只给「长期投资更好」这类笼统结论。</p>
+</div>
+<div class="figure"><b>关键概念与公式 / Key Concepts &amp; Formulas</b>
+<div>· <code>复利终值 A = P(1+r)^n（可叠加每期定投）</code></div>
+<div>· <code>ROI = 投资收益 ÷ 投资成本 × 100%</code></div>
+<div>· <code>实际收益率 ≈ 名义收益率 − 通胀率</code></div>
+<div>· <code>分散化降低非系统性风险，不消除系统性风险</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Gross Income</b></td><td>总收入</td><td>扣除税费之前的全部收入。</td></tr>
+<tr><td class="en"><b>Net Income</b></td><td>净收入</td><td>扣除税费后个人实际到手的收入。</td></tr>
+<tr><td class="en"><b>Marginal Tax Rate</b></td><td>边际税率</td><td>适用于落入相应收入区间那部分收入的税率。</td></tr>
+<tr><td class="en"><b>Budget</b></td><td>预算</td><td>一定时期内对收入与支出作出的分配计划。</td></tr>
+<tr><td class="en"><b>Emergency Fund</b></td><td>应急基金</td><td>用于覆盖突发支出与短期收入中断的现金储备。</td></tr>
+<tr><td class="en"><b>Risk Management</b></td><td>风险管理</td><td>识别、评估风险并选择规避、降低、转移或自留策略的过程。</td></tr>
+<tr><td class="en"><b>Insurance</b></td><td>保险</td><td>通过缴纳保费把大额不确定损失转移给保险公司的机制。</td></tr>
+<tr><td class="en"><b>Deductible</b></td><td>免赔额</td><td>保险赔付前由投保人自行承担的损失金额。</td></tr>
+<tr><td class="en"><b>Diversification</b></td><td>分散投资</td><td>通过持有多类资产降低非系统性风险的策略。</td></tr>
+<tr><td class="en"><b>Return on Investment</b></td><td>投资回报率</td><td>投资收益相对于投资成本的比例，衡量投资效率。</td></tr>
+<tr><td class="en"><b>Compound Growth</b></td><td>复利增长</td><td>本金与累计回报再投资带来的指数式资产增长。</td></tr>
+<tr><td class="en"><b>Retirement Planning</b></td><td>退休规划</td><td>为退休后生活长期积累与管理资产的计划。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织（5 单元、31 个 Topic），但以下内容属于<strong>主动标记的缺口</strong>，均为教学性处理，供审查时逐项核对：<br><br>
+<strong>1. Skill Category 归属为归纳性标注。</strong>官方 CED 的 Topic 页主要以「Topic + 配套 Business Case」组织，并未逐 Topic 给出标准 LO 数字编号，故本册各 Topic 的「Skill」栏依据内容对应到 5 项 Skill Category（Concept Application / Entrepreneurship / Decision Making / Communication / Collaboration），属归纳性判断而非官方指定；存在多技能交叉时仅取主技能，未精确之处已在相关详解中体现。<br><br>
+<strong>2. 官方 Business Cases 未逐条展开。</strong>Course at a Glance 与各 Topic 页列出的商业案例（如 Bombas、New Coke、DK Coffee Lab、Hershey、Yardley、Canva 等）仅作背景引用，用于说明概念；官方案例的完整情节、数据与课堂活动未逐条收录。<br><br>
+<strong>3. 公式与数据为教学性示例。</strong>本册「关键概念与公式」含 ROI、流动比率、复利与现值、损益表与现金流等，均为便于理解的教学性公式与自编示例数据；官方并未提供统一公式表或规定计算口径，实际以题目给定为准。<br><br>
+<strong>4. 样题与评分细则未收录。</strong>CED 附带的样题、Sample Exam Questions 与 Scoring Guidelines / Rubrics 未纳入；FRQ 四题型名称、时长与权重按 Exam Overview 原文录入，但具体评分要点与评分标准未提供。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>6. Unit 5 考试地位说明。</strong>按官方原文，Unit 5 可在 AP 考试前或后讲授、不单独计入考试权重，其个人理财内容贯穿 Unit 1–4 并以 FRQ 第 2 题形式考查；本册仍完整列出该单元 3 个 Topic 以备教学之需。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Business with Personal Finance · 依据 College Board《AP® Business with Personal Finance Course and Exam Description》（Effective Fall 2026，V.1）整理</footer>
+</body>
+</html>

@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 物理 2 逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Physics 2: Algebra-Based · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Physics 2: Algebra-Based<br>Course and Exam Description》（© 2026，V.1）整理<br>共 7 个单元（Unit 9–15）· 46 个 Topic · 代数基础的大学物理</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u9"><b>Unit 9</b> 热力学</a>
+<a class="sub" href="#t9-9-1">9.1 温度与压强的气体动理论</a>
+<a class="sub" href="#t9-9-2">9.2 理想气体状态方程</a>
+<a class="sub" href="#t9-9-3">9.3 热传递与热平衡</a>
+<a class="sub" href="#t9-9-4">9.4 热力学第一定律</a>
+<a class="sub" href="#t9-9-5">9.5 比热容与热导率</a>
+<a class="sub" href="#t9-9-6">9.6 熵与热力学第二定律</a>
+</div>
+<div class="grp"><a href="#u10"><b>Unit 10</b> 电场力、电场与电势</a>
+<a class="sub" href="#t10-10-1">10.1 电荷与电场力</a>
+<a class="sub" href="#t10-10-2">10.2 电荷守恒与起电过程</a>
+<a class="sub" href="#t10-10-3">10.3 电场</a>
+<a class="sub" href="#t10-10-4">10.4 电势能</a>
+<a class="sub" href="#t10-10-5">10.5 电势</a>
+<a class="sub" href="#t10-10-6">10.6 电容器</a>
+<a class="sub" href="#t10-10-7">10.7 电场中的能量守恒</a>
+</div>
+<div class="grp"><a href="#u11"><b>Unit 11</b> 电路</a>
+<a class="sub" href="#t11-11-1">11.1 电流</a>
+<a class="sub" href="#t11-11-2">11.2 简单电路</a>
+<a class="sub" href="#t11-11-3">11.3 电阻、电阻率与欧姆定律</a>
+<a class="sub" href="#t11-11-4">11.4 电功率</a>
+<a class="sub" href="#t11-11-5">11.5 混联直流电路</a>
+<a class="sub" href="#t11-11-6">11.6 基尔霍夫回路定律</a>
+<a class="sub" href="#t11-11-7">11.7 基尔霍夫结点定律</a>
+<a class="sub" href="#t11-11-8">11.8 RC 电路</a>
+</div>
+<div class="grp"><a href="#u12"><b>Unit 12</b> 磁学与电磁学</a>
+<a class="sub" href="#t12-12-1">12.1 磁场</a>
+<a class="sub" href="#t12-12-2">12.2 磁场与运动电荷</a>
+<a class="sub" href="#t12-12-3">12.3 磁场与载流导线</a>
+<a class="sub" href="#t12-12-4">12.4 电磁感应与法拉第定律</a>
+</div>
+<div class="grp"><a href="#u13"><b>Unit 13</b> 几何光学</a>
+<a class="sub" href="#t13-13-1">13.1 反射</a>
+<a class="sub" href="#t13-13-2">13.2 面镜成像</a>
+<a class="sub" href="#t13-13-3">13.3 折射</a>
+<a class="sub" href="#t13-13-4">13.4 透镜成像</a>
+</div>
+<div class="grp"><a href="#u14"><b>Unit 14</b> 波、声与物理光学</a>
+<a class="sub" href="#t14-14-1">14.1 波脉冲与波的性质</a>
+<a class="sub" href="#t14-14-2">14.2 周期波</a>
+<a class="sub" href="#t14-14-3">14.3 波的边界行为与偏振</a>
+<a class="sub" href="#t14-14-4">14.4 电磁波</a>
+<a class="sub" href="#t14-14-5">14.5 多普勒效应</a>
+<a class="sub" href="#t14-14-6">14.6 波的干涉与驻波</a>
+<a class="sub" href="#t14-14-7">14.7 衍射</a>
+<a class="sub" href="#t14-14-8">14.8 双缝干涉与衍射光栅</a>
+<a class="sub" href="#t14-14-9">14.9 薄膜干涉</a>
+</div>
+<div class="grp"><a href="#u15"><b>Unit 15</b> 近代物理</a>
+<a class="sub" href="#t15-15-1">15.1 量子论与波粒二象性</a>
+<a class="sub" href="#t15-15-2">15.2 原子结构的玻尔模型</a>
+<a class="sub" href="#t15-15-3">15.3 发射光谱与吸收光谱</a>
+<a class="sub" href="#t15-15-4">15.4 黑体辐射</a>
+<a class="sub" href="#t15-15-5">15.5 光电效应</a>
+<a class="sub" href="#t15-15-6">15.6 康普顿散射</a>
+<a class="sub" href="#t15-15-7">15.7 裂变、聚变与核衰变</a>
+<a class="sub" href="#t15-15-8">15.8 放射性衰变的类型</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Physics 2: Algebra-Based（AP 物理 2：代数基础）</strong>是 College Board 面向已修完 AP Physics 1 或同等力学课程的学生开设的大学先修物理第二学期课程，相当于美国大学一学年<strong>代数基础普通物理</strong>的后半段。课程不再重复力学主线，而是铺开七大板块：热力学、静电学（电场力/电场/电势）、直流与 RC 电路、磁学与电磁感应、几何光学、波动与物理光学、近代物理。广度远大于 Physics 1，但每一处都只要求代数、三角、图像与定性推理。<br><br>
+官方单元编号是 <strong>Unit 9 至 Unit 15</strong>，与 AP Physics 1 的 Unit 1–8 连续编排，体现两门课作为同一完整大学物理序列的先后关系。因此本册单元号从 9 起，并非遗漏；官方 "Exam Weighting" 表与 "Course at a Glance" 页均如此标注。热力学单元（Unit 9）承接 Physics 1 的能量与守恒思想，Unit 10–12 的电磁学构成课程主干，Unit 13–14 的光学与波动是 Physics 1 完全未涉及的全新内容，Unit 15 近代物理则以光子与量子现象收束。<br><br>
+与 <strong>AP Physics C: Electricity and Magnetism</strong> 的关键区别在于数学工具与覆盖范围：Physics C 只考电磁学，且<strong>必须使用微积分</strong>（高斯定律积分形式、安培定律、法拉第定律的导数形式、RC/LR/LC 微分方程）；Physics 2 的电磁部分只用代数、比例推理、图像斜率/面积与定性论证，但额外覆盖热学、光学与近代物理。本册在涉及连续分布积分、场强微分关系、暂态电路微分方程之处，均明确标注「Physics 2 不要求，属 Physics C 范围」，避免误用超纲工具。<br><br>
+官方课程框架由三层构成：<strong>单元（Units）→ Learning Objectives（LO，学习目标）→ Essential Knowledge（EK，必备知识）</strong>；每道考题同时对齐一个 LO 与一项 Science Practice（共 3 项实践、10 项技能）。本册按官方 7 个单元、46 个 Topic 逐条展开：给出官方英文标题与中文译名、从 CED 原文核出的真实 LO/EK 编号、中文核心知识要点、两段详解拓展、关键公式，并在每个单元末尾附核心术语中英对照表。所有中文详解为在官方概要基础上的教学性拓展，公式与编号以官方 CED 为准。<br><br>
+<strong>阅读建议：</strong>先看导读与「各单元官方考试权重」建立骨架，再读每单元导语与可折叠的 Topic 总览表，最后逐 Topic 精读「核心知识」与「详解拓展」；术语表可用于考前速查。几何光学（Unit 13）的符号约定与光线图、干涉条件（Unit 14）的半波损失、光电效应（Unit 15）的实验事实，是 FRQ 高频考点，建议配合官方方程表一起演练。公式一律采用国际单位制（SI）。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>3 小时</strong>，分为选择题（Section I）与自由反应题（Section II）两部分。此为 © 2026 V.1 版 CED 的统一新格式，取代旧版 90 分钟考试。</td></tr>
+<tr><td>Section I · 选择题</td><td>42 道单项选择题，<strong>85 分钟</strong>，占总分 50%。考查概念理解、图像与表征转换、定量计算与实验数据分析。</td></tr>
+<tr><td>Section II · 自由反应题</td><td>4 道 FRQ，<strong>95 分钟</strong>，占总分 50%。官方明确四道题的固定题型依次为：Question 1 Mathematical Routines（数学routine）、Question 2 Translation Between Representations（表征转换）、Question 3 Experimental Design and Analysis（实验设计与分析）、Question 4 Qualitative/Quantitative Translation（定性/定量翻译）。</td></tr>
+<tr><td>计算器 / Calculator</td><td>两部分<strong>均允许使用</strong>四则运算、科学或图形计算器（官方原文：a four-function, scientific, or graphing calculator is allowed on both sections of the exam）。数值结果仍须配合符号推导、单位与合理性说明。</td></tr>
+<tr><td>方程表 / Equation Sheet</td><td>考试提供 AP Physics 2 <strong>Table of Information: Equations</strong> 与常数表。注意：CED 中标注为 <strong>Derived Equations</strong> 的公式不一定在方程表上，其中多数是要求考生自行推导或理解的结果。</td></tr>
+<tr><td>数学要求 / Math</td><td>代数运算、基础三角学、图像斜率与面积、比例推理与数量级估算；<strong>不使用导数、积分或微分方程</strong>。涉及变化率处一律用平均变化率或图像面积处理。</td></tr>
+<tr><td>与 AP Physics 1 的关系</td><td>两门课为独立考试、独立分数；Physics 1（Unit 1–8）是官方建议的先修，Physics 2（Unit 9–15）不重复考查力学，但需要熟练调用能量、动量与守恒律。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；5 分通常对应约 60% 以上的卷面得分（每年切线略有浮动），多数大学对 4/5 分授予学分。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 9</td><td class="en">Thermodynamics</td><td><b>热力学</b></td><td>15–18%</td><td>~10–16 课时</td></tr>
+<tr><td>Unit 10</td><td class="en">Electric Force, Field, and Potential</td><td><b>电场力、电场与电势</b></td><td>15–18%</td><td>~14–21 课时</td></tr>
+<tr><td>Unit 11</td><td class="en">Electric Circuits</td><td><b>电路</b></td><td>15–18%</td><td>~12–20 课时</td></tr>
+<tr><td>Unit 12</td><td class="en">Magnetism and Electromagnetism</td><td><b>磁学与电磁学</b></td><td>12–15%</td><td>~10–14 课时</td></tr>
+<tr><td>Unit 13</td><td class="en">Geometric Optics</td><td><b>几何光学</b></td><td>12–15%</td><td>~8–12 课时</td></tr>
+<tr><td>Unit 14</td><td class="en">Waves, Sound, and Physical Optics</td><td><b>波、声与物理光学</b></td><td>12–15%</td><td>~14–23 课时</td></tr>
+<tr><td>Unit 15</td><td class="en">Modern Physics</td><td><b>近代物理</b></td><td>12–15%</td><td>~14–22 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>创建表征</b></td><td class="en">Creating Representations</td><td>创建表征以描述物理现象。技能 1.A 绘制示意图、表格、图表或原理图；1.B 绘制带合适标度与单位的定量图（含描点作图）；1.C 绘制能体现模型特征或系统行为的定性草图。</td></tr>
+<tr><td><b>数学routine</b></td><td class="en">Mathematical Routines</td><td>进行分析以推导、计算、估算或预测。技能 2.A 从已知量出发沿逻辑数学路径推导符号表达式；2.B 计算或估算带单位的未知量；2.C 比较两个或多个情境、或同一情境不同时刻/位置的物理量；2.D 用变量间的函数依赖预测新值或变化倍数。</td></tr>
+<tr><td><b>科学提问与论证</b></td><td class="en">Scientific Questioning and Argumentation</td><td>描述实验程序、分析数据并支持主张。技能 3.A 针对给定科学问题设计合适的实验程序；3.B 应用恰当定律、定义、理论关系或模型提出主张；3.C 用实验数据、物理表征或物理原理/定律的证据论证或支持主张。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u9">
+<div class="unit-head"><span class="unit-tag">UNIT 9 · 15–18%</span>
+<h2>Thermodynamics<span class="cn">热力学</span></h2>
+<p class="unit-meta">建议课时 ~10–16 课时 · 官方选择题权重 15–18% · 共 6 个 Topic</p>
+<p class="unit-intro">热力学把视角由单个粒子的力学转向海量分子组成的宏观系统，是课程由力学过渡到热学的枢纽。全程只用代数、比例推理、p–V 图面积与定性论证；涉及连续变化率或变力做功积分的严格计算，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t9-9-1">9.1</a></td><td class="en">Kinetic Theory of Temperature and Pressure</td><td>温度与压强的气体动理论</td><td><code>9.1.A, 9.1.B</code></td></tr>
+<tr><td><a href="#t9-9-2">9.2</a></td><td class="en">The Ideal Gas Law</td><td>理想气体状态方程</td><td><code>9.2.A</code></td></tr>
+<tr><td><a href="#t9-9-3">9.3</a></td><td class="en">Thermal Energy Transfer and Equilibrium</td><td>热传递与热平衡</td><td><code>9.3.A</code></td></tr>
+<tr><td><a href="#t9-9-4">9.4</a></td><td class="en">The First Law of Thermodynamics</td><td>热力学第一定律</td><td><code>9.4.A, 9.4.B</code></td></tr>
+<tr><td><a href="#t9-9-5">9.5</a></td><td class="en">Specific Heat and Thermal Conductivity</td><td>比热容与热导率</td><td><code>9.5.A, 9.5.B</code></td></tr>
+<tr><td><a href="#t9-9-6">9.6</a></td><td class="en">Entropy and the Second Law of Thermodynamics</td><td>熵与热力学第二定律</td><td><code>9.6.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t9-9-1">
+<header><span class="tno">TOPIC 9.1</span><h3>Kinetic Theory of Temperature and Pressure <span class="cn">/ 温度与压强的气体动理论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.1.A, 9.1.B</code> · EK <code>9.1.A.1–9.1.B.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用分子无规则运动的微观图像解释温度的绝对意义与压强的产生，并联系分子平均平动动能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>物质由大量做无规则运动的分子组成；温度是分子<strong>平均平动动能</strong>的量度，绝对温度 T 与 K̄_avg 成正比，而非与总动能或单个分子速率挂钩。</li>
+<li>压强来自分子持续撞击器壁的动量传递：单位面积、单位时间上的平均冲力即压强，分子数密度越大、运动越快，压强越大。</li>
+<li>理想气体动理论给出 <code>p = (2/3)(N/V)·K̄_avg</code>，把宏观量 p 与微观量 K̄_avg、数密度 N/V 直接联系。</li>
+<li>绝对零度（0 K）对应分子平动动能趋于最小的极限；开尔文温度与摄氏温度只差一个平移 <code>T(K) = T(℃) + 273.15</code>。</li>
+<li>单个分子速率有快有慢，但大量分子的统计平均稳定，这正是用平均量描述宏观量的前提。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>从动量定理可建立压强公式：设边长 L 的立方容器，一个分子以 v_x 垂直撞壁并弹性反弹，单次动量改变 2mv_x，往返耗时 2L/v_x，故对壁平均力为 mv_x²/L。推导只用代数与平均，把压强拆成「数密度 × 平均动能」，直观说明分子越密越快、压强越大。</p>
+<p>改写为 pV = (2/3)N·K̄_avg，与 pV = Nk_BT 对比得 K̄_avg = (3/2)k_BT：温度只由平均平动动能决定，与气体种类无关，同温下氢、氧分子平均动能相同，但轻分子 v_rms = √(3k_BT/m) 更大。严格的速率分布函数 Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>p = (2/3)(N/V)·K̄_avg</code></div>
+<div>· <code>K̄_avg = (3/2)k_B T</code></div>
+<div>· <code>v_rms = √(3k_B T/m) = √(3RT/M)</code></div>
+<div>· <code>pV = (2/3)N·K̄_avg；T(K) = T(℃) + 273.15</code></div>
+</div>
+<div class="note"><b>要点提示：</b>牢记 K̄_avg 只与 T 有关，与 p、V 无关；比较 v_rms 时务必带上分子质量 m 或摩尔质量 M。</div>
+</div></article>
+<article class="topic" id="t9-9-2">
+<header><span class="tno">TOPIC 9.2</span><h3>The Ideal Gas Law <span class="cn">/ 理想气体状态方程</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.2.A</code> · EK <code>9.2.A.1–9.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用理想气体状态方程联系压强、体积、温度与物质的量，分析各等值过程并读懂 p–V 图。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>理想气体模型假设分子体积可忽略、除碰撞外无相互作用、碰撞完全弹性；低压高温下真实气体近似成立。</li>
+<li>状态方程 <code>PV = nRT = Nk_B T</code>，n 为摩尔数，<code>R = 8.31 J/(mol·K)</code>，<code>k_B = R/N_A</code> 为玻尔兹曼常数，N 为分子总数。</li>
+<li>三个等值过程：等温 <code>PV = 常量</code>、等压 <code>V/T = 常量</code>、等容 <code>P/T = 常量</code>，都可由比例推理一步得出。</li>
+<li>p–V 图上等温线是双曲线，温度越高离原点越远；用开尔文温度时 p–T 等容线与 V–T 等压线为过原点直线。</li>
+<li>气体做功由图上路径决定，等容过程体积不变故不做功，等压过程功为 <code>P·ΔV</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>状态方程把四个宏观量压缩为一个关系，解题核心是「锁定不变量」。等温压缩时 n、T 不变、PV 恒定，体积减半则压强加倍，而 K̄_avg 与 v_rms 不变；等容加热时 V 不变、P 与 T 成正比，分子撞壁更频繁更猛烈；等压膨胀时 P 不变、V 与 T 成正比，温度升高须由体积增大抵消数密度下降。用 P₁V₁/T₁ = P₂V₂/T₂ 一步即可，全程代数与比例，无需变化率</p>
+<p>p–V 图是高频考点：等温线 P = nRT/V 为双曲线，更靠上者温度更高；由 PV = nRT 知任一点 PV 乘积正比于 T。易错点包括混用摄氏度与开尔文（比例只在 K 下成立）、把 n 与 N 混淆、误以为等温压缩改变分子平均动能。对任意曲线用连续积分求面积，Physics 2 不要求，属 Physics C 范围，本册只用规则几何面积或题给功值。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>PV = nRT = Nk_B T</code></div>
+<div>· <code>P₁V₁/T₁ = P₂V₂/T₂</code></div>
+<div>· <code>R = 8.31 J/(mol·K)，k_B = R/N_A ≈ 1.38×10⁻²³ J/K</code></div>
+<div>· <code>等温 PV = 常量；等压 V/T = 常量；等容 P/T = 常量</code></div>
+</div>
+<div class="note"><b>要点提示：</b>所有比例式必须用开尔文温度；p–V 图面积即功，顺时针循环系统对外做净功为正。</div>
+</div></article>
+<article class="topic" id="t9-9-3">
+<header><span class="tno">TOPIC 9.3</span><h3>Thermal Energy Transfer and Equilibrium <span class="cn">/ 热传递与热平衡</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.3.A</code> · EK <code>9.3.A.1–9.3.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分热传导、对流与辐射三种机制，用热平衡与能量守恒求两物体接触后的末温。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>热量 Q 是因温差而转移的能量，不是物体「含有」的量；自发热流总从高温指向低温，直到温度相同即达热平衡。</li>
+<li>三种机制：热传导（粒子碰撞或自由电子传递，需介质）、对流（流体整体携带能量迁移）、热辐射（电磁波，无需介质，任何高于 0 K 的物体都辐射）。</li>
+<li>孤立系统能量守恒，高温物体放热等于低温物体吸热，<code>ΣQ = 0</code>，据此求平衡末温。</li>
+<li>热平衡是热力学第零定律的基础：若 A 与 C、B 与 C 分别平衡，则 A 与 B 也平衡，温度因而成为可测量的状态量。</li>
+<li>相变（熔化、汽化）在温度不变时吸放潜热，是热量转移的另一种形式，加热曲线上的水平平台即相变段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>两物体接触达热平衡是典型题：设高温物体 m₁、c₁、T₁，低温物体 m₂、c₂、T₂，末温 T_f，由能量守恒 m₁c₁(T₁ − T_f) = m₂c₂(T_f − T₂) 解得 T_f = (m₁c₁T₁ + m₂c₂T₂)/(m₁c₁ + m₂c₂)，权重为热容 mc，故末温偏向热容大的一方。</p>
+<p>区分三种机制抓住「是否需介质」与「是否靠物质迁移」：金属勺浸热水变烫是传导，暖气使整屋升温靠对流，太阳热量穿越真空是辐射。易错点是把「温度相同」误当成「内能相同」（一大桶温水内能远超一杯沸水）、误以为冷物体把「冷」传给热物体、忽略潜热导致末温算错。实验题常给 T–t 曲线判断较大热容或识别平台段为相变，靠斜率与定性比较解决。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΣQ = 0 ⇒ Q_放 + Q_吸 = 0</code></div>
+<div>· <code>Q_放 = mc(T_高 − T_f)，Q_吸 = mc(T_f − T_低)</code></div>
+<div>· <code>T_f = (m₁c₁T₁ + m₂c₂T₂)/(m₁c₁ + m₂c₂)（无相变、比热恒定）</code></div>
+<div>· <code>Q = mcΔT；Q = mL</code></div>
+</div>
+<div class="note"><b>要点提示：</b>列能量方程时先统一用「放热量 = 吸热量」的正值形式避免符号混乱；有相变先判断能否越过平台段。</div>
+</div></article>
+<article class="topic" id="t9-9-4">
+<header><span class="tno">TOPIC 9.4</span><h3>The First Law of Thermodynamics <span class="cn">/ 热力学第一定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.4.A, 9.4.B</code> · EK <code>9.4.A.1–9.4.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用第一定律联系内能变化、热量与功，并在 p–V 图上分析各等值过程的能量收支。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第一定律是能量守恒在热系统的形式；按 AP Physics 2 的 CED 符号约定 <code>ΔU = Q + W</code>，Q 为<strong>外界传给系统</strong>的热量、W 为<strong>外界对系统</strong>所做的功。</li>
+<li>内能 U 是状态量，理想气体内能只由温度决定（<code>ΔU ∝ ΔT</code>）；Q 与 W 是过程量，依赖具体路径。</li>
+<li>气体被压缩时外界对气体做正功（W 大于 0），膨胀时气体对外做功、外界对气体做负功；p–V 图下方面积的绝对值即功的大小。</li>
+<li>四个典型过程：等容 W = 0、等温 ΔU = 0、绝热 Q = 0、等压时 Q、W、ΔU 三者均不为零。</li>
+<li>循环过程回到初态故 ΔU = 0，系统净吸热等于对外净做功，这是热机与制冷机的能量基础。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>符号约定最易失分，务必先说明系统边界。采用 CED 的 ΔU = Q + W：系统吸热 Q 大于 0、放热 Q 小于 0；外界压缩系统 W 大于 0、系统膨胀对外做功 W 小于 0。若改用 ΔU = Q − W_by 形式结果等价，只是把 W 定义为系统对外做功，两者绝不可混用，全程只需代数符号运算。</p>
+<p>四过程列成表最清晰：等容（竖直线）W = 0，吸热全变内能；等温（双曲线）ΔU = 0，吸热全用于对外做功；绝热（比等温更陡）Q = 0，对外做功以内能下降为代价、温度降低；等压（水平线）三者皆非零。任意曲线以连续积分求面积，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΔU = Q + W（CED 约定：Q、W 取流入系统为正）</code></div>
+<div>· <code>W_by_gas = P·ΔV（等压），W_on_gas = −P·ΔV</code></div>
+<div>· <code>等容 W = 0 ⇒ ΔU = Q；等温（理想气体）ΔU = 0 ⇒ Q = −W</code></div>
+<div>· <code>绝热 Q = 0 ⇒ ΔU = W；循环 ΔU = 0 ⇒ Q_net = W_by_gas</code></div>
+</div>
+<div class="note"><b>要点提示：</b>第一步写下 ΔU = Q + W 并标注每个量的正负，再逐过程填表；p–V 顺时针循环即热机、净功为正。</div>
+</div></article>
+<article class="topic" id="t9-9-5">
+<header><span class="tno">TOPIC 9.5</span><h3>Specific Heat and Thermal Conductivity <span class="cn">/ 比热容与热导率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.5.A, 9.5.B</code> · EK <code>9.5.A.1–9.5.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用比热容、潜热与热传导速率计算热量收支及稳态导热问题。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>比热容 c 是使单位质量物质升温 1 K 所需热量，<code>Q = mcΔT</code>；水的 c 很大，故常用作冷却剂与热量基准。</li>
+<li>相变在温度不变时吸放潜热 <code>Q = mL</code>，L_f 为熔化潜热、L_v 为汽化潜热；加热曲线的水平平台即相变段。</li>
+<li>量热法把 <code>Q = mcΔT</code> 与能量守恒结合，可测未知比热或潜热，注意量热器自身热容也要计入。</li>
+<li>稳态热传导速率（单位时间传热）正比于横截面积 A、温差 ΔT、材料热导率 k，反比于厚度 L：<code>ΔQ/Δt = kAΔT/L</code>。</li>
+<li>热阻与电阻可类比：串联多层材料总热阻相加，稳态时各层传热速率相同、温差按热阻分配。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把冰从 −20 ℃ 加热成水蒸气需分五段代数累加：冰升温 Q₁ = mc_冰·20、熔化 Q₂ = mL_f、水升温 Q₃ = mc_水·100、汽化 Q₄ = mL_v、蒸汽继续升温。量热实验把热金属投入冷水，令 m_金c_金(T_金 − T_f) = m_水c_水(T_f − T_水) + C_量热器(T_f − T_水)，解一次线性方程即得未知比热，全程无微积分。</p>
+<p>导热公式的定性图像是「温差驱动、面积助流、厚度阻碍」：把 ΔT 看作驱动力、L/(kA) 看作热阻，则 ΔQ/Δt = ΔT/R_th，与欧姆定律 I = ΔV/R 同构，故保温棉靠增大 L、减小 k 降热流；金属导热快是因自由电子参与传递。含非稳态温度分布、需求解热传导微分方程的问题，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Q = mcΔT</code></div>
+<div>· <code>Q = mL（相变潜热）</code></div>
+<div>· <code>ΔQ/Δt = k·A·ΔT / L（傅里叶导热，稳态）</code></div>
+<div>· <code>热阻 R_th = L/(kA)，串联 R_总 = Σ Lᵢ/(kᵢA)；ΔQ/Δt = ΔT/R_th</code></div>
+</div>
+<div class="note"><b>要点提示：</b>分段加热先画 T–Q 草图标出平台；导热题先算热阻再按 ΔT/R_th 求速率，注意 k 与 L 的单位。</div>
+</div></article>
+<article class="topic" id="t9-9-6">
+<header><span class="tno">TOPIC 9.6</span><h3>Entropy and the Second Law of Thermodynamics <span class="cn">/ 熵与热力学第二定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.6.A</code> · EK <code>9.6.A.1–9.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用熵与第二定律判断过程方向，说明热机效率上限与能量耗散。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>熵 S 是系统无序度（微观状态数）的量度；等温可逆过程中 <code>ΔS = Q/T</code>（T 为开尔文温度），单位 J/K。</li>
+<li>第二定律：孤立系统的总熵永不减少，自发过程朝总熵增大方向进行，达到平衡时熵最大。</li>
+<li>热量自发从高温流向低温、功可全部变热而热不能在不产生其他影响下全部变功，都是第二定律的表述。</li>
+<li>热机效率 <code>η = W_out/Q_H = 1 − Q_C/Q_H</code>；卡诺上限 <code>η_max = 1 − T_C/T_H</code>，效率恒小于 1，意味着必须向低温热源排热。</li>
+<li>第一定律只管「量」，第二定律管「方向」与「品质」：机械能可完全耗散为内能，反之则受限。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>从微观直觉看，均匀分布比「全挤在一角」对应更多微观排列方式，故气体自由膨胀、冷热混合都使熵增且不可逆。用 ΔS = Q/T 可定量比较：同一份热量在低温下转移引起的熵变更大，故热量从高温 T_H 流到低温 T_C 时，高温物体熵减 −Q/T_H、低温物体熵增 +Q/T_C，因 T_C 小于 T_H 使总变化 Q(1/T_C − 1/T_H) 大于 0，自发方向由此确定，推理只</p>
+<p>热机题把第一、第二定律合用：一个循环 ΔU = 0，故 W_net = Q_H − Q_C，效率 η = 1 − Q_C/Q_H；卡诺定理给出只由两热源温度决定的上限 η_max = 1 − T_C/T_H，温度必须用开尔文。用连续积分求一般过程熵变，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΔS = Q_rev / T（等温可逆）</code></div>
+<div>· <code>ΔS_孤立 ≥ 0</code></div>
+<div>· <code>η = W_net/Q_H = (Q_H − Q_C)/Q_H = 1 − Q_C/Q_H</code></div>
+<div>· <code>η_Carnot = 1 − T_C/T_H</code></div>
+</div>
+<div class="note"><b>要点提示：</b>判断自发性只算「系统＋环境」这个孤立整体的总熵；卡诺效率必须先换算成开尔文温度。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 9 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>thermodynamic system</b></td><td>热力学系统</td><td>人为划定的研究对象；与外界以边界分隔，可交换热量与功。</td></tr>
+<tr><td class="en"><b>kinetic theory of gases</b></td><td>气体动理论</td><td>用分子无规则运动与碰撞解释宏观温度、压强的微观模型。</td></tr>
+<tr><td class="en"><b>absolute temperature</b></td><td>绝对温度</td><td>开尔文温标 T，与分子平均平动动能成正比。</td></tr>
+<tr><td class="en"><b>Boltzmann constant</b></td><td>玻尔兹曼常数</td><td>k_B = R/N_A ≈ 1.38×10⁻²³ J/K，连接宏观与微观。</td></tr>
+<tr><td class="en"><b>root-mean-square speed</b></td><td>方均根速率</td><td>v_rms = √(3k_B T/m)，同温下与 √m 成反比。</td></tr>
+<tr><td class="en"><b>ideal gas law</b></td><td>理想气体状态方程</td><td>PV = nRT = Nk_B T，低压高温下近似成立。</td></tr>
+<tr><td class="en"><b>mole / Avogadro's number</b></td><td>摩尔／阿伏伽德罗常数</td><td>n 为物质的量；N_A ≈ 6.02×10²³ mol⁻¹。</td></tr>
+<tr><td class="en"><b>isothermal / isobaric / isochoric / adiabatic</b></td><td>等温／等压／等容／绝热</td><td>分别对应 T、P、V 不变与 Q = 0 的典型过程。</td></tr>
+<tr><td class="en"><b>heat</b></td><td>热量</td><td>因温差而传递的能量 Q，是过程量而非状态量。</td></tr>
+<tr><td class="en"><b>internal energy</b></td><td>内能</td><td>系统微观能量总和；理想气体只由温度决定。</td></tr>
+<tr><td class="en"><b>first law of thermodynamics</b></td><td>热力学第一定律</td><td>ΔU = Q + W（CED 约定），能量守恒的热学形式。</td></tr>
+<tr><td class="en"><b>p–V diagram</b></td><td>p–V 图</td><td>过程曲线下的面积代表气体做功；顺时针循环净功为正。</td></tr>
+<tr><td class="en"><b>specific heat</b></td><td>比热容</td><td>c，使单位质量升温 1 K 所需热量，Q = mcΔT。</td></tr>
+<tr><td class="en"><b>latent heat</b></td><td>潜热</td><td>相变时温度不变而吸放的热量 Q = mL。</td></tr>
+<tr><td class="en"><b>thermal conductivity</b></td><td>热导率</td><td>k，表征材料导热快慢；ΔQ/Δt = kAΔT/L。</td></tr>
+<tr><td class="en"><b>thermal equilibrium</b></td><td>热平衡</td><td>接触物体温度相同、净热流为零的状态，第零定律基础。</td></tr>
+<tr><td class="en"><b>entropy</b></td><td>熵</td><td>无序度／微观状态数的量度；等温可逆 ΔS = Q/T。</td></tr>
+<tr><td class="en"><b>second law of thermodynamics</b></td><td>热力学第二定律</td><td>孤立系统总熵不减，规定过程方向与能量品质。</td></tr>
+<tr><td class="en"><b>heat engine / efficiency</b></td><td>热机／效率</td><td>把热转化为功的装置；η = W/Q_H 恒小于 1。</td></tr>
+<tr><td class="en"><b>Carnot efficiency</b></td><td>卡诺效率</td><td>η_max = 1 − T_C/T_H，仅由两热源开尔文温度决定。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u10">
+<div class="unit-head"><span class="unit-tag">UNIT 10 · 15–18%</span>
+<h2>Electric Force, Field, and Potential<span class="cn">电场力、电场与电势</span></h2>
+<p class="unit-meta">建议课时 ~14–21 课时 · 官方选择题权重 15–18% · 共 7 个 Topic</p>
+<p class="unit-intro">本单元把「力与能」的语言迁移到电荷：从库仑定律与电荷守恒出发，建立电场、电势能、电势三个层层递进的概念，再落到电容器，最后以电场中的能量守恒收束。AP Physics 2 全程只用代数、矢量分解、比例推理与图像斜率/面积；连续带电体求场的积分、高斯定律或由电势求梯度，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t10-10-1">10.1</a></td><td class="en">Electric Charge and Electric Force</td><td>电荷与电场力</td><td><code>10.1.A, 10.1.B, 10.1.C</code></td></tr>
+<tr><td><a href="#t10-10-2">10.2</a></td><td class="en">Conservation of Electric Charge and the Process of Charging</td><td>电荷守恒与起电过程</td><td><code>10.2.A</code></td></tr>
+<tr><td><a href="#t10-10-3">10.3</a></td><td class="en">Electric Fields</td><td>电场</td><td><code>10.3.A, 10.3.B</code></td></tr>
+<tr><td><a href="#t10-10-4">10.4</a></td><td class="en">Electric Potential Energy</td><td>电势能</td><td><code>10.4.A</code></td></tr>
+<tr><td><a href="#t10-10-5">10.5</a></td><td class="en">Electric Potential</td><td>电势</td><td><code>10.5.A, 10.5.B</code></td></tr>
+<tr><td><a href="#t10-10-6">10.6</a></td><td class="en">Capacitors</td><td>电容器</td><td><code>10.6.A</code></td></tr>
+<tr><td><a href="#t10-10-7">10.7</a></td><td class="en">Conservation of Electric Energy</td><td>电场中的能量守恒</td><td><code>10.7.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t10-10-1">
+<header><span class="tno">TOPIC 10.1</span><h3>Electric Charge and Electric Force <span class="cn">/ 电荷与电场力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.1.A, 10.1.B, 10.1.C</code> · EK <code>10.1.A.1–10.1.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用库仑定律计算点电荷间作用力，结合电荷量子化与矢量叠加分析多电荷系统。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电荷有正负两种，同号相斥、异号相吸；基本电荷 <code>e ≈ 1.60×10⁻¹⁹ C</code>，任何带电体电荷量都是 e 的整数倍（量子化）。</li>
+<li>库仑定律 <code>F = k q₁q₂/r²</code>（大小用绝对值），<code>k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²</code>，方向沿两电荷连线。</li>
+<li>力是矢量：多个电荷对同一电荷的作用力须用<strong>分量法矢量叠加</strong>求合力，不能只把大小相加。</li>
+<li>库仑力与万有引力同为平方反比律，形式平行，但电力可引可斥且强度远大；距离加倍力变为四分之一。</li>
+<li>点电荷是理想化模型，适用于带电体尺寸远小于相互间距的情形。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>库仑定律与万有引力 F_g = Gm₁m₂/r² 数学结构同构，差别在于电荷有正负、质量只有正，且 k 与 G 数值相差极大——两质子间电斥力约为引力的 10³⁶ 倍，故宏观物体间电力主导。平方反比带来简洁比例：r 加倍 F 变为四分之一，q₁ 加倍 F 加倍，两者同时加倍则 F 不变，全程只用代数和勾股定理。</p>
+<p>多电荷平衡是典型题：三个共线电荷中求第三个的位置或电量使合力为零，须分区讨论（力方向随区间改变），再列 kq₁q/r₁² = kq₂q/r₂² 一类等式，用比例与开方求解。易错点是把正负号直接代入大小公式得到负力、忽略矢量方向、误用表面间距而非球心距。连续带电体求合力需用积分把电荷元累加，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F = k|q₁q₂|/r²</code></div>
+<div>· <code>k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²</code></div>
+<div>· <code>e ≈ 1.60×10⁻¹⁹ C，q = ne（n 为整数）</code></div>
+<div>· <code>F_合 = Σ Fᵢ（按 x、y 分量叠加）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先画受力图定方向再代数：大小用绝对值、方向靠「同斥异吸」，合力必须按分量叠加。</div>
+</div></article>
+<article class="topic" id="t10-10-2">
+<header><span class="tno">TOPIC 10.2</span><h3>Conservation of Electric Charge and the Process of Charging <span class="cn">/ 电荷守恒与起电过程</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.2.A</code> · EK <code>10.2.A.1–10.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电荷守恒与电子转移解释摩擦、接触、感应起电，并分析导体与绝缘体的差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电荷守恒：孤立系统总电荷量保持不变，电荷只能从一个物体转移到另一个物体，不能凭空产生或消灭。</li>
+<li>起电实质是<strong>电子的转移</strong>：得到电子带负电、失去电子带正电，质子（原子核）在固体中不动。</li>
+<li>三种方式：摩擦起电（两材料束缚电子能力不同）、接触起电（带电体接触中性导体后电荷重新分配）、感应起电（不接触，靠靠近带电体使电荷分离并接地）。</li>
+<li>导体含可自由移动的电荷，净电荷分布在表面；绝缘体电荷被束缚在局部，几乎不移动。</li>
+<li>两个相同导体球接触后总电荷平均分配，这是电荷守恒加对称性的直接结果。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电荷守恒是比库仑定律更基本的定律，在所有已知过程中严格成立。摩擦起电并非「创造」电荷，而是两物体接触分离时电子从束缚弱的一方转移到强的一方，使二者带等量异号电荷，把两者视为系统时总电荷仍为零。接触起电中，带电金属球与完全相同的不带电球相碰后，因对称性与互斥，总电荷平均分配、各得 (q₁ + q₂)/2；半径不同则按电容比例分配。这些结论都可由守恒律加代数一步得出。</p>
+<p>感应起电最能体现导体与绝缘体的差别：带负电棒靠近中性导体时，自由电子被排斥到远端，近端显正、远端显负（电荷分离但总量仍为零）；若把远端接地，电子流入大地，撤地再移走棒，导体便留下净正电荷。易错点是误以为感应创造了电荷、误以为正电荷在移动、混淆「电荷分离」与「净带电」。连续电荷分布与极化矢量的定量计算，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Σq = 常量（孤立系统）</code></div>
+<div>· <code>q_final = (q₁ + q₂)/2（两相同导体球接触后）</code></div>
+<div>· <code>Δq = n·e（电荷量变化为 e 的整数倍）</code></div>
+<div>· <code>感应起电：近端异号、远端同号，接地可留住净电荷</code></div>
+</div>
+<div class="note"><b>要点提示：</b>判断起电后带电符号只盯「电子得失」；相同导体接触后平分总电荷，先求含正负的代数和。</div>
+</div></article>
+<article class="topic" id="t10-10-3">
+<header><span class="tno">TOPIC 10.3</span><h3>Electric Fields <span class="cn">/ 电场</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.3.A, 10.3.B</code> · EK <code>10.3.A.1–10.3.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电场强度，计算点电荷与多电荷系统的场，并用电场线定性表征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电场强度定义为单位正试探电荷所受电场力 <code>E = F/q₀</code>，是矢量，方向为正电荷受力方向，单位 N/C 或 V/m。</li>
+<li>点电荷场 <code>E = k|q|/r²</code>：正电荷场向外辐射、负电荷场向内汇聚；多电荷场按矢量叠加。</li>
+<li>电场线从正电荷（或无穷远）出发、终止于负电荷，疏密表强弱、切线表方向，任意两条不相交。</li>
+<li>匀强场（如靠得很近的两平行带电板之间）E 处处相同，电场线为等距平行线。</li>
+<li>把电荷 q 放入外场受力 <code>F = qE</code>：正电荷顺场、负电荷逆场，由此可分析带电粒子在匀强场中的类抛体运动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电场是「超距作用」的场论表述：源电荷在周围空间建立场，试探电荷只与所在处的场相互作用，E = F/q₀ 中 q₀ 要足够小以免扰动源分布。多个点电荷的合场按分量叠加，与力学合力叠加是同一套代数；对称性常使分量抵消，例如等量同号电荷连线中点 E = 0。</p>
+<p>E–r 图与电场线是两类高频表征：点电荷的 E 正比于 1/r²，曲线随 r 迅速下降，匀强场 E 为水平直线；带电粒子在匀强场中受恒力 qE，做类平抛运动，可把运动学三式直接搬用（a = qE/m）。连续带电体求场需用积分叠加或高斯定律，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E = F/q₀</code></div>
+<div>· <code>E_point = kq/r²（矢量，方向由 q 符号定）</code></div>
+<div>· <code>E_合 = Σ Eᵢ（分量叠加）</code></div>
+<div>· <code>F = qE；匀强场中 a = qE/m</code></div>
+</div>
+<div class="note"><b>要点提示：</b>E 的方向永远按「正试探电荷受力」定义；匀强场中带电粒子用 a = qE/m 直接套运动学公式。</div>
+</div></article>
+<article class="topic" id="t10-10-4">
+<header><span class="tno">TOPIC 10.4</span><h3>Electric Potential Energy <span class="cn">/ 电势能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.4.A</code> · EK <code>10.4.A.1–10.4.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算点电荷系统的电势能，用功与势能变化的关系分析电荷移动。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>两点电荷系统的电势能 <code>U_E = k q₁q₂/r</code>（取无穷远为零势能），同号为正、异号为负，是标量、属于<strong>整个系统</strong>。</li>
+<li>静电力是保守力，做功与路径无关：<code>W_电场 = −ΔU_E</code>，电场做正功则电势能减少。</li>
+<li>外力缓慢移动电荷、动能不变时，外力做功等于电势能增量 <code>W_外 = ΔU_E</code>。</li>
+<li>仅在电场力作用下 <code>K + U_E = 常量</code>，可把电势能变化换算为动能变化。</li>
+<li>多个电荷系统的总势能等于各对电荷势能的代数和（标量相加，逐对带符号累加）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电势能的符号由电荷符号直接决定：U_E = kq₁q₂/r，同号相乘为正，要把两个同号电荷从无穷远推近，外力须克服斥力做正功、系统储能增加，且 r 越小 U 越大；异号相乘为负，表示束缚态，把它们拉开到无穷远反而需外界做功。因静电力保守，W_电场 = −ΔU_E 只由初末位置决定、与路径无关，全程只用代数与能量守恒。</p>
+<p>典型题型是「电荷由静止释放后求速度」：初态只有 U_i、末态 K_f + U_f，用 ½mv² = U_i − U_f = kq₁q₂(1/r_i − 1/r_f) 一步解出 v，无需分析中间加速度如何随时间变化（那需解微分方程，Physics 2 不要求，属 Physics C 范围）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>U_E = k q₁q₂/r</code></div>
+<div>· <code>W_field = −ΔU_E = −(U_f − U_i)</code></div>
+<div>· <code>ΔK = −ΔU_E（仅电场力做功）</code></div>
+<div>· <code>U_total = k(q₁q₂/r₁₂ + q₁q₃/r₁₃ + q₂q₃/r₂₃)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先写 ½mv² = U_i − U_f 再由符号判增减；势能属系统、零点取无穷远，多电荷逐对相加别漏项。</div>
+</div></article>
+<article class="topic" id="t10-10-5">
+<header><span class="tno">TOPIC 10.5</span><h3>Electric Potential <span class="cn">/ 电势</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.5.A, 10.5.B</code> · EK <code>10.5.A.1–10.5.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电势与电势差，计算点电荷与匀强场的电势，并联系等势面与电场。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电势是单位电荷的电势能 <code>V = U_E/q = kq/r</code>（点电荷，取无穷远为零），标量，单位伏特 <code>1 V = 1 J/C</code>。</li>
+<li>电势差（电压）<code>ΔV = ΔU_E/q = −W_电场/q</code>；电场力把正电荷从高电势推向低电势。</li>
+<li>匀强场中沿场方向 <code>ΔV = −Ed</code>（d 为沿场方向的位移），故 <code>E = |ΔV|/d</code>，单位 V/m 与 N/C 等价。</li>
+<li>等势面处处与电场线垂直，沿等势面移动电荷电场不做功；导体静电平衡时表面是等势面、内部 E = 0。</li>
+<li>多电荷电势按标量直接代数相加（比场叠加更简单）；V–r 图的陡缓反映场强大小。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电势把「场的能量性质」从试探电荷中剥离：V = U_E/q₀ 只由源电荷与位置决定，与放不放试探电荷无关，这与 E = F/q₀ 的构造平行。关键差别是电势为标量，多点电荷系统只要把各 kqᵢ/rᵢ 连同正负号直接相加即可，省去矢量分解，故求 V 往往比求 E 容易。取无穷远为零是约定，只有电势差有直接物理意义。</p>
+<p>匀强场关系 ΔV = −Ed 把「场强」与「电压」用代数连起来：沿场方向每前进 d 电势下降 Ed，等势面是与场线垂直的等距平面，E = ΔV/d 正是 V–x 图斜率大小。由电势分布求场强的梯度工具、连续分布积分求 V，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>V = U_E/q = kq/r（点电荷）</code></div>
+<div>· <code>ΔV = ΔU_E/q = −W_field/q</code></div>
+<div>· <code>ΔV = −Ed（匀强场，沿场方向）；E = |ΔV|/d</code></div>
+<div>· <code>V_total = Σ kqᵢ/rᵢ（标量叠加）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>标量叠加先定正负再相加；E = ΔV/d 只适匀强场，且 d 必须是沿场方向的距离。</div>
+</div></article>
+<article class="topic" id="t10-10-6">
+<header><span class="tno">TOPIC 10.6</span><h3>Capacitors <span class="cn">/ 电容器</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.6.A</code> · EK <code>10.6.A.1–10.6.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电容，计算平行板电容与串并联组合，并求电容器储能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电容 <code>C = Q/ΔV</code> 表征导体储存电荷的本领，单位法拉（F）；C 由几何与介质决定，与 Q、ΔV 无关。</li>
+<li>平行板电容 <code>C = κε₀A/d</code>：正比于极板面积 A 与介电常数 κ，反比于板间距 d，<code>ε₀ ≈ 8.85×10⁻¹² C²/(N·m²)</code>。</li>
+<li>插入电介质使 C 增大 κ 倍：若电容器与电源断开则 Q 不变、ΔV 减小；若仍接电源则 ΔV 不变、Q 增大。</li>
+<li>储能 <code>U_C = ½QΔV = ½C(ΔV)² = Q²/(2C)</code>，等于充电时电源搬运电荷所做的功。</li>
+<li>并联电容 <code>C_eq = ΣCᵢ</code>（同压、电荷相加），串联电容 <code>1/C_eq = Σ1/Cᵢ</code>（同电荷、电压相加），与电阻规律恰好相反。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电容是几何量：把 C = κε₀A/d 拆开看，板越大能容纳越多电荷（A 正比）、板越近异号电荷吸引越强越易储存（d 反比）、填充电介质后内部场被削弱从而同压下可存更多电荷（κ 倍）。注意 C 本身不随 Q 或 ΔV 改变，正如容器容积不随装水量改变；Q = CΔV 才是状态关系。</p>
+<p>串并联最易与电阻记反，可从定义自洽地推：并联时各电容电压相同、总电荷相加，故 C_eq = Q_tot/ΔV = ΣCᵢ；串联时各电容带相同电荷 Q、总电压为各段之和，故 ΔV_tot = Q·Σ(1/Cᵢ) 得 1/C_eq = Σ(1/Cᵢ)。边缘场与连续介质求 C 的精确积分，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>C = Q/ΔV</code></div>
+<div>· <code>C_平行板 = κε₀A/d</code></div>
+<div>· <code>U_C = ½C(ΔV)² = ½QΔV = Q²/(2C)</code></div>
+<div>· <code>并联 C_eq = ΣCᵢ；串联 1/C_eq = Σ(1/Cᵢ)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先判「是否接电源」——接电源 ΔV 固定、断开 Q 固定；串并联别与电阻记反，可各举一例自验。</div>
+</div></article>
+<article class="topic" id="t10-10-7">
+<header><span class="tno">TOPIC 10.7</span><h3>Conservation of Electric Energy <span class="cn">/ 电场中的能量守恒</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.7.A</code> · EK <code>10.7.A.1–10.7.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电场中的能量守恒分析带电粒子在电场中的加速与电容器放电的能量转化。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>静电场是保守场，带电粒子仅受电场力时 <code>K + U_E = 常量</code>，即 <code>½mv² + qV = 常量</code>。</li>
+<li>粒子经过电势差 ΔV 加速，动能增量 <code>ΔK = −qΔV = q(V_i − V_f)</code>，由静止出发常用 <code>½mv² = qΔV</code>。</li>
+<li>电容器放电时储存的 <code>U_C = ½C(ΔV)²</code> 转化为其他形式（动能、热、光），总能量守恒。</li>
+<li>能量法只联系初末状态，不必知道场随位置如何变化或加速度的时间细节。</li>
+<li>与力学类比：电势 V 对应「高度」、qV 对应重力势能 mgh、电场力做功对应重力做功。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把电势类比为「电学高度」很好用：正电荷像小球，自发从高电势滚向低电势，重力势能 mgh 对应电势能 qV。电子伏特（eV）正是这一关系的单位——一个电子经过 1 V 电势差获得的能量为 1 eV = 1.60×10⁻¹⁹ J。因为只用能量守恒，即便电场不均匀、板间场随位置变化，结论照样成立，比用 F = ma 逐步求加速度简洁。</p>
+<p>综合题常把电容器与力学或电路串联：先由 U_C = ½C(ΔV)² 求储能，再令其全部转化为导体棒动能 ½mv² 或电阻上的焦耳热，用能量守恒一步衔接。易错点是把 q 的符号代入 ½mv² = qΔV 得到负动能（应取正值）、混淆电势 V 与电势能 qV、忘记初动能为零。涉及能量流率随时间变化需解微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>K + U_E = ½mv² + qV = 常量</code></div>
+<div>· <code>ΔK = −qΔV = q(V_i − V_f)</code></div>
+<div>· <code>½mv² = qΔV（由静止加速）</code></div>
+<div>· <code>U_C = ½C(ΔV)²（放电可全部转化）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>能量题先列 ½mv² + qV 初末两态相等；qΔV 取使动能增加的正值，符号单独交给方向判断。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 10 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electric charge</b></td><td>电荷</td><td>物质的基本属性，分正负；量子化为 e 的整数倍。</td></tr>
+<tr><td class="en"><b>Coulomb's law</b></td><td>库仑定律</td><td>F = kq₁q₂/r²，点电荷间平方反比作用力。</td></tr>
+<tr><td class="en"><b>Coulomb constant</b></td><td>库仑常数</td><td>k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²。</td></tr>
+<tr><td class="en"><b>elementary charge</b></td><td>基本电荷</td><td>e ≈ 1.60×10⁻¹⁹ C，电子带 −e、质子带 +e。</td></tr>
+<tr><td class="en"><b>conservation of charge</b></td><td>电荷守恒</td><td>孤立系统总电荷不变，电荷只能转移。</td></tr>
+<tr><td class="en"><b>charging by conduction / induction / friction</b></td><td>接触／感应／摩擦起电</td><td>三种起电方式，本质均为电子转移或电荷分离。</td></tr>
+<tr><td class="en"><b>conductor / insulator</b></td><td>导体／绝缘体</td><td>前者有自由电荷、电荷分布于表面；后者电荷被束缚。</td></tr>
+<tr><td class="en"><b>electric field</b></td><td>电场</td><td>E = F/q₀，矢量，由源电荷决定。</td></tr>
+<tr><td class="en"><b>electric field line</b></td><td>电场线</td><td>起于正、止于负，疏密表强弱、切线表方向。</td></tr>
+<tr><td class="en"><b>test charge</b></td><td>试探电荷</td><td>足够小、不扰动源分布的正电荷，用于定义 E 与 V。</td></tr>
+<tr><td class="en"><b>uniform electric field</b></td><td>匀强电场</td><td>E 处处相同，平行板间近似成立，ΔV = −Ed。</td></tr>
+<tr><td class="en"><b>electric potential energy</b></td><td>电势能</td><td>U_E = kq₁q₂/r，系统共有，保守力做功 W = −ΔU。</td></tr>
+<tr><td class="en"><b>electric potential</b></td><td>电势</td><td>V = U_E/q = kq/r，标量，单位伏特。</td></tr>
+<tr><td class="en"><b>potential difference / voltage</b></td><td>电势差／电压</td><td>ΔV = ΔU/q = −W/q，只有差值有直接意义。</td></tr>
+<tr><td class="en"><b>equipotential surface</b></td><td>等势面</td><td>与电场线垂直、沿面移动电场不做功；导体表面即等势面。</td></tr>
+<tr><td class="en"><b>electron volt</b></td><td>电子伏特</td><td>1 eV = 1.60×10⁻¹⁹ J，一个电子经 1 V 获得的能量。</td></tr>
+<tr><td class="en"><b>capacitance</b></td><td>电容</td><td>C = Q/ΔV，由几何与介质决定，单位法拉。</td></tr>
+<tr><td class="en"><b>parallel-plate capacitor</b></td><td>平行板电容器</td><td>C = κε₀A/d，正比 A、κ，反比板距 d。</td></tr>
+<tr><td class="en"><b>dielectric / dielectric constant</b></td><td>电介质／介电常数</td><td>插入介质使电容增大 κ 倍，并削弱内部场。</td></tr>
+<tr><td class="en"><b>equivalent capacitance</b></td><td>等效电容</td><td>并联相加、串联倒数相加，与电阻规律相反。</td></tr>
+<tr><td class="en"><b>energy stored in a capacitor</b></td><td>电容器储能</td><td>U_C = ½C(ΔV)² = ½QΔV = Q²/(2C)。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u11">
+<div class="unit-head"><span class="unit-tag">UNIT 11 · 15–18%</span>
+<h2>Electric Circuits<span class="cn">电路</span></h2>
+<p class="unit-meta">建议课时 ~12–20 课时 · 官方选择题权重 15–18% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元把电场与电势的概念落到可测量的电路上：先定义电流并给出微观图像，再依次建立简单电路、电阻与欧姆定律、电功率，随后推广到串并联混联电路与基尔霍夫两条定律，最后以含电容的 RC 电路收束。AP Physics 2 只用代数方程组、比例推理与图像面积；RC 指数规律作为官方给定结论套用，不要求解微分方程，后者属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t11-11-1">11.1</a></td><td class="en">Electric Current</td><td>电流</td><td><code>11.1.A</code></td></tr>
+<tr><td><a href="#t11-11-2">11.2</a></td><td class="en">Simple Circuits</td><td>简单电路</td><td><code>11.2.A</code></td></tr>
+<tr><td><a href="#t11-11-3">11.3</a></td><td class="en">Resistance, Resistivity, and Ohm's Law</td><td>电阻、电阻率与欧姆定律</td><td><code>11.3.A, 11.3.B</code></td></tr>
+<tr><td><a href="#t11-11-4">11.4</a></td><td class="en">Electric Power</td><td>电功率</td><td><code>11.4.A</code></td></tr>
+<tr><td><a href="#t11-11-5">11.5</a></td><td class="en">Compound Direct Current (DC) Circuits</td><td>混联直流电路</td><td><code>11.5.A, 11.5.B, 11.5.C</code></td></tr>
+<tr><td><a href="#t11-11-6">11.6</a></td><td class="en">Kirchhoff's Loop Rule</td><td>基尔霍夫回路定律</td><td><code>11.6.A</code></td></tr>
+<tr><td><a href="#t11-11-7">11.7</a></td><td class="en">Kirchhoff's Junction Rule</td><td>基尔霍夫结点定律</td><td><code>11.7.A</code></td></tr>
+<tr><td><a href="#t11-11-8">11.8</a></td><td class="en">Resistor-Capacitor (RC) Circuits</td><td>RC 电路</td><td><code>11.8.A, 11.8.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t11-11-1">
+<header><span class="tno">TOPIC 11.1</span><h3>Electric Current <span class="cn">/ 电流</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.1.A</code> · EK <code>11.1.A.1–11.1.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电流，用微观模型联系漂移速度，理解约定方向与电子运动方向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电流是单位时间通过导体横截面的电荷量 <code>I = Δq/Δt</code>，单位安培 <code>1 A = 1 C/s</code>，是标量但有约定方向。</li>
+<li>约定电流方向为<strong>正电荷</strong>定向移动方向，与金属中自由电子实际漂移方向相反。</li>
+<li>微观表达式 <code>I = nqA v_d</code>：n 为载流子数密度、A 为横截面积、v_d 为漂移速率；导线变细则 v_d 增大以维持同一 I。</li>
+<li>电场以接近光速建立，使整个回路几乎同时有电流，但单个电子漂移极慢（常为毫米每秒量级）。</li>
+<li>稳恒电流中无分支回路各处 I 相同（电荷不在某处堆积），这是基尔霍夫结点定律的基础。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把电流想成「单位时间穿过截面的电荷流」最直观：载流子数密度 n、每个带电量 q、以平均漂移速率 v_d 运动，则 Δt 内穿过截面 A 的是长度 v_d·Δt、体积 A·v_d·Δt 柱体内的全部电荷，即 Δq = nqA v_d Δt，除以 Δt 得 I = nqA v_d。</p>
+<p>易错点集中在方向：先规定「正电荷运动方向」为电流方向，再推出金属中电子逆着电流漂移，二者不矛盾。典型题型是给定 I、n、A 求 v_d（数量级常很小，用来纠正「电子飞快」的直觉），或由 I–t 图面积求总电荷——用分段矩形、三角形面积代数求和即可；连续变化的严格积分，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>I = Δq/Δt</code></div>
+<div>· <code>I = nqA v_d</code></div>
+<div>· <code>1 A = 1 C/s</code></div>
+<div>· <code>串联稳恒：I 处处相等；q = I–t 图下的面积</code></div>
+</div>
+<div class="note"><b>要点提示：</b>I 的方向按正电荷定义；由 I = nqA v_d 估算的 v_d 常很小；I–t 图面积即通过的总电荷量。</div>
+</div></article>
+<article class="topic" id="t11-11-2">
+<header><span class="tno">TOPIC 11.2</span><h3>Simple Circuits <span class="cn">/ 简单电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.2.A</code> · EK <code>11.2.A.1–11.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别电路元件与符号，画出含电源、电阻、开关的闭合回路，并用电势升降描述电压。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一个能工作的简单电路须构成<strong>闭合回路</strong>，含电源（提供电势差）、用电器（电阻）、导线与开关；断路时 I = 0。</li>
+<li>电源电动势（emf）ε 是电源把单位正电荷从负极搬到正极所提升的电势，理想电源两端电压等于 ε。</li>
+<li>电流从电源正极经外电路流向负极（约定方向），外电路经电阻时电势下降 <code>IR</code>，在电源内部被抬升 ε。</li>
+<li>电势沿回路一周升降的代数和为零，这是基尔霍夫回路定律的雏形；理想导线与闭合开关电阻为零、电势不变。</li>
+<li>电流表串联接入（理想内阻为零），电压表并联在待测元件两端（理想内阻无穷大），接错会改变电路。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>「电势沿回路走一圈回到原值」是理解电路的统一语言：电源像电梯把电荷抬高 ε，电阻像下坡降低 IR，回到出发点总升降必为零，于是单回路有 ε = IR、即 I = ε/R。画图先标电源正负极定电流方向，再沿电流逐个元件记录电势变化（过电阻降 IR、顺电源从负到正升 ε）。开关断开或导线断裂都使回路不闭合，I 为零但电源两端仍有电压——有电压不一定有电流，这是常见判断题。</p>
+<p>电表接法由「测什么、扰动多小」决定：电流表要测通过的电流故串入回路，理想内阻为零以免分压；电压表要测两点电势差故并接，理想内阻无穷大以免分流。若把电流表并联到电阻两端，近乎短路使电流剧增；把电压表串入回路则近似断路。电路图与实物图互译、判断开关闭合后哪些灯亮、识别短路与断路，都是常见题型，全部可用「闭合回路 + 电势升降 + 串并联」的代数与定性分析解决，无需微积分。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ε = ΔV_电源（理想电源端电压）</code></div>
+<div>· <code>外电路电势降：Σ(IR) = ε（单回路）</code></div>
+<div>· <code>I = ε/R（单电阻简单电路）</code></div>
+<div>· <code>电流表串联（R_A ≈ 0），电压表并联（R_V → ∞）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先画电流方向再逐元件标电势升降；电流表串联、电压表并联，理想表内阻按「零／无穷大」处理。</div>
+</div></article>
+<article class="topic" id="t11-11-3">
+<header><span class="tno">TOPIC 11.3</span><h3>Resistance, Resistivity, and Ohm's Law <span class="cn">/ 电阻、电阻率与欧姆定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.3.A, 11.3.B</code> · EK <code>11.3.A.1–11.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用欧姆定律与电阻率公式计算电阻，区分欧姆与非欧姆元件并读懂 I–V 图。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>欧姆定律 <code>ΔV = IR</code>：对欧姆元件（温度恒定）R 为常量，电流与电压成正比。</li>
+<li>电阻由材料与几何决定 <code>R = ρL/A</code>：正比于长度 L 与电阻率 ρ，反比于横截面积 A，导线越细越长电阻越大。</li>
+<li>电阻率 ρ 是材料本征量（单位 Ω·m），金属的 ρ 随温度升高而增大；R 与 ρ 不同，前者含几何、后者不含。</li>
+<li>I–V 图上欧姆元件是过原点直线，灯丝等因升温电阻变大而呈弯曲的非欧姆特性。</li>
+<li>串联等效电阻 <code>R_s = ΣRᵢ</code>，并联 <code>1/R_p = Σ1/Rᵢ</code>；串得越多总阻越大、并得越多总阻越小。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>R = ρL/A 可从「电子在更长路径上碰撞更多、更窄通道更拥挤」直观理解，也可与导热热阻 L/(kA) 对照记忆，两者数学结构相同。电阻率是温度的函数：金属升温后晶格振动加剧、散射增多故 ρ 上升，因此白炽灯冷态电阻远小于工作时，其 I–V 曲线偏离直线，这些结论只需代数与比例推理。</p>
+<p>图像题要盯清坐标：纵轴为 I、横轴为 ΔV 时直线斜率为 1/R；纵轴为 ΔV、横轴为 I 时斜率才是 R。非欧姆元件（二极管、灯丝）曲线上任一点的静态电阻是该点 ΔV/I，而曲线切线斜率涉及变化率的微分电阻概念，Physics 2 不要求，属 Physics C 范围，本册只用 R = ΔV/I 的代数比值。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΔV = IR</code></div>
+<div>· <code>R = ρL/A</code></div>
+<div>· <code>R_s = R₁ + R₂ + …；1/R_p = 1/R₁ + 1/R₂ + …</code></div>
+<div>· <code>ρ(T) ≈ ρ₀[1 + α(T − T₀)]（金属，线性近似）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>R = ρL/A 中拉长导线别忘体积守恒使 A 同步变小；看 I–V 图先确认纵轴是谁，再定斜率含义。</div>
+</div></article>
+<article class="topic" id="t11-11-4">
+<header><span class="tno">TOPIC 11.4</span><h3>Electric Power <span class="cn">/ 电功率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.4.A</code> · EK <code>11.4.A.1–11.4.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算电路元件消耗或提供的电功率与电能，理解焦耳热与额定值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电功率是单位时间电能转化速率 <code>P = ΔE/Δt = IΔV</code>，单位瓦特 <code>1 W = 1 A·V = 1 J/s</code>。</li>
+<li>对纯电阻用欧姆定律可得等价形式 <code>P = I²R = (ΔV)²/R</code>：恒流时 P 正比于 R、恒压时 P 反比于 R。</li>
+<li>电阻耗散的电能转化为焦耳热 <code>E = P·Δt = I²R·Δt</code>，这是电热器、保险丝与输电线损耗的来源。</li>
+<li>额定值（如「120 V, 60 W」）给出正常工作电压与功率，由此可求额定电流与电阻 <code>R = (ΔV)²/P</code>。</li>
+<li>电池提供的总功率 <code>P = εI</code>，一部分消耗于内阻、其余输出给外电路；家庭电费按千瓦时（kWh）计量。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三个功率式各有最顺手的场景：已知串联电流用 P = I²R（串联电阻功率正比于 R，大电阻更热）；已知并联电压用 P = (ΔV)²/R（并联时小电阻反而功率大）；P = IΔV 普适于电源、电动机等非纯电阻元件。能量上 ΔE = PΔt 是 P–t 图下的面积，用矩形或三角形面积求和即可；连续变化的严格积分，Physics 2 不要求，属 Physics C 范围。</p>
+<p>额定值是高频易错点：灯泡标「120 V 60 W」意为在 120 V 下消耗 60 W，由此额定电流 I = P/ΔV = 0.5 A、电阻 R = (ΔV)²/P = 240 Ω；若实际电压减半，功率约降为四分之一，灯变暗。输电题用 P_loss = I²R_line 说明高压输电靠减小 I 大幅降损，全程只需比例推理。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>P = IΔV</code></div>
+<div>· <code>P = I²R = (ΔV)²/R（纯电阻）</code></div>
+<div>· <code>E = PΔt = I²RΔt</code></div>
+<div>· <code>1 kWh = 3.6×10⁶ J；P = εI（电源总功率）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>串并联先判「相同量是 I 还是 ΔV」再选 I²R 或 (ΔV)²/R；额定值只在额定电压下成立。</div>
+</div></article>
+<article class="topic" id="t11-11-5">
+<header><span class="tno">TOPIC 11.5</span><h3>Compound Direct Current (DC) Circuits <span class="cn">/ 混联直流电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.5.A, 11.5.B, 11.5.C</code> · EK <code>11.5.A.1–11.5.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>化简含串并联的混联电路，求等效电阻、各支路电流与电压，并分析开关切换的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>化简策略：先识别纯串或纯并子块逐级等效，用 <code>R_s = ΣR</code> 与 <code>1/R_p = Σ1/R</code> 合并，再逐步「展开」回求各支路量。</li>
+<li>串联段电流相同、电压按电阻正比分配（分压 <code>ΔVᵢ = IRᵢ</code>）；并联段电压相同、电流按电阻反比分配（分流 <code>Iᵢ = ΔV/Rᵢ</code>）。</li>
+<li>两大实用公式：两电阻串联 <code>ΔV₁ = ΔV·R₁/(R₁+R₂)</code>；两电阻并联 <code>I₁ = I_tot·R₂/(R₁+R₂)</code>。</li>
+<li>开关闭合增加并联支路时，总阻减小、总电流增大，但各支路电压与电流要按新结构重新分配。</li>
+<li>实际电表有有限内阻会轻微改变电路；非理想电池有内阻 r，端电压 <code>ΔV_term = ε − Ir</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>解混联电路的通用流程是「先合后分」：把能看出的串联块、并联块逐层用等效电阻替换，直到只剩一个 R_eq 与电源，算出总电流 I_tot = ε/R_eq；再反向展开，每展开一层用「串联同流、并联同压」把总量分配到各支路。全程是一组线性代数方程，无微积分。</p>
+<p>动态分析（开关通断、变阻器移动）是 FRQ 常客，核心是「先看 R_eq 怎么变、再总流怎么变、最后逐块重分配」。易错点是误以为并联后各支路电流不变、把分压或分流公式分子记反。含多个电源需列多回路方程时用基尔霍夫定律；涉及电容暂态的微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>分压 ΔV₁ = ΔV·R₁/(R₁+R₂)</code></div>
+<div>· <code>分流 I₁ = I·R₂/(R₁+R₂)</code></div>
+<div>· <code>串联 R_s = ΣRᵢ；并联 1/R_p = Σ1/Rᵢ</code></div>
+<div>· <code>ΔV_term = ε − I r（含内阻电源）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>画等效图逐层化简并标注「同流段／同压段」；开关题按 R_eq → I_tot → 分压分流三步走，别凭直觉。</div>
+</div></article>
+<article class="topic" id="t11-11-6">
+<header><span class="tno">TOPIC 11.6</span><h3>Kirchhoff's Loop Rule <span class="cn">/ 基尔霍夫回路定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.6.A</code> · EK <code>11.6.A.1–11.6.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用回路定律对复杂多回路电路列电势方程，求解未知电流与电动势。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>回路定律是能量守恒在电路中的体现：沿任一闭合回路一周，电势升与电势降的代数和为零，<code>ΣΔV = 0</code>。</li>
+<li>符号约定：沿绕行方向穿过电阻，与电流同向记 <code>−IR</code>、逆向记 <code>+IR</code>；穿过电源从负到正记 <code>+ε</code>、从正到负记 <code>−ε</code>。</li>
+<li>列方程步骤：为每条支路假设电流方向、选独立回路与绕行方向、逐元件记录电势变化、令总和为零。</li>
+<li>若解出电流为负，说明实际方向与假设相反，大小取绝对值即可。</li>
+<li>含多个独立回路的电路须与结点定律联立，得到与未知量数目相同的独立方程组。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>回路定律的物理图像是把单位正电荷绕一圈后能量回到原值：电源抬高 ε，各电阻降低 IR，一升一降必相抵。以单回路两电阻为例，+ε − IR₁ − IR₂ = 0 立即得 I = ε/(R₁+R₂)，与串联合并结果一致，正好验证自洽，整个推导是纯代数求和。</p>
+<p>复杂电路（多电源、桥式、无法用串并联化简）必须靠回路定律配合结点定律。解出电流为负不必惊慌，只是假设方向反了。易错点是绕行方向与电流方向混用导致 IR 符号错、电源极性升降记反、把非独立回路重复列式。含电容充电的暂态回路需对时间列微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Σ_回路 ΔV = 0</code></div>
+<div>· <code>过电阻（顺电流）：ΔV = −IR；逆电流：+IR</code></div>
+<div>· <code>过电源（负到正）：ΔV = +ε；正到负：−ε</code></div>
+<div>· <code>单回路：ε − I(R₁+R₂) = 0 ⇒ I = ε/(R₁+R₂)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>列式前用一句话写明「绕行方向与电流参考方向」，全程按同一套符号规则；电流解出负值即方向相反。</div>
+</div></article>
+<article class="topic" id="t11-11-7">
+<header><span class="tno">TOPIC 11.7</span><h3>Kirchhoff's Junction Rule <span class="cn">/ 基尔霍夫结点定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.7.A</code> · EK <code>11.7.A.1–11.7.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用结点定律（电荷守恒）对分支电路列电流方程，并与回路定律联立求解。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>结点定律是电荷守恒在稳恒电路中的体现：流入任一结点的电流等于流出该结点的电流，<code>ΣI_in = ΣI_out</code>。</li>
+<li>稳恒条件下结点不积累电荷，否则电势会持续变化，与「稳恒」假设矛盾。</li>
+<li>列式时先为每条支路假设电流方向，再对结点写「进 = 出」；n 个结点只有 <code>n − 1</code> 个方程独立。</li>
+<li>与回路定律配合：结点方程给电流关系、回路方程给电压关系，二者联立方能解多回路网络。</li>
+<li>该定律与并联分流公式一致，是分流公式更普遍的出发点；并联总电流等于各支路电流之和。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把结点想成水管的三通接头最直观：稳恒时单位时间流进多少电荷就必须流出多少，既不会堆积也不会消失，否则接头处电势会不断变化。对只有两条支路的简单结点，直接得 I = I₁ + I₂，结合并联同压 I₁R₁ = I₂R₂ 即可解出分流关系 I₁ = I·R₂/(R₁+R₂)，与 11.5 的分流公式完全一致，可见结点定律是更底层的出发点。</p>
+<p>解复杂网络的套路：先为每条支路标假设电流方向，再对 n − 1 个独立结点列电流方程，补足 b − j + 1 个独立回路电压方程，联立求解，负值表示方向相反；方程总数恰等于未知电流数，这是可解的保证。易错点是把某结点所有电流都写成流入导致方程退化、漏列或多列不独立方程。含电容的暂态电流分配需微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΣI_in = ΣI_out（结点）</code></div>
+<div>· <code>I = I₁ + I₂ + …（并联分流）</code></div>
+<div>· <code>独立结点方程数 = n − 1，独立回路方程数 = b − j + 1</code></div>
+<div>· <code>结点方程 + 回路方程 = 完备方程组</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先给每条支路定参考方向；结点写「进 = 出」，独立结点数为 n − 1，与回路方程数凑齐再联立。</div>
+</div></article>
+<article class="topic" id="t11-11-8">
+<header><span class="tno">TOPIC 11.8</span><h3>Resistor-Capacitor (RC) Circuits <span class="cn">/ RC 电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.8.A, 11.8.B</code> · EK <code>11.8.A.1–11.8.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析 RC 电路充放电暂态，用时间常数与官方给定的指数规律描述电荷、电压、电流随时间的变化。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>充电时电容器电荷从零渐增到 <code>Q_max = Cε</code>，电流从 <code>ε/R</code> 渐减到零；放电时电荷与电流都按指数衰减到零。</li>
+<li>时间常数 <code>τ = RC</code>（单位秒）表征快慢：t = τ 时充电约达 63% 终值、放电剩约 37%，约 5τ 后可视为完成。</li>
+<li>官方给定结果（直接用、不要求推导）：充电 <code>q(t) = Q_max(1 − e^(−t/RC))</code>、<code>ΔV_C(t) = ε(1 − e^(−t/RC))</code>、<code>I(t) = (ε/R)e^(−t/RC)</code>；放电 <code>q(t) = Q₀e^(−t/RC)</code>。</li>
+<li>任意时刻回路满足 <code>ε = IR + q/C</code>；初始瞬间电容未充电、相当于导线（ΔV_C = 0），稳态时相当于断路（I = 0、ΔV_C = ε）。</li>
+<li>曲线是指数型而非线性；把 R 或 C 加倍则 τ 加倍、过程变慢，但终值 Q_max = Cε 与 R 无关。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>RC 电路的定性图像由两个极限锚定：刚接通时电容未充电、两端电压为零，几乎不分压，电流最大等于 ε/R，相当于短路；随着电荷积累，ΔV_C = q/C 升高、反向抵消电源，电流 I = (ε − q/C)/R 逐渐变小；到 q = Cε 时电流为零，相当于断路。把 τ = RC 理解为「若一直以初始速率充电，充满所需的时间」，R 或 C 越大过程越慢，量纲上 Ω·F 恰为秒。</p>
+<p>AP Physics 2 把指数规律作为官方给定结论直接套用，不要求从 ε = IR + q/C 出发写出并求解关于 q 的微分方程——那是 Physics C 范围；本册只需会认、会用、会读图。放电时电容相当于临时电源，电流方向反向。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>τ = RC</code></div>
+<div>· <code>q(t) = Q_max(1 − e^(−t/RC))（充电，官方给定）</code></div>
+<div>· <code>q(t) = Q₀ e^(−t/RC)；I(t) = (ε/R)e^(−t/RC)（放电与充电电流）</code></div>
+<div>· <code>ε = IR + q/C；Q_max = Cε；ΔV_C(t) = ε(1 − e^(−t/RC))</code></div>
+</div>
+<div class="note"><b>要点提示：</b>指数式当官方结论直接代，Physics 2 不要求解微分方程；τ = RC、一个 τ 达 63%，终值 Cε 与 R 无关，放电电流反向。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 11 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electric current</b></td><td>电流</td><td>I = Δq/Δt，单位安培，方向按正电荷定向移动规定。</td></tr>
+<tr><td class="en"><b>drift velocity</b></td><td>漂移速度</td><td>v_d，载流子平均定向速率，I = nqAv_d。</td></tr>
+<tr><td class="en"><b>ampere</b></td><td>安培</td><td>电流 SI 单位，1 A = 1 C/s。</td></tr>
+<tr><td class="en"><b>electromotive force (emf)</b></td><td>电动势</td><td>ε，电源把单位电荷提升的电势；理想电源端电压等于 ε。</td></tr>
+<tr><td class="en"><b>circuit / closed loop</b></td><td>电路／闭合回路</td><td>电流流通的闭合路径；断路时电流为零。</td></tr>
+<tr><td class="en"><b>ammeter / voltmeter</b></td><td>电流表／电压表</td><td>前者串联、理想内阻为零；后者并联、理想内阻无穷大。</td></tr>
+<tr><td class="en"><b>resistance</b></td><td>电阻</td><td>R = ΔV/I，阻碍电流，单位欧姆。</td></tr>
+<tr><td class="en"><b>resistivity</b></td><td>电阻率</td><td>ρ，材料本征量，R = ρL/A，金属随温度升高而增大。</td></tr>
+<tr><td class="en"><b>Ohm's law</b></td><td>欧姆定律</td><td>ΔV = IR，欧姆元件 R 为常量、I–V 图为过原点直线。</td></tr>
+<tr><td class="en"><b>ohmic / non-ohmic</b></td><td>欧姆／非欧姆元件</td><td>前者 R 恒定，后者（如灯丝）R 随温度变化、曲线弯曲。</td></tr>
+<tr><td class="en"><b>equivalent resistance</b></td><td>等效电阻</td><td>串联相加、并联倒数相加。</td></tr>
+<tr><td class="en"><b>electric power</b></td><td>电功率</td><td>P = IΔV = I²R = (ΔV)²/R，单位瓦特。</td></tr>
+<tr><td class="en"><b>joule heating</b></td><td>焦耳热</td><td>电阻耗散电能转化为热，E = I²RΔt。</td></tr>
+<tr><td class="en"><b>kilowatt-hour</b></td><td>千瓦时</td><td>1 kWh = 3.6×10⁶ J，电能计量单位。</td></tr>
+<tr><td class="en"><b>series circuit</b></td><td>串联电路</td><td>电流相同、电压按电阻正比分配。</td></tr>
+<tr><td class="en"><b>parallel circuit</b></td><td>并联电路</td><td>电压相同、电流按电阻反比分配。</td></tr>
+<tr><td class="en"><b>voltage divider / current divider</b></td><td>分压器／分流器</td><td>串联分压 ΔV₁ = ΔV·R₁/(R₁+R₂)；并联分流 I₁ = I·R₂/(R₁+R₂)。</td></tr>
+<tr><td class="en"><b>Kirchhoff's loop rule</b></td><td>基尔霍夫回路定律</td><td>沿闭合回路 ΣΔV = 0，能量守恒的体现。</td></tr>
+<tr><td class="en"><b>Kirchhoff's junction rule</b></td><td>基尔霍夫结点定律</td><td>结点 ΣI_in = ΣI_out，电荷守恒的体现。</td></tr>
+<tr><td class="en"><b>internal resistance</b></td><td>内阻</td><td>实际电源内阻 r，端电压 ΔV_term = ε − Ir。</td></tr>
+<tr><td class="en"><b>time constant</b></td><td>时间常数</td><td>τ = RC，表征 RC 充放电快慢；一个 τ 达约 63%。</td></tr>
+<tr><td class="en"><b>RC charging / discharging</b></td><td>RC 充电／放电</td><td>q(t) 按指数趋近 Cε 或衰减到零，作为官方给定结论使用。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u12">
+<div class="unit-head"><span class="unit-tag">UNIT 12 · 12–15%</span>
+<h2>Magnetism and Electromagnetism<span class="cn">磁学与电磁学</span></h2>
+<p class="unit-meta">建议课时 ~10–14 课时 · 官方选择题权重 12–15% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元把「场」从电场推广到磁场：依次处理磁场对运动电荷、载流导线的作用，并以法拉第电磁感应定律收束。全程只用代数、比例与右手定则：洛伦兹力、安培力按 F = qvB sinθ、F = ILB sinθ 计算，长直导线磁场、磁通与感应电动势按官方给定式套用。由毕奥–萨伐尔定律积分求任意电流的场、由磁通瞬时变化率写法拉第定律，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t12-12-1">12.1</a></td><td class="en">Magnetic Fields</td><td>磁场</td><td><code>12.1.A, 12.1.B, 12.1.C</code></td></tr>
+<tr><td><a href="#t12-12-2">12.2</a></td><td class="en">Magnetism and Moving Charges</td><td>磁场与运动电荷</td><td><code>12.2.A, 12.2.B</code></td></tr>
+<tr><td><a href="#t12-12-3">12.3</a></td><td class="en">Magnetism and Current-Carrying Wires</td><td>磁场与载流导线</td><td><code>12.3.A, 12.3.B</code></td></tr>
+<tr><td><a href="#t12-12-4">12.4</a></td><td class="en">Electromagnetic Induction and Faraday's Law</td><td>电磁感应与法拉第定律</td><td><code>12.4.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t12-12-1">
+<header><span class="tno">TOPIC 12.1</span><h3>Magnetic Fields <span class="cn">/ 磁场</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.1.A, 12.1.B, 12.1.C</code> · EK <code>12.1.A.1–12.1.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述磁场与磁感线，用右手定则判定电流周围的磁场方向，并理解磁场对运动电荷与电流的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>磁场 <code>B</code> 是矢量，对运动电荷与载流导线施力；单位特斯拉 <code>1 T = 1 N/(A·m)</code>，方向由小磁针 N 极的指向定义。</li>
+<li>磁场由磁体、运动电荷与电流产生；不存在磁单极，磁极总是 N、S 成对出现。</li>
+<li>磁感线是<strong>闭合曲线</strong>：磁体外部由 N 指向 S、内部由 S 回到 N，疏密表强弱、切线表方向、任意两条不相交。</li>
+<li>用右手握拳定则判定电流周围的 B 环绕方向（拇指沿电流、弯曲四指为 B）；地磁场与条形磁体场形状类似。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>磁场只对运动电荷或电流施力，静止电荷在其中不受力，这是与电场的根本差别。用垂直置于磁场、长 L、通电流 I 的导线可定义 B = F/(IL)，即单位电流单位长度所受最大磁力，故 1 T = 1 N/(A·m)。磁场是矢量，叠加按分量合成，与合力、合场是同一套代数。典型题是由两段导线受力反推 B 的大小与方向。</p>
+<p>磁感线与电场线不同，必然闭合、无头无尾，反映不存在磁单极：外部由 N 到 S、内部由 S 回到 N，疏密表强弱、切线表方向。小磁针静止时 N 极所指即该处 B 方向；电流周围的 B 用右手握拳定则判定。易错点是把磁感线画成起止于磁极、用左手判向。由毕奥–萨伐尔定律积分求任意电流的场，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>B = F/(IL)（导线垂直磁场时的定义式）</code></div>
+<div>· <code>1 T = 1 N/(A·m) = 1 N·s/(C·m)</code></div>
+<div>· <code>磁感线：外部 N→S、内部 S→N，闭合、不相交、疏密表强弱</code></div>
+<div>· <code>右手握拳定则：拇指沿电流，弯曲四指为 B 环绕方向</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先画磁感线定方向再判力；磁感线必闭合，B 的方向按小磁针 N 极指向，而非磁力方向。</div>
+</div></article>
+<article class="topic" id="t12-12-2">
+<header><span class="tno">TOPIC 12.2</span><h3>Magnetism and Moving Charges <span class="cn">/ 磁场与运动电荷</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.2.A, 12.2.B</code> · EK <code>12.2.A.1–12.2.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用洛伦兹力分析带电粒子在磁场中的圆周运动、回旋半径与速度选择器。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>运动电荷在磁场中受洛伦兹力 <code>F_B = qvB sinθ</code>，θ 为 v 与 B 的夹角；方向由右手定则定，负电荷反向。</li>
+<li>因 F 始终垂直于 v，磁场力<strong>不做功</strong>，只改变速度方向、不改变速率与动能。</li>
+<li>v 垂直 B 时洛伦兹力充当向心力，粒子做匀速圆周运动，回旋半径 <code>r = mv/(qB)</code>。</li>
+<li>回旋周期 <code>T = 2πm/(qB)</code> 与速率、半径无关，是回旋加速器的工作原理。</li>
+<li>正交电场与磁场构成速度选择器：仅当 <code>v = E/B</code> 时电场力与磁场力抵消、粒子直线通过。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>洛伦兹力 F_B = qvB sinθ 中 θ 是 v 与 B 的夹角：平行时不受力、垂直时力最大。方向用右手定则，负电荷反向。因力恒垂直速度，它不做功、只改变方向；垂直入场时充当向心力，由 qvB = mv²/r 得回旋半径 r = mv/(qB)，再由周长除以速率得周期与速率无关。易错点是负电荷判反、误以为磁场改变速率。</p>
+<p>速度选择器把电场力与磁场力反向平衡，qE = qvB 得 v = E/B，只有该速率的粒子不偏转，与电荷量、质量无关。若 v 与 B 斜交，可分解为平行（匀速）与垂直（圆周）分量，合成螺旋线，这是回旋加速器与质谱仪的基础。易错点是 θ 取错、负电荷判反、误以为磁场改变速率。非均匀场中连续轨迹需微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F_B = qvB sinθ（矢量式 F = q v × B）</code></div>
+<div>· <code>r = mv/(qB)（v 垂直 B 时的回旋半径）</code></div>
+<div>· <code>T = 2πm/(qB)（与 v、r 无关）</code></div>
+<div>· <code>速度选择器 v = E/B（qE = qvB）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>右手定则四指由 v 转向 B、拇指为正电荷受力；负电荷反向。磁场力永不做功，速率与动能不变。</div>
+</div></article>
+<article class="topic" id="t12-12-3">
+<header><span class="tno">TOPIC 12.3</span><h3>Magnetism and Current-Carrying Wires <span class="cn">/ 磁场与载流导线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.3.A, 12.3.B</code> · EK <code>12.3.A.1–12.3.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算载流导线在磁场中的安培力与长直导线产生的磁场，分析平行导线间的相互作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>载流导线在磁场中受安培力 <code>F_B = ILB sinθ</code>，L 为导线长度、方向沿电流，θ 为电流方向与 B 的夹角。</li>
+<li>长直导线周围磁场由官方给定式 <code>B = μ₀I/(2πr)</code> 计算，与电流成正比、与距离成反比。</li>
+<li><code>μ₀ = 4π×10⁻⁷ T·m/A</code> 为真空磁导率；B 方向由右手握拳定则（拇指沿电流）判定。</li>
+<li>两根平行载流导线同向相吸、异向相斥，单位长度作用力 <code>F/L = μ₀I₁I₂/(2πd)</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>安培力是导线内所有载流子洛伦兹力的总和：设数密度 n、电荷 q、漂移速率 v_d、截面 A，则电流 I = nqA v_d，长度 L 内合磁力加成 F = ILB sinθ，推导只用代数。θ 是电流方向与 B 的夹角，L 取磁场中的有效长度；垂直时力最大、平行时为零。典型题是求倾斜导线或矩形线框各边受力。</p>
+<p>长直导线的 B = μ₀I/(2πr) 是官方给定式：电流加倍则 B 加倍。两根相距 d 的平行导线，一根在另一根处产生 B = μ₀I₁/(2πd)，故单位长度受力 F/L = μ₀I₁I₂/(2πd)；用右手定则判得同向相吸、异向相斥。易错点是 θ 取成与界面的角、L 误取整根导线长。毕奥–萨伐尔定律积分求场，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F_B = ILB sinθ（L 沿电流方向）</code></div>
+<div>· <code>B = μ₀I/(2πr)（长直导线，官方给定式）</code></div>
+<div>· <code>μ₀ = 4π×10⁻⁷ T·m/A</code></div>
+<div>· <code>F/L = μ₀I₁I₂/(2πd)（平行导线，同向相吸、异向相斥）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>θ 是电流方向与 B 的夹角；先用右手定则判每根导线处的 B 方向，再判安培力方向，别凭直觉定吸斥。</div>
+</div></article>
+<article class="topic" id="t12-12-4">
+<header><span class="tno">TOPIC 12.4</span><h3>Electromagnetic Induction and Faraday's Law <span class="cn">/ 电磁感应与法拉第定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.4.A</code> · EK <code>12.4.A.1–12.4.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用磁通量、法拉第定律与楞次定律计算感应电动势并判定感应电流方向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>磁通量 <code>Φ_B = BA cosθ</code>（θ 为 B 与面法线的夹角），单位韦伯 <code>1 Wb = 1 T·m²</code>，表示穿过某面的磁感线净条数。</li>
+<li>法拉第定律 <code>ε = −N ΔΦ_B/Δt</code>：感应电动势正比于线圈匝数与磁通的<strong>平均变化率</strong>，不写导数。</li>
+<li>改变磁感应强度 B、回路面积 A 或夹角 θ（转动线圈）都能引起磁通变化，从而产生感应电动势。</li>
+<li>楞次定律：感应电流的方向总使其效果<strong>阻碍</strong>引起它的磁通变化，是能量守恒的体现。</li>
+<li>长为 L 的导体棒以 v 垂直切割磁感线时产生动生电动势 <code>ε = BLv</code>，可由 ΔΦ/Δt 或电荷受 qvB 分离得到。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>磁通 Φ_B = BA cosθ 中的 θ 是 B 与面法线的夹角，不是与平面的夹角：平面垂直 B 时 Φ 最大、平行时为零。改变 B、面积 A 或夹角 θ（转线圈）都能改变磁通。法拉第定律写成 ε = −N ΔΦ_B/Δt，用一段时间内的平均变化率，N 匝逐匝叠加；瞬时变化率的导数形式，Physics 2 不要求，属 Physics C 范围。</p>
+<p>楞次定律记「增反减同」：磁通增加时感应电流产生反向 B 抵消、减少时产生同向 B 补偿，本质是能量守恒。判向三步：定原 B、判增减、定感应 B，再用右手定则反推电流。动生电动势 ε = BLv 可由 ΔΦ/Δt = B·Lv 或棒内电荷受 qvB 分离平衡得到，两路自洽。易错点是 θ 定义、把 ΔΦ 写成 Φ、漏掉 N。典型题有棒滑导轨、线框进出磁场、线圈转动。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Φ_B = BA cosθ（θ 为 B 与面法线夹角）</code></div>
+<div>· <code>ε = −N ΔΦ_B/Δt（平均变化率，不写导数）</code></div>
+<div>· <code>动生电动势 ε = BLv（v、B、L 两两垂直）</code></div>
+<div>· <code>楞次定律：感应电流效果总阻碍引起它的磁通变化</code></div>
+</div>
+<div class="note"><b>要点提示：</b>θ 是 B 与面法线的夹角；ε = −NΔΦ/Δt 中 ΔΦ 是变化量而非 Φ 本身；先楞次定律判方向、再由感应 B 用右手定则反推电流。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 12 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>magnetic field</b></td><td>磁场</td><td>B，矢量，对运动电荷与载流导线施力，单位特斯拉。</td></tr>
+<tr><td class="en"><b>tesla</b></td><td>特斯拉</td><td>磁感应强度 SI 单位，1 T = 1 N/(A·m) = 1 N·s/(C·m)。</td></tr>
+<tr><td class="en"><b>magnetic field line</b></td><td>磁感线</td><td>闭合曲线，外部 N 到 S、内部 S 到 N，疏密表强弱、互不相交。</td></tr>
+<tr><td class="en"><b>magnetic dipole / magnetic pole</b></td><td>磁偶极／磁极</td><td>N、S 总是成对出现，不存在孤立磁单极子。</td></tr>
+<tr><td class="en"><b>right-hand rule</b></td><td>右手定则</td><td>拇指沿电流、弯曲四指定 B 环绕方向；或由 v、B 定洛伦兹力方向。</td></tr>
+<tr><td class="en"><b>Lorentz force</b></td><td>洛伦兹力</td><td>F = qvB sinθ，始终垂直速度、不做功，只改变运动方向。</td></tr>
+<tr><td class="en"><b>cyclotron radius</b></td><td>回旋半径</td><td>r = mv/(qB)，带电粒子垂直入场做匀速圆周运动的半径。</td></tr>
+<tr><td class="en"><b>velocity selector</b></td><td>速度选择器</td><td>正交 E、B 中仅 v = E/B 的粒子不偏转、直线通过。</td></tr>
+<tr><td class="en"><b>permeability of free space</b></td><td>真空磁导率</td><td>μ₀ = 4π×10⁻⁷ T·m/A，长直导线 B 公式中的常量。</td></tr>
+<tr><td class="en"><b>Ampère force</b></td><td>安培力</td><td>载流导线在磁场中受力 F = ILB sinθ。</td></tr>
+<tr><td class="en"><b>magnetic flux</b></td><td>磁通量</td><td>Φ_B = BA cosθ，单位韦伯，穿过某面的磁感线净条数。</td></tr>
+<tr><td class="en"><b>weber</b></td><td>韦伯</td><td>磁通量 SI 单位，1 Wb = 1 T·m²。</td></tr>
+<tr><td class="en"><b>Faraday's law</b></td><td>法拉第电磁感应定律</td><td>ε = −N ΔΦ_B/Δt，用平均变化率，N 匝线圈逐匝叠加。</td></tr>
+<tr><td class="en"><b>Lenz's law</b></td><td>楞次定律</td><td>感应电流方向总阻碍磁通变化，是能量守恒的体现。</td></tr>
+<tr><td class="en"><b>motional emf</b></td><td>动生电动势</td><td>导体切割磁感线产生，ε = BLv。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u13">
+<div class="unit-head"><span class="unit-tag">UNIT 13 · 12–15%</span>
+<h2>Geometric Optics<span class="cn">几何光学</span></h2>
+<p class="unit-meta">建议课时 ~8–12 课时 · 官方选择题权重 12–15% · 共 4 个 Topic</p>
+<p class="unit-intro">几何光学用「光线」模型描述光传播，暂搁波动性（干涉衍射留到 Unit 14）：从反射定律、平面镜成像到面镜与透镜成像公式、折射与全反射，核心是画光路图与列代数方程。最吃重的是符号约定与三条主光线，属 FRQ 高频：先按「实正虚负」给焦距与像距定号，再用成像公式定量，最后用光线图印证像的性质。由费马原理变分或逐面光线追迹推导成像，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t13-13-1">13.1</a></td><td class="en">Reflection</td><td>反射</td><td><code>13.1.A, 13.1.B</code></td></tr>
+<tr><td><a href="#t13-13-2">13.2</a></td><td class="en">Images Formed by Mirrors</td><td>面镜成像</td><td><code>13.2.A</code></td></tr>
+<tr><td><a href="#t13-13-3">13.3</a></td><td class="en">Refraction</td><td>折射</td><td><code>13.3.A</code></td></tr>
+<tr><td><a href="#t13-13-4">13.4</a></td><td class="en">Images Formed by Lenses</td><td>透镜成像</td><td><code>13.4.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t13-13-1">
+<header><span class="tno">TOPIC 13.1</span><h3>Reflection <span class="cn">/ 反射</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.1.A, 13.1.B</code> · EK <code>13.1.A.1–13.1.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用反射定律与光路图分析平面镜成像，区分镜面反射与漫反射、实像与虚像。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>反射定律 <code>θ_i = θ_r</code>：入射角、反射角都相对<strong>法线</strong>量，入射线、反射线、法线三线共面。</li>
+<li>镜面反射（平整表面）成清晰像；漫反射（粗糙表面）法线杂乱，但每一条光线仍逐点遵守 θ_i = θ_r。</li>
+<li>平面镜成正立、等大<strong>虚像</strong>，像距等于物距，像与物关于镜面对称且左右互换。</li>
+<li>虚像由反射线的反向延长线相交而成，不能用光屏承接；作图时用虚线画反向延长线与虚像。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>反射定律三要素：三线共面、两角相等、都相对法线。最常见错误是从镜面而非从法线量角：入射光与镜面成 30° 时入射角实为 60°，反射角也是 60°。作图第一步永远是在入射点画垂直界面的法线，再令反射线对称落在另一侧。漫反射不违反定律，只是粗糙面各点法线杂乱，使平行光被散向各方，故能从各角度看到不发光物体。</p>
+<p>平面镜成像用「反射线反向延长交于镜后」定位：由相似三角形得像距大小等于物距、像与物等高、m = +1，且左右互换。虚像不是实际光线汇聚、光屏接不到，但眼睛接收到反射光并沿直线追溯能看到它，作图须用虚线。易错点是把虚像画在镜前、把左右互换当上下颠倒。由费马原理变分严格推导反射定律，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>θ_i = θ_r（入射角、反射角均相对法线量）</code></div>
+<div>· <code>平面镜：|d_i| = d_o（像在镜后为虚像、d_i 取负）</code></div>
+<div>· <code>平面镜 m = h_i/h_o = +1（正立等大）</code></div>
+<div>· <code>镜面反射与漫反射均逐点遵守 θ_i = θ_r</code></div>
+</div>
+<div class="note"><b>要点提示：</b>角度永远从法线量起；平面镜成的是虚像，反射线要反向延长才相交，作图用虚线。</div>
+</div></article>
+<article class="topic" id="t13-13-2">
+<header><span class="tno">TOPIC 13.2</span><h3>Images Formed by Mirrors <span class="cn">/ 面镜成像</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.2.A</code> · EK <code>13.2.A.1–13.2.A.9</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握「实正虚负」符号约定，用三条主光线与成像公式分析凹面镜、凸面镜成像。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>球面镜焦距 <code>f = R/2</code>：凹面镜（会聚）f、R 取正，凸面镜（发散）取负。</li>
+<li>成像公式 <code>1/f = 1/d_o + 1/d_i</code> 与放大率 <code>m = −d_i/d_o = h_i/h_o</code> 对面镜、透镜通用。</li>
+<li>符号约定「实正虚负」：实物 d_o 为正；成实像 d_i 为正、成虚像 d_i 为负；m 为负表倒立、为正表正立。</li>
+<li>三条主光线（平行主轴、过焦点、过曲率中心）任取两条，其交点或反向延长线交点即像的位置。</li>
+<li>凹面镜随物距可成缩小或放大的倒立实像、或放大正立虚像；凸面镜恒成缩小正立虚像。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>符号约定是面镜题分水岭：实物 d_o 取正；实像（反射光实际汇聚、与物同侧）d_i 取正，虚像（镜后反向延长相交）取负；会聚凹面镜 f、R 取正，发散凸面镜取负；m = −d_i/d_o 中负号表倒立、绝对值大于 1 表放大。一句话「实正虚负」把 f、R、d_i 串起来。易错点是凸面镜 f 忘取负、把虚像 d_i 当正、把 m 负号误读成缩小。</p>
+<p>三条主光线任取两条，实际交点定实像、反向延长线交点定虚像，是 FRQ 必画。定量用成像公式配放大率，由相似三角形代数导出。凹镜物在 2f 外成缩小倒立实像、f 与 2f 间成放大倒立实像、f 内成放大正立虚像；凸镜恒成缩小正立虚像。逐面近轴近似与费马原理变分，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f = R/2（凹面镜 f、R 取正；凸面镜取负）</code></div>
+<div>· <code>1/f = 1/d_o + 1/d_i（面镜成像公式）</code></div>
+<div>· <code>m = −d_i/d_o = h_i/h_o</code></div>
+<div>· <code>符号约定：实正虚负；d_o 实物为正，d_i 实像为正、虚像为负</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先按「实正虚负」给 f、R、d_i 定号再代公式；三条主光线任取两条求交点，FRQ 要求图与算互相印证。</div>
+</div></article>
+<article class="topic" id="t13-13-3">
+<header><span class="tno">TOPIC 13.3</span><h3>Refraction <span class="cn">/ 折射</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.3.A</code> · EK <code>13.3.A.1–13.3.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用折射率与斯涅尔定律分析光在界面的偏折，并求全反射临界角。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>折射率 <code>n = c/v</code>（v 为介质中光速），真空 n = 1、其余介质 n 大于 1，n 越大光速越慢。</li>
+<li>斯涅尔定律 <code>n₁sinθ₁ = n₂sinθ₂</code>，角度一律相对法线；从光疏进光密向法线偏折，反之远离。</li>
+<li>折射时频率 f 由光源决定、跨界<strong>不变</strong>，由 v = fλ 得介质中波长 <code>λ = λ₀/n</code>。</li>
+<li>全反射只在光密射向光疏（n₁ 大于 n₂）时可能发生，临界角满足 <code>sinθ_c = n₂/n₁</code>。</li>
+<li>入射角大于 θ_c 时无折射光、能量全部反射，是光纤与内窥镜的物理基础。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>折射率 n = c/v 量化「光在介质中变慢」：真空 n = 1、水约 1.33、玻璃约 1.5。斯涅尔定律 n₁sinθ₁ = n₂sinθ₂ 中两角相对法线：从光疏进光密向法线偏折、反之远离。关键是频率 f 由光源决定、跨界不变，由 v = fλ 得介质中波长 λ = λ₀/n，视深变浅正是折射线反向延长交点上移。易错点是角度相对界面量、把 n 与密度混淆。</p>
+<p>全反射由斯涅尔定律令折射角达 90° 得 sinθ_c = n₂/n₁，且须 n₁ 大于 n₂（光密到光疏）时右端才小于 1；入射角大于 θ_c 即无折射光、能量全部返回，光纤靠此反复全反射传光。易错点是把 θ_c 写成 n₁/n₂、忘记只有光密到光疏才全反射。由费马原理最小时间变分推导折射定律，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>n = c/v（折射率，v 为介质中光速）</code></div>
+<div>· <code>斯涅尔定律 n₁sinθ₁ = n₂sinθ₂</code></div>
+<div>· <code>全反射临界角 sinθ_c = n₂/n₁（n₁ 大于 n₂）</code></div>
+<div>· <code>λ_介质 = λ₀/n；频率 f 跨界不变</code></div>
+</div>
+<div class="note"><b>要点提示：</b>所有角度相对法线；临界角只在光密射向光疏时存在，sinθ_c 必小于 1，别把分子分母写反。</div>
+</div></article>
+<article class="topic" id="t13-13-4">
+<header><span class="tno">TOPIC 13.4</span><h3>Images Formed by Lenses <span class="cn">/ 透镜成像</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.4.A</code> · EK <code>13.4.A.1–13.4.A.7</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用符号约定、三条主光线与薄透镜公式分析凸透镜、凹透镜成像，并定性理解透镜制造者公式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>薄透镜成像公式 <code>1/f = 1/d_o + 1/d_i</code> 与 <code>m = −d_i/d_o</code>，形式与面镜完全相同。</li>
+<li>符号约定同为「实正虚负」：会聚（凸）透镜 f 取正、发散（凹）透镜 f 取负，实像 d_i 为正、虚像为负。</li>
+<li>透镜实像落在<strong>出射光一侧（异侧）</strong>，面镜实像落在入射光同侧，但号规则一致。</li>
+<li>三条主光线：平行主轴过像方焦点、过光心不偏折、过物方焦点出射平行主轴。</li>
+<li>透镜制造者公式定性：材料折射率越大、表面越鼓（曲率半径越小），焦距越短、会聚越强。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>薄透镜以光心为原点：实物 d_o 取正，实像（出射光在异侧汇聚）d_i 取正，虚像（与物同侧）取负；凸透镜 f 取正、凹透镜取负，m = −d_i/d_o 负号表倒立。与面镜对照：公式同形、号规则同为「实正虚负」，唯一差别是实像所在侧。三条主光线是平行主轴过像方焦点、过光心不偏折、过物方焦点出射平行主轴，任取两条定像。</p>
+<p>定量用成像公式配放大率。凸透镜物在 2f 外成缩小倒立实像、f 与 2f 间成放大倒立实像、f 内成放大正立虚像；凹透镜恒成缩小正立虚像。透镜制造者公式 1/f = (n−1)(1/R₁ − 1/R₂) 只作定性：n 越大、两面越鼓则 f 越短，浸入水中相对折射率变小、焦距变长。厚透镜与逐面光线追迹，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>1/f = 1/d_o + 1/d_i（薄透镜成像公式）</code></div>
+<div>· <code>m = −d_i/d_o = h_i/h_o</code></div>
+<div>· <code>符号：凸透镜 f 大于 0、凹透镜 f 小于 0；实像 d_i 大于 0、虚像 d_i 小于 0</code></div>
+<div>· <code>透镜制造者公式（定性）1/f = (n − 1)(1/R₁ − 1/R₂)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先定 f 与 d_i 符号再代公式；透镜实像在异侧、面镜实像在同侧，但「实正虚负」通用。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 13 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>ray model</b></td><td>光线模型</td><td>用带箭头直线表示光传播方向，忽略波动性。</td></tr>
+<tr><td class="en"><b>normal</b></td><td>法线</td><td>垂直界面的参考线，入射角、反射角、折射角都相对它量。</td></tr>
+<tr><td class="en"><b>law of reflection</b></td><td>反射定律</td><td>θ_i = θ_r，入射线、反射线、法线共面。</td></tr>
+<tr><td class="en"><b>specular / diffuse reflection</b></td><td>镜面／漫反射</td><td>后者表面法线杂乱，但逐点仍遵守 θ_i = θ_r。</td></tr>
+<tr><td class="en"><b>real / virtual image</b></td><td>实像／虚像</td><td>前者由实际光线汇聚、可屏接；后者由反向延长线交点定。</td></tr>
+<tr><td class="en"><b>plane mirror</b></td><td>平面镜</td><td>成正立等大虚像，像距等于物距、左右互换。</td></tr>
+<tr><td class="en"><b>concave / convex mirror</b></td><td>凹面镜／凸面镜</td><td>前者会聚 (f 取正)、后者发散 (f 取负)。</td></tr>
+<tr><td class="en"><b>focal length / radius of curvature</b></td><td>焦距／曲率半径</td><td>f = R/2，平行光会聚点到顶点（光心）的距离。</td></tr>
+<tr><td class="en"><b>mirror / thin-lens equation</b></td><td>面镜／薄透镜成像公式</td><td>1/f = 1/d_o + 1/d_i。</td></tr>
+<tr><td class="en"><b>magnification</b></td><td>放大率</td><td>m = −d_i/d_o = h_i/h_o，负号表倒立、绝对值表缩放。</td></tr>
+<tr><td class="en"><b>sign convention</b></td><td>符号约定</td><td>「实正虚负」：实像与会聚元件取正、虚像与发散元件取负。</td></tr>
+<tr><td class="en"><b>principal ray</b></td><td>主光线</td><td>三条特殊光线，任取两条交点（或反向延长线交点）定像。</td></tr>
+<tr><td class="en"><b>index of refraction</b></td><td>折射率</td><td>n = c/v，介质中光速越慢 n 越大。</td></tr>
+<tr><td class="en"><b>Snell's law</b></td><td>斯涅尔定律</td><td>n₁sinθ₁ = n₂sinθ₂，角度相对法线。</td></tr>
+<tr><td class="en"><b>critical angle / total internal reflection</b></td><td>临界角／全反射</td><td>sinθ_c = n₂/n₁；光密到光疏且入射角大于 θ_c 时全反射。</td></tr>
+<tr><td class="en"><b>lens maker's equation</b></td><td>透镜制造者公式</td><td>1/f = (n−1)(1/R₁ − 1/R₂)，定性给焦距与曲率、折射率关系。</td></tr>
+<tr><td class="en"><b>dispersion</b></td><td>色散</td><td>折射率随波长变化，白光经棱镜分解成光谱。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u14">
+<div class="unit-head"><span class="unit-tag">UNIT 14 · 12–15%</span>
+<h2>Waves, Sound, and Physical Optics<span class="cn">波、声与物理光学</span></h2>
+<p class="unit-meta">建议课时 ~14–23 课时 · 官方选择题权重 12–15% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元从机械波推进到物理光学：涵盖波的叠加、周期波、偏振、电磁波谱、多普勒、干涉、驻波、衍射、双缝光栅与薄膜干涉。全程只用代数、比例与整数路径差推理。务必讲透三类干涉的条件差异：双缝 mλ 为亮纹、单缝 mλ 为暗纹，薄膜用光程差 2nt 还要数半波损失。波动方程与连续强度分布的积分，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t14-14-1">14.1</a></td><td class="en">Properties of Wave Pulses and Waves</td><td>波脉冲与波的性质</td><td><code>14.1.A</code></td></tr>
+<tr><td><a href="#t14-14-2">14.2</a></td><td class="en">Periodic Waves</td><td>周期波</td><td><code>14.2.A</code></td></tr>
+<tr><td><a href="#t14-14-3">14.3</a></td><td class="en">Boundary Behavior of Waves and Polarization</td><td>波的边界行为与偏振</td><td><code>14.3.A</code></td></tr>
+<tr><td><a href="#t14-14-4">14.4</a></td><td class="en">Electromagnetic Waves</td><td>电磁波</td><td><code>14.4.A</code></td></tr>
+<tr><td><a href="#t14-14-5">14.5</a></td><td class="en">The Doppler Effect</td><td>多普勒效应</td><td><code>14.5.A</code></td></tr>
+<tr><td><a href="#t14-14-6">14.6</a></td><td class="en">Wave Interference and Standing Waves</td><td>波的干涉与驻波</td><td><code>14.6.A, 14.6.B</code></td></tr>
+<tr><td><a href="#t14-14-7">14.7</a></td><td class="en">Diffraction</td><td>衍射</td><td><code>14.7.A</code></td></tr>
+<tr><td><a href="#t14-14-8">14.8</a></td><td class="en">Double-Slit Interference and Diffraction Gratings</td><td>双缝干涉与衍射光栅</td><td><code>14.8.A</code></td></tr>
+<tr><td><a href="#t14-14-9">14.9</a></td><td class="en">Thin-Film Interference</td><td>薄膜干涉</td><td><code>14.9.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t14-14-1">
+<header><span class="tno">TOPIC 14.1</span><h3>Properties of Wave Pulses and Waves <span class="cn">/ 波脉冲与波的性质</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.1.A</code> · EK <code>14.1.A.1–14.1.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用叠加原理与波速关系描述横波、纵波、波脉冲及声强与分贝。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>机械波需介质、电磁波不需；波传递<strong>能量与扰动</strong>，介质质点只在平衡位置附近振动、不随波迁移。</li>
+<li>横波（绳波、光）振动方向与传播方向垂直，纵波（声波）平行、用疏密部表示。</li>
+<li>波速由介质决定：弦上 <code>v = √(F_T/μ)</code>，与振幅、频率（无色散时）无关。</li>
+<li>叠加原理：两脉冲相遇时位移直接代数相加 <code>y = y₁ + y₂</code>，相遇后各自保持原形状与速度继续传播。</li>
+<li>声强是单位面积上的功率 <code>I = P/A</code>，点声源 <code>I = P/(4πr²)</code>；分贝 <code>β = 10 log₁₀(I/I₀) dB</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把波想成「扰动形式在介质中接力」：绳子一端抖动，相邻质点靠弹性依次带动，波形向前走而每个质点只在平衡位置附近振动、不随波迁移，故波传能量与信息而非物质。横波（绳波、光）振动垂直传播方向、有波峰波谷，纵波（声）振动平行、用疏密部表示，二者只在取向不同。波速由介质弹性与惯性定：弦上 v = √(F_T/μ)，张力越大越快、线密度越大越慢，与振幅频率无关。</p>
+<p>叠加原理是干涉与驻波的根基：两脉冲相遇时总位移相加，过后各自保持形状与速度继续传播。声强量化能量：I = P/A，点声源 I = P/(4πr²) 随距离平方衰减；因人耳近似对数感受，用分贝 β = 10 log₁₀(I/I₀) dB 标度，强度乘 10 增 10 dB。易错点是波形图横轴当时间。连续介质的波动方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>v = fλ（波速 = 频率 × 波长）</code></div>
+<div>· <code>弦上波速 v = √(F_T/μ)（F_T 张力、μ 线密度）</code></div>
+<div>· <code>叠加原理 y = y₁ + y₂（相遇时位移代数相加）</code></div>
+<div>· <code>声强 I = P/A，点声源 I = P/(4πr²)；β = 10 log₁₀(I/I₀) dB</code></div>
+</div>
+<div class="note"><b>要点提示：</b>波传能量不传物质；波形图横轴是位置、振动图横轴是时间；声强随距离平方衰减、分贝是对数标度。</div>
+</div></article>
+<article class="topic" id="t14-14-2">
+<header><span class="tno">TOPIC 14.2</span><h3>Periodic Waves <span class="cn">/ 周期波</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.2.A</code> · EK <code>14.2.A.1–14.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用周期、频率、波长与波速关系读波形图与振动图，并分析波跨介质的变化。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>周期波由波源做简谐振动产生，周期 <code>T = 1/f</code>，相邻同相点（如波峰到波峰）间距为波长 λ。</li>
+<li>波速 <code>v = fλ = λ/T</code> 把空间周期与时间周期联系起来。</li>
+<li>波形图（固定时刻 y 随 x）读出 λ，振动图（固定质点 y 随 t）读出 T，两者切勿混用。</li>
+<li>频率由波源决定：波进入新介质时 f 不变、v 改变，故波长按 <code>λ = v/f</code> 改变。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>周期波由波源持续简谐振动产生：相邻同相点（波峰到波峰）的空间距离为波长 λ，完成一次全振动的时间为周期 T = 1/f。两张图要分清：波形图是某瞬间冻结整个介质的 y–x 快照、读出 λ；振动图是盯住一个质点的 y–t 记录、读出 T。由 v = λ/T = fλ 知波在一个周期内恰前进一个波长。易错点是把波形图斜率当成质点振动速度。</p>
+<p>关键是「谁决定谁」：频率由波源定、波速由介质定，二者独立，波长 λ = v/f 只是被动结果。故波跨介质时 f 不变、v 变、λ 同步变（声由空气入水 v 增大、λ 变长）；同一介质中频率加倍则 v 不变、λ 减半。另一常见错误是以为波速由振幅或频率决定。简谐波的严格表达式与波动方程，Physics 2 不要求，属 Physics C 范围，本册只用 v = fλ 与图像读数。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>T = 1/f</code></div>
+<div>· <code>v = fλ = λ/T</code></div>
+<div>· <code>跨介质：f 不变，λ_新 = v_新/f</code></div>
+<div>· <code>波形图读 λ、振动图读 T</code></div>
+</div>
+<div class="note"><b>要点提示：</b>f 由波源定、v 由介质定、λ = v/f 被动跟着变；看坐标先分清是 y–x 还是 y–t。</div>
+</div></article>
+<article class="topic" id="t14-14-3">
+<header><span class="tno">TOPIC 14.3</span><h3>Boundary Behavior of Waves and Polarization <span class="cn">/ 波的边界行为与偏振</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.3.A</code> · EK <code>14.3.A.1–14.3.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析波在边界的反射与透射、固定端半波损失，并用马吕斯定律处理偏振光强。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>波遇边界一部分反射、一部分透射；透射波频率不变、波速由新介质定，故波长改变，斜入射时波线偏折。</li>
+<li>固定端（波密侧）反射有<strong>半波损失</strong>、相位反转 π；自由端反射不反转，这是驻波节点位置的由来。</li>
+<li>只有横波能偏振，纵波（声）不能；光的偏振正是光为横波的证据。</li>
+<li>自然光经第一片偏振片变为线偏振光、强度减半 <code>I = I₀/2</code>。</li>
+<li>线偏振光经与透振轴夹角 θ 的检偏器，透射强度由马吕斯定律 <code>I = I₀cos²θ</code> 给出，θ = 90° 时消光。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>波遇边界一部分反射、一部分透射。反射相位取决于边界：固定端（或进入波密介质）反射脉冲倒相、相位突变 π，等效半波损失；自由端不倒相。透射波频率仍等于波源、波速由新介质定，故波长按 λ = v/f 改变，斜入射时波线偏折。这些只靠叠加原理与 v = fλ 加边界约束即可推出，是理解驻波端点必为波节或波腹的铺垫。</p>
+<p>偏振是横波特有的取向性，纵波（声）无法偏振，故观察到光的偏振即证明光为横波。自然光经首片偏振片强度减为 I₀/2；再经与之成 θ 角的检偏器，由马吕斯定律 I = I₀cos²θ，θ = 0° 全透、90° 消光。易错点是把 I₀/2 与 cos²θ 重复相乘、把 θ 当光线与偏振片夹角。由麦克斯韦方程组求偏振态，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>固定端反射相位反转 π（半波损失）；自由端不反转</code></div>
+<div>· <code>自然光经首片偏振片 I = I₀/2</code></div>
+<div>· <code>马吕斯定律 I = I₀cos²θ（θ 为两透振轴夹角）</code></div>
+<div>· <code>只有横波能偏振，纵波不能</code></div>
+</div>
+<div class="note"><b>要点提示：</b>固定端反射倒相、自由端不倒相；θ 是两片透振轴的夹角；自然光先减半再乘 cos²θ，别重复折减。</div>
+</div></article>
+<article class="topic" id="t14-14-4">
+<header><span class="tno">TOPIC 14.4</span><h3>Electromagnetic Waves <span class="cn">/ 电磁波</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.4.A</code> · EK <code>14.4.A.1–14.4.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 c = fλ 描述电磁波谱，理解电磁波为横波、无需介质且光子能量随频率增大。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电磁波由变化的电场与磁场相互激发产生，是横波（E、B 与传播方向两两垂直），不需介质、可穿真空。</li>
+<li>真空中所有频率电磁波速率同为 <code>c = fλ ≈ 3.00×10⁸ m/s</code>，频率越高波长越短。</li>
+<li>电磁波谱按频率递增：无线电 → 微波 → 红外 → 可见光 → 紫外 → X 射线 → γ 射线。</li>
+<li>光子能量 <code>E = hf</code> 随频率升高，故 X、γ 射线穿透与电离能力强；介质中 <code>v = c/n</code>、波长缩短而频率不变。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电磁波由变化的电场与磁场相互激发，是横波（E、B 与传播方向两两垂直），不需介质、能穿真空，这与机械波根本不同。真空中一切频率电磁波速率同为 c = fλ ≈ 3.00×10⁸ m/s，故频率越高波长越短；结合 E = hf 可知频率越高单个光子能量越大。介质中 v = c/n、波长按 v/f 缩短而频率不变，正是折射率关系的波动解释。</p>
+<p>按频率递增（波长递减）排即电磁波谱：无线电、微波、红外、可见光、紫外、X 射线、γ 射线。低频段波长长、衍射明显、光子能量小，用于通信加热；高频段波长极短、光子能量大、穿透与电离强，用于成像放疗。易错点是把谱按波长从短到长记、把 c = fλ 用于介质却不改 v。由麦克斯韦方程组导出 c 及场解，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>c = fλ，c ≈ 3.00×10⁸ m/s（真空）</code></div>
+<div>· <code>介质中 v = c/n，f 不变、λ_介质 = λ_真空/n</code></div>
+<div>· <code>E_光子 = hf（频率越高能量越大）</code></div>
+<div>· <code>电磁波谱：无线电→微波→红外→可见→紫外→X 射线→γ（f 递增、λ 递减）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>真空中所有电磁波同速 c；介质中频率不变、波长缩短；谱按 f 排，f 越高光子能量越大。</div>
+</div></article>
+<article class="topic" id="t14-14-5">
+<header><span class="tno">TOPIC 14.5</span><h3>The Doppler Effect <span class="cn">/ 多普勒效应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.5.A</code> · EK <code>14.5.A.1–14.5.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用多普勒公式分析波源与观察者相对运动引起的观测频率变化。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>波源与观察者相对运动使观测频率改变：靠近时频率升高、远离时降低。</li>
+<li>声波中波源频率 f 与介质中波速 v 都不变，变的是观测者接收到的波长与频率。</li>
+<li>定量公式 <code>f' = f (v ± v_o)/(v ∓ v_s)</code>，分子对应观察者、分母对应波源。</li>
+<li>符号判据一句话：靠近使 f' 变大（蓝移／音调升高）、远离使 f' 变小（红移），据此定 ± 与 ∓。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>多普勒效应的图像是「波前被压缩或拉长」：波源朝观察者运动时新波峰在更靠近处发出，介质中有效波长被压短，单位时间到达的波峰数增多，观测频率 f' 升高（音调变高、光蓝移）；远离时波长被拉长、f' 降低。要点是波源本身频率 f 与介质中波速 v 都不变，变的只是观测者测得的波长与频率。观察者运动改变迎面遇波峰的速率，波源运动改变铺下的波长。</p>
+<p>多普勒公式中分子对观察者取朝向 +v_o、远离 −v_o，分母对波源取朝向 −v_s、远离 +v_s，二者均相对介质量。不必死记符号，用「靠近必使 f' 变大」统一检验即可。典型题有救护车驶过音调由高变低、反射式测速做两次变换、天体红移定性。易错点是分子分母符号取反、误以为波源频率改变。相对论多普勒与冲击波推导，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f' = f (v ± v_o)/(v ∓ v_s)</code></div>
+<div>· <code>靠近（v_o 朝向／v_s 朝向）⇒ f' 大于 f；远离 ⇒ f' 小于 f</code></div>
+<div>· <code>声波：波源频率 f 与介质波速 v 均不变</code></div>
+<div>· <code>v_o 为观察者相对介质速率，v_s 为波源相对介质速率</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先判「靠近还是远离」定 f' 增减，再按分子 ±v_o、分母 ∓v_s 逐项定号，最不易错。</div>
+</div></article>
+<article class="topic" id="t14-14-6">
+<header><span class="tno">TOPIC 14.6</span><h3>Wave Interference and Standing Waves <span class="cn">/ 波的干涉与驻波</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.6.A, 14.6.B</code> · EK <code>14.6.A.1–14.6.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用路径差判定相长相消干涉，并由边界条件求弦与空气柱的驻波波长、频率。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>两列同频相干波叠加：路径差 <code>ΔL = mλ</code> 相长、<code>ΔL = (m+½)λ</code> 相消，是全部干涉现象的根基。</li>
+<li>稳定干涉要求相干波源（同频、恒定相位差）；相长时振幅相加、相消时相减甚至为零。</li>
+<li>两列等幅反向波叠加成驻波：波节恒静止、波腹振幅最大，相邻波节间距 λ/2，波形不前进、不传能量。</li>
+<li>两端固定的弦（或两端开管）两端必为波节，故 <code>L = nλ/2</code>（n = 1,2,3…），频率 <code>f_n = n·v/(2L)</code>。</li>
+<li>一端开一端闭管闭端波节、开端波腹，只允许 <code>L = nλ/4</code>（n 为奇数）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>两列同频相干波到某点的相位差由路径差 ΔL 决定：ΔL = mλ（m 整数）同相相长、振幅相加；ΔL = (m+½)λ 反相相消，等幅时完全抵消。这只需整数与半整数推理，是双缝、衍射、薄膜与驻波的共同根基。前提是相干（同频、恒定相位差），否则图样随时间漂移。易错点是把相消写成 mλ、忘记相干条件、忽略反射的额外半波损失。</p>
+<p>两列等幅反向波叠加成驻波：波节恒静止、波腹振幅最大，相邻波节间距 λ/2，波形不前进、不传能量。两端固定弦两端必为波节，故 L = nλ/2（n = 1,2,3…），得 f_n = n·v/(2L)；一端开一端闭管只出奇次谐波 L = nλ/4。结合弦上波速可解释调弦：张力增大则频率升高。对连续叠加求严格包络，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>相长干涉 ΔL = mλ；相消干涉 ΔL = (m+½)λ</code></div>
+<div>· <code>两端固定弦／两端开管 L = nλ/2（n = 1,2,3…）</code></div>
+<div>· <code>f_n = n·v/(2L)（基频 f₁ = v/(2L)）</code></div>
+<div>· <code>一端开一端闭管 L = nλ/4（n 为奇数）；相邻波节间距 λ/2</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先判端点约束（波节还是波腹）再选 L = nλ/2 或 L = nλ/4；相长 mλ、相消 (m+½)λ 别记反。</div>
+</div></article>
+<article class="topic" id="t14-14-7">
+<header><span class="tno">TOPIC 14.7</span><h3>Diffraction <span class="cn">/ 衍射</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.7.A</code> · EK <code>14.7.A.1–14.7.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用单缝衍射暗纹条件 a sinθ = mλ 分析中央亮纹宽度与波长、缝宽的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>衍射是波绕过障碍物或狭缝边缘进入几何阴影区的现象，缝宽 a 与波长 λ 可比时最显著。</li>
+<li>单缝衍射暗纹条件 <code>a sinθ = mλ</code>（m = 1,2,3…，无 m = 0 暗纹）。</li>
+<li>中央亮纹最宽（约为其他亮纹两倍）、最亮，两侧亮纹强度迅速减弱。</li>
+<li>a 越小或 λ 越大，中央亮纹角宽约 <code>2λ/a</code> 越大、衍射越明显；a 远大于 λ 时近似直线传播。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>衍射是波绕过边缘进入几何阴影区的现象。用惠更斯图像：缝内各点为次级波源，沿某方向把缝分成等宽带，相邻带相差半波长时两两相消，得单缝暗纹 a sinθ = mλ（m = 1,2,3…）。注意 m 从 1 起、无 m = 0 暗纹，θ = 0 处各带同相正是最强中央亮纹，其角宽约 2λ/a、约为其他亮纹两倍。由 sinθ ≈ λ/a 知缝越窄或波长越长，中央亮纹越宽、衍射越显著。</p>
+<p>与双缝的条件差异是高频易错点：单缝 mλ 是暗纹且 m 从 1 起，双缝 mλ 是亮纹且 m 从 0 起；单缝来自同一缝内连续次波相消，双缝来自两离散光束相长，实际双缝图样被单缝包络调制、外侧会缺级。易错点还有把缝宽 a 与缝距 d 混淆、把单缝 mλ 记成亮纹。求强度分布需对缝内连续次波积分，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>单缝衍射暗纹 a sinθ = mλ（m = 1,2,3…）</code></div>
+<div>· <code>中央亮纹最宽最亮，角宽约 2λ/a</code></div>
+<div>· <code>缝宽 a 越小或波长 λ 越大，衍射越显著</code></div>
+<div>· <code>与双缝对照：单缝 mλ 为暗纹、双缝 mλ 为亮纹</code></div>
+</div>
+<div class="note"><b>要点提示：</b>单缝 a sinθ = mλ 给暗纹且 m 从 1 起；中央亮纹在 θ = 0、最宽最亮，别与双缝亮纹条件记反。</div>
+</div></article>
+<article class="topic" id="t14-14-8">
+<header><span class="tno">TOPIC 14.8</span><h3>Double-Slit Interference and Diffraction Gratings <span class="cn">/ 双缝干涉与衍射光栅</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.8.A</code> · EK <code>14.8.A.1–14.8.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 d sinθ = mλ 与 Δy = λL/d 分析双缝与光栅的亮纹位置、条纹间距与分光。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>单色光经双缝成两列相干波，屏上某点的路径差 <code>δ = d sinθ</code>，d 为两缝间距。</li>
+<li>亮纹 <code>d sinθ = mλ</code>（m = 0,1,2…，中央 m = 0 为亮纹），暗纹 <code>d sinθ = (m+½)λ</code>。</li>
+<li>小角近似（sinθ ≈ tanθ = y/L）下第 m 级亮纹位置 <code>y_m = mλL/d</code>，相邻亮纹等间距 <code>Δy = λL/d</code>。</li>
+<li>白光双缝除中央白纹外，各级因 λ 不同展开成彩色光谱（红光 λ 大、偏角最大）。</li>
+<li>衍射光栅用大量等间距缝，主极大仍满足 <code>d sinθ = mλ</code>，缝数越多亮纹越细越亮、越适合测波长。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>单色光经相距 d 的双缝成两列相干波，屏上方向与轴成 θ 时路径差 δ = d sinθ。δ = mλ 相长成亮纹、δ = (m+½)λ 相消成暗纹，m 从 0 起故中央 θ = 0 必为亮纹。小角近似 sinθ ≈ y/L 代入得第 m 级亮纹 y_m = mλL/d，相邻亮纹等间距 Δy = λL/d：λ 越长、L 越大、d 越小则条纹越疏，测三者即可反求 λ。</p>
+<p>换白光时除中央 m = 0 仍白外，同级不同 λ 对应不同 θ，展开成内紫外红光谱，红光偏角最大。光栅用每单位长度 N 条刻线（d = 1/N），主极大仍为 d sinθ = mλ，缝数越多亮纹越细越亮。与单缝差异：双缝/光栅 mλ 是亮纹、单缝 mλ 是暗纹；光栅图样被单缝包络调制会缺级。求多缝强度需对相量求和，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>双缝亮纹 d sinθ = mλ（m = 0,1,2…）</code></div>
+<div>· <code>双缝暗纹 d sinθ = (m+½)λ</code></div>
+<div>· <code>亮纹间距 Δy = λL/d（小角近似）</code></div>
+<div>· <code>光栅 d sinθ = mλ，光栅常数 d = 1/N（N 为每单位长度刻线数）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>m 从 0 起、中央为亮纹；Δy = λL/d 只在小角近似成立；光栅缝数越多条纹越锐，别把 d（缝距）与 a（缝宽）混淆。</div>
+</div></article>
+<article class="topic" id="t14-14-9">
+<header><span class="tno">TOPIC 14.9</span><h3>Thin-Film Interference <span class="cn">/ 薄膜干涉</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>14.9.A</code> · EK <code>14.9.A.1–14.9.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用光程差 2nt 与半波损失判定薄膜反射光的相长相消条件，解释增透膜与彩色油膜。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>薄膜干涉比较「上表面反射光」与「下表面反射光」，后者多走的光程差约为 <code>2nt</code>（n 膜折射率、t 膜厚、近垂直入射）。</li>
+<li>光从光疏射向光密界面反射时附加 π 相位突变（<strong>半波损失</strong>，等效 λ/2），反向则无；先数净半波损失次数的奇偶。</li>
+<li>净半波损失为奇数：相长 <code>2nt = (m+½)λ</code>、相消 <code>2nt = mλ</code>；为偶数或零则两式互换。</li>
+<li>膜内波长 <code>λ_n = λ/n</code>，公式中的 λ 取真空波长；肥皂泡与油膜彩色来自不同 λ 在不同 t 处分别满足相长。</li>
+<li>增透膜取 <code>t = λ/(4n)</code> 使反射相消、透射增强；与双缝/衍射不同，薄膜用光程差且必须计入反射相位。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>薄膜干涉比较两束反射光：上表面直接反射，与折射进膜、下表面反射后再穿出的一束，后者多走光程差约 2nt（n 折射率、t 膜厚、近垂直入射）。关键还有反射相位突变：光从光疏射向光密界面反射附加 π（半波损失，等效 λ/2），反向则无。判据一句话：先数两束各自半波损失、取净次数的奇偶，再选相长相消公式。</p>
+<p>仅一处界面有半波损失（空气–肥皂膜–空气）时净为奇数，相长 2nt = (m+½)λ、相消 2nt = mλ；净偶数或零则两式互换。增透膜取 t = λ/(4n) 令反射相消。与双缝/衍射不同：薄膜用光程差且须计反射相位。易错点是漏数半波损失、把 λ 当膜内波长、t 与 2t 混淆。连续厚度的干涉积分，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>薄膜光程差 ≈ 2nt（近垂直入射；膜内波长 λ_n = λ/n）</code></div>
+<div>· <code>净半波损失为奇数：相长 2nt = (m+½)λ、相消 2nt = mλ</code></div>
+<div>· <code>净半波损失为偶数或零：相长 2nt = mλ、相消 2nt = (m+½)λ</code></div>
+<div>· <code>增透膜 t = λ/(4n)；反射由光疏到光密附加 π（半波损失）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>先数两束反射光「净半波损失」的奇偶，再选相长/相消公式；公式中 λ 用真空波长，膜内波长为 λ/n。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 14 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>mechanical / electromagnetic wave</b></td><td>机械波／电磁波</td><td>前者需介质传播，后者可在真空传播。</td></tr>
+<tr><td class="en"><b>transverse / longitudinal wave</b></td><td>横波／纵波</td><td>振动方向与传播方向垂直／平行；仅横波能偏振。</td></tr>
+<tr><td class="en"><b>wave pulse</b></td><td>波脉冲</td><td>单个扰动在介质中传播。</td></tr>
+<tr><td class="en"><b>superposition principle</b></td><td>叠加原理</td><td>相遇时位移代数相加 y = y₁ + y₂，过后各自保持。</td></tr>
+<tr><td class="en"><b>wavelength / period / frequency</b></td><td>波长／周期／频率</td><td>λ 为相邻同相点间距；T = 1/f，f 由波源决定。</td></tr>
+<tr><td class="en"><b>wave speed</b></td><td>波速</td><td>v = fλ = λ/T，由介质决定；弦上 v = √(F_T/μ)。</td></tr>
+<tr><td class="en"><b>sound intensity / decibel</b></td><td>声强／分贝</td><td>I = P/A，点声源 I = P/(4πr²)；β = 10 log₁₀(I/I₀) dB。</td></tr>
+<tr><td class="en"><b>polarization / Malus's law</b></td><td>偏振／马吕斯定律</td><td>横波取向性；线偏振光经检偏器 I = I₀cos²θ。</td></tr>
+<tr><td class="en"><b>electromagnetic spectrum</b></td><td>电磁波谱</td><td>按频率从无线电到 γ 射线排列，c = fλ。</td></tr>
+<tr><td class="en"><b>Doppler effect</b></td><td>多普勒效应</td><td>相对运动致观测频率变化，f' = f(v ± v_o)/(v ∓ v_s)。</td></tr>
+<tr><td class="en"><b>constructive / destructive interference</b></td><td>相长／相消干涉</td><td>路径差 ΔL = mλ 与 (m+½)λ。</td></tr>
+<tr><td class="en"><b>coherence</b></td><td>相干性</td><td>同频、恒定相位差，是稳定干涉图样的前提。</td></tr>
+<tr><td class="en"><b>standing wave / node / antinode</b></td><td>驻波／波节／波腹</td><td>等幅反向波叠加；波节静止、波腹振幅最大，相邻波节间距 λ/2。</td></tr>
+<tr><td class="en"><b>fundamental frequency / harmonic</b></td><td>基频／谐波</td><td>两端固定弦 L = nλ/2，f_n = n·v/(2L)。</td></tr>
+<tr><td class="en"><b>diffraction</b></td><td>衍射</td><td>波绕边缘扩散，单缝暗纹 a sinθ = mλ（m 从 1 起）。</td></tr>
+<tr><td class="en"><b>double-slit interference</b></td><td>双缝干涉</td><td>亮纹 d sinθ = mλ，条纹间距 Δy = λL/d。</td></tr>
+<tr><td class="en"><b>diffraction grating</b></td><td>衍射光栅</td><td>多缝主极大 d sinθ = mλ，条纹更细更亮，用于分光测波长。</td></tr>
+<tr><td class="en"><b>thin-film interference / half-wave loss</b></td><td>薄膜干涉／半波损失</td><td>光程差 2nt，反射由光疏到光密附加 π，须据净半波损失奇偶选公式。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u15">
+<div class="unit-head"><span class="unit-tag">UNIT 15 · 12–15%</span>
+<h2>Modern Physics<span class="cn">近代物理</span></h2>
+<p class="unit-meta">建议课时 ~14–22 课时 · 官方选择题权重 12–15% · 共 8 个 Topic</p>
+<p class="unit-intro">近代物理源于经典物理无法解释的黑体辐射、光电效应、康普顿散射与原子线状光谱，由此引出能量量子化 E = hf 与波粒二象性，经玻尔能级跃迁，再到核衰变、裂变、聚变与质能方程。全程只用代数与比例：光子能量、德布罗意波长、光电方程与核反应配平。重点讲透「波动性 vs 粒子性」与光电效应四条实验事实如何否定经典波动说。波函数与薛定谔方程，Physics 2 不要求，属 Physics C 范围。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t15-15-1">15.1</a></td><td class="en">Quantum Theory and Wave-Particle Duality</td><td>量子论与波粒二象性</td><td><code>15.1.A</code></td></tr>
+<tr><td><a href="#t15-15-2">15.2</a></td><td class="en">The Bohr Model of Atomic Structure</td><td>原子结构的玻尔模型</td><td><code>15.2.A</code></td></tr>
+<tr><td><a href="#t15-15-3">15.3</a></td><td class="en">Emission and Absorption Spectra</td><td>发射光谱与吸收光谱</td><td><code>15.3.A</code></td></tr>
+<tr><td><a href="#t15-15-4">15.4</a></td><td class="en">Blackbody Radiation</td><td>黑体辐射</td><td><code>15.4.A</code></td></tr>
+<tr><td><a href="#t15-15-5">15.5</a></td><td class="en">The Photoelectric Effect</td><td>光电效应</td><td><code>15.5.A</code></td></tr>
+<tr><td><a href="#t15-15-6">15.6</a></td><td class="en">Compton Scattering</td><td>康普顿散射</td><td><code>15.6.A</code></td></tr>
+<tr><td><a href="#t15-15-7">15.7</a></td><td class="en">Fission, Fusion, and Nuclear Decay</td><td>裂变、聚变与核衰变</td><td><code>15.7.A, 15.7.B</code></td></tr>
+<tr><td><a href="#t15-15-8">15.8</a></td><td class="en">Types of Radioactive Decay</td><td>放射性衰变的类型</td><td><code>15.8.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t15-15-1">
+<header><span class="tno">TOPIC 15.1</span><h3>Quantum Theory and Wave-Particle Duality <span class="cn">/ 量子论与波粒二象性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.1.A</code> · EK <code>15.1.A.1–15.1.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 E = hf、p = h/λ 与 λ = h/p 统一描述光的波粒二象性与物质波。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>光在干涉、衍射中显<strong>波动性</strong>，在光电效应、康普顿散射中显<strong>粒子性</strong>，二者由普朗克常数 h 统一。</li>
+<li>光子能量 <code>E = hf = hc/λ</code>、动量 <code>p = h/λ</code>：频率（波的属性）与能量（粒子属性）由 h 相连。</li>
+<li>德布罗意把二象性推广到物质：任何动量 p 的粒子对应波长 <code>λ = h/p = h/(mv)</code>。</li>
+<li>宏观物体因质量 m 极大而 λ 极小、观测不到波动性；电子衍射与电子双缝干涉证实物质波。</li>
+<li><code>h = 6.63×10⁻³⁴ J·s = 4.14×10⁻¹⁵ eV·s</code>；λ 越短（X、γ 射线）粒子性越突出。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经典物理把波与粒子截然分开：波连续可叠加，粒子局域且有确定能量动量。但光在双缝干涉、衍射中显波动性，在光电效应、康普顿散射中却表现为一份份能量动量集中的光子。统一语言是 E = hf = hc/λ 与 p = h/λ：左边是粒子量、右边是波动量，比例常数即 h。由此 λ 越长 E、p 越小（无线电几乎测不出粒子性），λ 越短粒子性越突出。</p>
+<p>德布罗意把二象性推广到物质：λ = h/p = h/(mv)。宏观物体质量极大使波长小到无法观测，电子加速后波长可达晶格间距量级，戴维孙–革末电子衍射与电子双缝干涉证实物质波。光电效应与康普顿散射是光粒子性的判决证据，其事实否定经典波动说。易错点是把 E = hf 与经典波强度混同。波函数与薛定谔方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E = hf = hc/λ（光子能量）</code></div>
+<div>· <code>p = h/λ（光子动量）</code></div>
+<div>· <code>德布罗意波长 λ = h/p = h/(mv)（非相对论）</code></div>
+<div>· <code>h = 6.63×10⁻³⁴ J·s = 4.14×10⁻¹⁵ eV·s</code></div>
+</div>
+<div class="note"><b>要点提示：</b>波动性看干涉/衍射、粒子性看光电/康普顿；E = hf 与 p = h/λ 由频率、波长把二者连起来。</div>
+</div></article>
+<article class="topic" id="t15-15-2">
+<header><span class="tno">TOPIC 15.2</span><h3>The Bohr Model of Atomic Structure <span class="cn">/ 原子结构的玻尔模型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.2.A</code> · EK <code>15.2.A.1–15.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用氢原子能级 E_n = −13.6 eV/n² 与 ΔE = hf 计算跃迁、电离能和谱线波长。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>玻尔三条假设：电子只能处于分立定态且不辐射、跃迁时吸放光子、角动量取分立值（定性）。</li>
+<li>氢原子能级 <code>E_n = −13.6 eV/n²</code>：n = 1 基态最低，n 越大越趋近 0（电离极限）。</li>
+<li>轨道半径 <code>r_n = n²a₀</code>（a₀ ≈ 5.29×10⁻¹¹ m），随 n² 增大。</li>
+<li>跃迁 <code>ΔE = E_i − E_f = hf = hc/λ</code>，只发出或吸收能量恰等于两能级差的光子。</li>
+<li>里德伯公式 <code>1/λ = R_H(1/n_f² − 1/n_i²)</code> 是其直接结果；模型只精确适用于氢与类氢离子。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>卢瑟福核式模型遇经典电磁理论困难：加速电子应辐射坠落、应发连续谱，但实验是稳定原子与分立线状谱。玻尔以三假设补救：电子只能处分立定态不辐射、跃迁时吸放光子、角动量取分立值。由此得氢能级 E_n = −13.6 eV/n²：n = 1 基态 −13.6 eV，n 越大越靠近 0、间距越密，负号表束缚，n → ∞ 即电离；半径 r_n = n²a₀。全程代数与比例。</p>
+<p>跃迁 ΔE = E_i − E_f = hf = hc/λ 把能级差换成光子波长，里德伯公式 1/λ = R_H(1/n_f² − 1/n_i²)，巴耳末系对应 n_f = 2；电离需 |E_n| = 13.6 eV/n²。典型题是求某跃迁波长、判断光子能否被吸收。易错点是能级负号、ΔE 写反得负频率。薛定谔方程求解，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E_n = −13.6 eV/n²（氢原子，n = 1,2,3…）</code></div>
+<div>· <code>r_n = n²a₀（a₀ ≈ 5.29×10⁻¹¹ m）</code></div>
+<div>· <code>跃迁 ΔE = E_i − E_f = hf = hc/λ</code></div>
+<div>· <code>1/λ = R_H(1/n_f² − 1/n_i²)，R_H ≈ 1.097×10⁷ m⁻¹</code></div>
+</div>
+<div class="note"><b>要点提示：</b>能级为负、n 越大越靠近 0；ΔE 取高能级减低能级保证为正；原子只吸收恰等于能级差的光子。</div>
+</div></article>
+<article class="topic" id="t15-15-3">
+<header><span class="tno">TOPIC 15.3</span><h3>Emission and Absorption Spectra <span class="cn">/ 发射光谱与吸收光谱</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.3.A</code> · EK <code>15.3.A.1–15.3.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用能级跃迁解释线状发射谱与吸收谱，并由谱线波长反推能级差。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>稀薄原子气体受激后电子跃回低能级，只发出若干分立频率，形成暗背景上的亮线（线状发射谱）。</li>
+<li>白光穿过较冷的同类气体时，原子只吸收恰等于能级差的光子，连续谱上留下同位置的暗线（吸收谱）。</li>
+<li>发射与吸收谱线位置一一对应，源于同一套能级差 <code>ΔE = hf</code>，是玻尔模型的直接证据。</li>
+<li>炽热固体、液体或高压气体发连续谱；光谱是元素的「指纹」，可鉴别元素与恒星大气成分。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>稀薄原子气体受激后电子跃回低能级，每次只放出能量等于两能级差的光子，故是暗背景上的分立亮线（线状发射谱）。白光穿过较冷同类气体时，原子只挑出恰等于能级差的光子吸收，连续谱上留下同位置的暗线（吸收谱）。二者谱线一一对应，因都由同一套 ΔE = hf 决定——这正是玻尔能级分立的直接证据，也是由恒星吸收线判断其大气成分的依据。</p>
+<p>三类谱要记激发条件：炽热固体、液体或高压气体发连续谱，稀薄气体发线状发射谱，连续谱穿冷气体得吸收谱。氢可见区巴耳末系对应跃迁到 n = 2，由里德伯公式给出、向短波收敛。典型题：n 个能级间最多 n(n−1)/2 条谱线、由波长用 ΔE = hc/λ 反推能级差、鉴别元素。谱线强度与选择定则，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>发射/吸收光子 ΔE = hf = hc/λ（谱线由能级差决定）</code></div>
+<div>· <code>1/λ = R(1/n_f² − 1/n_i²)（氢，巴耳末系 n_f = 2）</code></div>
+<div>· <code>n 个能级间最多谱线数 n(n−1)/2</code></div>
+<div>· <code>连续谱（热致密源）／线状发射谱（稀薄气体）／吸收谱（连续谱加暗线）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>发射亮线与吸收暗线位置一一对应；ΔE = hc/λ 可由谱线波长反推能级差，n 个能级最多 n(n−1)/2 条谱线。</div>
+</div></article>
+<article class="topic" id="t15-15-4">
+<header><span class="tno">TOPIC 15.4</span><h3>Blackbody Radiation <span class="cn">/ 黑体辐射</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.4.A</code> · EK <code>15.4.A.1–15.4.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用维恩位移定律与斯特藩-玻尔兹曼定律描述黑体谱，理解能量量子化的诞生。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>黑体是理想的全吸收体，也是同温下最有效的辐射体，其连续谱只由温度决定、与材料无关。</li>
+<li>维恩位移 <code>λ_max T = b ≈ 2.9×10⁻³ m·K</code>：温度越高峰值波长越短（热体由红变白）。</li>
+<li>斯特藩-玻尔兹曼 <code>P/A = σT⁴</code>：单位面积辐射功率随开尔文温度按四次方猛增。</li>
+<li>经典理论在短波预言强度发散（紫外灾难）；普朗克假设能量只能取 <code>E = nhf</code> 的分立值才与实验吻合，量子论由此诞生。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>黑体能吸收全部入射辐射，也是同温下辐射本领最强的物体，其连续谱形状只由温度 T 决定、与材料无关。两条实验规律都是代数关系：维恩位移 λ_max T = b（b ≈ 2.9×10⁻³ m·K）说明温度越高峰值波长越短（热铁由红转白、蓝星比红星热）；斯特藩-玻尔兹曼 P/A = σT⁴ 说明单位面积功率随温度四次方猛增，温度加倍变 16 倍。配合 c = fλ 可换成峰值频率。</p>
+<p>经典电磁理论加能量均分预言短波（紫外）处辐射强度发散，与实验在短波回落到零矛盾，史称紫外灾难。普朗克假设：频率 f 的振子能量只能取 E = nhf（n 整数）的分立值，即以 hf 为最小单元量子化，导出谱形与实验吻合。易错点是把黑体当成黑色不发光物体、把 λ_max 与 T 当正比。由普朗克分布积分求总辐射，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>维恩位移 λ_max T = b，b ≈ 2.9×10⁻³ m·K</code></div>
+<div>· <code>斯特藩-玻尔兹曼 P/A = σT⁴（σ ≈ 5.67×10⁻⁸ W/(m²·K⁴)，T 用 K）</code></div>
+<div>· <code>能量量子化 E = nhf（n 整数），光子 E = hf</code></div>
+<div>· <code>c = fλ（峰值波长越短对应峰值频率越高）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>λ_max 与 T 成反比、辐射功率与 T⁴ 成正比且 T 必须用开尔文；紫外灾难催生 E = nhf 的能量量子化。</div>
+</div></article>
+<article class="topic" id="t15-15-5">
+<header><span class="tno">TOPIC 15.5</span><h3>The Photoelectric Effect <span class="cn">/ 光电效应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.5.A</code> · EK <code>15.5.A.1–15.5.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 K_max = hf − φ 解释光电效应四条实验事实，并说明它们如何否定经典波动说。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>四条实验事实：存在截止频率 f_c；K_max 只随频率增大、与光强无关；光强只决定光电子数目；发射几乎瞬时。</li>
+<li>经典波动说预期「能量由光强连续供给、可累积」，与上述四条逐条矛盾，因而被否定。</li>
+<li>爱因斯坦光子解释：一个电子一次吸收一个能量 <code>E = hf</code> 的光子，<code>K_max = hf − φ</code>（φ 为逸出功）。</li>
+<li>截止频率 <code>f_c = φ/h</code>；f 小于 f_c 时无论多强、照多久都无光电子。</li>
+<li>用反向截止电压测 <code>eV_s = K_max</code>，V_s–f 图为直线、斜率 h/e、横截距 f_c。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经典波动说把光能量看成与光强（振幅平方）成正比、连续分布且可累积，据此应预期：光足够强或照足够久时任何频率都能打出电子、电子动能随光强增大、弱光需累积时间。实验却给出相反四条：存在截止频率 f_c，f 小于 f_c 时无论多强多久都无光电子；K_max 只随频率增大、与光强无关；光强只决定光电子数目；发射几乎瞬时。四点逐条否定「能量由光强连续供给」的经典图像。</p>
+<p>爱因斯坦把光看成能量 E = hf 的光子：一个电子吸收一个光子，扣除逸出功 φ 后余为最大动能 K_max = hf − φ。四条事实由此全自洽：f 小于 f_c = φ/h 时单光子能量不足、动能只由频率定、光强只改数目、一次交付故瞬时。用反向截止电压 eV_s = K_max，V_s–f 图斜率 h/e。光子统计，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>K_max = hf − φ（φ 为逸出功）</code></div>
+<div>· <code>截止频率 f_c = φ/h；截止波长 λ_c = hc/φ</code></div>
+<div>· <code>截止电压 eV_s = K_max（V_s–f 图斜率 h/e）</code></div>
+<div>· <code>光强 ∝ 光子数 ∝ 光电子数（不改变 K_max）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>四条实验事实逐条否定经典波动说；K_max = hf − φ 一次全解释；光强只改光电子数目、不改 K_max 与 V_s。</div>
+</div></article>
+<article class="topic" id="t15-15-6">
+<header><span class="tno">TOPIC 15.6</span><h3>Compton Scattering <span class="cn">/ 康普顿散射</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.6.A</code> · EK <code>15.6.A.1–15.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 Δλ = (h/m_e c)(1 − cosθ) 分析康普顿散射，说明其对光子动量的证明。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>X 射线、γ 光子与近自由电子碰撞后散射光波长变长，经典波动说（受迫振荡应辐射同频）无法解释。</li>
+<li>把过程视为光子与静止电子的弹性碰撞，同时守恒能量与动量（光子 <code>p = h/λ</code>），得 <code>Δλ = (h/m_e c)(1 − cosθ)</code>。</li>
+<li>康普顿波长 <code>λ_C = h/(m_e c) ≈ 2.43×10⁻¹² m</code>；Δλ 只由散射角 θ 决定，与入射波长和光强无关。</li>
+<li>θ = 0 时 Δλ = 0、θ = 180°（背散射）时 Δλ = 2λ_C 最大；只有短波光子位移才显著。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>康普顿用 X 射线照射石墨，发现散射线中除原波长外还有更长的成分，且位移只随散射角增大、与入射强度和靶材料无关。经典波动说把散射解释成电子受迫振荡再辐射、应只辐射同频，无法解释变长成分。改看成光子与近自由静止电子弹性碰撞，同时守恒能量与动量（光子动量 p = h/λ），消去电子量得 Δλ = (h/m_e c)(1 − cosθ)。</p>
+<p>康普顿波长 λ_C = h/(m_e c) ≈ 2.43×10⁻¹² m：θ = 0 时 Δλ = 0、θ = 180° 背散射时 Δλ = 2λ_C 最大。因 λ_C 极小，只有 X、γ 短波光子的位移才显著，可见光观察不到。光电效应与康普顿散射都证明光子有能量与动量，但前者是整体吸收、后者是散射降能。用相对论四动量，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Δλ = λ' − λ = (h/m_e c)(1 − cosθ)</code></div>
+<div>· <code>康普顿波长 λ_C = h/(m_e c) ≈ 2.43×10⁻¹² m</code></div>
+<div>· <code>θ = 0 ⇒ Δλ = 0；θ = 180° ⇒ Δλ = 2λ_C（最大）</code></div>
+<div>· <code>光子动量 p = h/λ；能量与动量守恒解释散射</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Δλ 只由散射角 θ 决定、与入射波长和光强无关；θ = 180° 时位移最大为 2λ_C。</div>
+</div></article>
+<article class="topic" id="t15-15-7">
+<header><span class="tno">TOPIC 15.7</span><h3>Fission, Fusion, and Nuclear Decay <span class="cn">/ 裂变、聚变与核衰变</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.7.A, 15.7.B</code> · EK <code>15.7.A.1–15.7.A.8</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用守恒律配平核反应方程，由质量亏损 E = Δmc² 计算核能，并用半衰期处理指数衰变。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>任何核反应方程两边的质量数 A 与电荷数 Z 分别守恒（ΣA、ΣZ 守恒），这是配平方程的两条代数规则。</li>
+<li>核的质量小于其全部核子质量之和，差值 Δm 为质量亏损，对应结合能 <code>E = Δmc²</code>。</li>
+<li>比结合能（E_b/A）在铁附近最大，故轻核聚变与重核裂变都朝比结合能增大的方向释放能量。</li>
+<li>裂变：重核（如 ²³⁵U）俘获中子后分裂、放出 2–3 个中子与约 200 MeV，可引发链式反应；聚变：轻核结合成氦，是太阳能源。</li>
+<li>放射性衰变服从统计规律，每经一个半衰期剩核减半：<code>N = N₀(½)^(t/T½)</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>原子核由 Z 个质子与 A − Z 个中子组成。任何核反应两边质量数 A 与电荷数 Z 分别守恒，写方程先按这两条规则配平，如 ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n。核质量小于全部核子质量之和，差值 Δm 为质量亏损，按 E = Δmc² 对应结合能（1 u ≈ 931.5 MeV/c²）；比结合能在铁附近最大，故轻核聚变与重核裂变都朝其增大方向放能。</p>
+<p>裂变是 ²³⁵U 俘获中子后分裂成两中等核、放出中子与约 200 MeV，新中子引发链式反应（核电站用控制棒控速）；聚变是氘氚在极高温下结合成氦，是太阳能源。衰变是统计性的：每经一个半衰期剩核减半，N = N₀(½)^(t/T½)。易错点是把质量数当质量、配平漏算中子、把半衰期当全衰变时间。衰变常数的微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E = Δmc²（质量亏损换算能量，1 u ≈ 931.5 MeV/c²）</code></div>
+<div>· <code>核反应配平：ΣA、ΣZ 两边分别守恒</code></div>
+<div>· <code>N = N₀(½)^(t/T½)（半衰期指数衰变）</code></div>
+<div>· <code>裂变重核每次放能约 200 MeV；聚变 D + T → ⁴He + n + 能量</code></div>
+</div>
+<div class="note"><b>要点提示：</b>配平先查 ΣA 与 ΣZ；Δm 用 kg 代入 E = Δmc² 或用 MeV/u；半衰期是「减半所需时间」而非全衰变时间。</div>
+</div></article>
+<article class="topic" id="t15-15-8">
+<header><span class="tno">TOPIC 15.8</span><h3>Types of Radioactive Decay <span class="cn">/ 放射性衰变的类型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>15.8.A</code> · EK <code>15.8.A.1–15.8.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>写出 α、β、γ 衰变的核反应方程并比较其穿透力、电离能力与磁场偏转。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>α 衰变放出 ⁴₂He：母核 A 减 4、Z 减 2，α 粒子电离强、穿透弱。</li>
+<li>β⁻ 衰变是核内中子变质子并放出电子与反中微子：A 不变、Z 加 1；β⁺ 衰变或电子俘获则 Z 减 1。</li>
+<li>γ 衰变是激发核退激放出高能光子：A、Z 均不变，只改变核的能量状态，穿透最强。</li>
+<li>磁场中 α 正向微偏、β⁻ 反向大偏、γ 不偏；结合 <code>N = N₀(½)^(t/T½)</code> 可做 C-14 测年与示踪。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三类衰变都服从质量数与电荷数守恒。α 衰变放出氦核，母核质量数减 4、电荷数减 2，粒子带正电、电离最强而穿透最弱。β⁻ 衰变是核内中子变质子并放出电子与反中微子，质量数不变、电荷数加 1；β⁺ 或电子俘获则电荷数减 1。β 粒子带电、质量小、穿透中等、磁场中偏转明显，典型配平方程见公式框。</p>
+<p>γ 衰变是激发核退激放出高能光子，质量数与电荷数都不变、只降低能量状态，常紧随 α 或 β 发生；γ 不带电、电离最弱但穿透最强，需铅或厚混凝土屏蔽。放入磁场：α 正向微偏、β⁻ 反向大偏、γ 不偏。结合半衰期公式可做 C-14 测年与示踪。易错点是把 β 粒子当核外电子、以为 γ 改变元素。衰变常数的微分方程，Physics 2 不要求，属 Physics C 范围。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>α 衰变 ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He（A 减 4、Z 减 2）</code></div>
+<div>· <code>β⁻ 衰变 ¹⁴₆C → ¹⁴₇N + ⁰₋₁e + 反中微子（A 不变、Z 加 1）</code></div>
+<div>· <code>γ 衰变：激发核 → 基态核 + γ（A、Z 均不变）</code></div>
+<div>· <code>N = N₀(½)^(t/T½)；穿透力 α 最弱、β 中等、γ 最强，电离能力相反</code></div>
+</div>
+<div class="note"><b>要点提示：</b>配平牢记 α 使 A 减 4、Z 减 2，β 使 A 不变、Z 变，γ 两者都不变；β 粒子来自核内而非核外电子。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 15 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>quantum / photon</b></td><td>量子／光子</td><td>能量一份份；光子 E = hf、p = h/λ。</td></tr>
+<tr><td class="en"><b>Planck's constant</b></td><td>普朗克常数</td><td>h = 6.63×10⁻³⁴ J·s = 4.14×10⁻¹⁵ eV·s。</td></tr>
+<tr><td class="en"><b>wave-particle duality</b></td><td>波粒二象性</td><td>光与物质兼具波动与粒子属性，由 E = hf、λ = h/p 统一。</td></tr>
+<tr><td class="en"><b>de Broglie wavelength</b></td><td>德布罗意波长</td><td>λ = h/p = h/(mv)，电子衍射证实物质波。</td></tr>
+<tr><td class="en"><b>Bohr model / energy level</b></td><td>玻尔模型／能级</td><td>分立定态与跃迁，氢能级 E_n = −13.6 eV/n²。</td></tr>
+<tr><td class="en"><b>emission / absorption spectrum</b></td><td>发射／吸收光谱</td><td>亮线／连续谱上的暗线，谱线由 ΔE = hf 决定。</td></tr>
+<tr><td class="en"><b>blackbody radiation</b></td><td>黑体辐射</td><td>只由温度决定的连续谱，引出能量量子化。</td></tr>
+<tr><td class="en"><b>Wien's displacement law</b></td><td>维恩位移定律</td><td>λ_max T = b ≈ 2.9×10⁻³ m·K，温度越高峰值波长越短。</td></tr>
+<tr><td class="en"><b>Stefan-Boltzmann law</b></td><td>斯特藩-玻尔兹曼定律</td><td>P/A = σT⁴，辐射功率随开尔文温度四次方增长。</td></tr>
+<tr><td class="en"><b>ultraviolet catastrophe</b></td><td>紫外灾难</td><td>经典理论短波发散，被普朗克 E = nhf 化解。</td></tr>
+<tr><td class="en"><b>photoelectric effect</b></td><td>光电效应</td><td>光打出电子，K_max = hf − φ，四条实验事实否定经典波动说。</td></tr>
+<tr><td class="en"><b>work function / threshold frequency</b></td><td>逸出功／截止频率</td><td>φ 为挣脱金属所需最小能量，f_c = φ/h。</td></tr>
+<tr><td class="en"><b>stopping potential</b></td><td>截止电压</td><td>eV_s = K_max，V_s–f 图斜率 h/e、横截距 f_c。</td></tr>
+<tr><td class="en"><b>Compton scattering</b></td><td>康普顿散射</td><td>光子与电子碰撞，Δλ = (h/m_e c)(1 − cosθ)，证实光子动量。</td></tr>
+<tr><td class="en"><b>mass defect / binding energy</b></td><td>质量亏损／结合能</td><td>Δm 对应 E = Δmc²，比结合能在铁附近最大。</td></tr>
+<tr><td class="en"><b>nuclear fission / fusion</b></td><td>核裂变／核聚变</td><td>重核分裂与轻核结合，都朝比结合能增大方向放能。</td></tr>
+<tr><td class="en"><b>half-life / exponential decay</b></td><td>半衰期／指数衰变</td><td>T½ 为剩核减半所需时间，N = N₀(½)^(t/T½)。</td></tr>
+<tr><td class="en"><b>alpha / beta / gamma decay</b></td><td>α／β／γ 衰变</td><td>分别放 ⁴He、电子（Z 变）、光子（A、Z 不变）。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. 官方 EK 未逐条中英双列。</strong>「核心知识」与「详解拓展」是依据官方 LO/EK 内容所作的中文教学性归纳与拓展，不是官方逐句翻译；官方 EK 常含 .i / .ii 子项与大量限定条件，本册未逐条照搬。<br><br>
+<strong>2. 多 LO 的 Topic 仅列主 LO 的 EK 区间。</strong>例如 10.1（10.1.A / 10.1.B / 10.1.C）、11.5（11.5.A / 11.5.B / 11.5.C）、12.1（12.1.A / 12.1.B / 12.1.C），编号栏已列出全部真实 LO，但 EK 区间只摘自主 LO，未合并列出其余 LO 的 EK 编号。<br><br>
+<strong>3. EK 区间为首尾摘录。</strong>编号区间按 PDF 中该 LO 下出现的最小与最大 EK 序号摘录，中间编号可能不连续（官方存在跳过或子项编号），不等同于「该区间内每一条都已覆盖」。<br><br>
+<strong>4. CED 教学性栏目未逐条收录。</strong>Suggested Skills、Unit at a Glance 完整表格、Instructional Approaches、Desktop Experiment Tasks / Discussion Groups 等课堂活动示例、Required Course Content 的边界说明（Boundary Statements）均未逐条照搬。<br><br>
+<strong>5. 方程表与常数表未全文复制。</strong>官方 Appendix 的 Table of Information: Equations 与常数表未逐式录入；本册「关键公式」为各 Topic 的教学性选录，含 CED 中标注的 Derived Equations，实际考试可用公式以官方方程表为准。<br><br>
+<strong>6. 样题与评分细则未收录。</strong>CED 附带的样题、Sample Exam Questions 与 Scoring Guidelines 未纳入；FRQ 四种题型名称与结构已按 Exam Overview 原文录入，但具体评分标准未提供。<br><br>
+<strong>7. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>8. 版本差异。</strong>本册依据 © 2026 V.1 版 CED（230 页），单元编号为 9–15、共 7 单元 46 Topic，考试为 3 小时且两部分允许计算器；与更早版本的 90 分钟、禁计算器格式不同。若手头教材基于旧版，请以本 CED 原文为准。<br><br>
+<strong>9. 附件来源说明。</strong>用户提供的附件为资料库节点中的完整 CED（不同于同批 AP Biology 仅提供考试公式表），因此本册具备完整单元框架；但未包含官方教师用书、Progress Check 题库与历年真题。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Physics 2: Algebra-Based · 依据 College Board《AP® Physics 2: Algebra-Based Course and Exam Description》（© 2026，V.1）整理</footer>
+</body>
+</html>

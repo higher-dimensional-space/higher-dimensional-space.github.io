@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 物理 C：电磁学逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Physics C: Electricity and Magnetism · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Physics C: Electricity and Magnetism<br>Course and Exam Description》（© 2026，V.1）整理<br>共 6 个单元（Unit 8–13）· 31 个 Topic · 微积分基础的大学电磁学</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u8"><b>Unit 8</b> 电荷、电场与高斯定律</a>
+<a class="sub" href="#t8-8-1">8.1 电荷与电场力</a>
+<a class="sub" href="#t8-8-2">8.2 电荷守恒与起电过程</a>
+<a class="sub" href="#t8-8-3">8.3 电场</a>
+<a class="sub" href="#t8-8-4">8.4 电荷分布的电场</a>
+<a class="sub" href="#t8-8-5">8.5 电通量</a>
+<a class="sub" href="#t8-8-6">8.6 高斯定律</a>
+</div>
+<div class="grp"><a href="#u9"><b>Unit 9</b> 电势</a>
+<a class="sub" href="#t9-9-1">9.1 电势能</a>
+<a class="sub" href="#t9-9-2">9.2 电势</a>
+<a class="sub" href="#t9-9-3">9.3 电能守恒</a>
+</div>
+<div class="grp"><a href="#u10"><b>Unit 10</b> 导体与电容器</a>
+<a class="sub" href="#t10-10-1">10.1 导体的静电学</a>
+<a class="sub" href="#t10-10-2">10.2 电荷的重新分布</a>
+<a class="sub" href="#t10-10-3">10.3 电容器</a>
+<a class="sub" href="#t10-10-4">10.4 电介质</a>
+</div>
+<div class="grp"><a href="#u11"><b>Unit 11</b> 电路</a>
+<a class="sub" href="#t11-11-1">11.1 电流</a>
+<a class="sub" href="#t11-11-2">11.2 简单电路</a>
+<a class="sub" href="#t11-11-3">11.3 电阻、电阻率与欧姆定律</a>
+<a class="sub" href="#t11-11-4">11.4 电功率</a>
+<a class="sub" href="#t11-11-5">11.5 组合直流电路</a>
+<a class="sub" href="#t11-11-6">11.6 基尔霍夫回路定律</a>
+<a class="sub" href="#t11-11-7">11.7 基尔霍夫节点定律</a>
+<a class="sub" href="#t11-11-8">11.8 电阻–电容（RC）电路</a>
+</div>
+<div class="grp"><a href="#u12"><b>Unit 12</b> 磁场与电磁学</a>
+<a class="sub" href="#t12-12-1">12.1 磁场</a>
+<a class="sub" href="#t12-12-2">12.2 磁性与运动电荷</a>
+<a class="sub" href="#t12-12-3">12.3 载流导线的磁场与毕奥–萨伐尔定律</a>
+<a class="sub" href="#t12-12-4">12.4 安培定律</a>
+</div>
+<div class="grp"><a href="#u13"><b>Unit 13</b> 电磁感应</a>
+<a class="sub" href="#t13-13-1">13.1 磁通量</a>
+<a class="sub" href="#t13-13-2">13.2 电磁感应</a>
+<a class="sub" href="#t13-13-3">13.3 感应电流与磁力</a>
+<a class="sub" href="#t13-13-4">13.4 电感</a>
+<a class="sub" href="#t13-13-5">13.5 含电阻与电感的电路（LR 电路）</a>
+<a class="sub" href="#t13-13-6">13.6 含电容与电感的电路（LC 电路）</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card"><b>AP Physics C: Electricity and Magnetism（AP 物理 C：电磁学）</b>是 College Board 面向已修读或同步修读微积分的学生开设的大学先修课程，相当于美国大学一学期<strong>基于微积分的普通物理（电磁学部分）</strong>。课程从电荷与库仑力出发，经电场与高斯定律、电势与电能、导体与电容器、直流与 RC 电路，推进到磁场、毕奥–萨伐尔定律与安培定律，最后以法拉第电磁感应与 LR/LC 振荡电路收束。官方共分 6 个单元（编号 Unit 8–13，紧接 Mechanics 的 Unit 1–7）、31 个 Topic。<br><br>与 <b>AP Physics C: Mechanics</b> 是姊妹课程：两门课独立考试、独立计分，却共享同一套课程框架（单元 → Learning Objectives → Essential Knowledge）、三项科学实践与微积分工具。Mechanics 建立的矢量分解、导数与积分、功–能关系、微分方程与「场」的图像，在本课程中被整体迁移到电磁场：把 <code>ΣF = ma</code> 的力学思维换成 <code>∮E·dA = Q_enc/ε₀</code> 的通量思维，把 <code>ΔU = −∫F·dr</code> 换成 <code>ΔV = −∫E·dl</code>。先修 Mechanics 通常是学习本课程的事实前提。<br><br>与 <b>AP Physics 2（代数基础）</b> 的区别有两层：其一，Physics 2 覆盖流体、热力学、光学与近代物理等广而浅的内容，而 Physics C: Electricity and Magnetism <strong>只考电磁学</strong>，但挖得更深；其二，Physics C <strong>要求并考查微积分</strong>——连续带电体的电场与电势用积分（<code>dE = k dq/r²</code>、<code>dV = k dq/r</code>）、高斯定律与安培定律写成积分形式、由 E 积分求 ΔV、由 V 求导得 E、磁通量 <code>Φ_B = ∫B·dA</code>、法拉第定律 <code>ε = −dΦ_B/dt</code>，以及 RC/LR/LC 电路的微分方程与指数、振荡解，均属 Physics C 特有要求。<br><br>本手册按官方 6 个单元、31 个 Topic 逐条展开：给出官方英文标题与中文译名、官方 LO/EK 编号、中文核心知识要点、两段详解拓展、关键公式框与要点提示，并在每个单元末附核心术语中英对照表。所有中文详解为在官方概要基础上的教学性拓展，公式与编号以官方 CED 为准。<b>阅读建议：</b>先读每单元导语与「Topic 总览」建立骨架，再逐 Topic 精读；公式一律采用国际单位制（SI），矢量以粗体或单位矢量记号表示，电势与电势能通常取无穷远为零点。</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td>3 小时（180 分钟），分为 Section I 选择题与 Section II 自由反应题两部分，各占总分 50%。本条依据 © 2026 V.1 版 CED 的 3 小时新格式，与早期 90 分钟、禁用计算器的旧格式不同，详情以考生报考当年官方说明为准。</td></tr>
+<tr><td>Section I · 选择题</td><td>42 道单项选择题，85 分钟，占总分 50%。考查概念理解、图像与表征解释、符号推导、定量估算与实验数据分析；可使用官方提供的方程表与常数表（Table of Information）。</td></tr>
+<tr><td>Section II · 自由反应题</td><td>4 道 FRQ，95 分钟，占总分 50%，并按固定顺序出现四种题型：① Mathematical Routines（数学routine，10 分，建议 20–25 分钟）；② Translation Between Representations（表征转换，12 分，建议 25–30 分钟）；③ Experimental Design and Analysis（实验设计与分析，10 分，建议 25–30 分钟）；④ Qualitative/Quantitative Translation（定性/定量翻译，8 分，建议 15–20 分钟）。</td></tr>
+<tr><td>计算器 / Calculator</td><td>两个部分<strong>均允许</strong>使用四则运算、科学或图形计算器（four-function, scientific, or graphing calculator）。这一规定与旧版「全程禁用计算器」相反，请以本版 CED 为准；数值结果仍须写出推导过程与单位。</td></tr>
+<tr><td>方程表 / Equation Sheet</td><td>考试提供 AP Physics C: Electricity and Magnetism 的 Table of Information（常数与换算因子）与方程表。注意 CED 中标为 Derived Equations 的推导式不一定列于方程表，需要考生自行从定义推导。</td></tr>
+<tr><td>数学要求 / Math</td><td>需熟练使用导数、定积分、线积分与面积分（<code>∮E·dA</code>、<code>∮B·dl</code>、<code>Φ_B = ∫B·dA</code>）、矢量叉乘与点乘、一阶与二阶微分方程（RC、LR、LC 电路）、分离变量与指数/振荡解；不要求严格的多元微积分或偏微分方程。</td></tr>
+<tr><td>与 Physics C: Mechanics 的关系</td><td>两门课为独立考试、独立分数，共用同一套课程框架、三项科学实践、微积分要求与 3 小时考试格式；Mechanics 的矢量、能量与场的思路可直接迁移到电磁学。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；MCQ 与 FRQ 各按 50% 加权为卷面分，再按当年切线换算；多数顶尖大学授予 4/5 分学分。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 8</td><td class="en">Electric Charges, Fields, and Gauss's Law</td><td><b>电荷、电场与高斯定律</b></td><td>15–25%</td><td>~12–24 课时</td></tr>
+<tr><td>Unit 9</td><td class="en">Electric Potential</td><td><b>电势</b></td><td>10–20%</td><td>~10–20 课时</td></tr>
+<tr><td>Unit 10</td><td class="en">Conductors and Capacitors</td><td><b>导体与电容器</b></td><td>10–15%</td><td>~8–16 课时</td></tr>
+<tr><td>Unit 11</td><td class="en">Electric Circuits</td><td><b>电路</b></td><td>15–25%</td><td>~12–24 课时</td></tr>
+<tr><td>Unit 12</td><td class="en">Magnetic Fields and Electromagnetism</td><td><b>磁场与电磁学</b></td><td>10–20%</td><td>~10–20 课时</td></tr>
+<tr><td>Unit 13</td><td class="en">Electromagnetic Induction</td><td><b>电磁感应</b></td><td>10–20%</td><td>~10–20 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>创建表征</b></td><td class="en">Creating Representations</td><td>把电磁学情境转化为电场线与等势面图、电路图、磁感线与右手定则示意图、<code>F = qv×B</code> 方向图、<code>Φ_B</code> 与 <code>I(t)</code>/<code>q(t)</code> 图像；能按比例尺绘制带单位与符号的定量图，并从图中读出斜率、面积与截距的物理意义。</td></tr>
+<tr><td><b>数学routine</b></td><td class="en">Mathematical Routines</td><td>从已知量出发选择并遵循逻辑数学路径：对连续电荷分布做 <code>∫k dq/r²</code> 或 <code>∫k dq/r</code> 积分、由 <code>ΔV = −∫E·dl</code> 与 <code>E = −dV/dx</code> 互译、解 RC/LR/LC 微分方程、做符号推导、带单位计算、数量级估算与结果合理性判断。</td></tr>
+<tr><td><b>科学提问与论证</b></td><td class="en">Scientific Questioning and Argumentation</td><td>提出可检验的问题并设计实验（如测电容、电感、电阻率或霍尔电压），分析数据与不确定度，用高斯定律、安培定律、楞次定律或能量守恒支持主张，并在定性描述与定量结果之间互相翻译（QQT）。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u8">
+<div class="unit-head"><span class="unit-tag">UNIT 8 · 15–25%</span>
+<h2>Electric Charges, Fields, and Gauss's Law<span class="cn">电荷、电场与高斯定律</span></h2>
+<p class="unit-meta">建议课时 ~12–24 课时 · 官方选择题权重 15–25% · 共 6 个 Topic</p>
+<p class="unit-intro">本单元建立静电学的全部基础语言：电荷的量子化与守恒、库仑定律与叠加原理、电场强度与电场线、连续带电体电场的积分计算、电通量，最终以高斯定律把「场」与「源」用面积分联系起来。Physics C 的关键升级是把离散点电荷的求和推广为对电荷分布的<strong>积分</strong>（<code>dE = k dq/r²</code>），并要求用矢量微积分语言写出 <code>∮E·dA = Q_enc/ε₀</code>。高斯定律只在高度对称（球对称、无限长圆柱、无限大平面）时能解析求出 E，因此「先判对称性、再选高斯面」是贯穿本单元乃至 Unit 12 安培定律的解题主线。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t8-8-1">8.1</a></td><td class="en">Electric Charge and Electric Force</td><td>电荷与电场力</td><td><code>8.1.A</code></td></tr>
+<tr><td><a href="#t8-8-2">8.2</a></td><td class="en">Conservation of Electric Charge and the Process of Charging</td><td>电荷守恒与起电过程</td><td><code>8.2.A</code></td></tr>
+<tr><td><a href="#t8-8-3">8.3</a></td><td class="en">Electric Fields</td><td>电场</td><td><code>8.3.A</code></td></tr>
+<tr><td><a href="#t8-8-4">8.4</a></td><td class="en">Electric Fields of Charge Distributions</td><td>电荷分布的电场</td><td><code>8.4.A</code></td></tr>
+<tr><td><a href="#t8-8-5">8.5</a></td><td class="en">Electric Flux</td><td>电通量</td><td><code>8.5.A</code></td></tr>
+<tr><td><a href="#t8-8-6">8.6</a></td><td class="en">Gauss's Law</td><td>高斯定律</td><td><code>8.6.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t8-8-1">
+<header><span class="tno">TOPIC 8.1</span><h3>Electric Charge and Electric Force <span class="cn">/ 电荷与电场力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.1.A</code> · EK <code>8.1.A.1–8.1.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用库仑定律计算点电荷间的电场力，并解释电荷量子化、电荷守恒与力的矢量叠加。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电荷只有正、负两种，基本电荷 <code>e ≈ 1.60×10⁻¹⁹ C</code>；任何带电体的电荷量都是 e 的整数倍（量子化），宏观带电可视为连续分布。</li>
+<li>库仑定律：真空中两点电荷间 <code>F = k q₁ q₂ / r²</code>，<code>k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²</code>；同号相斥、异号相吸，力沿两者连线。</li>
+<li>叠加原理：多个电荷对某电荷的合力等于各库仑力的<strong>矢量和</strong>，须先分解到坐标轴再求和，不能把标量大小直接相加。</li>
+<li>电荷守恒：孤立系统总电荷量不变；摩擦、接触、感应起电都是电荷转移而非创生（详见 8.2）。</li>
+<li>库仑力是保守的有心力，可定义电势能（Unit 9）；形式与万有引力平行但强度大约 10³⁶ 倍，且有引有斥。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>库仑定律与万有引力同为平方反比有心力，因此 Mechanics 中关于引力场、势能与壳层定理的结论几乎可逐条移植：球对称带电体对外部等效为电荷集中于球心；两电荷系统的电势能 <code>U = k q₁ q₂ / r</code>（异号取负）。但库仑力有引有斥、强度远大、且能被导体屏蔽，这三点决定了静电学比引力更丰富。解题时先画受力图，把每个施力电荷到研究电荷的方向写成单位矢量 <code>r̂</code>，用 <code>F = k q₁q₂ r̂ / r²</code> 逐项求矢量后再叠加。</p>
+<p>易错点集中在三处：把 <code>r²</code> 误当作「距离平方的倒数」而漏掉矢量方向；在多个电荷共存时先算标量大小再相加，忽略夹角；以及把「电荷量子化」误解为宏观电荷必须取离散值（宏观带电量约为 e 的 10¹⁰ 倍以上，连续近似完全成立）。典型题型：三点共线求平衡位置（合力为零）、等腰三角形顶点电荷受力、两相同小球接触后电荷均分再放回原处求力变化——接触后各带 <code>(q₁+q₂)/2</code>，力常变为原来的若干倍。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F = k q₁ q₂ / r²，k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²</code></div>
+<div>· <code>矢量式 F₁₂ = k q₁ q₂ r̂₁₂ / r²（r̂ 由 1 指向 2）</code></div>
+<div>· <code>叠加：F_net = Σᵢ k q qᵢ r̂ᵢ / rᵢ²</code></div>
+<div>· <code>接触均分：q′ = (q₁ + q₂)/2（相同导体球）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>库仑定律只严格适用于静止点电荷；对运动电荷或变化场需引入磁场与推迟效应，属 Unit 12 与 Unit 13 范畴。</div>
+</div></article>
+<article class="topic" id="t8-8-2">
+<header><span class="tno">TOPIC 8.2</span><h3>Conservation of Electric Charge and the Process of Charging <span class="cn">/ 电荷守恒与起电过程</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.2.A</code> · EK <code>8.2.A.1–8.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用守恒定律解释摩擦、接触与感应起电，判断电荷在导体间的转移与分布。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电荷守恒：孤立系统净电荷代数和恒定；起电过程的本质是电子在物体间转移，质子不移动。</li>
+<li>摩擦起电：两种材料对电子束缚能力不同，接触分离后一方失电子带正电、另一方得电子带负电，二者电荷等量异号。</li>
+<li>接触起电：带电导体与中性导体接触后电荷按几何（电容）重新分配；两个完全相同的金属球则均分。</li>
+<li>感应起电：外电荷靠近使导体内自由电子重新分布，近端异号、远端同号；若此时接地再断地，可使导体留下净电荷而不需接触。</li>
+<li>导体与绝缘体的区别：导体有可宏观移动的自由电荷，绝缘体电荷被束缚在分子尺度、只能极化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>感应起电的规范步骤是高频 FRQ：①把带电棒靠近中性导体（不接触），近端感应异号电荷、远端同号；②保持棒不动，把导体远端接地，同号电荷被排斥入地或电子由大地补入；③先断地线、再移走带电棒，导体便留下与棒异号的净电荷。顺序错误（先移棒再断地）会因电荷回流而失败。整个过程系统（导体加地球）电荷守恒，导体单独并不守恒。</p>
+<p>易错点：把「感应」说成「创生电荷」，或认为接地一定把电子吸走——实际方向取决于外电荷符号与接地端位置；把绝缘体误当成能整体传导的导体（绝缘体只发生分子极化，表面出现束缚电荷）。典型题型：两个相同金属球 A 带电 Q、B 不带电，接触后各带 Q/2；若再让第三个相同球依次接触，电荷按 <code>Q → Q/2 → Q/4</code> 逐级减半；验电器与静电计读数变化、以及带电体靠近时感应起电的判据，都可用守恒与分布两条原则系统判断。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Σ q_i = 常量（孤立系统）</code></div>
+<div>· <code>相同导体球接触后：q′ = (q₁ + q₂)/2</code></div>
+<div>· <code>感应：近端 −q_ind、远端 +q_ind，未接地时总电荷仍为 0</code></div>
+<div>· <code>q = n e，n 为整数，e ≈ 1.60×10⁻¹⁹ C</code></div>
+</div>
+<div class="note"><b>要点提示：</b>电荷守恒是比库仑定律更基本的定律；在 Unit 11 的基尔霍夫节点定律与 Unit 13 的感应电流分析中会再次出现。</div>
+</div></article>
+<article class="topic" id="t8-8-3">
+<header><span class="tno">TOPIC 8.3</span><h3>Electric Fields <span class="cn">/ 电场</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.3.A</code> · EK <code>8.3.A.1–8.3.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电场强度描述电荷对空间的改变，绘制电场线并由场求试探电荷受力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电场强度定义 <code>E = F/q₀</code>（q₀ 为正试探电荷，取极限 q₀ 趋于 0），单位 N/C 或 V/m；是矢量场，与试探电荷无关。</li>
+<li>点电荷场 <code>E = k q r̂ / r²</code>；正电荷场向外发散，负电荷场向内汇聚。</li>
+<li>叠加原理 <code>E = Σ k qᵢ r̂ᵢ / rᵢ²</code>；连续分布时推广为积分 <code>E = ∫ k dq r̂ / r²</code>。</li>
+<li>电场线：切线方向为 E 方向、疏密表大小，起于正电荷止于负电荷、永不相交；导体静电平衡时表面电场线垂直于表面。</li>
+<li>电偶极子：等量异号电荷对，远处场按 1/r³ 衰减，用电偶极矩 <code>p = q d</code> 描述。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电场是「超距作用」问题的现代解法：源电荷改变空间，试探电荷只与当地 E 相互作用，<code>F = q E</code>。这一视角把多电荷问题化为矢量场叠加，也为 Unit 9 的电势（标量场）与 Unit 10 的导体静电平衡铺路。画图要点：电场线密度正比于 |E|；两点电荷连线中垂线上 E 的方向可由对称性直接判断（等量同号时沿中垂线、等量异号时平行于连线），这正是典型的定性/定量翻译（QQT）题。</p>
+<p>易错点：把 <code>E = F/q₀</code> 理解为「E 与 q₀ 有关」（试探电荷要取极限，场只由源电荷决定）；把负电荷受力方向写成沿 E 方向（应为 <code>F = qE</code>，q 小于 0 时反向）；把电场线当成带电粒子的运动轨迹（只有初速为零且电场线为直线时才重合）。典型题型：求矩形或三角形顶点电荷系的合场（分量法）、判断零场点位置、由 E–x 图求受力与加速度，以及匀强电场中带电粒子的类平抛运动（与 Mechanics 抛体完全同构）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E = F/q₀（q₀ 趋于 0），F = q E</code></div>
+<div>· <code>点电荷：E = k q r̂ / r²</code></div>
+<div>· <code>叠加：E = Σᵢ k qᵢ r̂ᵢ / rᵢ² 或 E = ∫ k dq r̂ / r²</code></div>
+<div>· <code>电偶极矩 p = q d（方向由负指向正）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>匀强电场（平行板间）<code>E ≈ 常量</code>，是少数可直接用代数而非积分处理的情况；平行板边缘的畸变（边缘效应）通常忽略。</div>
+</div></article>
+<article class="topic" id="t8-8-4">
+<header><span class="tno">TOPIC 8.4</span><h3>Electric Fields of Charge Distributions <span class="cn">/ 电荷分布的电场</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.4.A</code> · EK <code>8.4.A.1–8.4.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>把离散电荷求和推广为线、面、体电荷分布的积分，计算典型对称分布的电场。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>连续分布用线密度 λ = dq/dl、面密度 σ = dq/dA、体密度 ρ = dq/dV 描述，元电荷 <code>dq = λ dl = σ dA = ρ dV</code>。</li>
+<li>叠加的积分形式 <code>E = ∫ k dq r̂ / r²</code>；由于 E 是矢量，必须先按对称性确定非零分量，再对分量积分。</li>
+<li>均匀带电圆环轴线上 <code>E_x = k Q x /(x² + R²)^(3/2)</code>；均匀带电圆盘轴线上 <code>E_x = (σ/2ε₀)(1 − x/√(x²+R²))</code>。</li>
+<li>无限长直线电荷 <code>E = λ/(2πε₀ r)</code>；无限大均匀带电平面 <code>E = σ/(2ε₀)</code> 与距离无关，二者都可由高斯定律更快得到。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>积分求场分五步：①参数化源分布并写出 <code>dq</code>（如 <code>dq = λ dx</code>）；②写出源元到场点的距离 r；③用对称性消去成对抵消的分量（圆环上相对元的横向分量相消，只剩轴向）；④写出剩余分量 <code>dE_x = k dq·cosθ/r²</code>；⑤定积分并取极限校验。均匀带电圆环上 <code>cosθ = x/√(x²+R²)</code> 与 r 对各元相同，可提出积分号，只剩 <code>∫dq = Q</code>，一步得轴线场；令 x 远大于 R 即退化为点电荷场。</p>
+<p>易错点：把矢量积分当成标量积分直接加总（必须先投影）；忘记 r 与 θ 随源元位置变化而误把它们提出积分号；非均匀密度 <code>λ(x) = λ₀ x</code> 时总电荷 <code>Q = ∫λ dx</code> 不等于 <code>λ₀ L</code>。典型题型：半圆环或圆弧在圆心处的场（只剩一个分量，需对 <code>sinθ</code> 或 <code>cosθ</code> 积分）、有限长带电棒外一点的场、以及把圆盘视为同心圆环叠加（<code>dq = σ·2πr dr</code>）求轴线场——后者是进入高斯定律前最重要的积分训练。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>dq = λ dl = σ dA = ρ dV</code></div>
+<div>· <code>E = ∫ (k dq / r²) r̂（矢量积分，先投影）</code></div>
+<div>· <code>无限长线电荷：E = λ/(2πε₀ r)</code></div>
+<div>· <code>圆环轴线：E_x = k Q x/(x² + R²)^(3/2)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>所有由积分得到的场都应在远场极限（距离远大于分布尺寸）退化为点电荷场 <code>kQ/r²</code>，这是检验结果最有效的自检。</div>
+</div></article>
+<article class="topic" id="t8-8-5">
+<header><span class="tno">TOPIC 8.5</span><h3>Electric Flux <span class="cn">/ 电通量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.5.A</code> · EK <code>8.5.A.1–8.5.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义并计算通过任意曲面的电通量，理解其作为面积分与场线计数的物理意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电通量定义 <code>Φ_E = ∫ E·dA = ∫ E cosθ dA</code>，其中 <code>dA = n̂ dA</code> 为外法向面积矢量，θ 为 E 与法向的夹角。</li>
+<li>匀强场中平面 <code>Φ_E = E A cosθ = E·A</code>；闭合曲面取外法向为正，穿出为正、穿入为负。</li>
+<li>物理图像：通量正比于穿过曲面的净电场线数；闭合曲面内无净电荷时穿入与穿出抵消，总通量为零。</li>
+<li>曲面上 E 的大小或方向变化时须做面积分；对任意闭合曲面，高斯定律把通量与内部净电荷直接联系。</li>
+<li>单位 N·m²/C；通量是标量但有正负（依赖法向取向），不是矢量。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>通量是把矢量场压缩成标量的关键工具，也是从库仑定律跃迁到高斯定律的桥梁。计算时先定法向：对闭合曲面一律取外法向，于是内部正电荷贡献正通量、外部电荷的场线穿入又穿出、净贡献为零。对非均匀场，把曲面拆成微元，写 <code>dΦ = E·n̂ dA</code> 后积分；球面上若 <code>E = E(r) r̂</code> 且 r 恒定，则 E 处处平行于 n̂，积分简化为 <code>Φ = E(r)·4πr²</code>，正是用高斯定律求点电荷场时用到的形式。</p>
+<p>易错点：把 <code>Φ = E A</code> 无条件套用（只在 E 均匀且垂直于平面时成立）；把角度 θ 取成 E 与曲面本身的夹角（应是与<strong>法向</strong>的夹角，二者相差 90°）；闭合曲面漏掉端面或侧面（如圆柱高斯面需分别算侧面与两个底面，底面因 E 平行而无通量）。典型题型：匀强场中倾斜平面或半球面的通量（可借「闭合曲面净通量为零」把曲面通量转化为平面通量）、以及由给定 <code>E(x)</code> 求立方体表面的净通量。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Φ_E = ∫ E·dA = ∫ E cosθ dA</code></div>
+<div>· <code>匀强场平面：Φ_E = E A cosθ</code></div>
+<div>· <code>闭合曲面：Φ_E = ∮ E·dA（外法向为正）</code></div>
+<div>· <code>球面径向场：Φ_E = E(r)·4πr²</code></div>
+</div>
+<div class="note"><b>要点提示：</b>通量只关心穿过曲面的净场线，与曲面内外电荷的具体位置无关；这一「只计净源」的性质正是高斯定律成立的前提。</div>
+</div></article>
+<article class="topic" id="t8-8-6">
+<header><span class="tno">TOPIC 8.6</span><h3>Gauss's Law <span class="cn">/ 高斯定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>8.6.A</code> · EK <code>8.6.A.1–8.6.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用高斯定律在对称电荷分布下求电场，并判断何时可用、何时必须回到叠加积分。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>高斯定律积分形式 <code>∮ E·dA = Q_enc/ε₀</code>：任意闭合曲面的净电通量只由曲面内部净电荷决定，与外部电荷及内部电荷的分布细节无关。</li>
+<li>可解的前提是<strong>高度对称性</strong>：球对称取同心球面、无限长柱对称取同轴圆柱面、无限大平面对称取跨面的药盒柱面，使 E 在高斯面上大小恒定或为零从而提出积分号。</li>
+<li>均匀带电实心球内部（r 小于 R）<code>E = Q r/(4πε₀ R³)</code> 随 r 线性增长，外部 <code>E = Q/(4πε₀ r²)</code>；均匀带电球壳内部 E = 0。</li>
+<li>无限长均匀带电圆柱或线电荷（线密度 λ）<code>E = λ/(2πε₀ r)</code>；无限大带电平面 <code>E = σ/(2ε₀)</code>；导体表面外侧 <code>E = σ/ε₀</code>。</li>
+<li>高斯定律与库仑定律等价（可由库仑定律加立体角推出），但对变化场仍成立，是麦克斯韦方程组第一式。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>选择高斯面的三条判据：面上 E 与法向平行（或垂直），使 <code>E·dA</code> 化为 <code>E dA</code>（或零）；E 的大小在面上处处相同可提出积分号；面闭合且面积易算。据此：球对称取同心球面，<code>E·4πr² = Q_enc/ε₀</code>；无限长柱对称取同轴圆柱，侧面贡献 <code>E·2πrL</code>、两底面为零；平面对称取横跨平面的薄柱（药盒），仅两底面贡献 <code>2EA</code>。三类分别对应「球、柱、面」对称，务必先判对称性再动笔。</p>
+<p>易错点：对有限长棒、有限大平面、立方体等缺乏对称性的分布滥用高斯定律（定律仍成立但无法把 E 提出积分号，必须回到 8.4 的叠加积分）；把 <code>Q_enc</code> 误算为总电荷而非高斯面<strong>内部</strong>的净电荷；忽略导体内部 <code>E = 0</code> 而把表面电荷算进体积。典型题型：球壳内外的 E–r 图（壳内为零、壳外按 1/r²）、均匀带电实心球内 E 随 r 线性增长、带电导体空腔内的屏蔽（腔内无电荷则 E = 0），以及由 <code>∮E·dA</code> 反推内部净电荷。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>∮ E·dA = Q_enc / ε₀</code></div>
+<div>· <code>球对称：E(r) = Q_enc/(4πε₀ r²)，球内均匀实心球 E = Q r/(4πε₀ R³)</code></div>
+<div>· <code>无限长线或柱：E = λ/(2πε₀ r)</code></div>
+<div>· <code>无限大平面：E = σ/(2ε₀)；导体表面外：E = σ/ε₀</code></div>
+</div>
+<div class="note"><b>要点提示：</b>高斯定律本身总成立，但「用它求 E」只在对称分布下可行；这一限制在 Unit 12 会原样复现为安培定律的对称性限制。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 8 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electric charge</b></td><td>电荷</td><td>物质的基本属性，量子化为 e 的整数倍，SI 单位库仑 C。</td></tr>
+<tr><td class="en"><b>Coulomb's law</b></td><td>库仑定律</td><td>F = k q₁q₂/r²，静止点电荷间的平方反比有心力。</td></tr>
+<tr><td class="en"><b>Coulomb constant</b></td><td>库仑常量</td><td>k = 1/(4πε₀) ≈ 8.99×10⁹ N·m²/C²。</td></tr>
+<tr><td class="en"><b>elementary charge</b></td><td>元电荷</td><td>e ≈ 1.60×10⁻¹⁹ C，质子与电子电荷量的绝对值。</td></tr>
+<tr><td class="en"><b>conservation of charge</b></td><td>电荷守恒</td><td>孤立系统净电荷代数和不变，起电只是电荷转移。</td></tr>
+<tr><td class="en"><b>charging by induction</b></td><td>感应起电</td><td>不接触、借外电场与接地使导体获得净电荷。</td></tr>
+<tr><td class="en"><b>electric field</b></td><td>电场</td><td>E = F/q₀，电荷施加于空间的矢量场，单位 N/C。</td></tr>
+<tr><td class="en"><b>electric field line</b></td><td>电场线</td><td>切线表 E 方向、疏密表大小，起于正止于负且不相交。</td></tr>
+<tr><td class="en"><b>charge density</b></td><td>电荷密度</td><td>λ、σ、ρ 分别为线、面、体密度，用于 dq = λ dl 等。</td></tr>
+<tr><td class="en"><b>electric dipole</b></td><td>电偶极子</td><td>等量异号电荷对，偶极矩 p = q d，远场按 1/r³ 衰减。</td></tr>
+<tr><td class="en"><b>electric flux</b></td><td>电通量</td><td>Φ_E = ∫E·dA，穿过曲面的净场线数，标量带符号。</td></tr>
+<tr><td class="en"><b>Gauss's law</b></td><td>高斯定律</td><td>∮E·dA = Q_enc/ε₀，闭合面通量只由内部净电荷决定。</td></tr>
+<tr><td class="en"><b>Gaussian surface</b></td><td>高斯面</td><td>为利用对称性选取的假想闭合曲面，非真实物理面。</td></tr>
+<tr><td class="en"><b>permittivity of free space</b></td><td>真空介电常数</td><td>ε₀ ≈ 8.85×10⁻¹² C²/(N·m²)，决定 k 与高斯定律系数。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u9">
+<div class="unit-head"><span class="unit-tag">UNIT 9 · 10–20%</span>
+<h2>Electric Potential<span class="cn">电势</span></h2>
+<p class="unit-meta">建议课时 ~10–20 课时 · 官方选择题权重 10–20% · 共 3 个 Topic</p>
+<p class="unit-intro">本单元把静电学从「矢量场 E」推进到「标量场 V」，能量方法由此登场：先定义电势能 U 与电势 V，再用 <code>ΔV = −∫E·dl</code> 与 <code>E = −dV/dx</code> 在两者间互译，最后以电场能量密度与能量守恒收束。Physics C 的重点是<strong>积分与导数并用</strong>：由连续电荷分布积分求 <code>V = ∫k dq/r</code>（标量积分远比矢量积分省力），再由 V 的负梯度求 E；并把电场能量写成 <code>½ε₀E²</code> 的体积分。标量场可代数叠加、可画等势面，是处理复杂几何最省力的工具。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t9-9-1">9.1</a></td><td class="en">Electric Potential Energy</td><td>电势能</td><td><code>9.1.A</code></td></tr>
+<tr><td><a href="#t9-9-2">9.2</a></td><td class="en">Electric Potential</td><td>电势</td><td><code>9.2.A</code></td></tr>
+<tr><td><a href="#t9-9-3">9.3</a></td><td class="en">Conservation of Electric Energy</td><td>电能守恒</td><td><code>9.3.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t9-9-1">
+<header><span class="tno">TOPIC 9.1</span><h3>Electric Potential Energy <span class="cn">/ 电势能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.1.A</code> · EK <code>9.1.A.1–9.1.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义点电荷系统的电势能，用电场力做功与路径无关性建立能量关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电场力是<strong>保守力</strong>，做功与路径无关；势能差 <code>ΔU = −W_field = −∫F·dr</code>。</li>
+<li>两点电荷系统（取无穷远 U = 0）<code>U = k q₁ q₂ / r</code>；同号为正（排斥、需外力做功才能靠近）、异号为负（束缚态）。</li>
+<li>多电荷系统总势能等于各对电荷势能之和 <code>U = Σ k qᵢ qⱼ / rᵢⱼ</code>（对所有电荷对求和，每对只计一次）。</li>
+<li>电势能属于<strong>系统</strong>（电荷组加场），不是单个电荷所有；只有差值有物理意义，零点通常取无穷远。</li>
+<li>与引力势能 <code>−GMm/r</code> 形式完全平行：受力由 <code>F_r = −dU/dr</code> 给出，功–能定理与转折点分析可原样移植。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>势能的引入把「求力」变成「求能量」：由 <code>ΔU = −∫F·dr</code> 与库仑力 <code>F = k q₁q₂/r²</code> 积分，直接得 <code>U(r) = k q₁q₂/r</code>（取无穷远为零点）。这一结果与 Mechanics 中 <code>U_g = −GMm/r</code> 只差符号约定，故功–能定理、能量守恒、束缚态与转折点等整套工具可原样移植。三点电荷系统的总势能必须逐对相加：把每对电荷从无穷远搬到指定位置所做的功累加，既不能重复计数也不能漏项，这是常见的 FRQ 符号推导题。</p>
+<p>易错点：把 <code>U = k q₁q₂/r</code> 与电势 <code>V = k q/r</code> 混淆（前者属电荷对、单位 J，后者属场点、单位 V）；异号电荷势能为负却写成正；把电势能说成某个电荷单方面的属性。典型题型：两个同号电荷由静止释放后各自获得的速度（用能量守恒加动量守恒，与 Mechanics 爆炸问题同构）、把第三个电荷从无穷远移到三角形顶点外力所做的功、以及由 <code>U(r)</code> 曲线判断平衡点稳定性（斜率为零处受力为零、极小为稳定平衡）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΔU = −W_field = −∫ q E·dl</code></div>
+<div>· <code>两点电荷：U = k q₁ q₂ / r（无穷远为零）</code></div>
+<div>· <code>多电荷系统：U = Σ_{各对} k qᵢ qⱼ / rᵢⱼ</code></div>
+<div>· <code>F_r = −dU/dr</code></div>
+</div>
+<div class="note"><b>要点提示：</b>电势能零点取无穷远只在有限电荷分布下可行；对无限大带电平面等分布需另选零点，此时只有 ΔU 有意义。</div>
+</div></article>
+<article class="topic" id="t9-9-2">
+<header><span class="tno">TOPIC 9.2</span><h3>Electric Potential <span class="cn">/ 电势</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.2.A</code> · EK <code>9.2.A.1–9.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电势并用电荷分布积分或电场线积分计算 V，由 V 的梯度反求 E。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电势定义 <code>V = U/q₀</code>，单位伏特 <code>1 V = 1 J/C</code>；是<strong>标量场</strong>，叠加时直接代数相加，比矢量 E 省力。</li>
+<li>点电荷 <code>V = k q / r</code>（无穷远为零）；离散系 <code>V = Σ k qᵢ/rᵢ</code>；连续分布 <code>V = ∫ k dq / r</code>。</li>
+<li>由 E 求 V：<code>ΔV = V_B − V_A = −∫_A^B E·dl</code>；匀强场沿场方向电势线性下降 <code>ΔV = −E d</code>。</li>
+<li>由 V 求 E：<code>E = −∇V</code>，一维即 <code>E_x = −dV/dx</code>；E 指向电势下降最快的方向，等势面处处与 E 垂直。</li>
+<li>等势面密集处 |E| 大；导体静电平衡时整个导体是等势体、表面为等势面。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>求 V 的两条路径互补：已知电荷分布时用标量积分 <code>V = ∫ k dq/r</code>，因为 dq 的贡献是标量、不必分解方向，圆环轴线 <code>V = kQ/√(x²+R²)</code> 与圆盘轴线 <code>V = (σ/2ε₀)(√(x²+R²) − x)</code> 都一步可得；已知 E 时用线积分 <code>ΔV = −∫E·dl</code>，须沿路径积分并注意 E 与 dl 的夹角。反向用 <code>E_x = −dV/dx</code>（球对称下 <code>E_r = −dV/dr</code>）可从 V 求场，比直接做矢量积分更简便，是 Physics C 的高频推导题。两条路径互为逆运算：积分求 V、求导求 E，正好对应 Mechanics 中由力求势能与由势能求力的关系，也说明 V 比 E 少一层方向信息、处理复杂几何时更省力。</p>
+<p>易错点：把电势与电势能混为一谈（V 是场的属性、U 是电荷在场中的能量，<code>U = qV</code>）；漏掉 <code>ΔV = −∫E·dl</code> 的负号（沿 E 方向电势<strong>降低</strong>）；把 <code>V = kq/r</code> 用于带电体内部（须分段积分）；在一维用 <code>E = −dV/dx</code> 时忽略 V 可能是 x、y、z 的多元函数。典型题型：由 <code>V(x)</code> 图斜率求 E 并画 E–x 图、说明偶极子中垂面上 V = 0 而 E 不为零、以及由等势线图判断场强方向与大小。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>V = U/q₀ = ∫ k dq / r（连续分布）</code></div>
+<div>· <code>点电荷：V = k q / r；离散系：V = Σ k qᵢ/rᵢ</code></div>
+<div>· <code>ΔV = −∫_A^B E·dl；匀强场 ΔV = −E d</code></div>
+<div>· <code>E_x = −dV/dx，E = −∇V</code></div>
+</div>
+<div class="note"><b>要点提示：</b>V = 0 处 E 未必为零（偶极子中垂面），E = 0 处 V 未必为零（等量同号电荷连线中点）；两者由导数关系而非数值关系联系。</div>
+</div></article>
+<article class="topic" id="t9-9-3">
+<header><span class="tno">TOPIC 9.3</span><h3>Conservation of Electric Energy <span class="cn">/ 电能守恒</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>9.3.A</code> · EK <code>9.3.A.1–9.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电势能与动能守恒分析带电粒子在静电场中的运动，并计算电场储能与能量密度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>仅受静电力（保守力）时 <code>K_i + U_i = K_f + U_f</code>，即 <code>½mv² + qV = 常量</code>；常用 <code>½mv² = q(V_i − V_f) = −qΔV</code>。</li>
+<li>电子或质子经电势差 ΔV 加速获得动能 <code>½mv² = |q ΔV|</code>，由此定义电子伏特 <code>1 eV = 1.60×10⁻¹⁹ J</code>。</li>
+<li>电场本身储能：电容器 <code>U = ½CV² = ½QV = Q²/(2C)</code>，可写为能量密度体积分 <code>U = ∫ ½ε₀E² dV</code>。</li>
+<li>能量密度 <code>u_E = ½ε₀E²</code> 对<strong>任意</strong>静电场成立，是把能量归于「场」而非电荷的关键结论。</li>
+<li>有非保守力（电阻耗散、外加电源、辐射）时机械能不守恒，但含场能在内的总能量仍守恒。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>能量法在静电场中特别高效：由 <code>½mv_f² − ½mv_i² = q(V_i − V_f)</code> 可直接求速率而无需解运动方程，且对任意非匀强场都成立（静电力保守、做功只由端点电势差决定）。典型应用：电子经加速电压 V 后的速度（非相对论下 <code>v = √(2eV/m)</code>）、带电粒子在匀强场中的偏转（类平抛）、以及由 <code>V(x)</code> 曲线判断粒子能到达的区域（转折点满足 <code>K = 0</code> 即 <code>qV(x) = E_total</code>），与 Mechanics 的势能图分析完全同构。</p>
+<p>把能量定域到场是概念上的跃迁：对平行板电容器，<code>U = ½CV²</code> 与 <code>C = ε₀A/d</code>、<code>E = V/d</code> 联立即得 <code>U = ½ε₀E²·(Ad)</code>，即单位体积储能 <code>u_E = ½ε₀E²</code>。该密度公式对任意静电场普适，故求某分布的静电能可对全空间做体积分（带电球壳外部 <code>∫½ε₀E²·4πr²dr</code> 给出 <code>kQ²/(2R)</code>）。易错点：把 <code>½CV²</code> 与 <code>CV²</code> 混淆、忽略建立电荷时外力做功只有一半存为场能、在含电源或电阻的电路中误用纯静电能守恒。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>K_i + qV_i = K_f + qV_f（仅静电力）</code></div>
+<div>· <code>½ m v² = q(V_i − V_f) = |q|·|ΔV|</code></div>
+<div>· <code>U_cap = ½ C V² = ½ Q V = Q²/(2C)</code></div>
+<div>· <code>u_E = ½ ε₀ E²，U = ∫ ½ε₀E² dV</code></div>
+</div>
+<div class="note"><b>要点提示：</b>能量守恒只在静电场（保守场）中成立；Unit 13 的感生电场是非保守场，沿闭合回路做功不为零，届时不能简单套用 <code>qΔV</code>。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 9 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electric potential energy</b></td><td>电势能</td><td>U = kq₁q₂/r，电荷系统因相对位置具有的能量，取无穷远为零。</td></tr>
+<tr><td class="en"><b>electric potential</b></td><td>电势</td><td>V = U/q₀，标量场，单位伏特 V = J/C。</td></tr>
+<tr><td class="en"><b>volt</b></td><td>伏特</td><td>电势与电势差的 SI 单位，1 V = 1 J/C。</td></tr>
+<tr><td class="en"><b>electron volt</b></td><td>电子伏特</td><td>1 eV = 1.60×10⁻¹⁹ J，一个电子经 1 V 电势差获得的动能。</td></tr>
+<tr><td class="en"><b>equipotential surface</b></td><td>等势面</td><td>V 相同的面，处处与 E 垂直，沿面移动电荷电场力不做功。</td></tr>
+<tr><td class="en"><b>potential difference</b></td><td>电势差／电压</td><td>ΔV = −∫E·dl，两点电势之差，驱动电流的原因。</td></tr>
+<tr><td class="en"><b>gradient</b></td><td>梯度</td><td>E = −∇V，E 指向 V 下降最快的方向。</td></tr>
+<tr><td class="en"><b>conservative field</b></td><td>保守场</td><td>静电场做功与路径无关，∮E·dl = 0。</td></tr>
+<tr><td class="en"><b>energy density of electric field</b></td><td>电场能量密度</td><td>u_E = ½ε₀E²，场本身储存的能量按体积分布。</td></tr>
+<tr><td class="en"><b>zero of potential</b></td><td>电势零点</td><td>通常取无穷远或接地处；只有 ΔV 有物理意义。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u10">
+<div class="unit-head"><span class="unit-tag">UNIT 10 · 10–15%</span>
+<h2>Conductors and Capacitors<span class="cn">导体与电容器</span></h2>
+<p class="unit-meta">建议课时 ~8–16 课时 · 官方选择题权重 10–15% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元把电场知识用于两类器件：导体与电容器。核心结论是<strong>导体静电平衡</strong>——内部 E = 0、净电荷只分布在外表面、整个导体是等势体、表面外侧 <code>E = σ/ε₀</code> 且垂直于表面。由此自然引入电容 <code>C = Q/ΔV</code>、平行板电容 <code>C = ε₀A/d</code>、串并联等效、介质使电容增大 κ 倍，以及储能 <code>½CV²</code>。Physics C 要求会用高斯定律证明导体结论、用 <code>V = −∫E·dl</code> 推导电容，并理解介质极化的微观图像与「接电源」和「断开电源」两种约束下能量变化的差异。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t10-10-1">10.1</a></td><td class="en">Electrostatics with Conductors</td><td>导体的静电学</td><td><code>10.1.A</code></td></tr>
+<tr><td><a href="#t10-10-2">10.2</a></td><td class="en">Redistribution of Charge</td><td>电荷的重新分布</td><td><code>10.2.A</code></td></tr>
+<tr><td><a href="#t10-10-3">10.3</a></td><td class="en">Capacitors</td><td>电容器</td><td><code>10.3.A</code></td></tr>
+<tr><td><a href="#t10-10-4">10.4</a></td><td class="en">Dielectrics</td><td>电介质</td><td><code>10.4.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t10-10-1">
+<header><span class="tno">TOPIC 10.1</span><h3>Electrostatics with Conductors <span class="cn">/ 导体的静电学</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.1.A</code> · EK <code>10.1.A.1–10.1.A.7</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用静电平衡条件推导导体内部与表面的电场、电荷分布与电势关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>静电平衡时导体<strong>内部 E = 0</strong>（否则自由电荷会继续移动）；由 <code>E = −∇V</code> 知整个导体是<strong>等势体</strong>、表面为等势面。</li>
+<li>净电荷只分布在<strong>外表面</strong>：对导体内任取高斯面，因 E = 0 得 <code>Q_enc = 0</code>，故导体材料内部无净电荷。</li>
+<li>表面外侧电场垂直于表面，大小 <code>E = σ/ε₀</code>（σ 为当地面电荷密度）；曲率大处 σ 大、场强高（尖端放电）。</li>
+<li>导体空腔：腔内无电荷则腔内 E = 0（静电屏蔽）；腔内有电荷 q 则内表面感应 −q、外表面感应 +q。</li>
+<li>电场线起止于表面电荷，导体内部无电场线；表面处电势连续但 E 的法向分量突变（由表面电荷造成）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三条结论都可由高斯定律严格推出：①内部 E 若不为零，自由电荷将持续漂移，与「静电」矛盾，故 <code>E_in = 0</code>；②紧贴表面取扁平药盒高斯面，内侧面与侧面通量为零，仅外侧面贡献 <code>EA</code>，由 <code>∮E·dA = σA/ε₀</code> 得表面外侧 <code>E = σ/ε₀</code>；③在导体材料内取高斯面，处处 E = 0 得净电荷为零，故电荷只落在外表面。注意 <code>σ/ε₀</code> 是外侧总场，比无限大带电面 <code>σ/(2ε₀)</code> 大一倍，另一半被导体内部抵消。</p>
+<p>易错点：把「导体内部 E = 0」误用于<strong>空腔内有电荷</strong>的情形（此时腔内 E 不为零，只是导体材料内部仍为零）；把 <code>E = σ/(2ε₀)</code> 与 <code>σ/ε₀</code> 混用；认为表面电荷均匀分布（σ 随曲率变化，尖端最大）；忽略接地导体电势被固定为零但表面仍可有感应电荷。典型题型：带电导体球与同心导体球壳的电势与电荷分配（内球 Q、壳内表面 −Q、外表面 +Q）、静电屏蔽（法拉第笼）、以及由 <code>E = σ/ε₀</code> 反推表面电荷密度。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>静电平衡：E_in = 0，V = 常量（导体为等势体）</code></div>
+<div>· <code>表面外侧：E = σ/ε₀（垂直于表面）</code></div>
+<div>· <code>∮ E·dA = Q_enc/ε₀ 推出导体内部净电荷为 0</code></div>
+<div>· <code>空腔屏蔽：腔内无电荷时 E_cavity = 0</code></div>
+</div>
+<div class="note"><b>要点提示：</b>静电平衡是<strong>动态平衡</strong>：自由电荷仍在热运动，只是宏观上不再有定向漂移；此结论只在静电（无持续电流）时成立。</div>
+</div></article>
+<article class="topic" id="t10-10-2">
+<header><span class="tno">TOPIC 10.2</span><h3>Redistribution of Charge <span class="cn">/ 电荷的重新分布</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.2.A</code> · EK <code>10.2.A.1–10.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析导体接触、接地或外电荷靠近时电荷如何重新分配并达到新的静电平衡。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>导体孤立时净电荷守恒；与另一导体或大地连接时，电荷可在两部分间流动直至<strong>两者电势相等</strong>。</li>
+<li>两相距很远的导体球（半径 R₁、R₂）接触后电势相等：<code>kQ₁/R₁ = kQ₂/R₂</code>，故电荷按半径比例分配 <code>Q ∝ R</code>、表面 <code>σ ∝ 1/R</code>。</li>
+<li>接地把导体电势钳制为 <code>V = 0</code>（取大地为零点），但接地导线中可有电荷流入或流出，导体净电荷不必为零。</li>
+<li>外电荷靠近时导体表面感应出非均匀分布（近端异号、远端同号），内部合场仍为零。</li>
+<li>达到新平衡后所有电荷都在表面、内部 E = 0；重新分布的驱动力是电势差，停止条件是等势。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>处理电荷重新分配题的通法只有两条：<strong>电荷守恒</strong>与<strong>等势条件</strong>。例：半径 R 的带电导体球 A（电荷 Q）与相同半径的中性球 B 接触后，由对称性各带 Q/2；若 B 半径为 2R，则由 <code>Q₁/R = Q₂/(2R)</code> 与 <code>Q₁ + Q₂ = Q</code> 联立得 <code>Q₁ = Q/3</code>、<code>Q₂ = 2Q/3</code>。接地问题更微妙：带电球壳外放一正电荷，球壳接地后电势须为零，大地会送来负电荷中和外电荷在球壳处产生的正电势，球壳最终带负电——这与「接地即放电」的直觉相反，是高频 QQT 论证题。</p>
+<p>易错点：把「电势相等」写成「电荷相等」（只有几何完全相同的导体才均分）；接地时误以为导体净电荷必为零（仅当无外电场且无其他带电体时才成立）；把感应电荷分布当成均匀；忽略两导体相距不远时的相互感应（此时 <code>V = kQ/R</code> 不再适用，需计互势）。典型题型：多个相同金属球依次接触后的电荷序列、带电球与同心球壳用导线连接后电荷全部跑到<strong>外</strong>表面、以及用验电器判断接地前后的电荷流向。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>接触平衡：V₁ = V₂；孤立导体球 V = kQ/R</code></div>
+<div>· <code>两远离导体球接触：Q₁/Q₂ = R₁/R₂，Q₁ + Q₂ = 常量</code></div>
+<div>· <code>接地：V = 0（大地为零电势）</code></div>
+<div>· <code>感应：表面 σ 非均匀，内部合场 E = 0</code></div>
+</div>
+<div class="note"><b>要点提示：</b>电荷重新分布的时间尺度极短（金属中约 10⁻¹⁸ s 量级），因此 AP 题目一律按「瞬间达到静电平衡」处理。</div>
+</div></article>
+<article class="topic" id="t10-10-3">
+<header><span class="tno">TOPIC 10.3</span><h3>Capacitors <span class="cn">/ 电容器</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.3.A</code> · EK <code>10.3.A.1–10.3.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义电容并推导平行板、圆柱形、球形电容，计算串并联等效与储能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电容定义 <code>C = Q/ΔV</code>，单位法拉 <code>1 F = 1 C/V</code>；C 只由几何与介质决定，与 Q、V 无关。</li>
+<li>平行板 <code>C = ε₀A/d</code>（忽略边缘效应）；由 <code>E = σ/ε₀ = Q/(ε₀A)</code> 与 <code>ΔV = Ed</code> 推出。</li>
+<li>串联 <code>1/C_eq = Σ 1/Cᵢ</code>（各电容带等量电荷、电压相加）；并联 <code>C_eq = Σ Cᵢ</code>（各电容电压相同、电荷相加）。</li>
+<li>储能 <code>U = ½CV² = ½QV = Q²/(2C)</code>；恒压充电过程中电源做功 <code>CV²</code>，一半存为场能、一半耗散于电阻。</li>
+<li>其他几何：圆柱形 <code>C = 2πε₀L/ln(b/a)</code>、孤立球 <code>C = 4πε₀R</code>、同心球 <code>C = 4πε₀ab/(b−a)</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>推导电容的统一流程：设极板带 ±Q，用高斯定律求极板间 E（平行板 <code>E = Q/(ε₀A)</code>），沿场线积分 <code>ΔV = −∫E·dl = Ed</code>，代入 <code>C = Q/ΔV</code>。对圆柱或球形电容，E 随 r 变化（<code>E = λ/(2πε₀r)</code> 或 <code>kQ/r²</code>），须做 <code>ΔV = ∫E dr</code> 的定积分，结果含对数或 <code>1/a − 1/b</code>——这正是 Physics C 相对代数物理的加难点。串并联规则可由「串联同 Q、并联同 V」配合 <code>Q = CV</code> 直接推出，与电阻串并联恰好相反，须对照记忆。</p>
+<p>易错点：把电容串并联与电阻串并联记反；认为 C 随 Q 或 V 变化（定义式只是度量方式，C 由几何与介质决定）；忽略 d 改变时若电源保持连接则 V 不变、若断开则 Q 不变——这两种约束下能量变化方向相反，是经典论证题：插入介质或增大板距时，<code>U = ½CV²</code>（接电源，V 定）与 <code>U = Q²/(2C)</code>（断开，Q 定）给出不同结论。典型题型：多电容网络的等效电容与各自电压电荷、由 <code>C = ε₀A/d</code> 分析改变 d 或 A 的影响、以及用 <code>½ε₀E²</code> 验证储能。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>C = Q/ΔV；平行板 C = ε₀ A / d</code></div>
+<div>· <code>串联 1/C_eq = Σ 1/Cᵢ；并联 C_eq = Σ Cᵢ</code></div>
+<div>· <code>U = ½ C V² = ½ Q V = Q²/(2C)</code></div>
+<div>· <code>圆柱形 C = 2πε₀L/ln(b/a)；孤立球 C = 4πε₀R</code></div>
+</div>
+<div class="note"><b>要点提示：</b>电容与电阻的串并联公式互为「对偶」：电容并联相加、电阻串联相加；原因是前者同电压、后者同电流。</div>
+</div></article>
+<article class="topic" id="t10-10-4">
+<header><span class="tno">TOPIC 10.4</span><h3>Dielectrics <span class="cn">/ 电介质</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>10.4.A</code> · EK <code>10.4.A.1–10.4.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释介质极化如何削弱电场、增大电容，并计算含介质电容器的场、电压与能量。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电介质是绝缘体，分子在外场中<strong>极化</strong>：产生与外场反向的束缚电荷，使介质内净场减弱为 <code>E = E₀/κ</code>（κ 大于 1）。</li>
+<li>充满介质时 <code>C = κ C₀ = κ ε₀ A/d</code>；定义介电常数 <code>ε = κ ε₀</code>，高斯定律改写为 <code>∮E·dA = Q_free/ε</code>。</li>
+<li>自由电荷 Q 固定（电源断开）时插入介质：V 与 E 降为 1/κ、C 增为 κ 倍、储能 <code>U = Q²/(2C)</code> 降为 1/κ。</li>
+<li>电压 V 固定（接电源）时插入介质：Q 与 C 增为 κ 倍、储能 <code>U = ½CV²</code> 增为 κ 倍，多出的电荷由电源提供。</li>
+<li>介质被吸入电容器是因为边缘场对极化电荷做功；介质击穿场强限制了电容器可承受的最大电压。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>极化的微观图像是解题关键：无外场时极性分子取向随机（或非极性分子无偶极），宏观不显电性；加场后偶极趋向排列，介质两个表面分别出现等量束缚电荷，其产生的场与自由电荷场反向。用自由电荷写高斯定律时把 <code>ε₀</code> 换成 <code>ε = κε₀</code> 即可自动计入束缚电荷，故 <code>E = σ_free/(κε₀)</code>、<code>ΔV = Ed</code> 降为 1/κ、<code>C = Q/ΔV</code> 增为 κ 倍。这一替换只在介质<strong>均匀充满</strong>场区时成立，部分填充需分层按串联或并联处理。</p>
+<p>最易错的是两种约束下的能量变化：断开电源（Q 定）插入介质后储能<strong>减少</strong>，减少的能量转化为把介质吸入电容器的机械功；接着电源（V 定）插入介质后储能<strong>增加</strong>，因为电源额外搬运电荷做功，此时介质仍被吸入。常见题型：求插入介质前后 <code>E、V、Q、U、C</code> 五个量的变化表、部分填充（等效为串联或并联的两个电容）、以及由击穿场强求最大耐压。注意 κ 是 dielectric constant，与库仑常量 <code>k = 1/(4πε₀)</code> 完全不同，勿混淆。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>E = E₀/κ，V = V₀/κ（Q 固定时）</code></div>
+<div>· <code>C = κ C₀ = κ ε₀ A / d = ε A / d</code></div>
+<div>· <code>∮ E·dA = Q_free / ε，ε = κ ε₀</code></div>
+<div>· <code>U = ½CV²（V 定增为 κ 倍）；U = Q²/(2C)（Q 定降为 1/κ）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>介质中的高斯定律用<strong>自由电荷</strong>作源，束缚电荷已由 κ 隐含；若题目给出的是总电荷，需先分辨自由与束缚部分。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 10 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>conductor</b></td><td>导体</td><td>含可自由移动电荷；静电平衡时内部 E = 0、为等势体。</td></tr>
+<tr><td class="en"><b>electrostatic equilibrium</b></td><td>静电平衡</td><td>导体中无宏观电荷漂移的状态，净电荷只在外表面。</td></tr>
+<tr><td class="en"><b>electrostatic shielding</b></td><td>静电屏蔽</td><td>导体空腔（腔内无电荷）内 E = 0，法拉第笼原理。</td></tr>
+<tr><td class="en"><b>surface charge density</b></td><td>面电荷密度</td><td>σ = dQ/dA；导体表面外侧 E = σ/ε₀。</td></tr>
+<tr><td class="en"><b>grounding</b></td><td>接地</td><td>把导体电势钳制为零，电荷可经地线流入流出。</td></tr>
+<tr><td class="en"><b>capacitor</b></td><td>电容器</td><td>由两导体及其间介质构成，储存电荷与电场能的器件。</td></tr>
+<tr><td class="en"><b>capacitance</b></td><td>电容</td><td>C = Q/ΔV，单位 F，只由几何与介质决定。</td></tr>
+<tr><td class="en"><b>farad</b></td><td>法拉</td><td>电容 SI 单位，1 F = 1 C/V。</td></tr>
+<tr><td class="en"><b>parallel-plate capacitor</b></td><td>平行板电容器</td><td>C = ε₀A/d，场近似匀强且限于板间。</td></tr>
+<tr><td class="en"><b>equivalent capacitance</b></td><td>等效电容</td><td>串联倒数相加、并联直接相加，与电阻规则相反。</td></tr>
+<tr><td class="en"><b>dielectric</b></td><td>电介质</td><td>绝缘介质，极化削弱净场，使电容增大 κ 倍。</td></tr>
+<tr><td class="en"><b>dielectric constant</b></td><td>介电常数</td><td>κ = ε/ε₀，大于 1；勿与库仑常量 k 混淆。</td></tr>
+<tr><td class="en"><b>polarization</b></td><td>极化</td><td>外场使分子偶极取向或诱导偶极，产生束缚电荷。</td></tr>
+<tr><td class="en"><b>breakdown field</b></td><td>击穿场强</td><td>介质失去绝缘性的临界场强，限制电容器耐压。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u11">
+<div class="unit-head"><span class="unit-tag">UNIT 11 · 15–25%</span>
+<h2>Electric Circuits<span class="cn">电路</span></h2>
+<p class="unit-meta">建议课时 ~12–24 课时 · 官方选择题权重 15–25% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元把「场」落到「路」：从电流的微观定义 <code>I = dQ/dt</code> 与 <code>I = nq v_d A</code> 出发，经欧姆定律、电阻率、电功率，到串并联与基尔霍夫两定律，最后以 <strong>RC 电路的微分方程</strong>收束。Physics C 的特色是把电路看成微分方程系统——RC 充电满足 <code>R dq/dt + q/C = ε</code>，解为指数趋近 <code>q(t) = Cε(1 − e^(−t/RC))</code>，时间常数 <code>τ = RC</code>；并要求用能量观点（电源功率 <code>Iε</code>、电阻耗散 <code>I²R</code>、电容储能 <code>½CV²</code>）核对结果，为 Unit 13 的 LR 与 LC 电路做铺垫。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t11-11-1">11.1</a></td><td class="en">Electric Current</td><td>电流</td><td><code>11.1.A</code></td></tr>
+<tr><td><a href="#t11-11-2">11.2</a></td><td class="en">Simple Circuits</td><td>简单电路</td><td><code>11.2.A</code></td></tr>
+<tr><td><a href="#t11-11-3">11.3</a></td><td class="en">Resistance, Resistivity, and Ohm's Law</td><td>电阻、电阻率与欧姆定律</td><td><code>11.3.A</code></td></tr>
+<tr><td><a href="#t11-11-4">11.4</a></td><td class="en">Electric Power</td><td>电功率</td><td><code>11.4.A</code></td></tr>
+<tr><td><a href="#t11-11-5">11.5</a></td><td class="en">Compound Direct Current Circuits</td><td>组合直流电路</td><td><code>11.5.A</code></td></tr>
+<tr><td><a href="#t11-11-6">11.6</a></td><td class="en">Kirchhoff's Loop Rule</td><td>基尔霍夫回路定律</td><td><code>11.6.A</code></td></tr>
+<tr><td><a href="#t11-11-7">11.7</a></td><td class="en">Kirchhoff's Junction Rule</td><td>基尔霍夫节点定律</td><td><code>11.7.A</code></td></tr>
+<tr><td><a href="#t11-11-8">11.8</a></td><td class="en">Resistor–Capacitor (RC) Circuits</td><td>电阻–电容（RC）电路</td><td><code>11.8.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t11-11-1">
+<header><span class="tno">TOPIC 11.1</span><h3>Electric Current <span class="cn">/ 电流</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.1.A</code> · EK <code>11.1.A.1–11.1.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电流的微观与宏观定义描述载流子漂移，区分电流方向与电子运动方向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电流强度 <code>I = dQ/dt</code>，单位安培 <code>1 A = 1 C/s</code>；约定方向为<strong>正电荷</strong>运动方向，与金属中电子漂移方向相反。</li>
+<li>微观式 <code>I = n q v_d A</code>：n 为载流子数密度、q 为单个载流子电荷、v_d 为漂移速率、A 为横截面积。</li>
+<li>电流密度矢量 <code>J = n q v_d = σ E</code>，与 <code>I = ∫J·dA</code> 联系；漂移速率极小（约 10⁻⁴ m/s），电信号传播接近光速。</li>
+<li>稳恒电流：导体各处电荷分布不随时间变化，I 在串联各截面相同（电荷不在节点积累）。</li>
+<li>电流连续性 <code>∇·J = −∂ρ/∂t</code> 是电荷守恒的微分形式，在节点处化为基尔霍夫节点定律（11.7）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p><code>I = nqv_dA</code> 的推导很直观：时间 Δt 内能通过截面 A 的载流子位于长度 <code>v_dΔt</code> 的柱体内，个数 <code>n A v_dΔt</code>，总电荷 <code>ΔQ = n q v_d A Δt</code>，除以 Δt 即得。由此可估算金属中电子漂移速率：1 A 电流通过 1 mm² 铜线仅约 10⁻⁴ m/s，远小于热运动速率，却因电场以接近光速建立而令整条回路几乎同时有电流——这个「慢漂移、快信号」的对比是常考的概念辨析。电流密度形式 <code>J = σE</code> 即欧姆定律的微观版（σ 为电导率）。</p>
+<p>易错点：把电流方向当成电子实际运动方向；把 <code>I = dQ/dt</code> 用于非稳恒情形时漏掉位移电流（电容器充电时导线中有电流而极板间无传导电流，靠位移电流接续）；把漂移速率与电场传播速度混为一谈；在截面积变化处误认为 I 改变（稳恒时 I 相同、v_d 与 J 反比于 A）。典型题型：由 n、q、A 求 v_d、不同材料或粗细导线串联时 J 与 v_d 的比较、以及由 <code>I(t)</code> 图积分求总电荷 <code>Q = ∫I dt</code>。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>I = dQ/dt，1 A = 1 C/s</code></div>
+<div>· <code>I = n q v_d A</code></div>
+<div>· <code>J = n q v_d = σ E，I = ∫ J·dA</code></div>
+<div>· <code>Q = ∫ I(t) dt</code></div>
+</div>
+<div class="note"><b>要点提示：</b>约定电流方向是历史惯例；在电解液、半导体与等离子体中载流子可正可负，<code>I = nqv_dA</code> 中 q 与 v_d 的符号要一并计入。</div>
+</div></article>
+<article class="topic" id="t11-11-2">
+<header><span class="tno">TOPIC 11.2</span><h3>Simple Circuits <span class="cn">/ 简单电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.2.A</code> · EK <code>11.2.A.1–11.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别串联、并联与电源内阻，画出等效电路并计算电流、电压与功率分配。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电路由电源（电动势 ε）、负载、导线与开关构成；理想导线电阻为零、理想电流表内阻为零、理想电压表内阻无穷大。</li>
+<li>串联：电流相同、电压相加、<code>R_eq = ΣRᵢ</code>；并联：电压相同、电流相加、<code>1/R_eq = Σ1/Rᵢ</code>。</li>
+<li>电源端电压 <code>V_term = ε − I r</code>（r 为内阻）；短路时 <code>I = ε/r</code>，负载功率在 R = r 时最大。</li>
+<li>电流表串联接入、电压表并联接入；电表非理想时会改变被测电路（内阻影响须计入）。</li>
+<li>电势沿电流方向经电阻下降 <code>IR</code>、经电源从负极到正极上升 ε，绕回路一周升降相抵（基尔霍夫回路定律的雏形）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>化简电路的第一步是<strong>标节点</strong>：被理想导线直接相连的各点等电势、属同一节点，据此把看似复杂的网络重画成清晰的串并联。等势点之间可任意弯折导线而不改变电路，因此「短路」「导线跨接」常把两个电阻变成并联。含内阻电源的处理要点是把 ε 与 r 视为串联：外电路电流 <code>I = ε/(R + r)</code>、端电压 <code>ε − Ir</code>，故负载 R 变化时端电压并非恒定。最大功率传输条件 <code>R = r</code> 可由 <code>P = ε²R/(R+r)²</code> 对 R 求导得出，是少见的电路求导应用。</p>
+<p>易错点：把并联电阻直接相加（应为倒数相加）；忽略电表内阻导致「电流表并联」「电压表串联」等接错；把电源电动势与端电压混为一谈（只有开路或 r = 0 时二者相等）；在含内阻电路中仍用 <code>V = ε</code> 计算灯泡亮度。典型题型：串并联混联网络的等效电阻与各支路电流、滑动变阻器移动时各表读数与灯泡亮度变化（按「局部到整体再到局部」顺序）、以及由伏安特性曲线（非欧姆元件）读工作点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>串联 R_eq = ΣRᵢ；并联 1/R_eq = Σ1/Rᵢ</code></div>
+<div>· <code>含内阻：I = ε/(R + r)，V_term = ε − I r</code></div>
+<div>· <code>最大功率：R_load = r 时 P_max = ε²/(4r)</code></div>
+<div>· <code>理想电表：电流表 R_A = 0（串联），电压表 R_V 趋于无穷（并联）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>「简单电路」只处理纯电阻稳态；一旦接入电容或电感，电流随时间变化，须用微分方程（11.8、13.5、13.6）处理。</div>
+</div></article>
+<article class="topic" id="t11-11-3">
+<header><span class="tno">TOPIC 11.3</span><h3>Resistance, Resistivity, and Ohm's Law <span class="cn">/ 电阻、电阻率与欧姆定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.3.A</code> · EK <code>11.3.A.1–11.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电阻率计算导体电阻，理解欧姆定律的适用条件与微观起源。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>欧姆定律 <code>ΔV = I R</code>；满足线性 V–I 关系的元件称欧姆元件，R 为常数（与 V、I 无关）。</li>
+<li>电阻由几何与材料决定 <code>R = ρ L / A</code>，ρ 为电阻率（Ω·m），金属随温度升高而增大，<code>ρ(T) = ρ₀[1 + α(T − T₀)]</code>。</li>
+<li>微观形式 <code>J = σ E</code>，<code>σ = 1/ρ</code> 为电导率；电阻源于载流子与晶格碰撞，漂移速度与 E 成正比。</li>
+<li>非欧姆元件（灯丝、二极管、热敏电阻）V–I 曲线非线性，<code>R = V/I</code> 是静态电阻、<code>dV/dI</code> 是动态电阻。</li>
+<li>电阻串联相当于加长 L、并联相当于增大 A，可由 <code>R = ρL/A</code> 直接记忆串并联规则。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p><code>R = ρL/A</code> 与 <code>J = σE</code> 是同一事实的宏观与微观写法：由 <code>J = I/A = σE = σ(ΔV/L)</code> 整理得 <code>ΔV = I·L/(σA) = I·ρL/A</code>。这也解释了串并联：串联相当于 L 相加故 R 相加，并联相当于 A 相加故电导相加。温度效应不可忽略——白炽灯冷态电阻远小于工作时电阻，因此伏安曲线明显弯曲；超导、半导体与电解液则完全不服从欧姆定律。FRQ 常给出一段非均匀导体（<code>A(x)</code> 或 <code>ρ(x)</code> 变化），要求用积分 <code>R = ∫ρ(x)dx/A(x)</code> 求总电阻，这是典型的微积分应用。</p>
+<p>易错点：把 <code>R = V/I</code> 当成「R 随 V 变化」的因果（R 是属性，V/I 只是度量）；把电阻率 ρ 与密度或电阻 R 混淆；忽略导线长度加倍同时横截面积减半时 R 变为 4 倍；在 V–I 曲线上用割线斜率代替切线斜率求动态电阻。典型题型：同材料导线拉长为原来 n 倍后的电阻（体积不变使 A 变为 1/n、R 变为 n² 倍）、由 V–I 图判断元件是否欧姆、以及由 <code>R = ∫ρ dx/A(x)</code> 计算锥形或变截面导体的电阻。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ΔV = I R（欧姆定律）</code></div>
+<div>· <code>R = ρ L / A，σ = 1/ρ，J = σ E</code></div>
+<div>· <code>ρ(T) = ρ₀[1 + α(T − T₀)]</code></div>
+<div>· <code>变截面：R = ∫ ρ(x) dx / A(x)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>欧姆定律是<strong>经验定律</strong>而非基本定律；只有温度与材料状态不变、且场强不太大时才成立。</div>
+</div></article>
+<article class="topic" id="t11-11-4">
+<header><span class="tno">TOPIC 11.4</span><h3>Electric Power <span class="cn">/ 电功率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.4.A</code> · EK <code>11.4.A.1–11.4.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算电源输出功率、电阻耗散功率与用电器额定值，并用能量守恒核对电路。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>电功率 <code>P = I ΔV = dW/dt</code>；电阻耗散 <code>P = I²R = (ΔV)²/R</code>（焦耳热）。</li>
+<li>电源提供功率 <code>P_源 = I ε</code>；内阻损耗 <code>I²r</code>；负载获得 <code>P_负载 = I²R = I(ε − Ir)</code>。</li>
+<li>能量守恒 <code>Iε = I²R + I²r</code>（纯电阻稳恒电路）；电能 <code>W = ∫P dt = Pt</code>（P 恒定），常用 kWh 计费。</li>
+<li>额定值（额定电压与额定功率）给出元件正常工作时的 <code>R = V²/P</code>；实际电压偏离额定值会改变功率甚至烧毁。</li>
+<li>灯泡亮度由实际耗散功率决定：串联时电阻大者更亮（I 相同），并联时电阻小者更亮（V 相同）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把 <code>P = IΔV</code> 与能量守恒联立，可看清电路中能量的去向：电源每单位时间把 <code>Iε</code> 的化学能转为电能，其中 <code>I²r</code> 耗在内阻、<code>I²R</code> 耗在负载。对纯电阻电路，<code>ε = I(R + r)</code> 两边乘 I 正是能量等式。最大功率传输条件 <code>R = r</code> 可用 <code>P = ε²R/(R+r)²</code> 对 R 求导得 <code>dP/dR = 0</code>，此时效率恰为 50%，说明「最大功率」与「最高效率」不可兼得，是很好的论证题。</p>
+<p>易错点：把额定功率当成任何电压下的实际功率（须先由 <code>R = V_额²/P_额</code> 求电阻再按实际电压算）；把 <code>P = V²/R</code> 用于电流恒定的串联比较（应改用 <code>I²R</code>）；忽略电源内阻导致算出的总功率偏大；把 kWh 与 J 混淆（<code>1 kWh = 3.6×10⁶ J</code>）。典型题型：两灯泡串联或并联后亮度比较、由额定值求电阻再算实际功率、电池供电时间估算、以及含电动机（非纯电阻，电源功率还需计入机械输出）的功率分配。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>P = I ΔV = I² R = (ΔV)²/R</code></div>
+<div>· <code>P_源 = I ε，P_内损 = I² r，P_负载 = I² R</code></div>
+<div>· <code>W = ∫ P dt（P 恒定则 W = Pt）</code></div>
+<div>· <code>额定电阻 R = V_额² / P_额</code></div>
+</div>
+<div class="note"><b>要点提示：</b>对含电容、电感或电动机的电路，<code>I²R</code> 只代表焦耳热，电源功率还需计入场能变化或机械功，不能简单用 <code>Iε = I²R</code>。</div>
+</div></article>
+<article class="topic" id="t11-11-5">
+<header><span class="tno">TOPIC 11.5</span><h3>Compound Direct Current Circuits <span class="cn">/ 组合直流电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.5.A</code> · EK <code>11.5.A.1–11.5.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>化简混联电阻网络，分析含电表、开关与非理想元件的稳态电路。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>化简原则：先标等势节点、再识别串联（中间节点无分支）与并联（两端接同一对节点），逐级等效。</li>
+<li>平衡电桥（惠斯通电桥）<code>R₁/R₂ = R₃/R₄</code> 时桥臂无电流，可视为开路或短路简化。</li>
+<li>实际电流表内阻 <code>R_A</code> 不为零、电压表内阻 <code>R_V</code> 有限，接入后会分压或分流，须计入等效电路求测量误差。</li>
+<li>含开关的电路要分状态讨论（断开与闭合前后各支路电流、电压与功率变化）。</li>
+<li>对称网络（立方体电阻、无限梯形网络）可利用等势点合并或自相似性求解。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>化简混联网络最可靠的动作是<strong>给节点编号</strong>：凡由理想导线相连的点电势相同、可合并成一个节点，然后把每个电阻按其两端节点重画。这样「看似串联实为并联」的陷阱会消失。惠斯通电桥平衡时两中点等电势，桥臂电阻无电流，可用 <code>R₁/R₂ = R₃/R₄</code> 判据；不平衡时则必须用基尔霍夫两定律（11.6、11.7）列方程组，因为已无法用简单串并联化简。</p>
+<p>易错点：把桥臂电阻在有电流时仍当作无电流；忽略电表内阻（电流表串联引入额外压降、电压表并联分流使被测电流偏小）；开关动作后未重新判断串并联关系；对无限网络写方程时漏掉自相似条件。典型题型：求复杂网络的等效电阻、比较开关闭合前后某电阻的功率变化、电表改装（表头串或并联电阻扩大量程）、以及用 <code>ΔV = IR</code> 与串并联规则逐支路回推电流与电压。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>串联同 I、并联同 ΔV（化简基础）</code></div>
+<div>· <code>惠斯通电桥平衡：R₁/R₂ = R₃/R₄，桥臂 I = 0</code></div>
+<div>· <code>电流表扩程：并联分流电阻；电压表扩程：串联分压电阻</code></div>
+<div>· <code>含电表：R_A 串入、R_V 并入一并计入</code></div>
+</div>
+<div class="note"><b>要点提示：</b>当网络无法用串并联化简（含桥、含多个电源）时，必须转向 11.6 与 11.7 的基尔霍夫方程组，不要强行套等效电阻。</div>
+</div></article>
+<article class="topic" id="t11-11-6">
+<header><span class="tno">TOPIC 11.6</span><h3>Kirchhoff's Loop Rule <span class="cn">/ 基尔霍夫回路定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.6.A</code> · EK <code>11.6.A.1–11.6.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用电势升降守恒列回路方程，求解多电源、多支路网络的电流。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>回路定律 <code>Σ ΔV = 0</code>：绕任一闭合回路一周，电势升高（电源 ε）与降低（电阻 IR）之和为零；本质是<strong>静电场保守</strong>（<code>∮E·dl = 0</code>）与能量守恒。</li>
+<li>符号约定：沿绕行方向经过电阻（与电流同向）取 <code>−IR</code>、反向取 <code>+IR</code>；经过电源从负到正取 <code>+ε</code>、从正到负取 <code>−ε</code>。</li>
+<li>回路中含电容时 <code>−q/C</code>、含电感时 <code>−L di/dt</code> 作为电势项，与电阻项并列（Unit 13）。</li>
+<li>独立回路数等于支路数减节点数加 1；每个回路方程须含至少一条未被其他回路使用的支路。</li>
+<li>解出电流为负值说明实际方向与假设相反，不必重列方程。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>列回路方程的机械流程：①为每条支路假设电流方向与大小；②选绕行方向（顺时针或逆时针）；③逐元件记录电势变化，电阻按「顺电流 −IR、逆电流 +IR」、电源按「负到正 +ε」；④令总和为零。以含两个电源与三个电阻的双回路网络为例，配合节点定律可得三个独立方程，解线性方程组即得各支路电流。FRQ 常要求把这套符号推导写出，因此「先声明绕行方向与电流假设」是拿分要点。</p>
+<p>易错点：电阻与电源符号取反（最常见）；把同一电阻在两个回路方程中重复计号；漏掉电源内阻 <code>Ir</code>；把电容稳态当作短路（稳态时电容支路 I = 0，应视为开路）。典型题型：多电池网络的电流与端电压、含电容器的稳态回路（电容两端电压由回路定律求，充电完成后支路无电流）、以及用回路定律推导 RC 充电的微分方程 <code>ε − IR − q/C = 0</code>——这正是 11.8 的起点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Σ_回路 ΔV = 0，等价于 ∮ E·dl = 0</code></div>
+<div>· <code>电阻：顺电流 −IR、逆电流 +IR；电源：负到正 +ε</code></div>
+<div>· <code>含电容：ε − IR − q/C = 0</code></div>
+<div>· <code>含电感：ε − IR − L di/dt = 0</code></div>
+</div>
+<div class="note"><b>要点提示：</b>回路定律只在<strong>保守场</strong>下成立；Unit 13 的变化磁场产生感生电场，此时 <code>∮E·dl = −dΦ_B/dt</code>，回路定律须由法拉第定律修正。</div>
+</div></article>
+<article class="topic" id="t11-11-7">
+<header><span class="tno">TOPIC 11.7</span><h3>Kirchhoff's Junction Rule <span class="cn">/ 基尔霍夫节点定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.7.A</code> · EK <code>11.7.A.1–11.7.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用节点处电荷守恒列电流方程，与回路定律联立求解网络。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>节点定律 <code>Σ I_in = Σ I_out</code>：流入节点的电流等于流出节点的电流；本质是<strong>电荷守恒</strong>（稳恒时节点不积累电荷）。</li>
+<li>微分形式为电流连续性 <code>∇·J = −∂ρ/∂t</code>；稳恒时 <code>∂ρ/∂t = 0</code> 故 <code>∇·J = 0</code>。</li>
+<li>对 n 个节点的网络只有 n − 1 个独立节点方程；须与回路方程联立使方程数等于未知电流数。</li>
+<li>电容器充放电时，导线中的传导电流在极板处由<strong>位移电流</strong>接续，广义电流仍连续（麦克斯韦补充）。</li>
+<li>节点电压法：选一节点为零电势，用 <code>I = (V_a − V_b)/R</code> 把各支路电流写成节点电压差，只列节点方程即可求解。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>节点定律看似简单，却是电路方程组的「计数」依据：设网络有 b 条支路（b 个未知电流）、n 个节点，则可列 <code>n − 1</code> 个独立节点方程与 <code>b − n + 1</code> 个独立回路方程，合计恰好 b 个方程。做题时先假设每条支路电流方向，全部用同一套符号，解出负值即说明方向反了，无需重算。节点电压法是更省力的变体：以某节点为零，设其余节点电势为未知量，各支路电流由 <code>(V_a − V_b)/R</code> 给出，只对节点列 <code>ΣI = 0</code> 即可，特别适合多支路并联网络。</p>
+<p>易错点：把节点方程写成 <code>ΣI = 0</code> 却未统一流入与流出符号；对含 n 个节点列出 n 个方程导致线性相关、方程组无唯一解；在电容充电（非稳恒）时仍认为极板间电流连续而忽略位移电流；把电流表读数的分支遗漏。典型题型：多支路节点电流分配、复杂网络的方程计数、含电容稳态（I = 0 支路）与暂态（I 不为零）的对比，以及为 11.8 的 RC 方程提供 <code>I = dq/dt</code> 这一关键关系。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Σ I_in = Σ I_out（节点处电荷守恒）</code></div>
+<div>· <code>∇·J = −∂ρ/∂t；稳恒时 ∇·J = 0</code></div>
+<div>· <code>I = (V_a − V_b)/R（节点电压法）</code></div>
+<div>· <code>独立方程数：(n−1) + (b−n+1) = b</code></div>
+</div>
+<div class="note"><b>要点提示：</b>节点定律与回路定律是同一套守恒律的两面：前者来自电荷守恒、后者来自能量守恒；使用时务必配套，单用一条无法定解。</div>
+</div></article>
+<article class="topic" id="t11-11-8">
+<header><span class="tno">TOPIC 11.8</span><h3>Resistor–Capacitor (RC) Circuits <span class="cn">/ 电阻–电容（RC）电路</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>11.8.A</code> · EK <code>11.8.A.1–11.8.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>建立并求解 RC 充放电的微分方程，掌握时间常数 τ = RC 与指数暂态。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>充电回路方程 <code>ε − IR − q/C = 0</code> 与 <code>I = dq/dt</code> 联立得 <code>R dq/dt + q/C = ε</code>，解 <code>q(t) = Cε(1 − e^(−t/RC))</code>。</li>
+<li>充电电流 <code>I(t) = (ε/R) e^(−t/RC)</code>；电容电压 <code>V_C(t) = ε(1 − e^(−t/RC))</code>；电阻电压 <code>V_R = ε e^(−t/RC)</code>。</li>
+<li>时间常数 <code>τ = RC</code>：t = τ 时充电达约 63%、放电剩约 37%；约 5τ 后可视为稳态。</li>
+<li>放电（无电源，初始电荷 Q₀）<code>q(t) = Q₀ e^(−t/RC)</code>、<code>I(t) = −(Q₀/RC)e^(−t/RC)</code>。</li>
+<li>稳态与暂态：充电完成后电容支路相当于<strong>开路</strong>（I = 0，V_C = ε），刚接通瞬间电容相当于<strong>短路</strong>（q = 0，V_C = 0）；能量核算：电源全程做功 <code>Cε²</code>，电容储能 <code>½Cε²</code>，另一半在电阻上耗散为焦耳热，与 R 无关。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>RC 电路是 AP Physics C 最典型的微分方程应用。由回路定律 <code>ε − IR − q/C = 0</code> 与节点关系 <code>I = dq/dt</code> 得 <code>dq/dt = (ε − q/C)/R</code>，这是可分离变量的一阶线性方程：改写为 <code>dq/(Cε − q) = dt/(RC)</code>，两边积分并用 <code>q(0) = 0</code> 定常数，即得指数解。放电方程只需把 ε 置零，解为纯衰减。关键是识别 <code>τ = RC</code> 为方程的自然时间尺度：R 或 C 越大充放电越慢，这与「大电阻限流、大电容需更多电荷」的直觉一致。</p>
+<p>易错点：把 <code>τ = RC</code> 与 <code>1/RC</code> 混淆、或误以为 τ 与 ε 有关；把电容稳态当作短路（应为开路）；把充电电流写成随时间增大（实际从 <code>ε/R</code> 指数衰减到零）；忽略「刚接通」与「很久以后」两个极限的等效电路。典型题型：由 <code>q(t)</code> 或 <code>V_C(t)</code> 图求 τ 与 R 或 C、求某时刻的电流与功率、比较不同 R 下充电曲线，以及 FRQ 常给的线性化验证——把 <code>ln(1 − V_C/ε) = −t/RC</code> 作图，斜率即 <code>−1/RC</code>，用实验数据求电容。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>充电：R dq/dt + q/C = ε</code></div>
+<div>· <code>q(t) = Cε(1 − e^(−t/τ))，I(t) = (ε/R)e^(−t/τ)，τ = RC</code></div>
+<div>· <code>放电：q(t) = Q₀ e^(−t/τ)，V_C(t) = V₀ e^(−t/τ)</code></div>
+<div>· <code>能量：W_源 = Cε²，U_C = ½Cε²，焦耳热 = ½Cε²</code></div>
+</div>
+<div class="note"><b>要点提示：</b><code>τ = RC</code> 与 13.5 的 <code>τ = L/R</code> 互为对偶：电容阻碍电压突变、电感阻碍电流突变，两者都给出一阶指数暂态。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 11 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>electric current</b></td><td>电流</td><td>I = dQ/dt，单位 A，方向约定为正电荷运动方向。</td></tr>
+<tr><td class="en"><b>drift velocity</b></td><td>漂移速度</td><td>v_d，载流子在电场中的平均定向速度，约 10⁻⁴ m/s。</td></tr>
+<tr><td class="en"><b>current density</b></td><td>电流密度</td><td>J = nqv_d = σE，I = ∫J·dA。</td></tr>
+<tr><td class="en"><b>electromotive force (emf)</b></td><td>电动势</td><td>ε，电源把其他形式能转为电能的本领，单位 V。</td></tr>
+<tr><td class="en"><b>internal resistance</b></td><td>内阻</td><td>r，端电压 V_term = ε − Ir。</td></tr>
+<tr><td class="en"><b>resistance</b></td><td>电阻</td><td>R = ρL/A，阻碍电流的程度，单位 Ω。</td></tr>
+<tr><td class="en"><b>resistivity</b></td><td>电阻率</td><td>ρ，材料属性，随温度变化，σ = 1/ρ。</td></tr>
+<tr><td class="en"><b>Ohm's law</b></td><td>欧姆定律</td><td>ΔV = IR，仅对欧姆元件成立的经验定律。</td></tr>
+<tr><td class="en"><b>electric power</b></td><td>电功率</td><td>P = IΔV = I²R = V²/R，单位 W。</td></tr>
+<tr><td class="en"><b>Joule heating</b></td><td>焦耳热</td><td>电流经电阻耗散的功率 I²R，转化为内能。</td></tr>
+<tr><td class="en"><b>Kirchhoff's loop rule</b></td><td>基尔霍夫回路定律</td><td>ΣΔV = 0，来自能量守恒与静电场保守性。</td></tr>
+<tr><td class="en"><b>Kirchhoff's junction rule</b></td><td>基尔霍夫节点定律</td><td>ΣI_in = ΣI_out，来自电荷守恒。</td></tr>
+<tr><td class="en"><b>RC circuit</b></td><td>RC 电路</td><td>含电阻与电容的一阶电路，时间常数 τ = RC。</td></tr>
+<tr><td class="en"><b>time constant</b></td><td>时间常数</td><td>τ = RC，暂态衰减到 1/e 所需时间。</td></tr>
+<tr><td class="en"><b>equivalent resistance</b></td><td>等效电阻</td><td>串联相加、并联倒数相加。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u12">
+<div class="unit-head"><span class="unit-tag">UNIT 12 · 10–20%</span>
+<h2>Magnetic Fields and Electromagnetism<span class="cn">磁场与电磁学</span></h2>
+<p class="unit-meta">建议课时 ~10–20 课时 · 官方选择题权重 10–20% · 共 4 个 Topic</p>
+<p class="unit-intro">本单元建立磁场的整套描述：从磁极与磁场 B 出发，到运动电荷与载流导线所受磁力 <code>F = q v × B</code>、<code>F = I L × B</code>，再到由电流产生磁场的<strong>毕奥–萨伐尔定律</strong>与<strong>安培定律</strong>。Physics C 的核心是<strong>矢量叉乘与线积分</strong>：<code>dB = (μ₀/4π) I dl × r̂ / r²</code> 与 <code>∮B·dl = μ₀ I_enc</code>。与电场对照记忆会很省力：高斯定律处理「通量与面积分」、安培定律处理「环流与线积分」；点电荷对应 <code>k dq/r²</code>，电流元对应 <code>μ₀/4π · I dl/r²</code>。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t12-12-1">12.1</a></td><td class="en">Magnetic Fields</td><td>磁场</td><td><code>12.1.A</code></td></tr>
+<tr><td><a href="#t12-12-2">12.2</a></td><td class="en">Magnetism and Moving Charges</td><td>磁性与运动电荷</td><td><code>12.2.A / 12.2.B</code></td></tr>
+<tr><td><a href="#t12-12-3">12.3</a></td><td class="en">Magnetic Fields of Current-Carrying Wires and the Biot–Savart Law</td><td>载流导线的磁场与毕奥–萨伐尔定律</td><td><code>12.3.A</code></td></tr>
+<tr><td><a href="#t12-12-4">12.4</a></td><td class="en">Ampère's Law</td><td>安培定律</td><td><code>12.4.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t12-12-1">
+<header><span class="tno">TOPIC 12.1</span><h3>Magnetic Fields <span class="cn">/ 磁场</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.1.A</code> · EK <code>12.1.A.1–12.1.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述磁场 B 的方向与大小，绘制磁感线并区分磁场与电场的基本性质。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>磁感应强度 B，单位特斯拉 <code>1 T = 1 N/(A·m) = 1 N·s/(C·m)</code>；方向由小磁针 N 极指向或右手定则确定。</li>
+<li>磁感线是闭合曲线（磁体外部 N 到 S、内部 S 到 N），不相交、不中断；这与电场线起于正止于负根本不同，反映<strong>不存在磁单极子</strong>（<code>∇·B = 0</code>）。</li>
+<li>磁场对<strong>运动</strong>电荷或电流施力，静止电荷不受磁力；磁力总垂直于 v 与 B 所定平面，故<strong>永不做功</strong>、只改变方向不改变速率。</li>
+<li>地球磁场近似偶极场；匀强场（平行磁极间、长螺线管内部）可视为 B 处处相同。</li>
+<li>磁通量 <code>Φ_B = ∫B·dA</code>，对任意闭合曲面恒为零（磁场高斯定律），是 Unit 13 的起点。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把磁场与电场并列是理解本单元最有效的框架：电场源是电荷、磁场源是运动电荷（电流）；电场线有头有尾、磁感线闭合；电场力 <code>F = qE</code> 平行 E 且可做正功，磁力 <code>F = qv × B</code> 垂直于 v 故不做功、不改变动能。磁感线闭合意味着对任何闭合曲面，穿入与穿出的磁感线数相等，即 <code>∮B·dA = 0</code>——这正是麦克斯韦方程组中「无磁单极」的积分形式，也是 12.4 安培定律与 13.1 磁通量的对照基础。</p>
+<p>易错点：把磁感线方向当成「正电荷受力方向」（那是 E 的性质，磁力须用右手定则叉乘判断）；认为磁力对运动电荷做功（做功为零，动能不变，但可改变动量方向）；把 B 与 H 场混淆（AP 范围内只用 B）；把磁感线画成起止于磁极的开曲线。典型题型：由磁感线图判断 B 方向与相对强弱、判断带电粒子在磁场中的偏转方向、以及说明为何磁体无论分割多小都同时有 N、S 两极。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>B 单位：1 T = 1 N/(A·m)</code></div>
+<div>· <code>磁场高斯定律：∮ B·dA = 0（无磁单极子）</code></div>
+<div>· <code>Φ_B = ∫ B·dA（对闭合曲面恒为 0）</code></div>
+<div>· <code>F_mag 垂直于 v 且垂直于 B，故磁力不做功</code></div>
+</div>
+<div class="note"><b>要点提示：</b>磁力不做功是洛伦兹力 <code>F = q(E + v×B)</code> 中磁场部分的特性；Unit 13 的感生电场可做正功，能量来自外力或场源，并不违反此结论。</div>
+</div></article>
+<article class="topic" id="t12-12-2">
+<header><span class="tno">TOPIC 12.2</span><h3>Magnetism and Moving Charges <span class="cn">/ 磁性与运动电荷</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.2.A / 12.2.B</code> · EK <code>12.2.A.1 · 12.2.B.1–12.2.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用洛伦兹力分析带电粒子在磁场中的圆周与螺旋运动，并联系回旋半径与周期。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>洛伦兹力 <code>F = q v × B</code>，大小 <code>|F| = |q| v B sinθ</code>；方向由右手定则（正电荷）判定，负电荷反向。</li>
+<li>v 垂直于 B 时磁力充当向心力：<code>q v B = m v²/r</code>，得回旋半径 <code>r = m v/(|q|B)</code>、角频率 <code>ω = |q|B/m</code>、周期 <code>T = 2πm/(|q|B)</code>（与速率无关）。</li>
+<li>v 有平行于 B 的分量时轨迹为<strong>螺旋线</strong>：垂直分量决定半径、平行分量决定螺距 <code>h = v_∥ T</code>。</li>
+<li>速度选择器：正交 E 与 B 中满足 <code>qE = qvB</code> 即 <code>v = E/B</code> 的粒子不偏转。</li>
+<li>霍尔效应：载流导体中载流子受磁力横向偏转，产生霍尔电压，可测载流子符号与浓度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>匀速圆周运动结论 <code>r = mv/(|q|B)</code> 是回旋加速器、质谱仪与气泡室轨迹分析的共同基础：由 <code>F = qvB</code> 始终垂直于 v，速率不变、加速度纯法向，故轨迹为圆；联立 <code>mv²/r = |q|vB</code> 即得半径，再得与 v 无关的周期 <code>T = 2πm/(|q|B)</code>——这一「等时性」正是回旋加速器能用固定频率交变电场反复加速的原因。若粒子经电势差 V 加速后进入磁场，<code>½mv² = |q|V</code> 与半径公式联立可得 <code>m = B²r²|q|/(2V)</code>，即质谱仪测质量的基本原理。</p>
+<p>易错点：把叉乘方向判错（务必用右手定则并注意电荷正负）；漏掉 <code>sinθ</code>（v 平行 B 时磁力为零、粒子匀速直线）；把周期写成依赖 v（实际与速率、半径都无关）；在速度选择器中把 E 与 B 方向关系弄反导致偏转方向判断错误。典型题型：带电粒子在匀强磁场中的轨迹半径与偏转角度、螺旋线螺距、速度选择器与质谱仪的组合装置（先选速、后偏转、由半径求荷质比），以及霍尔电压极性判断载流子是电子还是空穴。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F = q v × B，|F| = |q| v B sinθ</code></div>
+<div>· <code>回旋半径 r = m v/(|q|B)，ω = |q|B/m，T = 2πm/(|q|B)</code></div>
+<div>· <code>螺旋线螺距 h = v_∥ T = 2πm v_∥/(|q|B)</code></div>
+<div>· <code>速度选择器 v = E/B；质谱 m = B²r²|q|/(2V)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>洛伦兹力不做功，纯磁场中粒子动能恒定；若题目出现速率变化，必然还有电场或感生电场参与。</div>
+</div></article>
+<article class="topic" id="t12-12-3">
+<header><span class="tno">TOPIC 12.3</span><h3>Magnetic Fields of Current-Carrying Wires and the Biot–Savart Law <span class="cn">/ 载流导线的磁场与毕奥–萨伐尔定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.3.A</code> · EK <code>12.3.A.1–12.3.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用毕奥–萨伐尔定律积分求任意电流分布的磁场，熟悉直导线、圆环与螺线管的典型结果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>毕奥–萨伐尔定律 <code>dB = (μ₀/4π) · I dl × r̂ / r²</code>，<code>μ₀ = 4π×10⁻⁷ T·m/A</code>；元磁场方向由 <code>dl × r̂</code> 叉乘定。</li>
+<li>无限长直导线 <code>B = μ₀ I/(2πr)</code>；有限长直导线须对角度积分，<code>B = μ₀I/(4πr)(sinθ₁ + sinθ₂)</code>。</li>
+<li>圆形电流环轴线上 <code>B_x = μ₀ I R² /(2(x²+R²)^(3/2))</code>，环心 <code>B = μ₀I/(2R)</code>；方向用右手螺旋定则判定。</li>
+<li>长螺线管内部 <code>B = μ₀ n I</code>（n 为单位长度匝数）、外部近似为零；可由安培定律或圆环叠加得出。</li>
+<li>与电场对照：点电荷 <code>dE = k dq r̂/r²</code> 是径向，电流元 <code>dB = (μ₀/4π) I dl × r̂/r²</code> 是切向（含叉乘），故磁场积分多一层方向判断。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>毕奥–萨伐尔定律是「电流产生磁场」的普适积分式，形式上与库仑定律对偶：把 <code>k dq</code> 换成 <code>(μ₀/4π) I dl</code>、把径向 <code>r̂</code> 换成叉乘 <code>dl × r̂</code>。正因为有叉乘，dB 垂直于电流元与位矢所在平面，圆环轴线上各元磁场的径向分量成对抵消、只剩轴向分量，与 8.4 求圆环电场的对称性消去完全同构。求直导线场时把 <code>dl</code> 与 <code>r̂</code> 的夹角写成 <code>sinθ</code> 并对整段积分，无限长即给 <code>μ₀I/(2πr)</code>；这一结果是 12.4 安培定律最直接的检验对象。</p>
+<p>易错点：把 <code>dl × r̂</code> 写成点乘或漏掉 <code>sinθ</code>；圆环轴线积分时忘记只保留轴向分量 <code>dB·cosα</code>；把螺线管 <code>B = μ₀nI</code> 误用于有限长或端部（端部约为内部一半）；把 <code>μ₀</code> 与 <code>ε₀</code> 的系数记混。典型题型：矩形或半圆形载流导线在圆心处的合磁场（逐段用毕奥–萨伐尔再矢量叠加）、两根平行载流导线间的力（<code>F/L = μ₀I₁I₂/(2πd)</code>，同向相吸反向相斥）、以及载流圆环与永磁体的等效。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>dB = (μ₀/4π) I dl × r̂ / r²，μ₀ = 4π×10⁻⁷ T·m/A</code></div>
+<div>· <code>无限长直导线：B = μ₀ I/(2π r)</code></div>
+<div>· <code>圆环轴线：B_x = μ₀ I R²/[2(x²+R²)^(3/2)]，环心 B = μ₀I/(2R)</code></div>
+<div>· <code>长螺线管：B = μ₀ n I</code></div>
+</div>
+<div class="note"><b>要点提示：</b>毕奥–萨伐尔定律对<strong>任意</strong>稳恒电流都成立但积分常很繁；只在具对称性时才优先改用 12.4 的安培定律，两者是「普适但难算」与「简便但受限」的对比。</div>
+</div></article>
+<article class="topic" id="t12-12-4">
+<header><span class="tno">TOPIC 12.4</span><h3>Ampère's Law <span class="cn">/ 安培定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>12.4.A</code> · EK <code>12.4.A.1–12.4.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用安培环路定律在对称电流分布下求磁场，并与毕奥–萨伐尔定律比较适用性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>安培定律积分形式 <code>∮ B·dl = μ₀ I_enc</code>：磁场沿任意闭合回路的环流只由穿过回路所围曲面的<strong>净传导电流</strong>决定（稳恒情形）。</li>
+<li>方向约定：回路绕行方向与穿面电流满足右手螺旋关系时 <code>I_enc</code> 取正，反之为负。</li>
+<li>可解的前提同样是<strong>高度对称性</strong>：无限长直导线或圆柱取同心圆、长螺线管取矩形回路、环形螺线管取同心圆，使 B 在回路上大小恒定或与 dl 垂直。</li>
+<li>均匀载流圆柱导体内（r 小于 R）<code>B = μ₀ I r/(2πR²)</code>；外部 <code>B = μ₀I/(2πr)</code>；螺线管 <code>B = μ₀nI</code>。</li>
+<li>与高斯定律对偶：高斯定律 <code>∮E·dA = Q_enc/ε₀</code> 是通量与面积分，安培定律 <code>∮B·dl = μ₀I_enc</code> 是环流与线积分；二者都只在对称分布下可直接解出场。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>选安培回路的三条判据与高斯面完全平行：回路上 B 与 dl 平行（或垂直）使点积化为 <code>B dl</code>（或零）、B 大小处处相同可提出积分号、回路闭合且长度易算。据此：无限长直导线取半径 r 的同心圆，<code>B·2πr = μ₀I</code> 立即得 <code>B = μ₀I/(2πr)</code>；长螺线管取跨内外壁的矩形，只有管内一段贡献 <code>BL = μ₀(nL)I</code> 得 <code>B = μ₀nI</code>；环形螺线管取同心圆得 <code>B = μ₀NI/(2πr)</code>。与 8.6 高斯定律的「球、柱、面」对称选择一一对应。</p>
+<p>易错点：对有限长直导线、单匝圆环等缺乏对称性的电流滥用安培定律（定律仍成立但 B 无法提出积分号，须回到毕奥–萨伐尔）；把 <code>I_enc</code> 算成总电流而非穿过回路所围曲面的净电流（多根导线时须代数求和并判方向）；忽略位移电流（电容器充电时安培定律须补 <code>μ₀ε₀ dΦ_E/dt</code> 项）。典型题型：同轴电缆内外的 B–r 分布、载流圆柱导体内部 B 随 r 线性增长、以及由 <code>∮B·dl</code> 反推包围电流。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>∮ B·dl = μ₀ I_enc</code></div>
+<div>· <code>无限长直导线：B = μ₀ I/(2π r)</code></div>
+<div>· <code>均匀载流圆柱内：B = μ₀ I r/(2π R²)（r 小于 R）</code></div>
+<div>· <code>长螺线管：B = μ₀ n I；环形螺线管：B = μ₀ N I/(2π r)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>安培定律原形式只对<strong>稳恒电流</strong>成立；麦克斯韦加入位移电流后推广为 <code>∮B·dl = μ₀I_enc + μ₀ε₀ dΦ_E/dt</code>，才与变化电场自洽。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 12 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>magnetic field</b></td><td>磁场</td><td>B，单位 T，对运动电荷与电流施力的矢量场。</td></tr>
+<tr><td class="en"><b>tesla</b></td><td>特斯拉</td><td>磁感应强度 SI 单位，1 T = 1 N/(A·m)。</td></tr>
+<tr><td class="en"><b>magnetic field line</b></td><td>磁感线</td><td>闭合不相交的曲线，反映不存在磁单极子。</td></tr>
+<tr><td class="en"><b>magnetic monopole</b></td><td>磁单极子</td><td>假设的单独 N 或 S 磁荷，迄今未发现；∮B·dA = 0。</td></tr>
+<tr><td class="en"><b>Lorentz force</b></td><td>洛伦兹力</td><td>F = q(E + v×B)，磁场部分永不做功。</td></tr>
+<tr><td class="en"><b>right-hand rule</b></td><td>右手定则</td><td>判定叉乘方向、电流产生磁场方向的通用规则。</td></tr>
+<tr><td class="en"><b>cyclotron radius</b></td><td>回旋半径</td><td>r = mv/(|q|B)，带电粒子垂直于 B 运动的圆半径。</td></tr>
+<tr><td class="en"><b>cyclotron frequency</b></td><td>回旋频率</td><td>ω = |q|B/m，与速率无关，回旋加速器的基础。</td></tr>
+<tr><td class="en"><b>velocity selector</b></td><td>速度选择器</td><td>正交 E、B 中仅 v = E/B 的粒子直线通过。</td></tr>
+<tr><td class="en"><b>mass spectrometer</b></td><td>质谱仪</td><td>用磁场偏转半径测荷质比 q/m 的装置。</td></tr>
+<tr><td class="en"><b>Biot–Savart law</b></td><td>毕奥–萨伐尔定律</td><td>dB = (μ₀/4π)I dl×r̂/r²，普适但积分较繁。</td></tr>
+<tr><td class="en"><b>Ampère's law</b></td><td>安培定律</td><td>∮B·dl = μ₀I_enc，需对称性才能便捷求 B。</td></tr>
+<tr><td class="en"><b>permeability of free space</b></td><td>真空磁导率</td><td>μ₀ = 4π×10⁻⁷ T·m/A，与 ε₀ 满足 μ₀ε₀ = 1/c²。</td></tr>
+<tr><td class="en"><b>solenoid</b></td><td>螺线管</td><td>长密绕线圈，内部 B = μ₀nI，近似匀强。</td></tr>
+<tr><td class="en"><b>Hall effect</b></td><td>霍尔效应</td><td>载流子受磁力横偏产生霍尔电压，可判载流子符号。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u13">
+<div class="unit-head"><span class="unit-tag">UNIT 13 · 10–20%</span>
+<h2>Electromagnetic Induction<span class="cn">电磁感应</span></h2>
+<p class="unit-meta">建议课时 ~10–20 课时 · 官方选择题权重 10–20% · 共 6 个 Topic</p>
+<p class="unit-intro">收官单元把「磁生电」与电路的暂态动力学合流：从磁通量 <code>Φ_B = ∫B·dA</code> 与法拉第定律 <code>ε = −dΦ_B/dt</code> 出发，经楞次定律与感生电流的能量守恒、电感 L 与储能 <code>½LI²</code>，最后解出 LR 电路（指数趋近，<code>τ = L/R</code>）与 LC 电路（简谐振荡，<code>ω = 1/√(LC)</code>）的微分方程。Physics C 的重点是<strong>导数与微分方程</strong>：法拉第定律本身就是导数、电感电压是 <code>L di/dt</code>，而 LC 方程 <code>d²q/dt² + q/(LC) = 0</code> 与 Mechanics 的弹簧振子方程数学同构。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t13-13-1">13.1</a></td><td class="en">Magnetic Flux</td><td>磁通量</td><td><code>13.1.A</code></td></tr>
+<tr><td><a href="#t13-13-2">13.2</a></td><td class="en">Electromagnetic Induction</td><td>电磁感应</td><td><code>13.2.A</code></td></tr>
+<tr><td><a href="#t13-13-3">13.3</a></td><td class="en">Induced Currents and Magnetic Forces</td><td>感应电流与磁力</td><td><code>13.3.A</code></td></tr>
+<tr><td><a href="#t13-13-4">13.4</a></td><td class="en">Inductance</td><td>电感</td><td><code>13.4.A</code></td></tr>
+<tr><td><a href="#t13-13-5">13.5</a></td><td class="en">Circuits with Resistors and Inductors (LR Circuits)</td><td>含电阻与电感的电路（LR 电路）</td><td><code>13.5.A</code></td></tr>
+<tr><td><a href="#t13-13-6">13.6</a></td><td class="en">Circuits with Capacitors and Inductors (LC Circuits)</td><td>含电容与电感的电路（LC 电路）</td><td><code>13.6.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t13-13-1">
+<header><span class="tno">TOPIC 13.1</span><h3>Magnetic Flux <span class="cn">/ 磁通量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.1.A</code> · EK <code>13.1.A.1–13.1.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义并计算通过曲面与线圈的磁通量，理解其作为法拉第定律输入的角色。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>磁通量 <code>Φ_B = ∫ B·dA = ∫ B cosθ dA</code>，θ 为 B 与面法向夹角，单位韦伯 <code>1 Wb = 1 T·m²</code>。</li>
+<li>匀强场中平面线圈 <code>Φ_B = B A cosθ</code>；N 匝线圈的<strong>磁通匝链数</strong>为 <code>N Φ_B</code>。</li>
+<li>θ 取 B 与<strong>法向</strong>的夹角；若给的是 B 与线圈平面的夹角 α，则 <code>cosθ = sinα</code>。</li>
+<li>闭合曲面的总磁通量恒为零（<code>∮B·dA = 0</code>），因为不存在磁单极子；只有<strong>开曲面</strong>（如线圈所围面）的磁通量才有意义。</li>
+<li>改变 Φ_B 的三条途径：改变 B、改变面积 A、改变取向 θ（转动线圈）——这正是发电机与感应现象的三类来源。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>磁通量与电通量 <code>Φ_E = ∫E·dA</code> 数学形式相同，物理含义却因「无磁单极」而不同：电通量对闭合面可非零（内部有净电荷），磁通量对任意闭合面恒为零。计算线圈磁通量的关键是先定法向、再统一角度：线圈平面与 B 垂直时 <code>Φ_B = BA</code>（最大），平行时为零。若 B 随位置变化（如长直导线附近 <code>B = μ₀I/(2πr)</code>），必须对面积分——矩形线圈与直导线共面时 <code>Φ_B = ∫ B(r) L dr = (μ₀IL/2π) ln(r₂/r₁)</code>，这是 FRQ 中常见的一维积分训练。</p>
+<p>易错点：把角度取成 B 与线圈平面的夹角（应与<strong>法向</strong>夹角，二者相差 90°）；把 N 匝线圈的 <code>NΦ_B</code> 与单匝 Φ_B 混淆；对非匀强场直接套 <code>Φ = BA</code> 而漏做积分；把磁通量当成矢量（它是标量，正负由法向取向决定）。典型题型：线圈在匀强场中转动时的 <code>Φ_B(t) = BA cos(ωt)</code>、矩形线圈沿长直导线平移时的磁通量积分、以及由给定 <code>B(x)</code> 求穿过曲面的通量，为 13.2 的 <code>ε = −dΦ_B/dt</code> 准备输入。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>Φ_B = ∫ B·dA = ∫ B cosθ dA，1 Wb = 1 T·m²</code></div>
+<div>· <code>匀强场平面：Φ_B = B A cosθ；N 匝：NΦ_B</code></div>
+<div>· <code>∮ B·dA = 0（任意闭合曲面）</code></div>
+<div>· <code>非匀强场示例：Φ_B = (μ₀ I L/2π) ln(r₂/r₁)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>磁通量的正负依赖所选法向，但 <code>ε = −dΦ_B/dt</code> 与楞次定律配合后，感应电动势的方向与法向选择自洽，物理结论唯一。</div>
+</div></article>
+<article class="topic" id="t13-13-2">
+<header><span class="tno">TOPIC 13.2</span><h3>Electromagnetic Induction <span class="cn">/ 电磁感应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.2.A</code> · EK <code>13.2.A.1–13.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用法拉第定律与楞次定律求感应电动势与电流，理解感生电场的非保守性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>法拉第定律 <code>ε = −dΦ_B/dt</code>；N 匝线圈 <code>ε = −N dΦ_B/dt</code>，负号即<strong>楞次定律</strong>（感应电流总阻碍磁通量的变化）。</li>
+<li>感生电动势可由三类变化引起：B 随时间变、线圈面积变（滑动导体棒）、取向变（转动线圈，发电机 <code>ε = N B A ω sin(ωt)</code>）。</li>
+<li>动生电动势（导体棒以速度 v 切割磁感线）<code>ε = B L v</code>，可由 <code>ε = −dΦ_B/dt</code> 或 <code>∫(v × B)·dl</code> 得到。</li>
+<li>感生电场是非保守场：<code>∮E·dl = −dΦ_B/dt</code>（不为零），不能定义全局电势；这与静电场 <code>∮E·dl = 0</code> 本质不同。</li>
+<li>感应电流 <code>I = ε/R</code>；通过某截面的总电荷 <code>Q = ∫I dt = Δ(NΦ_B)/R</code>，与变化快慢无关。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>法拉第定律把「变化的磁场」变成「电场」：<code>ε = −dΦ_B/dt</code> 中的导数要求先写出 <code>Φ_B(t)</code> 显函数再求导。线圈在匀强场中以角速度 ω 转动时 <code>Φ_B = BA cos(ωt)</code>，故 <code>ε = BAω sin(ωt)</code>，即正弦交流发电机；滑动导体棒在导轨上以 v 匀速运动时 <code>Φ_B = BLx</code> 得 <code>ε = BLv</code>。感生电场沿闭合回路的环流不为零，故不能用「电势差」描述整个回路，只能说「电动势」；这一点与 Unit 9 的静电场保守性形成最鲜明的对照，也是 QQT 论证题的高频考点。</p>
+<p>易错点：把 <code>ε = −dΦ_B/dt</code> 用于恒定磁通量（此时 ε = 0，即使 B 很大）；漏掉 N 匝因子；动生电动势 <code>BLv</code> 中 v 与 B、L 不垂直时漏掉 <code>sinθ</code>；把楞次定律的「阻碍变化」误说成「阻碍磁场」（感应电流产生自己的 B 来抵抗 ΔΦ_B，方向由「增反减同」判定）。典型题型：磁场随时间线性增大时线圈中的感应电流与电荷量、导体棒在斜面导轨上的终端速度（磁力与重力平衡）、以及由 <code>Φ_B(t)</code> 图求 <code>ε(t)</code> 图（斜率取负）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ε = −dΦ_B/dt；N 匝 ε = −N dΦ_B/dt</code></div>
+<div>· <code>动生电动势：ε = B L v（B、L、v 互相垂直）</code></div>
+<div>· <code>发电机：Φ_B = NBA cos(ωt) ⇒ ε = NBAω sin(ωt)</code></div>
+<div>· <code>Q = ∫ I dt = |Δ(NΦ_B)| / R</code></div>
+</div>
+<div class="note"><b>要点提示：</b>法拉第定律中的负号（楞次定律）是<strong>能量守恒</strong>的必然：若感应电流助长磁通变化，系统将无中生有地放大能量。</div>
+</div></article>
+<article class="topic" id="t13-13-3">
+<header><span class="tno">TOPIC 13.3</span><h3>Induced Currents and Magnetic Forces <span class="cn">/ 感应电流与磁力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.3.A</code> · EK <code>13.3.A.1–13.3.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用楞次定律判断感应电流方向，并分析磁力、能量转化与电磁阻尼。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>楞次定律：感应电流的方向总使其产生的磁场<strong>阻碍</strong>引起感应的磁通量变化；口诀「增反减同」——Φ_B 增大时感应 B 反向、减小时同向。</li>
+<li>判断流程：先定原 B 方向与 Φ_B 增减，再定感应 B 方向，用右手螺旋定则定感应电流方向，最后求受力。</li>
+<li>感应电流在磁场中受磁力 <code>F = I L × B</code>，方向总是<strong>阻碍相对运动</strong>（电磁阻尼、电磁制动）。</li>
+<li>能量守恒：维持导体运动的外力功率等于回路焦耳热功率 <code>P_ext = Fv = I²R = ε²/R</code>；无外力时动能耗散为热、速度衰减。</li>
+<li>导体棒在磁场中匀速运动时磁力与外力（或重力分量）平衡，得终端速度 <code>v_T = F_ext R/(B²L²)</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把楞次定律与牛顿力学联立是 FRQ 的经典结构：导体棒以 v 切割磁感线得 <code>ε = BLv</code>、<code>I = BLv/R</code>，磁力 <code>F = ILB = B²L²v/R</code>，方向由楞次定律判定为与 v 反向，故运动方程 <code>m dv/dt = F_ext − B²L²v/R</code>。这是与 Mechanics 阻力运动 <code>m dv/dt = mg − bv</code> 完全同构的一阶线性方程，解为指数趋近终端速度 <code>v_T = F_ext R/(B²L²)</code>。能量角度更简洁：外力做功功率 <code>F_ext v</code> 全部转为焦耳热 <code>I²R</code>，与 <code>ε = BLv</code> 联立即自洽。</p>
+<p>易错点：把楞次定律说成「感应电流总与原来电流反向」（应看磁通变化而非电流本身）；判方向时漏掉「先看法向、再看增减」两步；忽略感应电流自身磁场对原磁场的反作用（自感，13.4）；把电磁阻尼与摩擦耗散混为一谈（前者功率正比于 v²、后者正比于 v）。典型题型：磁铁插入或拔出线圈时线圈受力（总是排斥进入、吸引离开）、导体棒沿倾斜导轨下滑的终端速度、金属板摆过磁场时的涡流阻尼，以及用能量守恒验证动能减少等于 <code>∫I²R dt</code>。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ε = BLv，I = ε/R = BLv/R</code></div>
+<div>· <code>磁阻力 F = B²L² v / R（与 v 反向）</code></div>
+<div>· <code>终端速度 v_T = F_ext R/(B²L²)</code></div>
+<div>· <code>能量守恒：F_ext v = I²R = ε²/R</code></div>
+</div>
+<div class="note"><b>要点提示：</b>楞次定律的「阻碍」不是「阻止」：磁通仍在变化，只是变化率被削弱；若完全阻止，感应电流与能量耗散都将消失，自相矛盾。</div>
+</div></article>
+<article class="topic" id="t13-13-4">
+<header><span class="tno">TOPIC 13.4</span><h3>Inductance <span class="cn">/ 电感</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.4.A</code> · EK <code>13.4.A.1–13.4.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义自感与互感，计算电感器的电压、储能与螺线管电感。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自感定义 <code>NΦ_B = L I</code>，即 <code>L = NΦ_B/I</code>，单位亨利 <code>1 H = 1 V·s/A</code>；L 只由几何与磁介质决定。</li>
+<li>自感电动势 <code>ε_L = −L dI/dt</code>：电感总是<strong>阻碍电流的变化</strong>（电流增大时反向、减小时同向），故电流不能突变。</li>
+<li>长螺线管 <code>L = μ₀ n² A ℓ = μ₀ N² A / ℓ</code>（n 为单位长度匝数、A 截面积、ℓ 长度）；插入磁介质使 L 增大。</li>
+<li>电感储能 <code>U_L = ½ L I²</code>，可写为磁场能量密度体积分 <code>U = ∫ B²/(2μ₀) dV</code>，即 <code>u_B = B²/(2μ₀)</code>。</li>
+<li>互感 <code>ε₂ = −M dI₁/dt</code>，变压器即基于互感；理想变压器 <code>V₂/V₁ = N₂/N₁</code>、<code>I₂/I₁ = N₁/N₂</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>自感可视为电路中的「惯性」：<code>ε_L = −L dI/dt</code> 与 Mechanics 中质量对加速度的阻碍同构，使电流像速度一样不能瞬时跳变。推导长螺线管 L：由 <code>B = μ₀nI</code>、单匝磁通 <code>Φ_B = BA = μ₀nIA</code>、总匝链 <code>NΦ_B = (nℓ)(μ₀nIA) = μ₀n²Aℓ I</code>，故 <code>L = μ₀n²Aℓ</code>。储能由功率积分得到：电源克服自感电动势做功 <code>P = −ε_L I = L I dI/dt</code>，对时间积分即 <code>U = ∫ L I dI = ½LI²</code>，与电容 <code>½CV²</code> 完全对偶（L 对应 C、I 对应 V）。由此可见 L 与匝数平方成正比、与螺线管长度成反比，增加匝数或插入铁芯都会显著提高电感。</p>
+<p>易错点：把 <code>ε_L = −L dI/dt</code> 的负号漏掉或误认为电感「消耗」能量（它是储能元件，稳态时相当于导线）；把 <code>½LI²</code> 与 <code>LI²</code> 混淆；把 L 当成与 I 有关（L 由几何与介质决定）；忽略断开含电感电路时的高压电弧（<code>dI/dt</code> 极大）。典型题型：由 <code>I(t)</code> 图求自感电动势、求螺线管电感与储能、开关闭合或断开瞬间各元件电压（电感电流连续、电容电压连续），以及用 <code>u_B = B²/(2μ₀)</code> 与 <code>u_E = ½ε₀E²</code> 对照记忆两类场能密度。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>L = N Φ_B / I；ε_L = −L dI/dt</code></div>
+<div>· <code>长螺线管：L = μ₀ n² A ℓ = μ₀ N² A / ℓ</code></div>
+<div>· <code>U_L = ½ L I²；u_B = B²/(2μ₀)</code></div>
+<div>· <code>互感：ε₂ = −M dI₁/dt</code></div>
+</div>
+<div class="note"><b>要点提示：</b>电容阻碍电压突变、电感阻碍电流突变；这一对偶是 11.8 的 <code>τ = RC</code>、13.5 的 <code>τ = L/R</code> 与 13.6 的 LC 振荡的共同源头。</div>
+</div></article>
+<article class="topic" id="t13-13-5">
+<header><span class="tno">TOPIC 13.5</span><h3>Circuits with Resistors and Inductors (LR Circuits) <span class="cn">/ 含电阻与电感的电路（LR 电路）</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.5.A</code> · EK <code>13.5.A.1–13.5.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>建立并求解 LR 电路的微分方程，掌握时间常数 τ = L/R 与电流指数暂态。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>接通电源：回路定律 <code>ε − IR − L dI/dt = 0</code>，解 <code>I(t) = (ε/R)(1 − e^(−t/τ))</code>，<code>τ = L/R</code>。</li>
+<li>电流上升时 <code>V_L(t) = ε e^(−t/τ)</code> 从 ε 衰减到 0；<code>V_R(t) = ε(1 − e^(−t/τ))</code> 从 0 升到 ε；稳态电感相当于<strong>导线（短路）</strong>。</li>
+<li>断开电源（电感通过电阻放电）<code>I(t) = I₀ e^(−t/τ)</code>，电流连续不突变，<code>V_L = −L dI/dt</code> 可出现远高于电源的电压。</li>
+<li>时间常数 <code>τ = L/R</code>：L 越大或 R 越小电流变化越慢；t = τ 时达约 63%。</li>
+<li>能量核算：稳态电感储能 <code>½L(ε/R)²</code>；放电过程中该能量全部在电阻上耗散为焦耳热 <code>∫I²R dt = ½LI₀²</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LR 方程与 11.8 的 RC 方程是同一类一阶线性微分方程，只是把「电容电压」换成「电感电流」：由 <code>ε − IR − L dI/dt = 0</code> 得 <code>dI/dt = (ε − RI)/L</code>，分离变量 <code>dI/(ε/R − I) = (R/L)dt</code> 并积分，用 <code>I(0) = 0</code> 定常数即得指数解。时间常数 <code>τ = L/R</code> 与 RC 的 <code>τ = RC</code> 互为对偶：R 在 RC 中与 C 相乘、在 LR 中与 L 相除，原因是电容储 <code>½CV²</code>、电感储 <code>½LI²</code>，二者在回路方程中分别与 <code>dq/dt</code>、<code>dI/dt</code> 配对。把求得的解代回原方程逐项验算，是 FRQ 中确保符号与系数正确的好习惯。</p>
+<p>易错点：把 <code>τ = L/R</code> 写成 <code>LR</code> 或 <code>R/L</code>；认为断开开关后电流立即为零（电感维持电流，常经续流回路或电弧衰减）；接通瞬间把电感当作短路（刚接通时 I = 0，电感相当于<strong>开路</strong>，稳态才相当于短路）；把 <code>V_L = −L dI/dt</code> 的符号搞反。典型题型：由 <code>I(t)</code> 图求 L 或 R、求某时刻的 <code>V_L</code> 与功率、比较不同 L 下电流上升曲线，以及 FRQ 常用的线性化 <code>ln(1 − IR/ε) = −t/τ</code> 求电感。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>接通：L dI/dt + R I = ε</code></div>
+<div>· <code>I(t) = (ε/R)(1 − e^(−t/τ))，τ = L/R</code></div>
+<div>· <code>断开：I(t) = I₀ e^(−t/τ)，V_L = −L dI/dt</code></div>
+<div>· <code>能量：U_L = ½ L I₀² = ∫ I² R dt（放电全耗散）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把 RC 与 LR 对照记忆：电容电压按 <code>1 − e^(−t/RC)</code> 上升、电感电流按 <code>1 − e^(−tR/L)</code> 上升；前者 τ = RC，后者 τ = L/R。</div>
+</div></article>
+<article class="topic" id="t13-13-6">
+<header><span class="tno">TOPIC 13.6</span><h3>Circuits with Capacitors and Inductors (LC Circuits) <span class="cn">/ 含电容与电感的电路（LC 电路）</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>13.6.A</code> · EK <code>13.6.A.1–13.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>建立 LC 振荡的二阶微分方程，求角频率 ω = 1/√(LC) 与能量在电场、磁场间的交换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>无电阻理想 LC 回路：<code>L dI/dt + q/C = 0</code> 与 <code>I = dq/dt</code> 联立得 <code>d²q/dt² + q/(LC) = 0</code>，即<strong>简谐振荡</strong>。</li>
+<li>角频率 <code>ω = 1/√(LC)</code>，频率 <code>f = 1/(2π√(LC))</code>，周期 <code>T = 2π√(LC)</code>。</li>
+<li>解 <code>q(t) = Q₀ cos(ωt + φ)</code>、<code>I(t) = −ωQ₀ sin(ωt + φ)</code>；电荷与电流相位差 π/2。</li>
+<li>能量在电容电场能 <code>½q²/C</code> 与电感磁场能 <code>½LI²</code> 间周期交换，总能量 <code>E = ½Q₀²/C</code> 恒定；能量振荡频率为电荷频率的两倍。</li>
+<li>与 Mechanics 弹簧振子严格同构：<code>q ↔ x</code>、<code>I ↔ v</code>、<code>L ↔ m</code>、<code>1/C ↔ k</code>，故 <code>ω = √(k/m)</code> 对应 <code>1/√(LC)</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把回路定律 <code>q/C + L dI/dt = 0</code> 与 <code>I = dq/dt</code> 合并，得 <code>L d²q/dt² + q/C = 0</code>，与 Mechanics 的 <code>m d²x/dt² + kx = 0</code> 逐项对应：L 扮演质量（电磁惯性）、<code>1/C</code> 扮演劲度系数、q 扮演位移。因此可直接写出简谐解与 <code>ω = 1/√(LC)</code>，无需重新求解。能量视角同样平移：<code>½LI²</code> 对应动能、<code>½q²/C</code> 对应势能，二者之和恒定；电荷最大时电流为零（能量全在电场），电荷为零时电流最大（能量全在磁场）。</p>
+<p>易错点：把 <code>ω = 1/√(LC)</code> 写成 <code>√(LC)</code> 或 <code>1/(LC)</code>；忽略实际电路总有电阻（成为 RLC 阻尼振荡，振幅按 <code>e^(−Rt/2L)</code> 衰减，AP 通常只作定性要求）；把能量振荡频率与电荷振荡频率混为一谈；在含初始电流与初始电荷时漏掉初相 φ。典型题型：由 L、C 求振荡周期与最大电流 <code>I_max = ωQ₀</code>、写出 <code>q(t)</code> 与 <code>I(t)</code> 及能量随时间的关系、由给定初始条件定振幅与相位，与 7.1 的 SHM 初值问题完全平行。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>L d²q/dt² + q/C = 0</code></div>
+<div>· <code>ω = 1/√(LC)，T = 2π√(LC)，f = 1/(2π√(LC))</code></div>
+<div>· <code>q(t) = Q₀ cos(ωt+φ)，I(t) = −ω Q₀ sin(ωt+φ)</code></div>
+<div>· <code>E = q²/(2C) + ½ L I² = Q₀²/(2C) = ½ L I_max²</code></div>
+</div>
+<div class="note"><b>要点提示：</b>理想 LC 无耗散才会永久振荡；加入电阻即成 RLC 阻尼振子，再接入交流电源则出现受迫振荡与共振——三者与 Mechanics 的阻尼、受迫振动逐一对应。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 13 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>magnetic flux</b></td><td>磁通量</td><td>Φ_B = ∫B·dA，单位 Wb；闭合曲面恒为零。</td></tr>
+<tr><td class="en"><b>weber</b></td><td>韦伯</td><td>磁通量 SI 单位，1 Wb = 1 T·m²。</td></tr>
+<tr><td class="en"><b>Faraday's law</b></td><td>法拉第定律</td><td>ε = −dΦ_B/dt，变化的磁通产生电动势。</td></tr>
+<tr><td class="en"><b>Lenz's law</b></td><td>楞次定律</td><td>感应电流阻碍磁通变化，能量守恒的体现。</td></tr>
+<tr><td class="en"><b>induced emf</b></td><td>感应电动势</td><td>由磁通变化产生，可在非保守场中沿回路积分。</td></tr>
+<tr><td class="en"><b>motional emf</b></td><td>动生电动势</td><td>导体切割磁感线产生，ε = BLv。</td></tr>
+<tr><td class="en"><b>induced electric field</b></td><td>感生电场</td><td>非保守场，∮E·dl = −dΦ_B/dt，不能定义全局电势。</td></tr>
+<tr><td class="en"><b>eddy current</b></td><td>涡流</td><td>大块导体内的感应电流，导致电磁阻尼与损耗。</td></tr>
+<tr><td class="en"><b>electromagnetic damping</b></td><td>电磁阻尼</td><td>感应磁力阻碍相对运动，动能转为焦耳热。</td></tr>
+<tr><td class="en"><b>self-inductance</b></td><td>自感</td><td>L = NΦ_B/I，ε_L = −L dI/dt，电感阻碍电流变化。</td></tr>
+<tr><td class="en"><b>henry</b></td><td>亨利</td><td>电感 SI 单位，1 H = 1 V·s/A。</td></tr>
+<tr><td class="en"><b>mutual inductance</b></td><td>互感</td><td>M，一回路电流变化在另一回路感生电动势。</td></tr>
+<tr><td class="en"><b>magnetic energy density</b></td><td>磁场能量密度</td><td>u_B = B²/(2μ₀)，与 u_E = ½ε₀E² 对偶。</td></tr>
+<tr><td class="en"><b>LR circuit</b></td><td>LR 电路</td><td>含电阻与电感的一阶电路，时间常数 τ = L/R。</td></tr>
+<tr><td class="en"><b>LC circuit</b></td><td>LC 电路</td><td>电容与电感构成的简谐振荡回路，ω = 1/√(LC)。</td></tr>
+<tr><td class="en"><b>RLC / damping</b></td><td>RLC 阻尼振荡</td><td>含电阻时振幅指数衰减，对应阻尼简谐振动。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card"><b>来源与版本：</b>本手册依据 College Board《AP Physics C: Electricity and Magnetism Course and Exam Description》（© 2026，V.1）整理，单元划分、Topic 编号与英文标题、选择题权重、建议课时均逐项核对官方 Exam Weighting 表与 Course at a Glance 页；6 个单元、31 个 Topic 与官方一致。考试结构按该版 CED 的 3 小时新格式（42 道 MCQ 占 85 分钟、4 道 FRQ 占 95 分钟、两部分均允许使用计算器）记录，与早期 90 分钟且禁用计算器的旧格式不同，请以考生报考当年的官方说明为准。<br><br><b>主动标记的缺口（供审查）：</b><br><br>· <b>官方 EK 未逐条双列全录：</b>每个 Topic 只给出官方 LO 编号与 EK 编号区间，未把 CED 中每条英文 EK 原文逐行照搬并逐条中译；「核心知识」为按官方要点归纳的中文精讲，属教学性拓展而非官方逐句译文。<br><br>· <b>Derived Equations 与 Suggested Skills 未逐条照搬：</b>CED 中标注为 Derived Equations 的推导式、每个 Topic 的 Suggested Skills 编号与 Unit Guide 中的课堂活动示例未逐条收录；本手册以关键公式框覆盖主要方程。<br><br>· <b>样题与评分细则未收录：</b>CED 末尾的 Sample Exam Questions（样题）与 scoring guidelines 未纳入本手册。<br><br>· <b>中文译名为教学性译法：</b>Topic 中文标题与术语译名为便于中文读者理解的约定译法，非 College Board 官方中文版（官方无中文版 CED），请以英文原名为准。<br><br>· <b>方程表未全文复制：</b>考试发放的官方 Table of Information（常数与换算因子）与方程表未全文复制，公式框仅覆盖各 Topic 最相关者；CED 中未列入方程表的推导式需考生自行推导。<br><br>· <b>公式排布：</b>为避免 PDF 无障碍文本中的数学碎片，公式统一以线性文本重排（如 <code>∫</code>、<code>∮</code>、<code>√</code>、上标字符），与 CED 的分式排版不同但数学等价。<br><br><em>若需补齐上述任一项（例如逐条 EK 中英双列、完整方程表、样题精解），可在保留本文件的基础上另存 …v2.html 迭代。</em></div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Physics C: Electricity and Magnetism · 依据 College Board《AP® Physics C: Electricity and Magnetism Course and Exam Description》（© 2026，V.1）整理</footer>
+</body>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 网络安全逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Cybersecurity · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Cybersecurity<br>Course and Exam Description》（Effective Fall 2026，V.1）整理<br>共 5 个单元 · 24 个 Topic · 3 大 Skill Category · 网络安全基础</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 安全导论</a>
+<a class="sub" href="#t1-1-1">1.1 理解社会工程学</a>
+<a class="sub" href="#t1-1-2">1.2 可疑网站登录</a>
+<a class="sub" href="#t1-1-3">1.3 公共网络使用最佳实践</a>
+<a class="sub" href="#t1-1-4">1.4 基于 AI 的网络攻击</a>
+<a class="sub" href="#t1-1-5">1.5 在网络安全防御中运用 AI</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 空间安全</a>
+<a class="sub" href="#t2-2-1">2.1 网络安全基础</a>
+<a class="sub" href="#t2-2-2">2.2 物理漏洞与攻击</a>
+<a class="sub" href="#t2-2-3">2.3 保护物理空间</a>
+<a class="sub" href="#t2-2-4">2.4 检测物理攻击</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 网络安全</a>
+<a class="sub" href="#t3-3-1">3.1 网络漏洞与攻击</a>
+<a class="sub" href="#t3-3-2">3.2 保护网络：管理控制与无线安全</a>
+<a class="sub" href="#t3-3-3">3.3 保护网络：网络分段</a>
+<a class="sub" href="#t3-3-4">3.4 保护网络：防火墙</a>
+<a class="sub" href="#t3-3-5">3.5 检测网络攻击</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 设备安全</a>
+<a class="sub" href="#t4-4-1">4.1 设备漏洞与攻击</a>
+<a class="sub" href="#t4-4-2">4.2 认证</a>
+<a class="sub" href="#t4-4-3">4.3 保护设备</a>
+<a class="sub" href="#t4-4-4">4.4 检测针对设备的攻击</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 应用与数据安全</a>
+<a class="sub" href="#t5-5-1">5.1 应用与数据漏洞及攻击</a>
+<a class="sub" href="#t5-5-2">5.2 保护应用与数据：管理控制与访问控制</a>
+<a class="sub" href="#t5-5-3">5.3 用密码学保护存储数据</a>
+<a class="sub" href="#t5-5-4">5.4 非对称加密</a>
+<a class="sub" href="#t5-5-5">5.5 保护应用</a>
+<a class="sub" href="#t5-5-6">5.6 检测针对数据与应用的攻击</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Cybersecurity（AP 网络安全）</strong>是 College Board 于 2026 年秋季首次推出的大学先修课程，对应大学一学期的「网络安全导论」。课程以<strong>纵深防御（defense in depth）</strong>为主线，覆盖社会工程学与钓鱼、AI 攻防、物理空间安全、网络与无线安全、设备加固、认证与密码学、应用与数据安全等主题，强调技术、管理与人的协同，并要求考生理解网络安全对个人、组织、政府与社会的影响。<br><br>
+课程框架由三层构成：<strong>5 个单元（Units）→ 24 个 Topic → 真实 LO（Learning Objectives）与 EK（Essential Knowledge）</strong>，并由 <strong>4 大 Skill Categories</strong> 统摄能力要求——Skill 1 Analyze Risk（分析风险）、Skill 2 Mitigate Risk（缓解风险）、Skill 3 Detect Attacks（检测攻击）、Skill 4 Collaborate（协作，含与 AI 协作）。考试只按前 3 个技能类别计权（各 25–40%），四类技能则贯穿教学。每个 Topic 还配有 <strong>Scenario Connections（场景连接）</strong>，把知识嵌入真实情境（如「检测钓鱼邮件」「为潜艇网络设计分段」），这是本课程区别于传统 AP 课程的鲜明体例。<br><br>
+考试总时长 <strong>2 小时 10 分钟</strong>。Section I 为 60 道选择题，80 分钟，占 70%，覆盖全部 5 个单元并按三大技能类别计权；Section II 为一道自由反应题 <strong>Device Security Analysis（设备安全分析）</strong>，50 分钟，占 30%，给出某数字设备的模拟材料（安全政策、防火墙配置、文件权限、日志等），要求识别安全问题、检测攻击证据、评估配置改动的影响，并引用材料中的证据说明理由。<br><br>
+本册按官方 5 单元、24 个 Topic 逐条展开：给出官方英文标题与中文译名、从 CED 提取的真实 LO/EK 编号、中文核心知识要点、两段详解拓展（含攻击原理、防护机制、工具与最佳实践、Scenario 关联、易混点与典型考法）、关键概念与防护措施，并在每单元末附核心术语中英对照表。所有中文详解为在官方概要基础上的教学性拓展，英文原名、LO/EK 编号与考试结构以官方 CED 为准。<br><br>
+<strong>阅读建议：</strong>先读导读与考试结构建立骨架，再读单元导语与 Topic 总览表，最后逐 Topic 精读；术语表可用于考前速查。复习时紧扣「识别迹象 → 解释机制 → 评估影响 → 给出对策」的答题链条，并特别注意 CIA 三要素、最小权限、纵深防御这三条贯穿全书的主线。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>2 小时 10 分钟</strong>（2 hours and 10 minutes），分为 Section I 选择题与 Section II 自由反应题两部分。</td></tr>
+<tr><td>Section I · 选择题 / Multiple-Choice</td><td><strong>60 道</strong>单项选择题，<strong>80 分钟</strong>，占总分 <strong>70%</strong>。覆盖全部 5 个单元，按三大 Skill Category 计权。</td></tr>
+<tr><td>Section II · 自由反应题 / Free-Response</td><td><strong>1 道</strong> FRQ，即 <strong>Device Security Analysis（设备安全分析）</strong>，<strong>50 分钟</strong>，占总分 <strong>30%</strong>。提供某数字设备的模拟材料（安全政策、防火墙配置、文件系统权限、日志等），要求分析材料识别安全问题、检测攻击证据、描述配置或权限改动对设备和用户的影响，并评估防火墙或自动化系统等安全控制对流量与设备行为的影响；须引用材料证据并解释推理。此题只考查 Skill Category 2 与 3。</td></tr>
+<tr><td>三大技能类别权重 / Skill Category Weighting</td><td>Skill Category 1 <strong>Analyze Risk</strong> 25–40% · Skill Category 2 <strong>Mitigate Risk</strong> 25–40% · Skill Category 3 <strong>Detect Attacks</strong> 25–40%。本 CED 的考试权重按技能类别而非按单元给出，故各单元权重栏统一标注「见技能类别权重」。</td></tr>
+<tr><td>第四类技能 / Collaborate</td><td>课程框架还包含 Skill Category 4 <strong>Collaborate</strong>（与他人及 AI 协作完成任务），它贯穿教学但不计入上述考试权重表。</td></tr>
+<tr><td>计算器 / Calculator</td><td><strong>无需计算器</strong>；本课程不要求定量计算工具，重点在安全概念、证据分析与推理。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；5 分为最高等级，多数大学对 4/5 分授予学分或先修豁免。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Introduction to Security</td><td><b>安全导论</b></td><td>见技能类别权重</td><td>~10 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Securing Spaces</td><td><b>空间安全</b></td><td>见技能类别权重</td><td>~21 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Securing Networks</td><td><b>网络安全</b></td><td>见技能类别权重</td><td>~21 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Securing Devices</td><td><b>设备安全</b></td><td>见技能类别权重</td><td>~21 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Securing Applications and Data</td><td><b>应用与数据安全</b></td><td>见技能类别权重</td><td>~21 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>分析风险</b></td><td class="en">Analyze Risk (Skill Category 1)</td><td>评估组织资产面临的风险：1.A 识别（结合或不结合 AI）漏洞、威胁与攻击方法并解释其如何产生风险；1.B 确定对手如何利用漏洞危害资产；1.C 评估风险的可能性与影响；1.D 记录风险的可能性与影响。</td></tr>
+<tr><td><b>缓解风险</b></td><td class="en">Mitigate Risk (Skill Category 2)</td><td>实施保护性与威慑性安全控制：2.A 识别安全控制并解释其如何缓解风险；2.B 确定能应对漏洞的分层安全控制；2.C 评估（结合或不结合 AI）保护性风险管理策略的影响；2.D 实施并记录缓解措施。</td></tr>
+<tr><td><b>检测攻击</b></td><td class="en">Detect Attacks (Skill Category 3)</td><td>实施检测方法、监控系统并分析证据：3.A 识别监控方法并解释其如何检测攻击；3.B 确定检测攻击的策略与方法；3.C 评估威胁检测方法的影响；3.D 结合或不结合 AI 分析数字证据以检测并分类网络攻击。</td></tr>
+<tr><td><b>协作</b></td><td class="en">Collaborate (Skill Category 4)</td><td>与他人及 AI 协作完成任务：4.A 制定清晰共享的团队目标；4.B 明确团队成员角色与责任；4.C 将 AI 作为协作工具；4.D 完成分配的任务。属课程技能但不计入考试权重表。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 见技能类别权重</span>
+<h2>Introduction to Security<span class="cn">安全导论</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 见技能类别权重 · 共 5 个 Topic</p>
+<p class="unit-intro">本单元是全课程的入门铺垫。1.1 从社会工程学切入，揭示攻击往往先攻「人」；1.2 以可疑网站登录讲弱认证与口令攻击；1.3 讨论公共无线场景下的对手类型与个人防护；1.4、1.5 聚焦 AI 双刃剑——对手用 AI 增强攻击，防守方用 AI 加速检测响应。与后文按资产分章不同，本单元先建立「威胁—漏洞—风险—控制」通用语言，引入 CIA 三要素与场景连接（Scenario Connections）体例。建议把 1A–1E 五个 Scenario 当案例主线，反复练「识别迹象→解释机制→评估影响→给出对策」的答题链。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Understanding Social Engineering</td><td>理解社会工程学</td><td><code>1.1.A, 1.1.B, 1.1.C</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Suspicious Website Logins</td><td>可疑网站登录</td><td><code>1.2.A, 1.2.B, 1.2.C</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Best Practices for Public Networks</td><td>公共网络使用最佳实践</td><td><code>1.3.A, 1.3.B, 1.3.C</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">AI-Based Cybersecurity Attacks</td><td>基于 AI 的网络攻击</td><td><code>1.4.A, 1.4.B</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Leveraging AI in Cyber Defense</td><td>在网络安全防御中运用 AI</td><td><code>1.5.A, 1.5.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Understanding Social Engineering <span class="cn">/ 理解社会工程学</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.1.A, 1.1.B, 1.1.C</code> ·  <code>1.1.A.1–1.1.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别社会工程攻击的常见指标，解释其心理操控机制，并描述对受害者可能造成的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>社会工程不靠技术漏洞，而靠心理操纵诱导受害者泄露敏感信息、下载恶意文件或点击恶意链接。</li>
+<li>常见心理杠杆：恐吓（intimidation，以负面后果相威胁）与紧迫感（urgency，制造时间压力迫使快速行动）。</li>
+<li>诱导（elicitation）通过看似平常的对话套取信息；攻击可面对面实施，也常经邮件、短信、社交媒体进行。</li>
+<li>影响包括凭据失陷、财产损失、身份盗用与后续入侵；受害者常在事后才意识到被操纵。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>社会工程学把「人」当作最薄弱的环节。攻击者先搜集目标背景，再伪装成 IT 支持、快递或高管等可信身份，经邮件、短信、电话制造合理情境。手法利用人性：恐惧让人不敢违抗「账号将被冻结」的威胁，紧迫感让人来不及核实「限时验证」链接，权威与熟悉感则让人放下戒备。Scenario 1A「Detecting Phishing Messages」让考生从措辞、发件人域名、链接指向识别钓鱼。易混点：钓鱼只是社会工程的一种，诱骗、借口、尾随也属此类。典型考法给出邮件或对话，要求指出心理杠杆与可能后果。</p>
+<p>从风险角度看，社会工程之所以高发，是因为它绕过技术防护：再强的防火墙也挡不住员工主动交出密码。防护须技术、管理、人三管齐下：技术上部署邮件过滤、多因素认证与链接沙箱；管理上制定转账二次确认等验证流程；人的层面靠安全意识培训与钓鱼演练。考生要把迹象与对策对应：看到「紧急＋陌生域名＋索取凭据」就联想到钓鱼与凭据窃取，给出「官方渠道核实、不点链接、报告安全团队」的建议。LO 1.1.A–C 呈递进：先识别、再解释机制、最后描述影响，答题须按此层次展开。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>CIA 三要素：机密性 / 完整性 / 可用性</code></div>
+<div>· <code>心理杠杆：恐吓 intimidation / 紧迫 urgency / 权威 / 熟悉</code></div>
+<div>· <code>钓鱼 phishing / 诱骗 elicitation / 借口 pretexting</code></div>
+<div>· <code>防护措施：安全意识培训 + 多因素认证 + 邮件过滤</code></div>
+</div>
+<div class="note"><b>要点提示：</b>本单元 LO 编号与 Scenario 编号一一对应（1.1 对应 1A），复习时把 Scenario 当案例库。</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Suspicious Website Logins <span class="cn">/ 可疑网站登录</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.2.A, 1.2.B, 1.2.C</code> ·  <code>1.2.A.1–1.2.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别口令攻击的常见迹象，解释弱认证为何易被利用，并说明强化认证的具体做法。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>口令攻击迹象：多次失败登录、异常登录时间或地点、账户锁定告警、来自陌生 IP 的成功登录。</li>
+<li>弱口令、口令复用与明文存储使攻击者可用字典攻击、暴力破解、彩虹表或凭据填充快速得手。</li>
+<li>凭据填充（credential stuffing）利用其他站点泄露的账号密码批量尝试登录。</li>
+<li>强化手段：长口令与口令短语、每站唯一口令、口令管理器、加盐哈希存储、账户锁定策略与多因素认证。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>可疑登录是凭据失陷最直接的信号。检测时关注四类证据：认证日志中的连续失败尝试（暴力破解特征）、短时间内来自不同地理位置的成功登录（不可能旅行）、账户被锁定或密码被重置的记录，以及用户收到并非本人发起的登录提醒。Scenario 1B「Detecting Unauthorized Logins」要求考生阅读认证日志、判断哪些条目是攻击迹象。攻击者之所以能得手，往往因为认证体系本身薄弱：短口令可被暴力枚举，常见口令可被字典命中，多个站点复用同一口令则让一次泄露波及全部账户。</p>
+<p>强化认证要分层推进。口令策略鼓励长口令或口令短语、禁止常见弱口令、限制尝试次数并启用账户锁定，以抵消暴力破解。存储上不应保存明文口令，而应保存加盐哈希，使彩虹表失效（详见 4.2）。多因素认证 MFA 则要求第二因素（短信码、认证器 App、硬件密钥），即使口令泄露也能挡住攻击。易混点：账户锁定能挡在线暴力破解，却挡不住凭据填充——后者用的是正确口令，且分散在多个账号、低于锁定阈值。典型考法给出日志或登录通知，要求识别迹象、判断攻击类型并提出加固建议。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>口令攻击：暴力破解 / 字典攻击 / 彩虹表 / 凭据填充</code></div>
+<div>· <code>可疑迹象：失败登录 / 异地登录 / 账户锁定 / 异常提醒</code></div>
+<div>· <code>强口令策略：长度 + 唯一性 + 尝试次数限制</code></div>
+<div>· <code>多因素认证 MFA：口令 + 第二因素</code></div>
+</div>
+<div class="note"><b>要点提示：</b>账户锁定防暴力破解有效，但对使用正确口令的凭据填充无效——这是常见易错点。</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Best Practices for Public Networks <span class="cn">/ 公共网络使用最佳实践</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.3.A, 1.3.B, 1.3.C</code> ·  <code>1.3.A.1–1.3.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别网络攻击中的对手类型与无线攻击手段，并说明个人在公共网络下保护敏感数据的做法。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对手类型：脚本小子（script kiddie）、黑客行动主义者（hacktivist）、内部人员（insider）、网络恐怖分子与有组织犯罪团伙，动机各异。</li>
+<li>无线攻击常见形态：恶意热点（evil twin / rogue AP）、中间人攻击、射频干扰与无线窃听。</li>
+<li>公共 Wi-Fi 常被设置为开放式或无加密，使同网段攻击者可嗅探流量、伪造门户页面。</li>
+<li>个人防护：使用 VPN 加密流量、只访问 HTTPS 站点、关闭自动连接与文件共享、避免在不安全网络处理敏感事务。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>公共网络的核心风险在于「不可信」：你无法控制接入点，也无法确认同网段其他设备是否善意。攻击者可搭建与合法热点同名的恶意热点（evil twin），诱导用户连接后把所有流量经过自己，实施中间人攻击与凭据窃取；开放式网络中 ARP 欺骗与嗅探能捕获未加密通信。Scenario 1C「Impacts of Using Public Wi-Fi」让考生评估公共 Wi-Fi 风险。对手识别同样重要：脚本小子用现成工具碰运气，行动主义者为信念而攻击，内部人员有合法凭据更难防范，网络恐怖分子瞄准关键基础设施。</p>
+<p>防护遵循「加密＋验证＋最小暴露」原则。VPN 建立加密隧道，使嗅探者只见密文；HTTPS（TLS）验证服务器身份并加密应用数据，因此要留意证书告警。设备层面应关闭 Wi-Fi 自动连接与文件共享，禁用蓝牙自动发现，并及时打补丁；敏感操作尽量改用蜂窝网络。易混点：HTTPS 保护应用数据，DNS 查询、IP 头等元数据仍可能暴露；VPN 加密整条隧道，二者互补而非替代。典型考法给出「机场连免费 Wi-Fi 后被盗号」的情境，要求指出对手类型、攻击手段与三条个人防护措施。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>对手类型：脚本小子 / 行动主义者 / 内部人员 / 网络恐怖分子</code></div>
+<div>· <code>无线攻击：恶意热点 / 中间人 / 嗅探 / 射频干扰</code></div>
+<div>· <code>加密防护：VPN 隧道 + HTTPS(TLS) + 证书校验</code></div>
+<div>· <code>设备习惯：关自动连接 / 关文件共享 / 及时打补丁</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>AI-Based Cybersecurity Attacks <span class="cn">/ 基于 AI 的网络攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.4.A, 1.4.B</code> ·  <code>1.4.A.1–1.4.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释对手如何利用 AI 工具增强攻击，并说明针对 AI 增强型攻击的防护思路。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生成式 AI 可批量产出高仿真钓鱼邮件、深度伪造（deepfake）语音与视频，大幅提升社会工程的可信度与规模。</li>
+<li>AI 可自动化漏洞挖掘、口令猜测与恶意代码生成，降低攻击门槛，使低技能对手也能发动复杂攻击。</li>
+<li>对抗性机器学习通过精心构造的输入（对抗样本）误导防守方的检测模型。</li>
+<li>防护包括 AI 生成内容检测、对异常行为的语义分析、人机协同复核，以及针对 deepfake 的多因素验证流程。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>AI 正在把攻击「工业化」。过去钓鱼邮件靠人工编写，错误百出、易于识别；如今大语言模型能针对目标岗位、语气与近期事件生成几乎无可挑剔的文案，并自动翻译、批量发送。深度伪造技术可克隆高管声音或外貌，伪造「紧急转账」指令，使传统的「听声音、看视频」验证失效。在技术侧，AI 能加速口令猜测、模糊测试与漏洞发现，甚至辅助编写多态恶意代码以躲避基于特征的检测。Scenario 1D「AI-Powered Cyberattacks」要求考生分析 AI 如何放大攻击的规模与逼真度。</p>
+<p>应对 AI 攻击不能只靠「以 AI 制 AI」，还要回到基本防护逻辑。内容层面可用 AI 检测工具分析文本特征、元数据与深伪痕迹，但检测模型自身也可能被对抗样本欺骗，须保留人工复核。流程层面，资金、凭据请求须经第二渠道、第二因素确认，使「逼真的假指令」无法直接生效。易混点：AI 只是放大器，并非全新攻击类别——它把钓鱼、社会工程、暴力破解做得更快更像，核心机制不变。典型考法给出 AI 生成的钓鱼邮件样本，要求指出 AI 带来的变化并提出「技术检测＋流程验证＋人的警惕」的防护组合。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>生成式 AI：高仿真钓鱼 / 深度伪造 deepfake</code></div>
+<div>· <code>攻击自动化：漏洞挖掘 / 口令猜测 / 多态恶意代码</code></div>
+<div>· <code>对抗性 ML：对抗样本误导检测模型</code></div>
+<div>· <code>防护组合：AI 检测 + 人工复核 + 第二渠道验证</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Leveraging AI in Cyber Defense <span class="cn">/ 在网络安全防御中运用 AI</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.5.A, 1.5.B</code> ·  <code>1.5.A.1–1.5.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明防守方如何利用 AI 工具保护网络、应用与数据，并理解 AI 如何加快威胁检测与响应。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>AI 可分析海量日志与遥测数据，识别人工难以察觉的异常模式，实现更快的威胁检测。</li>
+<li>用户与实体行为分析（UEBA）通过基线建模发现偏离正常的登录、访问与数据传输行为。</li>
+<li>自动化响应（SOAR）可在确认威胁后自动隔离终端、封禁 IP、撤销令牌，缩短滞留时间（dwell time）。</li>
+<li>AI 也用于恶意软件分类、漏洞优先级排序与攻击预测，但需警惕误报、对抗攻击与「黑箱」可解释性问题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>防守方的挑战是数据量：中型组织的日志每天可达数亿条，人类无法逐条审阅。AI 擅长在高维数据中找模式——从登录时间、访问路径到数据包大小，建立正常行为基线，一旦偏离就告警，这就是用户与实体行为分析（UEBA）。相比签名检测，行为分析有机会发现未知威胁与内部人员异常。Scenario 1E「AI-Powered Cyber Defense」让考生描述 AI 如何加速检测与响应。响应环节，SOAR 编排自动化能把「告警→确认→隔离→封禁」从小时级压缩到秒级，显著降低横向移动的时间窗口。</p>
+<p>但 AI 不是万能的。误报会制造告警疲劳，使真正威胁被淹没；对抗性攻击可对输入做微小扰动骗过模型；深度学习「黑箱」让团队难以解释告警，影响取证与信任。因此最佳实践是「人在回路」：AI 负责初筛与关联，分析师负责研判与决策，并用反馈持续训练模型。易混点：AI 检测与签名检测并不互斥——签名精确匹配已知威胁、误报低，AI 擅长发现未知异常，二者互补构成纵深防御。典型考法给出「AI 检测到异常登录并自动隔离设备」的情境，要求说明加速效果、副作用及为何仍需人工复核。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>UEBA 行为基线：发现偏离正常的异常</code></div>
+<div>· <code>SOAR 自动化响应：隔离 / 封禁 / 撤销令牌</code></div>
+<div>· <code>AI + 签名检测互补：未知威胁 vs 已知特征</code></div>
+<div>· <code>局限：误报 / 对抗攻击 / 黑箱可解释性</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Social Engineering</b></td><td>社会工程</td><td>通过心理操纵诱导受害者泄露信息、下载恶意文件或点击恶意链接的攻击，不依赖技术漏洞。</td></tr>
+<tr><td class="en"><b>Phishing</b></td><td>钓鱼</td><td>伪装成可信机构诱骗受害者点击恶意链接或提交凭据，常借紧迫与恐吓话术。</td></tr>
+<tr><td class="en"><b>Elicitation</b></td><td>诱骗套取</td><td>通过看似平常的对话逐步套取敏感信息，常作为定向攻击的前期手段。</td></tr>
+<tr><td class="en"><b>Intimidation</b></td><td>恐吓</td><td>以负面后果相威胁迫使目标就范的心理杠杆。</td></tr>
+<tr><td class="en"><b>Urgency</b></td><td>紧迫感</td><td>制造时间压力使目标来不及核实就仓促行动的心理杠杆。</td></tr>
+<tr><td class="en"><b>Credential Stuffing</b></td><td>凭据填充</td><td>利用其他网站泄露的账号密码批量尝试登录，因口令复用而奏效。</td></tr>
+<tr><td class="en"><b>Adversary</b></td><td>对手</td><td>发动攻击的行为者，按动机分为脚本小子、行动主义者、内部人员、网络恐怖分子等。</td></tr>
+<tr><td class="en"><b>Insider Threat</b></td><td>内部威胁</td><td>拥有合法凭据与访问权限的内部人员构成的威胁，较难察觉与防范。</td></tr>
+<tr><td class="en"><b>Artificial Intelligence (AI)</b></td><td>人工智能</td><td>既能增强攻击（生成钓鱼、深伪）也能强化防御（异常检测、自动响应）的双刃剑技术。</td></tr>
+<tr><td class="en"><b>Deepfake</b></td><td>深度伪造</td><td>用 AI 生成的逼真音视频，可冒充真人下达指令，需第二渠道验证。</td></tr>
+<tr><td class="en"><b>Scenario Connection</b></td><td>场景连接</td><td>CED 把每个 Topic 与真实情境案例（1A–1E 等）关联的体例，强调在情境中应用知识。</td></tr>
+<tr><td class="en"><b>CIA Triad</b></td><td>CIA 三要素</td><td>机密性、完整性、可用性，信息安全的三大核心目标。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 见技能类别权重</span>
+<h2>Securing Spaces<span class="cn">空间安全</span></h2>
+<p class="unit-meta">建议课时 ~21 课时 · 官方选择题权重 见技能类别权重 · 共 4 个 Topic</p>
+<p class="unit-intro">本单元把安全从数字世界延伸到物理世界，回答「如何保护人员、设备与场所」。2.1 是全书的理论基石：社会工程再分类、对手画像、攻击生命周期、风险评估与风险管理、安全控制类型，以及纵深防御——这些概念在后续每单元都会复用。2.2–2.4 聚焦物理空间：从尾随、肩窥、盗窃等物理攻击，到门禁、锁、警卫等管理控制，再到入侵检测与监控布点。核心思路是把 CIA 三要素与「识别风险→评估→选控制→检测」闭环，应用到看得见的物理资产上。Scenario 2A 贯穿三节。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Cyber Foundations</td><td>网络安全基础</td><td><code>2.1.A, 2.1.B, 2.1.C, 2.1.D, 2.1.E, 2.1.F, 2.1.G</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Physical Vulnerabilities and Attacks</td><td>物理漏洞与攻击</td><td><code>2.2.A, 2.2.B, 2.2.C</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Protecting Physical Spaces</td><td>保护物理空间</td><td><code>2.3.A, 2.3.B</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Detecting Physical Attacks</td><td>检测物理攻击</td><td><code>2.4.A, 2.4.B, 2.4.C</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Cyber Foundations <span class="cn">/ 网络安全基础</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.1.A, 2.1.B, 2.1.C, 2.1.D, 2.1.E, 2.1.F, 2.1.G</code> ·  <code>2.1.A.1–2.1.G.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>建立网络安全核心概念框架：识别社会工程与对手类型、描述攻击阶段、理解风险评估与管理、掌握控制类型与纵深防御。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>社会工程手法按心理杠杆细分：借口（pretexting）、权威、恐吓、共识（consensus）、稀缺（scarcity）、熟悉（familiarity）、紧迫（urgency）。</li>
+<li>对手类型：脚本小子、行动主义者、内部人员、网络恐怖分子、有组织犯罪与国家支持的行为者。</li>
+<li>网络攻击生命周期：侦察→武器化→投递→利用→安装→控制（C2）→目标行动（kill chain 七阶段）。</li>
+<li>风险评估：识别资产与漏洞、分析威胁与可能性、估算影响，风险等于可能性乘以影响；策略有规避、降低、转移、接受。</li>
+<li>安全控制分管理、物理、技术三类，纵深防御要求多层叠加，单点失效不致全局失守。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>2.1 是全课程的「词汇表」。CED 把社会工程的心理杠杆拆成七种：借口是编造可信的接触理由，权威是冒充有权力者或假借其指令，共识利用「别人都这么做」的从众压力，稀缺制造「数量有限」的抢夺感，熟悉则假装认识目标身边的人。对手画像帮助判断动机：内部人员有合法凭据、最难察觉；国家支持的行为者资源充足、可能长期潜伏。攻击链（kill chain）描述从侦察到达成目标的链条，理解各阶段是布防前提——在投递阶段做邮件过滤，就在利用前截断攻击。</p>
+<p>风险管理是本单元的量化思维。风险等于威胁利用漏洞造成损失的可能性与影响之乘积：先给资产估值，再评估威胁发生 likelihood 与一旦发生 impact，据此排序并决定策略——规避（不开展该活动）、降低（部署控制）、转移（保险或外包）、接受（容忍度内不处理）。控制分管理类（政策、培训）、物理类（门禁、围栏）与技术类（防火墙、加密）。纵深防御的信念是任何单层都可能失效，故在网络、设备、应用、数据、人多层重复布防。易混点：风险「降低」是目标、控制「部署」是手段；「转移」不减小概率，只转移损失承担方。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>攻击链 kill chain：侦察→武器化→投递→利用→安装→C2→行动</code></div>
+<div>· <code>风险 = 可能性 × 影响；策略：规避/降低/转移/接受</code></div>
+<div>· <code>控制三类：管理 administrative / 物理 physical / 技术 technical</code></div>
+<div>· <code>纵深防御 defense in depth：多层叠加、单点失效不致命</code></div>
+</div>
+<div class="note"><b>要点提示：</b>2.1 的概念在 3–5 单元反复出现，务必先吃透风险公式与控制分类。</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Physical Vulnerabilities and Attacks <span class="cn">/ 物理漏洞与攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.2.A, 2.2.B, 2.2.C</code> ·  <code>2.2.A.1–2.2.C.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别常见物理攻击，解释威胁如何利用物理漏洞造成损失，并学会记录与评估物理风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>常见物理攻击：尾随（piggybacking/tailgating）、肩窥（shoulder surfing）、盗窃、破坏、垃圾搜寻（dumpster diving）、冒充进入。</li>
+<li>物理漏洞包括无人值守的门禁、未上锁的设备、暴露的电缆与端口、缺乏访客管理、复印件随意丢弃。</li>
+<li>威胁利用漏洞可导致资产损失、损坏、业务中断或销毁，进而危及 CIA 三要素。</li>
+<li>风险评估需资产清单、威胁识别、漏洞测绘、可能性与影响分析，并形成书面记录（风险登记册）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>物理攻击往往比网络攻击更直接。尾随指跟随有权限者通过门禁；肩窥是在公共场合偷看屏幕或键盘输入；垃圾搜寻从丢弃的纸张或存储介质中恢复敏感信息；离职员工或访客可能顺走笔记本与移动硬盘。这些攻击利用的是「人」的疏忽与物理防护的缺口：门没关严、设备没锁屏、敏感文件随意堆放、废弃硬盘未消磁。Scenario 2A「Securing Xtensr Labs」的第一部分就要求审读实验室平面图，找出物理漏洞并评估风险。</p>
+<p>评估物理风险要把资产、威胁、漏洞三要素连起来：先列出需保护的资产（服务器、图纸、人员），再识别威胁（窃贼、内部人员、自然灾害），最后定位漏洞（无门禁、无监控、无保险柜）。风险等级由可能性与影响共同决定，并用风险登记册记录，作为选择控制措施的依据。易混点：漏洞是「弱点」，威胁是「外部力量」，风险是二者结合后的「可能损失」——没有威胁利用的漏洞不构成现实风险。典型考法给出办公室布局，要求指出三种物理攻击、对应漏洞及其对 CIA 的影响并排序。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>物理攻击：尾随 / 肩窥 / 盗窃 / 垃圾搜寻 / 破坏</code></div>
+<div>· <code>漏洞：无门禁 / 未锁屏 / 暴露端口 / 废弃介质</code></div>
+<div>· <code>三要素联动：资产 + 威胁 + 漏洞 → 风险</code></div>
+<div>· <code>记录工具：风险登记册 risk register</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Protecting Physical Spaces <span class="cn">/ 保护物理空间</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.3.A, 2.3.B</code> ·  <code>2.3.A.1–2.3.B.8</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别物理安全的管理控制，并能针对物理漏洞的风险选择合适的缓解策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>管理控制（administrative controls）：安全政策、访客登记、人员背景审查、安全培训、值班与轮换制度。</li>
+<li>物理控制：门禁卡与生物识别、锁、围栏、警卫、接待台、保险柜、防尾随闸门（mantrap）。</li>
+<li>技术控制：监控摄像头、入侵报警、电子锁日志、环境的温湿度与消防控制。</li>
+<li>缓解策略应匹配风险等级：高风险用多层控制，如门禁加警卫加监控；并兼顾成本与可用性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>保护物理空间要管理、物理、技术三类控制协同。管理控制确立规则与责任：最少人持有钥匙、访客登记、证件回收、离职交接，保证授权及时收回。物理控制构成看得见的屏障：门禁卡与生物识别（指纹、虹膜）验证身份，防尾随闸门一次只放一人以杜绝搭便车，保险柜与缆锁保护便携设备。技术控制提供自动化的验证与记录：电子锁日志可追溯谁在何时进入，报警系统在非工作时间触发告警。Scenario 2A 第二部分要求针对 2.2 找出的漏洞推荐具体的物理安全控制。</p>
+<p>选择缓解策略讲究「适配」而非「越贵越好」。先按风险登记册的等级排序，再为高风险资产配置纵深的多层控制，同时评估成本与不便——过于繁琐的门禁可能促使员工尾随或撬门，反而制造新漏洞。还要考虑维护：电池锁需换电。易混点：管理控制是制度与流程，物理控制是实体屏障，技术控制是电子系统——门禁卡本身是物理控制，刷卡记录与权限管理却属技术或管理范畴。典型考法给出漏洞清单，要求为每项推荐控制并说明其类别与如何降低可能性或影响。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>管理控制：政策 / 访客登记 / 背景审查 / 培训</code></div>
+<div>· <code>物理控制：门禁 / 生物识别 / 防尾随闸门 / 保险柜</code></div>
+<div>· <code>技术控制：监控 / 报警 / 电子锁日志</code></div>
+<div>· <code>策略适配：风险等级 × 成本 × 可用性</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Detecting Physical Attacks <span class="cn">/ 检测物理攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.4.A, 2.4.B, 2.4.C</code> ·  <code>2.4.A.1–2.4.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别安全控制的检测功能，确定监控设备的有效布点，并能运用检测技术识别物理攻击。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>检测性控制（detective controls）用于发现已发生或正在发生的攻击：摄像头、运动传感器、门禁日志、报警系统。</li>
+<li>布点原则：覆盖所有入口、出口、装卸区与关键资产区，消除监控盲区，并保证照明与录像留存。</li>
+<li>日志与告警关联分析可发现异常：非工作时间的门禁刷卡、反复尝试失败的读卡、摄像头被遮挡。</li>
+<li>检测需要与响应衔接：告警须有人值守与处置流程，否则形同虚设。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>检测控制回答的是「攻击是否已经发生」。与预防性控制（门锁、门禁）不同，摄像头、运动传感器与门禁日志并不阻止入侵，而是记录与告警，为事后取证和及时干预提供依据。有效的布点要覆盖所有入口与关键区域：前门、后门、装卸平台、机房、配线间都应纳入监控，并避免摄像头被遮挡或形成盲区；照明不足会让夜视画面失去价值。Scenario 2A 第三部分要求推荐监控设备的摆放位置，考生需说明每个点位覆盖的资产与盲区。</p>
+<p>检测的价值在于「关联」。单条门禁刷卡平平无奇，但若出现在凌晨三点、或同一张卡在两地短时间内先后刷卡，就是可疑信号；镜头被遮挡、传感器反复复位，也意味着蓄意规避。把信号送入告警平台并设阈值，才能把数据变成情报。易混点：预防性控制降低发生可能性，检测性控制缩短发现时间，二者不可互替——再好的监控也挡不住快速盗窃，再严的门禁也需事后核查。典型考法给出平面图与事件描述，要求确定盲区、推荐检测控制，并说明检测后如何响应与留证。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>检测性控制：摄像头 / 运动传感器 / 门禁日志 / 报警</code></div>
+<div>· <code>布点原则：覆盖出入口 / 消除盲区 / 照明 / 录像留存</code></div>
+<div>· <code>异常信号：非工作时间刷卡 / 异地刷卡 / 镜头被遮挡</code></div>
+<div>· <code>检测 ≠ 预防：缩短发现时间 + 触发响应流程</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Defense in Depth</b></td><td>纵深防御</td><td>在网络、设备、应用、数据、人等多层重复布防，单点失效不致全局失守。</td></tr>
+<tr><td class="en"><b>Risk</b></td><td>风险</td><td>威胁利用漏洞造成损失的可能性与影响，通常表示为可能性乘以影响。</td></tr>
+<tr><td class="en"><b>Vulnerability</b></td><td>漏洞</td><td>资产中可被威胁利用的弱点。</td></tr>
+<tr><td class="en"><b>Threat</b></td><td>威胁</td><td>可能对资产造成损害的外部力量或事件。</td></tr>
+<tr><td class="en"><b>Kill Chain</b></td><td>攻击链</td><td>从侦察、武器化、投递、利用、安装、C2 到目标行动的攻击阶段模型。</td></tr>
+<tr><td class="en"><b>Administrative Control</b></td><td>管理控制</td><td>以政策、流程、培训等形式实施的安全措施。</td></tr>
+<tr><td class="en"><b>Physical Control</b></td><td>物理控制</td><td>门禁、锁、围栏、警卫等实体屏障类措施。</td></tr>
+<tr><td class="en"><b>Technical Control</b></td><td>技术控制</td><td>防火墙、加密、认证系统等电子或软件类措施。</td></tr>
+<tr><td class="en"><b>Tailgating</b></td><td>尾随</td><td>跟随有权限者通过门禁进入受限区域，属常见物理攻击。</td></tr>
+<tr><td class="en"><b>Shoulder Surfing</b></td><td>肩窥</td><td>从旁偷看他人屏幕或键盘输入以窃取信息。</td></tr>
+<tr><td class="en"><b>Mantrap</b></td><td>防尾随闸门</td><td>一次只容一人通过的物理门禁装置，用于杜绝尾随。</td></tr>
+<tr><td class="en"><b>Detective Control</b></td><td>检测性控制</td><td>用于发现已发生或正在发生事件的控制，如摄像头、日志、报警。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 见技能类别权重</span>
+<h2>Securing Networks<span class="cn">网络安全</span></h2>
+<p class="unit-meta">建议课时 ~21 课时 · 官方选择题权重 见技能类别权重 · 共 5 个 Topic</p>
+<p class="unit-intro">本单元转向网络层，按「识别风险→防护→检测」三段展开。3.1 讲网络攻击机制（ARP 欺骗、MAC 泛洪、中间人、嗅探）；3.2 讲管理控制与无线安全配置（WPA2/WPA3、加密、认证）；3.3 讲分段与 VLAN 如何限制横向移动；3.4 讲防火墙类型、访问控制列表（ACL）与部署位置；3.5 讲检测工具、AI 辅助检测与日志分析。核心思想是「减少攻击面＋限制爆炸半径」：分段与防火墙把网络切成小块，使单点失陷不至于波及全网。Scenario 3A–3C 分别围绕医疗数据、安全无线与潜艇网络展开。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Network Vulnerabilities and Attacks</td><td>网络漏洞与攻击</td><td><code>3.1.A, 3.1.B, 3.1.C</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Protecting Networks: Managerial Controls and Wireless Security</td><td>保护网络：管理控制与无线安全</td><td><code>3.2.A, 3.2.B</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Protecting Networks: Segmentation</td><td>保护网络：网络分段</td><td><code>3.3.A, 3.3.B</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Protecting Networks: Firewalls</td><td>保护网络：防火墙</td><td><code>3.4.A, 3.4.B, 3.4.C, 3.4.D</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Detecting Network Attacks</td><td>检测网络攻击</td><td><code>3.5.A, 3.5.B, 3.5.C, 3.5.D, 3.5.E</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Network Vulnerabilities and Attacks <span class="cn">/ 网络漏洞与攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.1.A, 3.1.B, 3.1.C</code> ·  <code>3.1.A.1–3.1.C.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别常见网络攻击，解释对手如何利用网络漏洞窃取、中断或破坏通信，并评估与记录网络风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>ARP 欺骗（ARP poisoning）：伪造 ARP 应答把网关 IP 映射到攻击者 MAC，使流量经攻击者转发，形成中间人攻击。</li>
+<li>MAC 泛洪（MAC flooding）：向交换机灌入大量伪造 MAC 帧耗尽 CAM 表，使其退化为广播模式以利嗅探。</li>
+<li>嗅探（sniffing/eavesdropping）捕获传输中数据；MAC 欺骗（spoofing）伪装设备身份。</li>
+<li>拒绝服务（DoS/DDoS）、会话劫持、DNS 欺骗等也是常见网络攻击。</li>
+<li>风险评估需绘制网络拓扑、识别暴露的协议与服务、评估漏洞可能性与影响并记录。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>网络攻击多利用协议设计时的信任假设。ARP 协议无认证，任何主机都能宣称「某 IP 对应我的 MAC」；攻击者持续发送伪造应答，污染网关与其他主机的 ARP 缓存，把原本点到点的通信变成经过自己的中间人（on-path）通道，从而窃听或篡改数据。MAC 泛洪则针对交换机的 CAM 表容量：当表被海量假 MAC 填满，交换机无法定位目标端口，只能把帧广播到所有端口，攻击者即可嗅探本不该看到的流量。Scenario 3A 要求分析网络架构、找出漏洞。</p>
+<p>理解攻击机制才能对症下药：ARP 欺骗可用动态 ARP 检测（DAI）与静态绑定缓解，MAC 泛洪可启用端口安全（限制端口 MAC 数量），嗅探可用加密（TLS/VPN）使截获的数据不可读。易混点：ARP 欺骗与 MAC 欺骗不同——前者污染地址解析表以重定向流量，后者是伪造自己的硬件地址以冒充设备；中间人是结果，ARP 欺骗是手段之一。典型考法给出「员工网页登录被重定向到假站点」的情境，要求判断攻击类型、解释报文层面的机制、说明对 CIA 的影响并提出两项防护。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>ARP 欺骗 / MAC 泛洪 / MAC 欺骗 / 嗅探 sniffing</code></div>
+<div>· <code>中间人 on-path：截获并可能篡改双方通信</code></div>
+<div>· <code>防护：DAI / 端口安全 / 加密 TLS 与 VPN</code></div>
+<div>· <code>DoS/DDoS / 会话劫持 / DNS 欺骗</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Protecting Networks: Managerial Controls and Wireless Security <span class="cn">/ 保护网络：管理控制与无线安全</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.2.A, 3.2.B</code> ·  <code>3.2.A.1–3.2.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别网络安全管理控制，并掌握无线网络安全功能的配置要点。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>网络管理控制：安全政策、网络使用规范、变更管理、补丁与配置基线、人员培训与责任划分。</li>
+<li>无线安全配置：使用 WPA2/WPA3 加密，禁用老旧 WEP 与 WPA-TKIP，采用强预共享密钥或 802.1X/EAP 企业认证。</li>
+<li>加固措施：修改默认 SSID 与管理员口令、禁用 SSID 广播、启用 MAC 过滤（辅助手段）、开启路由器防火墙、及时升级固件。</li>
+<li>访客网络与员工网络隔离，敏感系统不接在公共 Wi-Fi 上。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>网络防护先从「管理」入手：制定可接受使用政策、规定谁能改动配置、建立变更审批与回滚流程，避免一人随意改防火墙或路由器。技术配置上，无线安全的关键是加密与认证。WEP 已被彻底破解，WPA-TKIP 也不安全，应选择 WPA2-AES 或最新的 WPA3；家庭或小规模场景可用强预共享密钥（长且随机），企业则应部署 802.1X 加 RADIUS，为每个用户发放独立凭据，便于吊销与审计。Scenario 3B「Configuring a Secure Wireless Network」要求描述具体的无线安全配置。</p>
+<p>加固还包括关闭不必要的暴露面：改掉出厂默认的管理员口令与 SSID、关闭 WPS（其 PIN 可被暴力破解）、禁用远程管理、及时更新固件修补已知漏洞。SSID 广播关闭与 MAC 过滤常被提及，但它们只是「隐蔽性」措施，无法阻止坚定的对手，不能替代加密。访客网络应与内部网隔离，防止访客设备横向探测。易混点：WPA2/WPA3 的加密保护的是无线链路上的数据，与上层 HTTPS 互为补充；MAC 过滤不是认证机制，因为 MAC 地址可被伪造。典型考法给出路由器配置截图，要求指出不安全设置并给出加固清单。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>无线加密：WPA2-AES / WPA3；禁用 WEP 与 TKIP</code></div>
+<div>· <code>企业认证：802.1X + RADIUS，按用户发凭据</code></div>
+<div>· <code>加固：改默认口令 / 关 WPS / 关远程管理 / 升固件</code></div>
+<div>· <code>管理控制：政策 / 变更管理 / 配置基线 / 访客隔离</code></div>
+</div>
+<div class="note"><b>要点提示：</b>MAC 过滤和关闭 SSID 广播只是隐蔽性措施，不能替代加密认证——常见易错点。</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Protecting Networks: Segmentation <span class="cn">/ 保护网络：网络分段</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.3.A, 3.3.B</code> ·  <code>3.3.A.1–3.3.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别网络分段技术，并解释分段为何能提升网络安全性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>分段技术：VLAN（虚拟局域网）、子网划分、防火墙区域（DMZ）、物理隔离与网闸。</li>
+<li>分段把大网络切成小写，使广播域与故障域缩小，限制攻击者的横向移动（lateral movement）。</li>
+<li>DMZ 把对外服务器（Web、邮件）与内部网络隔开，即使对外服务器失陷也不直接威胁内网。</li>
+<li>分段配合 ACL 与防火墙策略实现「最小权限」的网络层版本：只允许必要的跨段通信。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>网络分段的核心思想是「缩小爆炸半径」。未分段的网络里，一台主机中毒就能扫描并感染整个网段；划分 VLAN 与子网后，广播流量被限制在本段，跨段通信必须经过路由器或防火墙，那里可以检查与拦截。DMZ（隔离区）是经典的三区结构：外网、DMZ（放置 Web 或邮件等对外服务器）、内网，即使 DMZ 主机被攻陷，攻击者也难以直接进入内网。Scenario 3C「Protecting a Network on a Naval Submarine」要求为各局域网推荐安全特性并用图示表达。</p>
+<p>分段的价值不止于安全：它还能减少广播风暴、便于按部门或信任级别管理。但分段必须用策略兑现——若各段间 ACL 放行一切，分段就形同虚设。设计要遵循最小权限：默认拒绝跨段访问，仅开放业务必需的端口与方向。易混点：VLAN 是逻辑分段，可在同一交换机上实现；物理隔离更强、成本更高。分段也不能代替主机防护——它限制扩散，却不阻止针对单机的攻击。典型考法给出网络图，要求标出应分段的区域、说明各段安全目标，并指出跨段应允许的流量。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>分段技术：VLAN / 子网 / DMZ / 物理隔离</code></div>
+<div>· <code>目标：缩小广播域与爆炸半径，限制横向移动</code></div>
+<div>· <code>默认拒绝 + 按需放行：网络层最小权限</code></div>
+<div>· <code>DMZ：对外服务器与内网隔离</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Protecting Networks: Firewalls <span class="cn">/ 保护网络：防火墙</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.4.A, 3.4.B, 3.4.C, 3.4.D</code> ·  <code>3.4.A.1–3.4.D.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别防火墙类型，理解 ACL 的放行或拒绝逻辑，并能确定防火墙位置并配置规则管理流量。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>防火墙类型：包过滤（无状态或有状态）、状态检测防火墙、代理防火墙、下一代防火墙（NGFW，含应用识别与 IPS）。</li>
+<li>访问控制列表 ACL 按自上而下顺序匹配规则，规则含源/目的 IP、端口、协议与动作，末尾通常有隐式拒绝。</li>
+<li>部署位置：网络边界、DMZ 前后、主机（host-based）防火墙；位置决定它能保护的范围。</li>
+<li>配置原则：最小权限、默认拒绝、显式允许必要流量，并记录与定期审计规则。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>防火墙是网络层的「守门人」，按规则决定是否让数据包通过。包过滤防火墙只看单个包的源／目的地址、端口与协议，速度快但无记忆；状态检测防火墙会跟踪连接状态，只允许属于已建立连接的返回流量，安全性更高；代理防火墙在应用层代替客户端发起连接，能做内容检查但开销大。ACL 的匹配是自上而下的：第一条命中的规则决定结果，因此规则顺序至关重要，最后通常有一条「拒绝所有」。Scenario 3A 要求确定防火墙 A、B 的类型与位置并配置规则。</p>
+<p>配置防火墙的本质是把业务翻译成规则。若只允许外部访问 Web 服务器的 443 端口、只允许内网员工访问文件服务器的特定端口，就要写出精确的源、目的与端口，其余一律拒绝。易混点：规则顺序错误会让后面的拒绝规则永不匹配；「允许所有出站」并非总是安全，可能造成数据外泄或僵尸网络回连。位置同样关键：边界防火墙挡外部攻击，却挡不住内部横向移动，故主机与分段防火墙同样重要。典型考法给出拓扑与需求，要求写 ACL 条目、判断命中顺序并说明改动的副作用。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>防火墙类型：包过滤 / 状态检测 / 代理 / NGFW</code></div>
+<div>· <code>ACL 自上而下匹配：源/目的/端口/协议/动作 + 隐式拒绝</code></div>
+<div>· <code>部署：边界 / DMZ 前后 / 主机防火墙</code></div>
+<div>· <code>原则：默认拒绝 + 显式允许 + 规则审计</code></div>
+</div>
+<div class="note"><b>要点提示：</b>ACL 顺序决定结果；写规则时先具体后宽泛，末尾保留拒绝全部。</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Detecting Network Attacks <span class="cn">/ 检测网络攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.5.A, 3.5.B, 3.5.C, 3.5.D, 3.5.E</code> ·  <code>3.5.A.1–3.5.E.7</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别自动化检测工具，理解 AI 在威胁检测中的作用，并能选择、评估检测方法并通过日志识别攻击迹象。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>检测工具：IDS（入侵检测系统，告警）、IPS（入侵防御系统，可主动阻断）、NDR（网络检测与响应）、SIEM（集中日志关联分析）。</li>
+<li>AI 可关联多源遥测、建立行为基线，提升检测速度并降低漏报，但需防范误报与对抗攻击。</li>
+<li>检测方法选择依据：覆盖范围、误报率、部署成本、对加密流量的可见性；评估影响需权衡安全收益与业务中断。</li>
+<li>日志分析：从防火墙、IDS、服务器日志中找异常，如端口扫描、异常流量峰值、失败连接、已知恶意 IP。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>网络检测工具形成分层体系。IDS 被动监听并告警，IPS 串联在链路上能实时阻断，SIEM 把防火墙、主机、应用的日志集中关联，从散点中拼出攻击链。AI 与机器学习让检测从「匹配已知签名」扩展到「发现未知异常」（参见 1.5），能识别横向移动、数据外传等行为。Scenario 3B 要求推荐一组检测控制并说明其影响。</p>
+<p>选检测方法要权衡：基于签名的检测精确、误报低，但看不见新攻击；基于异常的检测能发现未知威胁，却容易误报。加密流量让传统检测失去可见性，需在端点或解密后分析。评估影响既看检测率，也看误报的处置成本与业务中断。日志分析是落地技能：大量 SYN 包来自单一 IP 可能是端口扫描，内网主机突然大量外传可能是数据外泄。易混点：IDS 只告警不阻断，IPS 才阻断；告警不等于攻击，需结合证据研判。典型考法给出日志片段，要求识别迹象、选择工具并评估误报影响。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>检测工具：IDS / IPS / NDR / SIEM</code></div>
+<div>· <code>AI 检测：行为基线 + 多源关联；风险：误报与对抗</code></div>
+<div>· <code>签名检测 vs 异常检测：精确 vs 覆盖面</code></div>
+<div>· <code>日志迹象：端口扫描 / 流量峰值 / 恶意 IP / 失败连接</code></div>
+</div>
+<div class="note"><b>要点提示：</b>IDS 告警、IPS 阻断——一字之差是高频考点。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>ARP Poisoning</b></td><td>ARP 欺骗</td><td>伪造 ARP 应答污染地址解析表，把流量重定向到攻击者，形成中间人攻击。</td></tr>
+<tr><td class="en"><b>MAC Flooding</b></td><td>MAC 泛洪</td><td>向交换机灌入大量伪造 MAC 帧耗尽 CAM 表，使其退化为广播以利嗅探。</td></tr>
+<tr><td class="en"><b>Sniffing</b></td><td>嗅探</td><td>捕获传输中数据并复制记录，又称 eavesdropping（窃听）。</td></tr>
+<tr><td class="en"><b>Man-in-the-Middle</b></td><td>中间人攻击</td><td>攻击者秘密中继或篡改双方通信，使双方误以为在直接对话。</td></tr>
+<tr><td class="en"><b>VLAN</b></td><td>虚拟局域网</td><td>在逻辑上划分广播域，限制广播流量与横向移动。</td></tr>
+<tr><td class="en"><b>DMZ</b></td><td>隔离区</td><td>放置对外服务器、位于内外网之间的缓冲区，隔离外部访问与内网。</td></tr>
+<tr><td class="en"><b>Firewall</b></td><td>防火墙</td><td>按规则控制网络流量的设备或软件，类型有包过滤、状态检测、代理与 NGFW。</td></tr>
+<tr><td class="en"><b>Access Control List (ACL)</b></td><td>访问控制列表</td><td>自上而下匹配的放行或拒绝规则集，决定哪些流量可通过。</td></tr>
+<tr><td class="en"><b>IDS</b></td><td>入侵检测系统</td><td>被动监测并告警的检测系统，区别于可主动阻断的 IPS。</td></tr>
+<tr><td class="en"><b>IPS</b></td><td>入侵防御系统</td><td>串联于链路、能实时阻断可疑流量的系统。</td></tr>
+<tr><td class="en"><b>SIEM</b></td><td>安全信息与事件管理</td><td>集中收集并关联多源日志以发现攻击的平台。</td></tr>
+<tr><td class="en"><b>WPA2/WPA3</b></td><td>Wi-Fi 安全协议</td><td>无线加密认证标准，应禁用老旧不安全的 WEP 与 WPA-TKIP。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 见技能类别权重</span>
+<h2>Securing Devices<span class="cn">设备安全</span></h2>
+<p class="unit-meta">建议课时 ~21 课时 · 官方选择题权重 见技能类别权重 · 共 4 个 Topic</p>
+<p class="unit-intro">本单元把视角收窄到「设备」本身：服务器、个人电脑、手持设备、嵌入式与 IoT 设备。4.1 先分类设备并识别恶意软件类型与漏洞；4.2 深入认证——口令为何要哈希与加盐、口令攻击如何得手、认证类型如何判断、如何配置安全登录；4.3 讲设备防护：管理控制、反恶意软件、补丁更新与主机防火墙；4.4 讲设备层检测，尤其是认证日志与失陷指标（IoC）分析。核心认识是「设备是攻击的最终落点」，网络防护再好，一台未打补丁或弱口令的设备也能成为突破口。Scenario 4A–4C 围绕联网农机、认证配置与日志分析。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Device Vulnerabilities and Attacks</td><td>设备漏洞与攻击</td><td><code>4.1.A, 4.1.B, 4.1.C, 4.1.D</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Authentication</td><td>认证</td><td><code>4.2.A, 4.2.B, 4.2.C, 4.2.D</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Protecting Devices</td><td>保护设备</td><td><code>4.3.A, 4.3.B, 4.3.C, 4.3.D</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Detecting Attacks on Devices</td><td>检测针对设备的攻击</td><td><code>4.4.A, 4.4.B, 4.4.C, 4.4.D</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Device Vulnerabilities and Attacks <span class="cn">/ 设备漏洞与攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.1.A, 4.1.B, 4.1.C, 4.1.D</code> ·  <code>4.1.A.1–4.1.D.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别计算设备类型与恶意软件类型，解释对手如何利用设备漏洞，并评估记录设备风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>设备类型：服务器（提供 DNS/DHCP/FTP 等服务）、个人电脑（台式或笔记本）、手持设备（平板、手机、可穿戴）、嵌入式与 IoT 设备。</li>
+<li>恶意软件类型：病毒、蠕虫、特洛伊木马、勒索软件、间谍软件、广告软件、rootkit、僵尸程序（bot）。</li>
+<li>设备漏洞：未打补丁的系统、弱口令、不必要的开放端口与服务、默认配置、缺乏权限隔离。</li>
+<li>IoT 设备常算力弱、难打补丁、默认口令通用，成为 botnet 的重要成员。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>设备是攻击的最终落点，先要认识其多样性。服务器通常性能与存储更强，提供 DNS、DHCP、FTP 等服务，一旦失陷影响面广；个人电脑是日常终端；手持设备便携、常连公共网络；嵌入式与 IoT 设备（联网汽车、传感器、农机）算力有限、生命周期长、补丁困难，安全风险突出。恶意软件形态各异：病毒依附文件随宿主传播，蠕虫能自我复制横向扩散，木马伪装成正常软件诱骗安装，勒索软件加密文件索要赎金，rootkit 隐藏自身以长期驻留。</p>
+<p>对手利用设备漏洞的路径清晰：未修补的系统有已知漏洞可直接利用，弱口令让远程登录轻易得手，多余的开放端口与服务扩大攻击面，默认口令与配置更是「送钥匙」。Scenario 4A 要求研究对手如何利用联网农机，并写风险评估报告。易混点：病毒需要宿主并靠人触发传播，蠕虫可自主传播——这是常考区分；木马不自我复制，靠伪装诱导。典型考法给出设备清单与漏洞描述，要求分类设备、判断恶意软件类型、解释攻击链并给出风险排序。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>设备：服务器 / 个人电脑 / 手持 / 嵌入式与 IoT</code></div>
+<div>· <code>恶意软件：病毒 / 蠕虫 / 木马 / 勒索 / 间谍 / rootkit / bot</code></div>
+<div>· <code>漏洞：未打补丁 / 弱口令 / 多余端口 / 默认配置</code></div>
+<div>· <code>IoT 特点：算力弱 / 难更新 / 默认口令，易成 botnet</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Authentication <span class="cn">/ 认证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.2.A, 4.2.B, 4.2.C, 4.2.D</code> ·  <code>4.2.A.1–4.2.D.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释口令哈希的用途，理解口令攻击机制，能判断认证类型并配置更安全的登录设置。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>哈希（hash/校验和/消息摘要）是单向函数，把口令变成固定长度摘要；系统存哈希而非明文，泄露哈希也无法直接还原口令。</li>
+<li>加盐（salt）为每个用户附加随机比特再哈希，使相同口令产生不同哈希，挫败彩虹表攻击。</li>
+<li>口令攻击：暴力破解、字典攻击、彩虹表、口令喷洒（password spraying）、凭据填充。</li>
+<li>认证类型：你知道的（口令/PIN）、你拥有的（令牌/智能卡/手机）、你本身的（生物特征）；MFA 组合两类以上。</li>
+<li>安全登录配置：账户锁定策略、口令长度与复杂度、尝试次数限制、MFA、登录日志。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>口令认证的基石是「永不存明文」。系统保存口令的哈希值，登录时对输入重新计算哈希并比对——由于哈希单向，即使数据库泄露，攻击者也拿不到原始口令。但仅哈希还不够：攻击者可用彩虹表（常见口令的预计算哈希）反查，或对泄露哈希离线暴力猜测。加盐为每个口令附加一段随机值再哈希，使相同口令的哈希各不相同，彩虹表失效；慢哈希函数（如 bcrypt）进一步拖慢猜测速度。Scenario 4B 要求配置口令与账户锁定策略。</p>
+<p>认证按因素分三类：知识因素（口令、PIN）、持有因素（令牌、智能卡、手机验证码）、固有因素（指纹、人脸等生物特征）。单因素口令再强也可能被钓鱼或复用攻破，MFA 要求至少两类因素，即使口令泄露也能挡住多数攻击。口令喷洒用少量常见口令尝试大量账号以避开锁定阈值，故需配合 MFA 与异常检测。易混点：认证（验证「你是谁」）不同于授权（决定「你能做什么」）；哈希不可逆、无密钥，加密可逆、需密钥。典型考法给出哈希值与登录日志，要求解释为何加盐、判断攻击类型并给出加固配置。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>哈希：单向、定长、存摘要不存明文；加盐挫败彩虹表</code></div>
+<div>· <code>口令攻击：暴力 / 字典 / 彩虹表 / 喷洒 / 填充</code></div>
+<div>· <code>认证三因素：知识 / 持有 / 固有；MFA 组合两类以上</code></div>
+<div>· <code>认证 vs 授权；哈希 vs 加密（可逆性与密钥）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>认证（你是谁）不等于授权（你能做什么），哈希不等于加密——两组高频易混点。</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Protecting Devices <span class="cn">/ 保护设备</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.3.A, 4.3.B, 4.3.C, 4.3.D</code> ·  <code>4.3.A.1–4.3.D.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别设备管理控制，理解反恶意软件与补丁更新的作用，并能配置主机防火墙。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>设备管理控制：资产清单、安全基线、补丁管理流程、软件白名单、远程擦除与移动设备管理（MDM）。</li>
+<li>反恶意软件：基于特征（签名）检测已知威胁，基于行为或启发式检测未知威胁，需定期更新特征库并扫描。</li>
+<li>及时更新操作系统与应用补丁可封堵已知漏洞，缩短暴露窗口；启用自动更新。</li>
+<li>主机防火墙（host-based firewall）按规则控制单机进站或出站流量，是网络防火墙之外的最后一道防线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>设备防护是纵深防御在单机上的体现。管理层面先要有资产清单与统一的安全基线，规定哪些软件可装、哪些端口可开；移动设备管理（MDM）能远程擦除丢失设备上的数据。反恶意软件靠签名匹配已知病毒，靠行为与启发式发现可疑动作（如勒索软件批量加密文件），因此必须持续更新特征库。补丁管理尤为关键：多数成功入侵利用的是早已存在、厂商已发布补丁的漏洞，及时更新能关闭这扇「没锁的门」。</p>
+<p>主机防火墙把防护延伸到每台设备：即使攻击者进入内网，仍能阻止未授权端口访问与异常出站连接。配置时默认拒绝进站、只开放必需服务，并限制出站以遏制数据外泄。Scenario 4A 要求为联网农机提出缓解策略。易混点：反恶意软件并非万能，它基于已知特征与行为，对零日与无文件攻击可能无效，所以补丁、最小权限与备份同样重要；主机防火墙保护单台设备，网络防火墙保护整段网络。典型考法给出设备配置，要求指出缺失的防护措施并说明理由。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>管理控制：资产清单 / 基线 / MDM / 远程擦除</code></div>
+<div>· <code>反恶意软件：签名检测 + 行为启发式 + 特征库更新</code></div>
+<div>· <code>补丁管理：封堵已知漏洞、缩短暴露窗口</code></div>
+<div>· <code>主机防火墙：默认拒绝进站 + 限制出站 + 规则审计</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Detecting Attacks on Devices <span class="cn">/ 检测针对设备的攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.4.A, 4.4.B, 4.4.C, 4.4.D</code> ·  <code>4.4.A.1–4.4.D.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释如何检测设备攻击，确定检测控制，评估检测影响，并通过日志识别口令攻击迹象。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>设备检测信号：异常进程、CPU 或内存占用飙升、意外的出站连接、新账户创建、权限提升、文件被批量修改。</li>
+<li>检测控制：主机 IDS（HIDS）、端点检测与响应（EDR）、日志集中化、文件完整性监控（FIM）、告警阈值。</li>
+<li>失陷指标 IoC（indicator of compromise）：恶意 IP 或域名、异常哈希、可疑账户、异常时间的行为。</li>
+<li>认证日志分析：失败登录次数、锁定事件、异地登录、非工作时间活动，可识别口令攻击。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>设备层的检测关注「单机是否已被攻陷」。HIDS/EDR 监控进程行为、文件完整性与网络连接，发现勒索软件加密文件、可疑进程外连等迹象；文件完整性监控（FIM）比对关键文件的哈希，一旦被篡改即告警。认证日志是另一富矿：连续失败登录指向暴力破解，大量账号被低频率尝试指向口令喷洒，凌晨三点的成功登录则可能是失陷。Scenario 4C 要求审阅制造网络设备的认证日志、识别 IoC 并提交报告。</p>
+<p>评估检测方法的效果要平衡检测率与误报成本：过于敏感的阈值会让管理员淹没在告警中，反而漏掉真实事件；过于宽松则放过攻击。IoC 的价值在于可共享、可自动化——一旦发现恶意哈希或 IP，可在全网检索与封禁。易混点：IoC 是「已经发生的痕迹」，与用于预防的威胁情报（攻击前的指标）相关但不同；检测控制发现攻击，但不能替代响应——发现后需隔离、取证、清除与恢复。典型考法给出认证日志片段，要求识别攻击类型、列出 IoC、评估检测影响并提出响应步骤。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>检测信号：异常进程 / 资源飙升 / 外连 / 提权 / 文件篡改</code></div>
+<div>· <code>检测控制：HIDS / EDR / 日志集中 / FIM / 阈值</code></div>
+<div>· <code>IoC：恶意 IP/域名 / 哈希 / 异常账户 / 异常时间</code></div>
+<div>· <code>认证日志：失败次数 / 锁定 / 异地 / 非工作时间</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Malware</b></td><td>恶意软件</td><td>病毒、蠕虫、木马、勒索软件等旨在损害系统或窃取数据的软件。</td></tr>
+<tr><td class="en"><b>Ransomware</b></td><td>勒索软件</td><td>加密受害者文件并索要赎金才解锁的恶意软件。</td></tr>
+<tr><td class="en"><b>Rootkit</b></td><td>根工具包</td><td>用于隐藏自身与活动、实现长期驻留的恶意工具集。</td></tr>
+<tr><td class="en"><b>Hash</b></td><td>哈希</td><td>单向函数生成的定长摘要，用于验证完整性；存口令应存加盐哈希。</td></tr>
+<tr><td class="en"><b>Salt</b></td><td>盐</td><td>为每个口令附加的随机比特，使相同口令哈希不同，挫败彩虹表。</td></tr>
+<tr><td class="en"><b>Rainbow Table</b></td><td>彩虹表</td><td>常见口令的预计算哈希表，用于反查未加盐的口令哈希。</td></tr>
+<tr><td class="en"><b>MFA</b></td><td>多因素认证</td><td>结合两类以上认证因素（知识、持有、固有）的认证方式，显著提升安全性。</td></tr>
+<tr><td class="en"><b>Authentication</b></td><td>认证</td><td>验证实体身份的过程，区别于决定权限的授权（authorization）。</td></tr>
+<tr><td class="en"><b>Least Privilege</b></td><td>最小权限</td><td>只授予完成工作所必需的最少访问权限。</td></tr>
+<tr><td class="en"><b>Patch Management</b></td><td>补丁管理</td><td>及时为系统与应用安装补丁以封堵已知漏洞的流程。</td></tr>
+<tr><td class="en"><b>Host-based Firewall</b></td><td>主机防火墙</td><td>运行于单台设备、控制其进出站流量的最后一道防线。</td></tr>
+<tr><td class="en"><b>IoC</b></td><td>失陷指标</td><td>表明系统已被攻陷的痕迹，如恶意 IP、异常哈希、可疑账户。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 见技能类别权重</span>
+<h2>Securing Applications and Data<span class="cn">应用与数据安全</span></h2>
+<p class="unit-meta">建议课时 ~21 课时 · 官方选择题权重 见技能类别权重 · 共 6 个 Topic</p>
+<p class="unit-intro">本单元是课程的技术高峰，聚焦「应用与数据」这一最内层资产。5.1 识别应用与文件漏洞（未加密文件、过高权限、弱访问控制）及注入攻击；5.2 讲数据状态与分类如何影响防护、管理控制，以及 DAC/RBAC/RuBAC/MAC 访问控制模型与 Linux 权限配置；5.3、5.4 讲密码学——对称加密（AES）与非对称加密（公钥或私钥、RSA、密钥长度）；5.5 讲安全设计与默认安全、输入净化；5.6 讲数据与应用攻击的检测，含哈希校验文件完整性。CIA 三要素与最小权限在这里得到最集中的体现。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Application and Data Vulnerabilities and Attacks</td><td>应用与数据漏洞及攻击</td><td><code>5.1.A, 5.1.B, 5.1.C</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Protecting Applications and Data: Managerial Controls and Access Controls</td><td>保护应用与数据：管理控制与访问控制</td><td><code>5.2.A, 5.2.B, 5.2.C, 5.2.D</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Protecting Stored Data with Cryptography</td><td>用密码学保护存储数据</td><td><code>5.3.A, 5.3.B</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Asymmetric Cryptography</td><td>非对称加密</td><td><code>5.4.A, 5.4.B, 5.4.C</code></td></tr>
+<tr><td><a href="#t5-5-5">5.5</a></td><td class="en">Protecting Applications</td><td>保护应用</td><td><code>5.5.A, 5.5.B</code></td></tr>
+<tr><td><a href="#t5-5-6">5.6</a></td><td class="en">Detecting Attacks on Data and Applications</td><td>检测针对数据与应用的攻击</td><td><code>5.6.A, 5.6.B, 5.6.C, 5.6.D, 5.6.E</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Application and Data Vulnerabilities and Attacks <span class="cn">/ 应用与数据漏洞及攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.1.A, 5.1.B, 5.1.C</code> ·  <code>5.1.A.1–5.1.C.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释对手如何利用应用与文件漏洞，说明应用攻击的机制，并评估记录相关风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>文件与数据漏洞：未加密文件一旦被访问即可读取；权限配置过宽使用户可查看甚至修改文件。</li>
+<li>权限提升：普通用户若被授予管理员权限，其账号一旦失陷，攻击者即获得更高权限。</li>
+<li>应用攻击机制：SQL 注入、跨站脚本（XSS）、缓冲区溢出、跨站请求伪造（CSRF）等利用输入处理缺陷。</li>
+<li>Web 应用运行在服务器上、经网络访问，暴露面更大；风险评估需识别资产、威胁、漏洞并记录。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>应用与数据层的漏洞直接威胁 CIA。未加密的文件只要能访问就能读取；管理员账户拥有系统设置的全面控制，若普通用户被赋予管理员权限，一次账号失陷就等于把整个系统交给攻击者；弱访问控制让大量用户能查看甚至编辑本不该碰的文件。应用本身是「可执行的数据」，Web 应用运行在服务器上、经网络被访问，暴露面尤其大。注入攻击把恶意输入拼进命令或查询，使应用执行非预期的操作。</p>
+<p>典型攻击机制要记牢：SQL 注入通过表单输入改变数据库查询逻辑，可绕过登录或拖库；XSS 把脚本注入网页，在他人浏览器执行以窃取会话；缓冲区溢出向固定长度缓冲区写入超长数据，覆盖相邻内存以执行恶意代码。易混点：SQL 注入针对服务器端数据库，XSS 针对客户端浏览器，CSRF 则冒用已登录用户的身份发起请求——三者都源于「不信任输入」。典型考法给出一段含异常输入的日志或代码片段，要求判断攻击类型、解释机制并给出修复方向（参数化查询、输入净化、最小权限）。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>数据漏洞：未加密 / 权限过宽 / 权限提升</code></div>
+<div>· <code>应用攻击：SQL 注入 / XSS / 缓冲区溢出 / CSRF</code></div>
+<div>· <code>Web 应用：服务器端运行 + 网络暴露面大</code></div>
+<div>· <code>修复方向：参数化查询 / 输入净化 / 最小权限</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Protecting Applications and Data: Managerial Controls and Access Controls <span class="cn">/ 保护应用与数据：管理控制与访问控制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.2.A, 5.2.B, 5.2.C, 5.2.D</code> ·  <code>5.2.A.1–5.2.D.7</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明数据状态与分类如何影响防护，识别管理控制，选择访问控制模型，并配置 Linux 权限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>数据状态：静态（at rest）、传输中（in transit）、使用中（in use）；分类（公开、内部、机密、受限）决定防护强度。</li>
+<li>管理控制：数据分类政策、保留与处置策略、培训、备份与恢复、访问控制评审。</li>
+<li>访问控制模型：DAC（所有者自主授权）、RBAC（按角色）、RuBAC（按规则，如仅工作时间）、MAC（强制，基于安全级别）。</li>
+<li>Bell-LaPadula 模型（MAC）：简单安全属性「不可向上读」、星属性「不可向下写」，合称 write up, read down（WURD）。</li>
+<li>Linux 权限：读 r、写 w、执行 x，按所有者、组、其他三类主体设置，如 rwxr-xr--；最小权限原则贯穿始终。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>保护数据先要「分级分类」。静态数据（存储在磁盘或数据库）、传输中数据（网络上）、使用中数据（内存中）面临不同威胁，防护手段也不同——存储靠加密与访问控制，传输靠 TLS，使用中则需内存保护。数据的分类（公开、内部、机密、受限）直接决定防护等级与访问范围。访问控制模型提供授权逻辑：DAC 让文件所有者自行决定谁能访问，灵活但松散；RBAC 按角色（如「会计」）授权，便于管理；RuBAC 叠加规则（如禁止工作时间外访问）；MAC 由管理员按安全级别强制规定。</p>
+<p>Bell-LaPadula 是 MAC 的经典模型，强调机密性：「不可向上读」防止低级别主体看到高级别信息，「不可向下写」防止高级别信息流向低级别，合称 write up, read down。在 Linux 中，权限用 rwx 三位表示，分别赋给所有者、组与其他用户；例如 rwxr-xr-- 表示所有者可读写执行、组可读执行、其他只读。Scenario 5A 要求配置文件与目录的访问控制。易混点：DAC 中所有者可转授权、管理员可覆盖，MAC 则连所有者也不能随意改；认证是验证身份，授权（访问控制）是决定权限。典型考法给出场景，要求选择合适模型并解读或设置 Linux 权限字符串。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>数据状态：静态 / 传输中 / 使用中；分类决定防护等级</code></div>
+<div>· <code>模型：DAC / RBAC / RuBAC / MAC；最小权限</code></div>
+<div>· <code>Bell-LaPadula：不可向上读、不可向下写（WURD）</code></div>
+<div>· <code>Linux：rwx × 所有者/组/其他，如 rwxr-xr--</code></div>
+</div>
+<div class="note"><b>要点提示：</b>DAC 可转授权、MAC 不可——配合 Bell-LaPadula 的 WURD 是高频考点。</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Protecting Stored Data with Cryptography <span class="cn">/ 用密码学保护存储数据</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.3.A, 5.3.B</code> ·  <code>5.3.A.1–5.3.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释加密如何保护文件，并能运用对称加密算法加解密数据。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>加密把明文（plaintext）经算法与密钥变成密文（ciphertext），只有持密钥者能解密，保障机密性。</li>
+<li>对称加密加解密用同一把密钥；常见算法 AES（高级加密标准），支持 128、192、256 位密钥，密钥越长越安全。</li>
+<li>AES 是分组密码（block cipher），密钥长度与模式影响安全性；WPA2 无线也用 AES。</li>
+<li>加密保护静态数据，但密钥管理是关键——密钥丢失则数据不可恢复，密钥泄露则加密失效。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>加密是保护静态数据的最后防线：即使攻击者拿到硬盘或文件，没有密钥也只能看到乱码。对称加密用同一把密钥加密与解密，速度快，适合大文件。AES 是当前事实标准，取代了老旧的 DES；它支持 128、192、256 位密钥，AES-256 比 AES-128 更难被暴力破解。AES 属于分组密码，按固定大小的分块处理数据，配合不同的工作模式。加密也用于无线（WPA2 的 AES）与通信（TLS 中的对称会话）。</p>
+<p>使用对称加密的最大挑战是「密钥分发与保管」：通信双方必须事先安全共享同一密钥，规模一大就难以管理（这正是 5.4 非对称加密要解决的问题）；密钥一旦丢失，密文几乎无法恢复，一旦泄露，加密形同虚设。易混点：加密（可逆，需密钥）与哈希（不可逆，用于完整性验证）目的不同——加密保机密性，哈希保完整性；编码或 Base64 不是加密，没有密钥即可还原。典型考法要求比较 AES-128 与 AES-256 的强度、说明对称加密的密钥分发难题，或给出场景判断该用加密还是哈希。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>加密：明文 + 算法 + 密钥 → 密文；保障机密性</code></div>
+<div>· <code>对称加密：加解密同密钥；AES-128/192/256，越长越强</code></div>
+<div>· <code>AES 分组密码；用于文件、WPA2、TLS 会话</code></div>
+<div>· <code>密钥管理是软肋；加密不同于哈希、编码</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>Asymmetric Cryptography <span class="cn">/ 非对称加密</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.4.A, 5.4.B, 5.4.C</code> ·  <code>5.4.A.1–5.4.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>能判断收发加密数据应使用哪把密钥，解释密钥长度对安全性的影响，并运用非对称算法加解密。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>非对称加密使用密钥对：公钥（public key）公开分发，私钥（private key）由所有者严格保密；两把密钥数学相关但不能互推。</li>
+<li>发送保密消息：用接收方的公钥加密，只有持对应私钥的接收方能解密；反之用私钥签名、公钥可验证身份。</li>
+<li>常见算法 RSA；密钥长度决定抗暴破强度，RSA-4096 比 RSA-2048 更安全。</li>
+<li>非对称加密解决了对称加密的密钥分发难题，但计算开销大，常与对称加密混合使用，如 TLS。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>非对称加密用一对数学相关的密钥破解了「密钥如何安全送达」的难题：公钥可以随意公开，私钥绝不外泄。若 Alice 要给 Bob 发密信，她用 Bob 的公钥加密，密文只有持 Bob 私钥的人能解开；即便被截获，没有私钥也无法读取。反过来，用私钥对消息签名、对方用公钥验证，就能确认发送者身份且未被篡改，这构成了数字签名的基础。常见算法 RSA 的安全性基于大数分解的计算难度。Scenario 5B 要求生成密钥对、加密发送并解密收到消息。</p>
+<p>密钥长度直接决定安全强度：RSA-4096 比 RSA-2048 更难暴破，但运算更慢。实际系统多采用混合方案——用非对称加密安全交换临时对称会话密钥，后续大量数据用对称加密高速传输，兼顾安全与效率。易混点：公钥加密、私钥解密用于「保密」；私钥签名、公钥验证用于「认证与完整性」，方向不可混用；公钥与私钥数学相关但无法互推；对称与非对称密钥位数也不能直接比较（AES-256 与 RSA-2048 强度大致相当）。典型考法给出收发场景，要求指出该用谁的哪把密钥。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>密钥对：公钥公开 / 私钥保密，数学相关不可互推</code></div>
+<div>· <code>保密：接收方公钥加密 → 其私钥解密；签名则反向</code></div>
+<div>· <code>RSA；密钥越长越强：RSA-4096 强于 RSA-2048</code></div>
+<div>· <code>混合加密：非对称交换会话密钥 + 对称传数据</code></div>
+</div>
+<div class="note"><b>要点提示：</b>保密用对方公钥加密，签名用自己私钥；两个方向别混。</div>
+</div></article>
+<article class="topic" id="t5-5-5">
+<header><span class="tno">TOPIC 5.5</span><h3>Protecting Applications <span class="cn">/ 保护应用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.5.A, 5.5.B</code> ·  <code>5.5.A.1–5.5.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别安全设计与默认安全原则，并解释输入净化如何保护应用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>安全设计（secure by design）：在需求与架构阶段就考虑安全，如最小权限、纵深防御、失效安全（fail-safe defaults）。</li>
+<li>默认安全（security by default）：开箱即用即为安全配置——默认拒绝、最小权限、关闭不必要服务、强制改默认口令。</li>
+<li>输入净化（input sanitization）：对用户输入做验证、转义与过滤，防止 SQL 注入、XSS；采用参数化查询、白名单校验。</li>
+<li>其它实践：输出编码、错误信息最小化、及时打补丁、代码审查与安全测试。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>应用安全要从「设计源头」抓起。安全设计（secure by design）意味着在写第一行代码前就把威胁纳入架构：默认拒绝而非默认允许、功能按最小权限运行、每一层都设防（纵深防御）、出错时进入安全状态。默认安全（security by default）要求产品开箱即安全：不开放多余端口、强制修改默认口令、默认启用认证与加密，而不是把安全当作用户可选的附加项。许多 IoT 设备之所以成为 botnet 成员，正是因为出厂默认口令且用户不改。</p>
+<p>输入净化是抵御注入类攻击的关键防线：永远不信任用户输入，对输入做类型、长度、格式验证，用白名单而非黑名单，对进入 SQL 查询、HTML 页面、系统命令的数据做参数化或转义。参数化查询让数据与代码分离，从根本上阻止 SQL 注入；输出编码防止 XSS 在浏览器执行。易混点：黑名单容易被绕过，白名单更可靠；净化须在服务端执行，客户端校验只是用户体验，不能当安全边界。典型考法给出有漏洞的代码或表单，要求指出风险并给出净化或参数化方案。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>安全设计：最小权限 / 纵深防御 / 失效安全默认</code></div>
+<div>· <code>默认安全：默认拒绝 / 关多余服务 / 强制改口令</code></div>
+<div>· <code>输入净化：白名单校验 / 转义 / 参数化查询</code></div>
+<div>· <code>客户端校验不能替代服务端净化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-6">
+<header><span class="tno">TOPIC 5.6</span><h3>Detecting Attacks on Data and Applications <span class="cn">/ 检测针对数据与应用的攻击</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.6.A, 5.6.B, 5.6.C, 5.6.D, 5.6.E</code> ·  <code>5.6.A.1–5.6.E.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释如何检测数据攻击，确定检测控制，评估检测影响，并通过哈希与日志识别攻击与文件改动。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>数据攻击迹象：异常的大量读取或下载、敏感文件被批量访问或外传、数据库查询异常、权限被改动。</li>
+<li>检测控制：数据库活动监控（DAM）、文件完整性监控（FIM）、WAF（Web 应用防火墙）、日志审计、DLP（数据防泄漏）。</li>
+<li>哈希校验文件完整性：重新计算文件哈希并与已知基线比对，若不一致说明文件被改动（对应 LO 5.6.D）。</li>
+<li>应用日志分析：识别注入特征（异常 SQL 片段、脚本标签）、失败登录、异常请求频率等 IoC。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>数据与应用层的检测聚焦「机密性、完整性是否被破坏」。大量读取敏感文件、异常数据库导出、非工作时间的批量下载，都可能是数据外泄信号；WAF 能识别并阻断 SQL 注入、XSS 等针对 Web 应用的攻击模式；数据库活动监控（DAM）审计谁在何时查询了什么。文件完整性监控（FIM）通过对关键文件重新计算哈希并与可信基线比对，一旦发现不一致即说明文件被篡改——这正是哈希「验证完整性」的典型应用。</p>
+<p>评估检测方法的效果同样要权衡：WAF 规则过严会误拦正常请求，过松则放过攻击；日志量巨大需要集中化与关联分析才能发现信号。哈希校验虽能发现改动，却无法说明「谁改的、何时改的」，需配合日志取证。易混点：哈希用于完整性（文件是否被改），加密用于机密性（内容是否被看），二者用途不同；FIM 发现篡改属于检测，而备份恢复属于响应与恢复。典型考法给出日志与文件哈希，要求判断是否有攻击、识别被改动的文件、评估检测影响并提出响应建议。</p>
+</div>
+<div class="figure"><b>关键概念与防护措施 / Key Concepts &amp; Controls</b>
+<div>· <code>检测控制：DAM / FIM / WAF / 日志审计 / DLP</code></div>
+<div>· <code>哈希校验完整性：重算哈希 vs 基线，不一致即被改动</code></div>
+<div>· <code>日志 IoC：注入特征 / 异常查询 / 高频请求 / 非工作时间</code></div>
+<div>· <code>哈希保完整性 vs 加密保机密性；检测 vs 响应恢复</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Symmetric Encryption</b></td><td>对称加密</td><td>加解密用同一密钥，算法如 AES，速度快、适合大文件。</td></tr>
+<tr><td class="en"><b>Asymmetric Encryption</b></td><td>非对称加密</td><td>使用公钥或私钥对，解决密钥分发难题，算法如 RSA。</td></tr>
+<tr><td class="en"><b>Public Key</b></td><td>公钥</td><td>可公开分发的密钥，用于加密给持有者的消息或验证其签名。</td></tr>
+<tr><td class="en"><b>Private Key</b></td><td>私钥</td><td>必须由所有者保密的密钥，用于解密或签名。</td></tr>
+<tr><td class="en"><b>AES</b></td><td>高级加密标准</td><td>对称分组密码，支持 128、192、256 位密钥，密钥越长越强。</td></tr>
+<tr><td class="en"><b>RSA</b></td><td>RSA 算法</td><td>基于大数分解难度的非对称算法，常见 2048 或 4096 位密钥。</td></tr>
+<tr><td class="en"><b>Access Control Model</b></td><td>访问控制模型</td><td>决定主体如何访问客体的规则框架，如 DAC、RBAC、MAC。</td></tr>
+<tr><td class="en"><b>DAC</b></td><td>自主访问控制</td><td>资源所有者可自行决定并转授他人访问权限，较灵活。</td></tr>
+<tr><td class="en"><b>RBAC</b></td><td>基于角色的访问控制</td><td>按用户角色（如会计）授予权限，便于集中管理。</td></tr>
+<tr><td class="en"><b>MAC</b></td><td>强制访问控制</td><td>由管理员按安全级别强制规定访问，Bell-LaPadula 是其经典模型。</td></tr>
+<tr><td class="en"><b>SQL Injection</b></td><td>SQL 注入</td><td>把恶意输入拼入数据库查询以改变其逻辑，可用参数化查询防范。</td></tr>
+<tr><td class="en"><b>Input Sanitization</b></td><td>输入净化</td><td>对用户输入做验证、转义与白名单过滤，防止注入类攻击。</td></tr>
+<tr><td class="en"><b>Data Classification</b></td><td>数据分类</td><td>按敏感程度（公开、内部、机密、受限）分级，决定防护强度。</td></tr>
+<tr><td class="en"><b>File Integrity Monitoring</b></td><td>文件完整性监控</td><td>通过比对文件哈希检测关键文件是否被篡改。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的 5 个单元、24 个 Topic、官方英文标题与 LO 编号组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. LO/EK 从 PDF 正则提取可能有个别不完整。</strong>本册 LO 依据 CED「Unit at a Glance」表与 Topic 页逐条核对，EK 区间按正则提取的子项首尾摘录（如 1.1.A.1–1.1.C.3）；PDF 抽取可能存在个别编号缺失或断行，故个别 EK 区间未必涵盖该 Topic 下每一条子项，编号以官方 CED 原文为准。<br><br>
+<strong>2. Scenario Connections 未逐条展开。</strong>CED 为每个 Topic 关联了场景连接（1A–1E、2A、3A–3C、4A–4C、5A–5B 等），本册仅在相关 Topic 的详解中提及关联场景名称与任务要点，未把每个 Scenario 的全文、设问与教学建议逐条收录。<br><br>
+<strong>3. 官方术语表未全文收录。</strong>本册每单元末提供 8–14 条核心术语（全书 60 余条），为教学性选录，并非 CED 附录 Glossary 的逐词全文翻译；官方 Glossary 的完整词条与定义未纳入。<br><br>
+<strong>4. 样题与评分细则未收录。</strong>CED 附带的 Sample Exam Questions（选择题样题、Device Security Analysis 样题）与 Scoring Guidelines / 评分细则未纳入；考试结构、时长、权重与 FRQ 题型名称已按 Exam Overview 原文录入，但具体题目与评分标准未提供。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名与 LO/EK 编号已逐条并列，请以英文为准。<br><br>
+<strong>6. 权重按技能类别而非单元。</strong>本 CED 的考试权重按三大 Skill Category（Analyze Risk / Mitigate Risk / Detect Attacks 各 25–40%）给出，并不按单元分配，因此各单元权重栏统一标注「见技能类别权重」，未臆造单元百分比。<br><br>
+<strong>7. 版本说明。</strong>AP Cybersecurity 为 College Board 新增课程，本册依据 Effective Fall 2026、V.1 版 CED（5 单元、24 Topic、考试 2 小时 10 分钟）整理；若官方后续版本调整框架或考试结构，请以最新 CED 原文为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Cybersecurity · 依据 College Board《AP® Cybersecurity Course and Exam Description》（Effective Fall 2026，V.1）整理</footer>
+</body>
+</html>

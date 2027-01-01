@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 英语文学与写作逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP English Literature and Composition · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® English Literature and Composition<br>Course and Exam Description》（V.1，© 2024）整理<br>共 9 个单元（体裁三轮循环）· 36 个学习主题 · 6 大 Big Idea · 英语文学分析与写作</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与体裁权重</a><a href="#practice">课程技能 / Course Skills</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 短篇小说 I</a>
+<a class="sub" href="#t1-1-1">1.1 人物</a>
+<a class="sub" href="#t1-1-2">1.2 场景</a>
+<a class="sub" href="#t1-1-3">1.3 结构</a>
+<a class="sub" href="#t1-1-4">1.4 叙述</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 诗歌 I</a>
+<a class="sub" href="#t2-2-1">2.1 说话者与情境</a>
+<a class="sub" href="#t2-2-2">2.2 结构与形式</a>
+<a class="sub" href="#t2-2-3">2.3 比喻性语言</a>
+<a class="sub" href="#t2-2-4">2.4 语气与风格</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 长篇小说或戏剧 I</a>
+<a class="sub" href="#t3-3-1">3.1 叙事结构</a>
+<a class="sub" href="#t3-3-2">3.2 人物发展</a>
+<a class="sub" href="#t3-3-3">3.3 场景与语境</a>
+<a class="sub" href="#t3-3-4">3.4 主题与意义</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 短篇小说 II</a>
+<a class="sub" href="#t4-4-1">4.1 人物复杂性</a>
+<a class="sub" href="#t4-4-2">4.2 叙事视角</a>
+<a class="sub" href="#t4-4-3">4.3 结构选择</a>
+<a class="sub" href="#t4-4-4">4.4 文学论证</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 诗歌 II</a>
+<a class="sub" href="#t5-5-1">5.1 说话者与视角</a>
+<a class="sub" href="#t5-5-2">5.2 措辞与句法</a>
+<a class="sub" href="#t5-5-3">5.3 意象与象征</a>
+<a class="sub" href="#t5-5-4">5.4 比较分析</a>
+</div>
+<div class="grp"><a href="#u6"><b>Unit 6</b> 长篇小说或戏剧 II</a>
+<a class="sub" href="#t6-6-1">6.1 情节与冲突</a>
+<a class="sub" href="#t6-6-2">6.2 人物互动</a>
+<a class="sub" href="#t6-6-3">6.3 场景与象征</a>
+<a class="sub" href="#t6-6-4">6.4 复杂文本解读</a>
+</div>
+<div class="grp"><a href="#u7"><b>Unit 7</b> 短篇小说 III</a>
+<a class="sub" href="#t7-7-1">7.1 跨文化人物</a>
+<a class="sub" href="#t7-7-2">7.2 社会结构</a>
+<a class="sub" href="#t7-7-3">7.3 叙事可靠性</a>
+<a class="sub" href="#t7-7-4">7.4 技能综合</a>
+</div>
+<div class="grp"><a href="#u8"><b>Unit 8</b> 诗歌 III</a>
+<a class="sub" href="#t8-8-1">8.1 歧义与复杂性</a>
+<a class="sub" href="#t8-8-2">8.2 互文联系</a>
+<a class="sub" href="#t8-8-3">8.3 形式与意义</a>
+<a class="sub" href="#t8-8-4">8.4 可辩护阐释</a>
+</div>
+<div class="grp"><a href="#u9"><b>Unit 9</b> 长篇小说或戏剧 III</a>
+<a class="sub" href="#t9-9-1">9.1 整本解读</a>
+<a class="sub" href="#t9-9-2">9.2 人物弧光</a>
+<a class="sub" href="#t9-9-3">9.3 主题综合</a>
+<a class="sub" href="#t9-9-4">9.4 论证文写作</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP English Literature and Composition（AP 英语文学与写作）</strong>是 College Board 开设的大学先修文学课程，相当于美国大学一年级的文学精读与分析写作课。课程<strong>按体裁分三轮循环</strong>推进：短篇小说（Units 1、4、7）、诗歌（Units 2、5、8）、长篇小说或戏剧（Units 3、6、9），每一轮都在前一轮基础上螺旋上升——第一轮建立细读与术语基础，第二轮深化视角、结构与论证，第三轮侧重综合、迁移与整本解读。官方明确九单元按体裁循环 scaffolds skills and knowledge through three genre-based, recurring units。<br><br>
+与物理、历史等学科不同，本课程的官方框架<strong>没有 1.1、1.2 这类数字 Topic 编号，也没有 LO／EK 编号</strong>。它由三层构成：<strong>6 大 Big Ideas（CHR 人物、SET 场景、STR 结构、NAR 叙述、FIG 比喻性语言、LAN 文学论证）→ Enduring Understandings（持久理解）→ Skills（7 类技能，1.A–7.E）</strong>。所有考试题都对齐某个 Big Idea 的 Skill 与 Essential Knowledge 陈述。本手册的 <strong>36 个「学习主题」是编者为便于中文读者循序渐进地学习而自编的教学性划分</strong>，编号 1.1–9.4，并非官方 Topic 编号；每个主题的 lo 栏标注其关联的一个或多个官方 Big Idea 代码。<br><br>
+考试时间共 <strong>3 小时</strong>：Section I 为 55 道选择题，60 分钟，占 45%；Section II 为 3 道自由反应题（FRQ），2 小时，占 55%，依次为 Question 1 诗歌分析（Poetry Analysis）、Question 2 散文小说分析（Prose Fiction Analysis）、Question 3 文学论证（Literary Argument），三题各 6 分、建议各用约 40 分钟。体裁权重为：短篇小说 42–49%、诗歌 36–45%、长篇小说或戏剧 15–18%。成绩采用 1–5 分制。<br><br>
+<strong>体例与阅读建议：</strong>每项学习主题含「核心知识」（文学概念与技能要点）、「详解拓展」（两段：概念讲解、文本细读方法、易混点与典型考法）、「关键概念与技能」（术语、技能或论证要素，非数学公式）。三轮循环中请留意同一概念如何层层加深，例如「叙述者」在第一轮是识别，第二轮加入视角与措辞，第三轮则考查可靠性。术语表可用于考前速查。所有中文译名与详解均为教学性表述，英文原名与官方代码为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与体裁权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>3 小时</strong>，分为选择题（Section I）与自由反应题（Section II）两部分。</td></tr>
+<tr><td>Section I · 选择题</td><td><strong>55 道单项选择题，60 分钟，占总成绩 45%</strong>。考查对文学文本（诗歌与散文）的细读能力：字义与比喻义、人物与场景、叙述与视角、结构与修辞等，全部基于所给文本。</td></tr>
+<tr><td>Section II · 自由反应题</td><td><strong>3 道 FRQ，2 小时，占总成绩 55%</strong>。依次为：<code>Question 1</code> Poetry Analysis（诗歌分析）、<code>Question 2</code> Prose Fiction Analysis（散文小说分析）、<code>Question 3</code> Literary Argument（文学论证）。每题 6 分，建议各用约 40 分钟。</td></tr>
+<tr><td>三种 FRQ 题型 / FRQ Types</td><td>Q1 诗歌分析：分析说话者情境、形式、措辞、意象与修辞如何共同制造意义；Q2 散文小说分析：分析人物、场景、叙述、结构如何传达主题；Q3 文学论证：就指定文本提出可辩护主张，以证据与评论构成行文思路。三题均考查「主张—证据—评论」的闭环。</td></tr>
+<tr><td>体裁权重 / Genre Weighting</td><td>Short Fiction（Units 1, 4, 7）<strong>42–49%</strong>；Poetry（Units 2, 5, 8）<strong>36–45%</strong>；Longer Fiction or Drama（Units 3, 6, 9）<strong>15–18%</strong>。体裁反复出现，体现三轮螺旋结构。</td></tr>
+<tr><td>6 大 Big Ideas</td><td>Character（CHR 人物）· Setting（SET 场景）· Structure（STR 结构）· Narration（NAR 叙述）· Figurative Language（FIG 比喻性语言）· Literary Argumentation（LAN 文学论证）。官方框架无 LO／EK 数字编号，考试题对齐 Big Idea 下的 Skill。</td></tr>
+<tr><td>7 类技能 / Skill Categories</td><td>1 解释人物功能；2 解释场景功能；3 解释情节与结构功能；4 解释叙述者或说话者功能；5 解释措辞、意象与象征功能；6 解释比较（明喻、隐喻、拟人、典故）功能；7 发展有文本依据的文学论证。技能跨单元螺旋递进。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP <strong>1–5 分制</strong>；选择题原始分与 FRQ 分数合成后换算为 1–5 分，多数大学对 4／5 分授予学分或进阶资格。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各体裁官方考试权重 / Exam Weighting by Genre</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>体裁权重（官方）</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Short Fiction I</td><td><b>短篇小说 I</b></td><td>Short Fiction（Units 1,4,7）42–49%</td><td>~10 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Poetry I</td><td><b>诗歌 I</b></td><td>Poetry（Units 2,5,8）36–45%</td><td>~10 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Longer Fiction or Drama I</td><td><b>长篇小说或戏剧 I</b></td><td>Longer Fiction or Drama（Units 3,6,9）15–18%</td><td>~12 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Short Fiction II</td><td><b>短篇小说 II</b></td><td>Short Fiction（Units 1,4,7）42–49%</td><td>~10 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Poetry II</td><td><b>诗歌 II</b></td><td>Poetry（Units 2,5,8）36–45%</td><td>~10 课时</td></tr>
+<tr><td>Unit 6</td><td class="en">Longer Fiction or Drama II</td><td><b>长篇小说或戏剧 II</b></td><td>Longer Fiction or Drama（Units 3,6,9）15–18%</td><td>~12 课时</td></tr>
+<tr><td>Unit 7</td><td class="en">Short Fiction III</td><td><b>短篇小说 III</b></td><td>Short Fiction（Units 1,4,7）42–49%</td><td>~10 课时</td></tr>
+<tr><td>Unit 8</td><td class="en">Poetry III</td><td><b>诗歌 III</b></td><td>Poetry（Units 2,5,8）36–45%</td><td>~10 课时</td></tr>
+<tr><td>Unit 9</td><td class="en">Longer Fiction or Drama III</td><td><b>长篇小说或戏剧 III</b></td><td>Longer Fiction or Drama（Units 3,6,9）15–18%</td><td>~14 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、课程技能 / Course Skills</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>技能（中）</th><th>Skill (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>识别并描述人物</b></td><td class="en">Identify and describe character (1.A)</td><td>识别具体文本细节如何揭示人物、其视角与动机；说明人物变化或不变的功能（1.B）、陪衬人物（1.C）及人物关系的细微复杂性（1.D、1.E）。</td></tr>
+<tr><td><b>解释场景功能</b></td><td class="en">Explain the function of setting (2.A–2.C)</td><td>识别并描述传达场景的文本细节，解释场景在叙事中的功能，并描述人物与场景之间的关系。</td></tr>
+<tr><td><b>解释情节与结构功能</b></td><td class="en">Explain plot and structure (3.A–3.F)</td><td>描述情节如何排序事件，解释特定事件序列、整体结构、文本内对照、重大事件与冲突的功能。</td></tr>
+<tr><td><b>分析叙述者与视角</b></td><td class="en">Analyze narrator and point of view (4.A–4.D)</td><td>识别并描述叙述者或说话者，解释视角的功能，识别透露其视角的措辞与句法，并解释叙述可靠性如何影响叙事。</td></tr>
+<tr><td><b>辨析字面与比喻意义</b></td><td class="en">Distinguish literal and figurative meaning (5.A–5.D)</td><td>区分词语与短语的字面义与比喻义，解释特定词语、象征与意象的功能。</td></tr>
+<tr><td><b>解释比较手法功能</b></td><td class="en">Explain function of comparison (6.A–6.D)</td><td>识别并解释明喻、隐喻、拟人与典故的功能，说明比较如何把意义从字面转移至比喻层面。</td></tr>
+<tr><td><b>提出论点与行文思路</b></td><td class="en">Develop thesis and line of reasoning (7.A–7.B)</td><td>写出含可辩护主张与文本证据的段落；提出能传达可辩护阐释并可建立行文思路的论点陈述。</td></tr>
+<tr><td><b>组织评论与证据并掌控表达</b></td><td class="en">Develop commentary, select evidence, control composition (7.C–7.E)</td><td>写出解释证据、行文思路与论点关系的评论；选择相关且充分的证据；掌控行文要素以清晰传达分析。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐学习主题详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · Short Fiction（Units 1,4,7）42–49%</span>
+<h2>Short Fiction I<span class="cn">短篇小说 I</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Short Fiction（Units 1,4,7）42–49% · 共 4 个学习主题</p>
+<p class="unit-intro">短篇小说 I 是体裁循环的第一轮起点与细读入门。本单元以短篇为载体建立四项基本功：从细节推断人物、辨认场景价值、梳理情节排序、识别叙述者与视角，官方对齐 CHR、SET、STR、NAR 四大 Big Idea 与 LAN 论证起步。核心是「让证据说话」：任何人物判断都须指回具体词句，为后续两轮的视角、结构与论证打下可迁移地基。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Character 人物</td><td>人物</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Setting 场景</td><td>场景</td><td><code>SET</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Structure 结构</td><td>结构</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Narration 叙述</td><td>叙述</td><td><code>NAR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">学习主题 1.1</span><h3>Character 人物 <span class="cn">/ 人物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>学习从文本细节推断人物的视角与动机，并解释人物在叙事中的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>人物（character）由行动、言语、思想、外貌及他人反应等文本细节共同构建，读者据此推断其价值观与动机。</li>
+<li>直接刻画由叙述者明示，间接刻画靠读者从细节推断；后者是文学分析的重点，也是区分「展示」与「讲述」的关键。</li>
+<li>静态人物保持不变，动态人物经历变化；变化与否本身具有结构功能，往往呼应情节与主题。</li>
+<li>主要人物推动情节，次要人物常作为陪衬（foil）反衬主角特质，使复杂性更鲜明。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分析人物的第一步是区分三类证据：人物自己说了什么、做了什么，以及别人如何看他。文本细节（specific textual details）是推断的支点——一个反复出现的动作、一段自相矛盾的独白、一处对他人的评价，都比「他很悲伤」这类概括性标签更有说服力。AP 文学评分标准要求主张必须有证据支撑，因此答题要先提出关于人物的可辩护主张，再逐条引用细节验证，而不是用心理标签代替分析。</p>
+<p>人物功能（function of character）是高频考点。动态人物的转变往往承载主题，如由自私到牺牲昭示成长；静态人物的恒常则可能象征某种社会价值或成为批判对象。陪衬人物通过与主角的对照放大后者特征。FRQ 常要求「解释某一人物变化或不变的功能」，答题须把人物置于全篇结构中，说明其变化如何呼应情节推进与主题确立，而非孤立地评价人物好坏。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>直接／间接刻画 Direct vs. Indirect Characterization</code></div>
+<div>· <code>动态／静态人物 Dynamic vs. Static Character</code></div>
+<div>· <code>陪衬 Foil</code></div>
+<div>· <code>人物动机 Motivation</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">学习主题 1.2</span><h3>Setting 场景 <span class="cn">/ 场景</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SET</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别传达场景的文本细节，并解释场景在叙事中的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>场景（setting）不仅是时间地点，更包含社会文化背景、时代氛围与价值观念。</li>
+<li>场景通过感官细节、天气、物件与人物语言传达；细微变化常预示情节转折或心理变化。</li>
+<li>场景具有功能：营造氛围、制造冲突、限制人物选择、象征某种社会秩序或精神状态。</li>
+<li>人物与场景存在互动关系：场景塑造人物，人物也改变或诠释场景。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>细读场景要问「作者为何把故事放在此时此地」。时间标记（季节、年代、时刻）、空间布局（封闭房间、开阔荒野）与感官细节（气味、声音、光线）共同构成场景网络。它不只是背景幕布，而是参与意义生成的能动因素：阴雨连绵可能强化压抑心境，狭小公寓可能暗示人物的困顿处境。解读时须把具体细节与人物处境联系起来，说明场景如何为冲突提供条件。</p>
+<p>场景功能题在 FRQ 中常与人物题结合。要点明场景如何限制或推动人物——例如传统礼教的客厅使女性人物的反抗更具张力，荒原使人物的孤独被放大。易混点是把「背景信息」等同于「场景功能」： merely交代年代地点只是描述，真正的分析要解释这些细节如何服务于主题。比较场景前后变化，往往能揭示人物 arc 或主题转向。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>场景细节 Setting Details</code></div>
+<div>· <code>氛围 Atmosphere</code></div>
+<div>· <code>场景功能 Function of Setting</code></div>
+<div>· <code>人物—场景关系 Character–Setting Relationship</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">学习主题 1.3</span><h3>Structure 结构 <span class="cn">/ 结构</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>梳理情节如何排序事件，并解释特定事件序列的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>情节（plot）是按因果与时序组织的事件序列；结构（structure）指各部分及其关系的整体安排。</li>
+<li>顺序、倒叙、预叙、插叙等时间操作会改变信息揭示节奏，制造悬念或反讽。</li>
+<li>特定事件的先后安排具有功能：铺垫、推进、转折或收束，服务于主题呈现。</li>
+<li>对照与并置是常见结构手段，通过反差凸显主题张力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分析结构先画事件时间线，再对照文本实际呈现顺序，二者的错位即为作者的结构选择。倒叙把结局前置，使读者带着结果回看过程，改变因果感受；预叙埋下伏笔，使后文事件显得必然。关键不在于「讲了什么」，而在于「为何按此顺序讲」。FRQ 常问某一事件或场景的功能，答题要指出它在整体链条中的位置及其对读者理解的控制。</p>
+<p>短篇小说因篇幅短，结构往往高度凝练：一个决定性场景、一次顿悟、一处反转即可承载全篇。易混点是把「情节概括」当作「结构分析」——复述事件顺序只是描述，须进一步说明顺序如何制造悬念、同情或讽刺。对照结构（如前后两次相似场景的呼应）常是主题锚点，是冲刺高分时应重点捕捉的对象。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>事件排序 Sequencing</code></div>
+<div>· <code>倒叙 Flashback</code></div>
+<div>· <code>伏笔 Foreshadowing</code></div>
+<div>· <code>对照与并置 Contrast and Juxtaposition</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">学习主题 1.4</span><h3>Narration 叙述 <span class="cn">/ 叙述</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>NAR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别叙述者与视角，并解释视角如何影响读者对事件的体验。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>叙述者（narrator）是讲述故事的声音，不同于作者；须区分「谁在看」与「谁在说」。</li>
+<li>第一人称、第三人称有限、第三人称全知等视角决定信息范围与读者同情的方向。</li>
+<li>叙述者的措辞、评论与省略透露其视角与偏见，是解读的入口。</li>
+<li>本单元从识别叙述者与视角起步（4.A／4.B），为后续分析可靠性与措辞句法奠基。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>识别叙述者要抓三个人称信号：代词（I／he／they）、对事件的了解范围、以及评价性语言。第一人称把读者锁进人物意识，制造亲密或局限；全知视角可自由出入多个意识，常伴随权威性评论。关键原则是：我们读到的是被视角过滤过的现实，而非事件本身。答题时先声明视角类型，再举证该视角如何限定或引导读者的判断。</p>
+<p>初学易把叙述者与作者混为一谈，这是最常见的失分点。叙述者可能幼稚、偏见甚至撒谎，他的陈述不等于事实或作者立场。FRQ 中若问「视角的功能」，应说明它如何制造同情、距离或讽刺，而非仅仅命名人称。注意本阶段只要求识别与解释功能，叙述者可靠性（4.D）将在第三轮深化，此处不宜过度延伸。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>叙述者 Narrator</code></div>
+<div>· <code>第一人称／第三人称 First/Third Person</code></div>
+<div>· <code>有限／全知视角 Limited/Omniscient</code></div>
+<div>· <code>视角功能 Function of Point of View</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>character</b></td><td>人物</td><td>由文本细节构建的虚构个体；分主要／次要、动态／静态。</td></tr>
+<tr><td class="en"><b>characterization</b></td><td>人物刻画</td><td>塑造人物的手法；直接刻画由叙述者明示，间接刻画靠读者推断。</td></tr>
+<tr><td class="en"><b>setting</b></td><td>场景</td><td>叙事发生的时间、地点与更广阔的社会文化语境。</td></tr>
+<tr><td class="en"><b>plot</b></td><td>情节</td><td>按因果与时序组织的事件序列。</td></tr>
+<tr><td class="en"><b>narrator</b></td><td>叙述者</td><td>讲述故事的声音或视角，不等同于作者。</td></tr>
+<tr><td class="en"><b>point of view</b></td><td>视角</td><td>叙述者观察与讲述故事的立场，如第一人称、第三人称有限或全知。</td></tr>
+<tr><td class="en"><b>structure</b></td><td>结构</td><td>文本各部分及其关系的安排，含顺序、切换与并置。</td></tr>
+<tr><td class="en"><b>motivation</b></td><td>动机</td><td>驱动人物行动的内在原因，需从细节推断。</td></tr>
+<tr><td class="en"><b>foil</b></td><td>陪衬</td><td>通过与主角对照以凸显后者特征的人物。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · Poetry（Units 2,5,8）36–45%</span>
+<h2>Poetry I<span class="cn">诗歌 I</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Poetry（Units 2,5,8）36–45% · 共 4 个学习主题</p>
+<p class="unit-intro">诗歌 I 是诗歌体裁循环的起点，把考生从散文式阅读带入诗行式细读。本单元以说话者与情境为入口，建立对结构、形式、措辞与比喻性语言的敏感，并初学语气与风格，官方对齐 STR、FIG 与 LAN 并以 CHR 1.A 处理说话者视角。核心转变是「形式即内容」：断行、诗节、格律都不是装饰，而是意义的载体。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Speaker and Situation 说话者与情境</td><td>说话者与情境</td><td><code>CHR, NAR</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Structure and Form 结构与形式</td><td>结构与形式</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Figurative Language 比喻性语言</td><td>比喻性语言</td><td><code>FIG</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Tone and Style 语气与风格</td><td>语气与风格</td><td><code>FIG, NAR</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">学习主题 2.1</span><h3>Speaker and Situation 说话者与情境 <span class="cn">/ 说话者与情境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR, NAR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分说话者与诗人，并从诗歌情境推断说话者的处境与态度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>说话者（speaker）是诗中发言的声音，绝不等同于诗人本人；须避免把诗中「我」直接当成作者自白。</li>
+<li>情境（situation）指说话者面对的事件或场景，是理解语气与动机的前提。</li>
+<li>说话者的称谓、受众（audience）与说话目的共同构成修辞三角，决定诗的表达策略。</li>
+<li>从称谓、语气与细节推断说话者的性格与处境，是诗歌分析的起点。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>读诗第一问是「谁在说话、对谁说、为何说」。说话者可能是恋人、旁观者、动物甚至抽象声音，与诗人身份无关。把诗中「我」等同于作者是最常见的误读，会令全篇阐释偏离。情境则由标题、时间标记与场景细节提供；说话者面对失去、等待或凝视时，其措辞与节奏会相应变化。答题应先用一两句话勾勒说话者与情境，再进入具体技巧分析。</p>
+<p>FRQ 的诗歌分析题常要求说明说话者情境如何塑造意义。要点是：先确定说话者的处境与受众，再解释其语气与选择为何如此。易混点是把「说话者的态度」与「诗人的态度」混同——我们只能就文本证据讨论说话者。若诗中存在称谓变化或戏剧性独白特征，往往暗示说话者在自我呈现或说服某对象，这正是深层含义的入口。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>说话者 Speaker</code></div>
+<div>· <code>受众 Audience</code></div>
+<div>· <code>情境 Situation</code></div>
+<div>· <code>戏剧性独白 Dramatic Monologue</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">学习主题 2.2</span><h3>Structure and Form 结构与形式 <span class="cn">/ 结构与形式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>辨认诗歌的整体形式与组织方式，并解释形式要素如何参与意义建构。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>形式（form）指诗的类型与组织方式，如十四行诗、自由诗、颂歌、抑扬格诗行等。</li>
+<li>诗行、诗节、断行（line break）、跨行（enjambment）与顿断（caesura）共同控制节奏与强调。</li>
+<li>格律（meter）是重音与音节的有规律排列；偏离规律常制造紧张或突出关键词。</li>
+<li>结构功能题要求解释形式选择如何强化主题，而非仅命名形式。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>诗歌形式分析从「看形状」开始：数诗节、看诗行长短、找押韵格式，再问这些安排为何重要。十四行诗的转折（volta）常出现在第八行或第十四行，标志论证或情感的转向；自由诗的无规律则可能模拟思绪的流动。断行把关键词置于行首或行尾，制造停顿或双关；跨行使意义溢出到下一行，形成推进感。分析时须把形式与语义挂钩。</p>
+<p>常见错误是把形式当作纯技术标签，只写「这是十四行诗／有押韵」而不解释效果。高分答案会说明：格律的规整如何与内容的动荡形成反差，或断行如何孤立某词以强化歧义。FRQ 中若问「结构如何贡献于意义」，应选取两三个最突出的形式特征深挖，而非罗列所有手法。形式与内容的张力往往正是诗的核心洞见所在。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>诗行与诗节 Line and Stanza</code></div>
+<div>· <code>断行与跨行 Enjambment</code></div>
+<div>· <code>格律 Meter</code></div>
+<div>· <code>转折 Volta</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">学习主题 2.3</span><h3>Figurative Language 比喻性语言 <span class="cn">/ 比喻性语言</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>辨析字面与比喻意义，并解释比喻性语言如何转化意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>比喻性语言通过比较把字面意义转向抽象或新颖的理解，是诗歌制造意义的核心机制。</li>
+<li>明喻（simile）用 like／as 明示比较，隐喻（metaphor）直接把一事物说成另一事物。</li>
+<li>拟人与典故分别赋予非人以人性、或指涉外部文本，扩大意义网络。</li>
+<li>分析比较要落到「比较的哪一维被凸显」，并说明其对主题的作用。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>比喻性语言的分析遵循「识别—还原—解释」三步：先指出比较手法（如把暮年比作旅程），再说明字面的相似点，最后解释这一比较凸显了何种态度或主题。明喻与隐喻的区别虽在形式标记，但功能相近，都通过映射把熟悉经验投射到陌生对象上。关键是不要停留在「用了隐喻」的指认，而要说明这一隐喻让理解发生了什么改变。</p>
+<p>易混点是把比喻当成装饰性修辞。实际上比喻常是论证的核心：把爱情比作战争，全诗的矛盾、意象与语气都会围绕这一框架展开。FRQ 诗歌分析常要求解释某个比喻的功能，答题应把比喻与说话者态度、结构位置联系起来。若全诗由一组彼此关联的隐喻支撑（conceit 玄学派奇喻），更应指出其如何组织整首诗的经验。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>明喻 Simile</code></div>
+<div>· <code>隐喻 Metaphor</code></div>
+<div>· <code>拟人 Personification</code></div>
+<div>· <code>奇喻 Conceit</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">学习主题 2.4</span><h3>Tone and Style 语气与风格 <span class="cn">/ 语气与风格</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG, NAR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>辨析语气与风格，并解释措辞、意象与句法如何共同营造说话者态度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>语气（tone）是说话者对主题与受众的态度，风格（style）是形成语气的整体语言方式。</li>
+<li>措辞（diction）的语域、口语或书面色彩、褒贬联想，是判断语气最直接的线索。</li>
+<li>句法的长短、倒装与反复，以及意象的明暗冷暖，共同塑造情绪基调。</li>
+<li>语气可能复杂或矛盾，须用两个以上词语描述并给出证据。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>语气题的失分往往源于用单一标签（如「悲伤」）概括复杂情绪。更稳妥的做法是用一对张力词描述，例如「既温柔又克制」「自豪中带苦涩」，再分别举证。判断语气的线索包括：带感情色彩的形容词、动词的强弱、句式的松紧、以及反复出现的意象。风格则把这些选择整合为可辨识的整体特征，如简练、华丽、反讽或口语化。</p>
+<p>FRQ 常要求分析语气如何随诗推进而变化。答题应追踪语气转折发生的行句，并说明触发变化的技巧或事件。易混点是把语气（说话者的态度）与情绪（读者的感受）混为一谈——前者属于文本，后者属于接受端，分析须落在文本证据上。把语气与情境、形式结合起来，才能写出有深度的诗歌分析。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>语气 Tone</code></div>
+<div>· <code>风格 Style</code></div>
+<div>· <code>措辞 Diction</code></div>
+<div>· <code>情感基调 Mood</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>speaker</b></td><td>说话者</td><td>诗中发言的声音，不等同于诗人本人。</td></tr>
+<tr><td class="en"><b>form</b></td><td>形式</td><td>诗歌的整体类型与组织方式，如十四行诗、自由诗。</td></tr>
+<tr><td class="en"><b>line break</b></td><td>断行</td><td>诗行的结束与切换，可制造强调、停顿或歧义。</td></tr>
+<tr><td class="en"><b>stanza</b></td><td>诗节</td><td>由若干诗行组成的段落单位。</td></tr>
+<tr><td class="en"><b>meter</b></td><td>格律</td><td>诗行中重音与音节的有规律排列。</td></tr>
+<tr><td class="en"><b>diction</b></td><td>措辞</td><td>用词的选择与风格，是语气与意义的重要载体。</td></tr>
+<tr><td class="en"><b>imagery</b></td><td>意象</td><td>诉诸感官的细节描写，可营造氛围并承载主题。</td></tr>
+<tr><td class="en"><b>metaphor</b></td><td>隐喻</td><td>不借助 like／as 直接把一事物说成另一事物的比较。</td></tr>
+<tr><td class="en"><b>simile</b></td><td>明喻</td><td>用 like／as 明确比较两事物的修辞。</td></tr>
+<tr><td class="en"><b>tone</b></td><td>语气</td><td>说话者对主题与读者的态度，由措辞、意象等共同营造。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · Longer Fiction or Drama（Units 3,6,9）15–18%</span>
+<h2>Longer Fiction or Drama I<span class="cn">长篇小说或戏剧 I</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 体裁官方权重 Longer Fiction or Drama（Units 3,6,9）15–18% · 共 4 个学习主题</p>
+<p class="unit-intro">长篇小说或戏剧 I 把细读能力从短篇扩展到长篇幅文本。本单元要求在整部作品尺度上追踪叙事结构、人物发展、场景语境与主题意义，官方对齐 CHR、SET、STR 与 LAN。与短篇不同，长篇依靠多线索与累积性细节推进，读者须记住人物关系并辨认重大事件与冲突如何组织全篇，是建立长文本阅读耐力的关键一步。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Narrative Structure 叙事结构</td><td>叙事结构</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Character Development 人物发展</td><td>人物发展</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Setting and Context 场景与语境</td><td>场景与语境</td><td><code>SET</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Theme and Meaning 主题与意义</td><td>主题与意义</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">学习主题 3.1</span><h3>Narrative Structure 叙事结构 <span class="cn">/ 叙事结构</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在长篇或戏剧中追踪叙事结构，并解释重大事件与冲突的组织功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>长篇叙事结构包括线性推进、多线交织、框架叙事与场景切换等组织方式。</li>
+<li>重大事件（significant event）或一组相关事件构成情节枢纽，决定走向与节奏。</li>
+<li>冲突（conflict）是叙事的驱动力，可分人与自我、人与人、人与社会、人与自然。</li>
+<li>结构的意义在于控制信息揭示与读者期待，须解释其how而非仅概括what。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>长篇/戏剧的结构分析要抓住「组织原则」：全书是单线推进还是多线并行？是否用框架叙事把故事包进讲述之中？场景切换遵循时间还是心理逻辑？先画出主干事件链，再标出每处转折，即可看出作者如何分配详略。官方技能 3.E／3.F 特别强调重大事件与冲突的功能，答题时须说明该事件如何改变人物处境或推进主题。</p>
+<p>戏剧另有独特结构单位：幕、场与独白，冲突常通过对话与对抗直接呈现。易混点是把「情节概要」当作「结构分析」——概要回答发生了什么，结构分析回答为何如此组织、对读者产生何种效果。FRQ 虽较少直接考长篇结构，但 Q3 文学论证常要求围绕全书结构提出主张，因此必须能把结构观察转化为可辩护论点。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>叙事结构 Narrative Structure</code></div>
+<div>· <code>重大事件 Significant Event</code></div>
+<div>· <code>冲突 Conflict</code></div>
+<div>· <code>框架叙事 Frame Narrative</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">学习主题 3.2</span><h3>Character Development 人物发展 <span class="cn">/ 人物发展</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>追踪人物在长篇中的性格演变，并解释变化或不变的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>人物发展指人物性格、态度、价值观或关系在情节推进中的演变。</li>
+<li>动态人物经历转变，静态人物保持恒定；二者都可能承载主题功能。</li>
+<li>人物的选择、行动与言语是揭示复杂性的主要证据（1.E）。</li>
+<li>长篇中人物发展常呈渐进与反复，须追踪多个时间点的证据。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>追踪人物发展要建立「时间切片」意识：把全书分为开端、中段、结局三个节点，分别记录人物的关键选择、言语与处境，再比较其变化轨迹。官方技能 1.B 要求解释人物变化或不变的功能——变化往往标志成长或堕落，不变则可能象征坚守或僵化。无论哪种，都要回答「这一变化为何重要」，把它与主题挂钩。</p>
+<p>长篇人物比短篇更复杂，常具矛盾特质，不宜用单一形容词概括。易混点是把人物发展等同于情节经历：经历事件只是外部事件，发展指内在转变及其意义。FRQ 中若要求分析人物，应选取两三个转折点深入，说明人物如何在与他人的对照（1.C）与关系中（1.D）显现复杂性。把人物弧光与全书主题结合，是拿到高分评论的关键。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>人物发展 Character Development</code></div>
+<div>· <code>动态人物 Dynamic Character</code></div>
+<div>· <code>人物选择 Choices and Actions</code></div>
+<div>· <code>人物弧光 Character Arc</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">学习主题 3.3</span><h3>Setting and Context 场景与语境 <span class="cn">/ 场景与语境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SET</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析长篇中场景与更广阔语境的关系，并解释其主题功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>语境（context）指作品描绘的社会历史条件、文化规范与时代精神。</li>
+<li>长篇场景常跨越多地多时，须辨别不同空间所代表的的价值体系。</li>
+<li>场景与人物相互塑造：环境限制选择，人物也改变环境。</li>
+<li>场景细节的反复或对比，是追踪主题的重要线索。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>长篇/戏剧的场景往往具有社会维度：家庭、阶层、地域、时代共同构成人物行动的语境。分析时先问「这个故事只能在何时何地发生吗」，再找支撑答案的细节——礼俗、职业、经济关系、性别角色等。官方技能 2.B／2.C 要求解释场景功能与人物—场景关系，因此要把具体空间与人物处境、主题关切连起来，而非停留在风景描写。</p>
+<p>戏剧受舞台限制，场景更集中，常通过布景、灯光与对白暗示语境。易混点是把语境当作可忽略的背景介绍；实际上语境常是冲突的根源，如个人欲望与社会规范的矛盾。FRQ 的 Q3 论证若围绕长篇，常需说明场景如何塑造人物与主题。比较不同场景的对照，能有效揭示作品对社会的批判或肯定。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>场景 Setting</code></div>
+<div>· <code>语境 Context</code></div>
+<div>· <code>社会规范 Social Norms</code></div>
+<div>· <code>人物—场景关系 Character–Setting Relationship</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">学习主题 3.4</span><h3>Theme and Meaning 主题与意义 <span class="cn">/ 主题与意义</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>从长篇的细节与结构中归纳可辩护的主题陈述。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>主题（theme）是作品关于人生的中心洞察，不是单一词语（如「爱」），而是一句可辩护的主张。</li>
+<li>主题由情节、人物、场景、意象等多重线索共同生成，须以证据支撑。</li>
+<li>主题陈述（thesis）应具体、可争辩，避免陈词滥调。</li>
+<li>同一文本可容纳多重主题，关键在于论证是否自洽。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>归纳主题要从反复出现的元素入手：反复的场景、人物困境、意象群与冲突类型，往往指向作者最关切的问题。把主题写成一句完整主张，例如「真正的自由来自对限制的接受」而非仅写「自由」。官方 LAN 技能要求论点可辩护并能建立行文思路，因此主题陈述要明确到读者可以同意或反对的程度。</p>
+<p>易混点是把主题与道德说教或作者意图混同。主题是从文本中浮现的洞察，不等于作者明确说出的格言；我们只能就证据讨论文本呈现了什么。FRQ 的 Q3 文学论证正是主题能力的集中考查：提出主张后，须用选择与安排的证据建立行文思路，再以评论解释证据如何支撑论点。主题的深度往往取决于论证的精密，而非主张的宏大。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>主题 Theme</code></div>
+<div>· <code>主题陈述 Thesis Statement</code></div>
+<div>· <code>可辩护主张 Defensible Claim</code></div>
+<div>· <code>行文思路 Line of Reasoning</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>narrative structure</b></td><td>叙事结构</td><td>长篇或戏剧组织事件与时间的方式，如线性、倒叙、框架叙事。</td></tr>
+<tr><td class="en"><b>chronology</b></td><td>时序</td><td>事件发生的先后顺序；倒叙与预叙打乱时序以制造效果。</td></tr>
+<tr><td class="en"><b>conflict</b></td><td>冲突</td><td>驱动情节的对立力量，含人与自我、人与人、人与社会、人与自然。</td></tr>
+<tr><td class="en"><b>character development</b></td><td>人物发展</td><td>人物在情节推进中性格、态度或关系的演变。</td></tr>
+<tr><td class="en"><b>context</b></td><td>语境</td><td>作品产生的社会历史条件与其所描绘的世界。</td></tr>
+<tr><td class="en"><b>theme</b></td><td>主题</td><td>作品关于人生的中心洞察或主张，须由证据支撑。</td></tr>
+<tr><td class="en"><b>exposition</b></td><td>铺垫</td><td>交代背景与人物关系的开局部分。</td></tr>
+<tr><td class="en"><b>climax</b></td><td>高潮</td><td>情节张力与冲突的顶点。</td></tr>
+<tr><td class="en"><b>resolution</b></td><td>结局</td><td>冲突解决或主题落定的收束部分。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · Short Fiction（Units 1,4,7）42–49%</span>
+<h2>Short Fiction II<span class="cn">短篇小说 II</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Short Fiction（Units 1,4,7）42–49% · 共 4 个学习主题</p>
+<p class="unit-intro">短篇小说 II 进入第二轮，任务从「辨认」升级为「解释复杂性」。本单元聚焦人物多重矛盾、叙事视角的效果、结构安排背后的意图，并正式引入文学论证完整链条，官方对齐 CHR、SET、STR、NAR 与 LAN。若第一轮回答「是什么」，本轮则回答「为何这样写」——须把形式选择与主题效果连成因果链，写成完整分析。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Character Complexity 人物复杂性</td><td>人物复杂性</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Narrative Perspective 叙事视角</td><td>叙事视角</td><td><code>NAR</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Structural Choices 结构选择</td><td>结构选择</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Literary Argumentation 文学论证</td><td>文学论证</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">学习主题 4.1</span><h3>Character Complexity 人物复杂性 <span class="cn">/ 人物复杂性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人物性格中的矛盾与细微差别，并解释复杂性的功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>复杂性（complexity）指人物身上并存的多重、甚至矛盾的特质。</li>
+<li>对照人物（1.C）与人物关系（1.D）是揭示复杂性的两条主要路径。</li>
+<li>人物的自我表述与他人评价可能冲突，这一张力正是复杂性的证据。</li>
+<li>解释复杂性须说明它如何服务于主题，而非仅罗列矛盾特质。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第二轮的短篇人物不再是非黑即白。分析复杂性要主动寻找「张力证据」：人物口是心非、对甲温柔对乙苛刻、在关键时刻做出违背前设定的选择。官方技能 1.C／1.D 要求解释对照人物与关系中的细微差别，因此要把人物放进关系网中看，而非孤立评估。经由对比，人物被压抑的面向才会显现。</p>
+<p>FRQ 常问「复杂性如何贡献于全篇意义」。答题要先点明哪两种特质并存，再举证它们如何冲突或调和，最后说明这种复杂性揭示了什么主题。易混点是把复杂性当成性格缺陷清单——真正的分析要解释矛盾的统一逻辑，例如表面的冷漠实为自我保护。把复杂性与情节转折结合，能使论证更有层次。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>人物复杂性 Character Complexity</code></div>
+<div>· <code>对照人物 Contrasting Characters</code></div>
+<div>· <code>人物关系 Relationships</code></div>
+<div>· <code>细微差别 Nuance</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">学习主题 4.2</span><h3>Narrative Perspective 叙事视角 <span class="cn">/ 叙事视角</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>NAR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析叙事视角的选择，并解释其措辞与句法如何透露人物视角。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>视角不仅决定信息量，更决定读者同情与判断的方向。</li>
+<li>措辞、句法与细节选择会透露叙述者或说话者的内在视角（4.C）。</li>
+<li>视角切换（如从第一人称转向第三人称）常标志意义或时间的转折。</li>
+<li>分析视角要同时说明其提供的信息与刻意遮蔽的信息。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第二轮把视角从「识别」推进到「解释功能」。同一事件由不同视角讲述，会产生完全不同的道德判断：儿童视角的天真反衬成人世界的残酷，限制视角制造悬念与误判。官方技能 4.C 提醒我们，透露视角的不只是自称，更是措辞与句法——长句堆砌显示失控，冷峻短句显示克制。答题要把语言证据与视角效果绑在一起。</p>
+<p>易混点是把视角等同于「作者立场」。视角是被建构的观看位置，作者可能借它讽刺其局限。FRQ 若要求分析视角，应说明它如何控制读者同情、制造距离或反讽，并追踪视角是否变化。把视角与不可靠叙述者（4.D，第三轮深化）区分开：视角是结构位置，可靠性是信任程度，二者相关但不同。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>叙事视角 Narrative Perspective</code></div>
+<div>· <code>措辞与句法 Diction and Syntax</code></div>
+<div>· <code>视角切换 Perspective Shift</code></div>
+<div>· <code>读者同情 Sympathy</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">学习主题 4.3</span><h3>Structural Choices 结构选择 <span class="cn">/ 结构选择</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析作者的结构选择，并解释对照与事件序列如何制造意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>结构选择指作者对顺序、详略、对照与并置的有意安排。</li>
+<li>事件序列（3.B）的因果或时序重排会改变读者对人物与主题的理解。</li>
+<li>文本内的对照（3.D）通过并置差异凸显主题张力。</li>
+<li>结构分析须回答「若换一种安排，意义会如何改变」。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分析结构选择可采用「替换法」：设想若把结尾提前、或删去某对照场景，作品意义会损失什么。这一思路能迫使你从描述走向解释。倒叙使结局成为透镜，改变读者对过程的评价；反复出现的结构单元（如每次冲突都以同一句式收尾）则制造节奏与宿命感。官方 3.B／3.D 强调序列与对照的功能，正是要求这种因果解释。</p>
+<p>FRQ 的结构题常聚焦「某一场景或对照为何重要」。答题要指出它在整体中的位置、与前后文的呼应、以及对主题的贡献。易混点是把结构等同于情节概要——概要只说明发生顺序，结构分析要揭示安排背后的意图与效果。能把结构与视角、措辞联动分析，是第二轮区别于第一轮的关键。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>结构选择 Structural Choices</code></div>
+<div>· <code>事件序列 Sequence of Events</code></div>
+<div>· <code>对照 Contrast</code></div>
+<div>· <code>详略安排 Pacing and Emphasis</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">学习主题 4.4</span><h3>Literary Argumentation 文学论证 <span class="cn">/ 文学论证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>写出含可辩护论点、证据与评论的文学分析段落与文章。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>文学论证以可辩护主张为核心，由文本证据与评论共同支撑。</li>
+<li>论点陈述（7.B）须具体、可争辩，并能建立行文思路。</li>
+<li>评论（7.C）解释证据与论点的关系，是拉开分数差距的关键。</li>
+<li>证据（7.D）须相关且充分，不能只引用不复盘。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>完整的文学论证遵循「主张—证据—评论」闭环：先提出可辩护论点，再选出相关文本细节，最后解释证据为何支持论点。许多考生只堆砌引文或只写主张，缺少评论这一环，导致分数停滞。官方 7.E 还要求掌控行文要素——段落组织、过渡与语言清晰。写作时每段聚焦一个分论点，段尾回扣主线。</p>
+<p>易混点是把「主题概括」当成「论证」。主题概括陈述作品说了什么，论证则证明你的阐释为何成立。FRQ 的 Q3 正是此能力的集中考查：评分看重论点是否可辩护、行文思路是否连贯、评论是否把证据与主张打通。练习时可用「因为／所以」自问：证据何以导向主张？答不出来，说明评论还不够。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>论点陈述 Thesis</code></div>
+<div>· <code>证据 Evidence</code></div>
+<div>· <code>评论 Commentary</code></div>
+<div>· <code>行文思路 Line of Reasoning</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>complexity</b></td><td>复杂性</td><td>人物性格或情境中多重、矛盾的特质。</td></tr>
+<tr><td class="en"><b>narrative perspective</b></td><td>叙事视角</td><td>故事被观察与讲述的位置，决定信息的呈现与限定。</td></tr>
+<tr><td class="en"><b>unreliable narrator</b></td><td>不可靠叙述者</td><td>其陈述因偏见、无知或自欺而值得怀疑的叙述者。</td></tr>
+<tr><td class="en"><b>structural choice</b></td><td>结构选择</td><td>作者对顺序、视角、并置等的有意安排及其效果。</td></tr>
+<tr><td class="en"><b>literary argumentation</b></td><td>文学论证</td><td>以可辩护主张为核心、由文本证据支撑的分析性写作。</td></tr>
+<tr><td class="en"><b>juxtaposition</b></td><td>并置</td><td>将两个元素并排以产生对照或关联的效果。</td></tr>
+<tr><td class="en"><b>frame narrative</b></td><td>框架叙事</td><td>外层故事套内层故事的结构。</td></tr>
+<tr><td class="en"><b>stream of consciousness</b></td><td>意识流</td><td>模拟人物连续思绪的叙述方式。</td></tr>
+<tr><td class="en"><b>thesis</b></td><td>论点陈述</td><td>阐明可辩护主张与行文思路的核心句子。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · Poetry（Units 2,5,8）36–45%</span>
+<h2>Poetry II<span class="cn">诗歌 II</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Poetry（Units 2,5,8）36–45% · 共 4 个学习主题</p>
+<p class="unit-intro">诗歌 II 把诗学细读推向语言与技巧深层，核心是措辞与句法如何制造意义、意象与象征如何承载抽象观念，并初步运用比较分析，官方对齐 STR、FIG 与 LAN，以区分字面义与比喻义为枢纽。相较诗歌 I 的「识别形式」，本轮要求解释具体词语与修辞的功能，并把两首诗并置比较，是诗歌分析拿高分的关键。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Speaker and Perspective 说话者与视角</td><td>说话者与视角</td><td><code>NAR, FIG</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Diction and Syntax 措辞与句法</td><td>措辞与句法</td><td><code>FIG</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Imagery and Symbolism 意象与象征</td><td>意象与象征</td><td><code>FIG</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Comparative Analysis 比较分析</td><td>比较分析</td><td><code>FIG, LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">学习主题 5.1</span><h3>Speaker and Perspective 说话者与视角 <span class="cn">/ 说话者与视角</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>NAR, FIG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>深入分析诗中说话者的视角，并解释其措辞如何呈现立场。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>说话者的视角受其处境、受众与目的塑造，是意义过滤装置。</li>
+<li>措辞的褒贬、语域与语气词直接透露说话者立场（4.C）。</li>
+<li>视角可能随诗推进而移动，形成戏剧性或反讽效果。</li>
+<li>分析要把视角与形式、意象联动，避免孤立判断态度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第二轮读说话者，重点从「他是谁」转向「他如何看」。视角决定了哪些细节被强调、哪些被省略：一个沉浸于回忆的说话者会选用柔软、模糊的意象，一个愤懑的说话者则多用短促、尖锐的措辞。官方虽把说话者归入 NAR，但本单元更强调措辞（5.B）如何让立场可感。答题时应引具体词句，说明它们如何暴露说话者的价值判断。</p>
+<p>易混点是把视角的限定误认为作者的局限。说话者可能刻意自我美化或误判，这种张力正是诗歌的戏剧性所在。FRQ 诗歌分析若涉及说话者，应追踪其视角是否稳定，并解释变化如何呼应结构转折。把说话者视角与意象选择结合，能避免答案流于「说话者很悲伤」式的空泛。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>说话者视角 Speaker Perspective</code></div>
+<div>· <code>立场 Stance</code></div>
+<div>· <code>语气词与措辞 Diction</code></div>
+<div>· <code>戏剧性张力 Dramatic Tension</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">学习主题 5.2</span><h3>Diction and Syntax 措辞与句法 <span class="cn">/ 措辞与句法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析措辞与句法的选择，并解释其节奏与强调效果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>措辞（diction）指用词层面：语域、口语或书面、古语或今语、褒贬联想。</li>
+<li>句法（syntax）指句子结构与词序；倒装、并列、从属影响节奏与强调。</li>
+<li>5.A 要求区分字面义与比喻义，是解读词语深层的前提。</li>
+<li>词语的联想义（connotation）常比字典义更能揭示态度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>措辞分析从「这个词为何不是另一个」入手。把候选词替换进原句，比较其语域、情感色彩与音韵差异，即可逼近作者的选择意图。句法则看句子长短与结构：长句模拟思绪绵延，短句制造决断，倒装把宾语提前以强调。官方 5.A／5.B 要求先区分字面与比喻、再解释词语功能，答题时应同时覆盖语义与音韵两层。</p>
+<p>易混点是把「措辞」泛化为「语言风格」而不举证。高分答案会锁定一两个词或一处句式，深入解释其多重联想。FRQ 诗歌分析常要求分析某词或某句的功能，须从语义（字面/比喻）、音韵（头韵、节奏）与结构（位置、强调）三维度展开。把措辞与语气、主题连起来，才能由技法的识别上升到意义的解释。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>措辞 Diction</code></div>
+<div>· <code>句法 Syntax</code></div>
+<div>· <code>字面义与比喻义 Literal/Figurative</code></div>
+<div>· <code>联想义 Connotation</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">学习主题 5.3</span><h3>Imagery and Symbolism 意象与象征 <span class="cn">/ 意象与象征</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析意象群与象征，并解释它们如何承载抽象意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>意象（imagery）是诉诸感官的细节，意象群（imagery pattern）由反复出现的意象构成。</li>
+<li>象征（symbol）是在字面之外代表更广观念的物件、人物或行动（5.C）。</li>
+<li>意象的感官类型（视觉、听觉、触觉）营造特定氛围与情绪基调。</li>
+<li>意象与象征的功能须结合语境解释，不能套用固定字典式寓意。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>意象分析先做分类与追踪：把诗中感官细节按视觉、听觉、触觉等归类，观察哪些意象反复出现、如何演变。反复出现的意象群往往暗示说话者的执念或主题的推进。象征则不同，它依赖文化或文本内的联想，例如「门」可能象征机遇或隔绝；关键是找出诗内证据支持，而非套用通用寓意。官方 5.C／5.D 正要求解释象征与意象的功能。</p>
+<p>易混点是把每个物件都强行解读为象征。并非所有细节都有象征功能，须看它是否被强调、反复或与关键场景绑定。FRQ 诗歌分析常要求说明意象如何贡献于主题，答题应选取一组意象追踪其变化，并解释变化如何呼应说话者心理或结构转折。把意象与语气、形式联动，能让分析更立体。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>意象 Imagery</code></div>
+<div>· <code>意象群 Imagery Pattern</code></div>
+<div>· <code>象征 Symbol</code></div>
+<div>· <code>感官细节 Sensory Details</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">学习主题 5.4</span><h3>Comparative Analysis 比较分析 <span class="cn">/ 比较分析</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG, LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较两首诗在技巧与意义上的异同，形成可辩护的阐释。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>比较分析要求并置两文本，辨析其在主题、形式或技巧上的异同。</li>
+<li>比较不是列举相似点，而是解释差异如何导致意义的不同。</li>
+<li>比较维度须具体：说话者、意象、措辞、结构、语气等。</li>
+<li>比较服务于论点，最终要回到可辩护的阐释（7.B）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>比较Analysis 的第一步是确立比较维度，而非泛泛而谈「两首诗都写爱情」。选定一个焦点（如两者如何处理失去），再逐项对照说话者姿态、意象与结构。好的比较不停在相同点，更重视差异：同样的主题，一首用克制意象，一首用激烈隐喻，其意义指向截然不同。把差异与技巧绑定解释，是比较分析的核心。</p>
+<p>易混点是把比较写成两篇独立小分析的拼接。真正的比较须在每段中都让两文本互相照亮，用「相比之下」「而另一首则」等逻辑连接。FRQ 虽以单篇分析为主，但比较能力能 sharpen 你的论点意识：当你被迫解释差异时，会更清楚每首诗的独特之处。把比较结果收束到可辩护主张，即完成从技巧到 LAN 的迁移。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>比较分析 Comparative Analysis</code></div>
+<div>· <code>异同对比 Similarities and Differences</code></div>
+<div>· <code>比较维度 Basis of Comparison</code></div>
+<div>· <code>可辩护阐释 Defensible Interpretation</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>diction</b></td><td>措辞</td><td>用词层面的选择，含语域、口语与书面语。</td></tr>
+<tr><td class="en"><b>syntax</b></td><td>句法</td><td>句子结构与词序；倒装、并列、从属关系影响节奏与强调。</td></tr>
+<tr><td class="en"><b>symbol</b></td><td>象征</td><td>在字面之外代表更广意义的物件、人物或行动。</td></tr>
+<tr><td class="en"><b>symbolism</b></td><td>象征手法</td><td>用具体形象承载抽象观念的手法。</td></tr>
+<tr><td class="en"><b>imagery</b></td><td>意象群</td><td>一组相互关联的感官细节，共同营造氛围或主题。</td></tr>
+<tr><td class="en"><b>personification</b></td><td>拟人</td><td>赋予非人事物以人的特质。</td></tr>
+<tr><td class="en"><b>allusion</b></td><td>典故</td><td>对另一文本、神话或历史事件的暗示性指涉。</td></tr>
+<tr><td class="en"><b>comparative analysis</b></td><td>比较分析</td><td>并置两文本以辨析其异同与效果的分析方法。</td></tr>
+<tr><td class="en"><b>connotation</b></td><td>引申义</td><td>词语在字面意义之外的联想与情感色彩。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u6">
+<div class="unit-head"><span class="unit-tag">UNIT 6 · Longer Fiction or Drama（Units 3,6,9）15–18%</span>
+<h2>Longer Fiction or Drama II<span class="cn">长篇小说或戏剧 II</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 体裁官方权重 Longer Fiction or Drama（Units 3,6,9）15–18% · 共 4 个学习主题</p>
+<p class="unit-intro">长篇小说或戏剧 II 聚焦情节与冲突的运作、人物互动的潜台词、场景的象征维度与复杂文本的多义解读，官方对齐 CHR、STR、NAR、FIG 与 LAN。本轮关键词是「复杂」：冲突不再单一，人物关系充满权力博弈，场景成为象征系统，文本允许多种合理阐释，考生须学会权衡并以证据支撑自己的选择。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t6-6-1">6.1</a></td><td class="en">Plot and Conflict 情节与冲突</td><td>情节与冲突</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t6-6-2">6.2</a></td><td class="en">Character Interaction 人物互动</td><td>人物互动</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t6-6-3">6.3</a></td><td class="en">Setting and Symbolism 场景与象征</td><td>场景与象征</td><td><code>FIG, SET</code></td></tr>
+<tr><td><a href="#t6-6-4">6.4</a></td><td class="en">Interpreting Complex Texts 复杂文本解读</td><td>复杂文本解读</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t6-6-1">
+<header><span class="tno">学习主题 6.1</span><h3>Plot and Conflict 情节与冲突 <span class="cn">/ 情节与冲突</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析长篇中情节与冲突的多层次运作及其主题功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>情节由多重冲突驱动，主冲突常与次冲突交织推进。</li>
+<li>冲突类型包括人与自我、人与人、人与社会、人与自然，常叠加出现。</li>
+<li>重大事件与冲突的安排制造转折，改变人物处境与读者判断（3.E／3.F）。</li>
+<li>分析冲突须说明其如何揭示人物与深化主题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>长篇的冲突往往呈网络状：外部冲突（人与社会制度）与内部冲突（自我怀疑）相互激化。分析时先辨认主冲突线，再标出它与次冲突如何交汇于关键场景。官方 3.E／3.F 强调重大事件与冲突的功能，答题要指出冲突设置如何迫使人物做出选择，而选择又如何揭示其本质。冲突的升级通常对应主题的逐步显露。</p>
+<p>戏剧中冲突更集中，常在一幕内通过对话交锋爆发；潜台词与停顿同样承载对抗。易混点是把冲突等同于「争吵」，实则沉默、回避与制度性压迫也是冲突。FRQ 论证若涉及长篇，应把冲突分析与人物发展结合，说明冲突如何成为人物转变的契机。能把冲突类型与主题并置，是第二轮深度分析的标志。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>情节 Plot</code></div>
+<div>· <code>冲突 Conflict</code></div>
+<div>· <code>内部／外部冲突 Internal/External</code></div>
+<div>· <code>重大事件 Significant Event</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-2">
+<header><span class="tno">学习主题 6.2</span><h3>Character Interaction 人物互动 <span class="cn">/ 人物互动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人物互动与对话，并解释其揭示的关系与权力结构。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>人物互动包括对话、沉默、姿态与行动，是关系的直接呈现。</li>
+<li>对话中的潜台词（subtext）常比字面内容更能透露真实态度。</li>
+<li>对照人物（1.C）通过互动放大彼此特质，揭示复杂性（1.D／1.E）。</li>
+<li>互动中的权力关系（谁主导、谁服从）反映社会结构与主题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分析人物互动要同时听「说了什么」与「没说什么」。潜台词藏在被回避的话题、突然的沉默、礼貌或粗暴的称谓里。两人对话中谁掌握话轮、谁打断谁，往往暴露权力关系。官方 1.E 强调人物自身的选择、行动与言语揭示复杂性，互动正是这些证据最密集的场域。答题应引用具体对话或动作，说明关系如何被呈现。</p>
+<p>易混点是把互动当作情节的填充，忽略其结构功能。一次看似平常的对话可能埋下转折伏笔，或完成人物的关键转变。FRQ 中分析人物题，选取一场核心互动深挖，比泛泛概述全书关系更有说服力。把互动与场景、冲突结合，能解释人物如何在关系中被塑形，进而揭示主题。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>人物互动 Character Interaction</code></div>
+<div>· <code>对话 Dialogue</code></div>
+<div>· <code>潜台词 Subtext</code></div>
+<div>· <code>权力关系 Power Dynamics</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-3">
+<header><span class="tno">学习主题 6.3</span><h3>Setting and Symbolism 场景与象征 <span class="cn">/ 场景与象征</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG, SET</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析场景如何作为象征系统参与主题建构。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>场景可升华为象征：特定地点代表价值、记忆或社会秩序。</li>
+<li>场景的反复与对比形成象征网络，呼应人物心理与主题。</li>
+<li>象征（5.C）须有文本内证据，避免套用外部寓意。</li>
+<li>场景象征与人物处境的互动，是深层解读的入口。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当场景被反复描写、被人物赋予情感、或与关键事件绑定，它便可能具备象征功能。例如反复出现的花园既可以是真实地点，也可象征被压抑的欲望或失落的秩序。分析须证明这种象征由文本细节支撑，而非读者强加。官方 5.C 要求解释象征功能，关键是说明象征如何把具体空间与抽象主题连接起来。</p>
+<p>易混点是把所有地点都当象征。判断标准是强调程度与结构位置：只在开头闪过的背景通常不是象征，而在转折处反复出现的空间才值得深究。FRQ 若要求分析场景或象征，应追踪其在全书中的演变，并说明这种演变如何呼应人物弧光。把场景象征与冲突、主题并置，能写出有纵深的解读。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>场景象征 Setting as Symbol</code></div>
+<div>· <code>象征系统 Symbolic System</code></div>
+<div>· <code>场景对比 Setting Contrast</code></div>
+<div>· <code>主题关联 Thematic Link</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-4">
+<header><span class="tno">学习主题 6.4</span><h3>Interpreting Complex Texts 复杂文本解读 <span class="cn">/ 复杂文本解读</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在多种合理阐释间权衡，并以证据建构可辩护的解读。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>复杂文本在结构、视角或意义上允许多种合理理解，即歧义性。</li>
+<li>解读须在多种可能间权衡，说明为何某种阐释更契合整体证据。</li>
+<li>可辩护性要求主张能回应反证，而非只挑有利证据。</li>
+<li>复杂解读仍须落到有序的论点—证据—评论结构。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>面对复杂文本，先承认歧义的存在，再比较不同阐释各自能解释多少细节。强阐释应覆盖更多文本证据、更少依赖牵强假设，并能解释看似矛盾之处。官方 LAN 技能要求论点可辩护，这意味着你的解读要能经受反例检验。写作时可用「虽然另一种读法认为……但文本中……更支持」的句式展现权衡。</p>
+<p>易混点是把「复杂」当成「怎么都行」的相对主义。多元解读不等于所有解读等价，证据的充分性与逻辑的自洽仍是评判标准。FRQ 的 Q3 正考验这种判断力：论点是否可辩护、能否建立连贯行文思路、评论是否打通证据与主张。能把歧义转化为论证的深度，而非回避它，是第三轮前的关键跃升。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>复杂文本 Complex Text</code></div>
+<div>· <code>歧义 Ambiguity</code></div>
+<div>· <code>可辩护性 Defensibility</code></div>
+<div>· <code>证据权衡 Weighing Evidence</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 6 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>plot</b></td><td>情节</td><td>事件的因果与时序安排。</td></tr>
+<tr><td class="en"><b>conflict</b></td><td>冲突</td><td>对立力量构成的叙事驱动力。</td></tr>
+<tr><td class="en"><b>character interaction</b></td><td>人物互动</td><td>人物之间的言语与行为交流，揭示关系与冲突。</td></tr>
+<tr><td class="en"><b>dialogue</b></td><td>对话</td><td>人物言语；传达潜台词与权力关系。</td></tr>
+<tr><td class="en"><b>setting</b></td><td>场景</td><td>事件发生的时空环境及其价值负载。</td></tr>
+<tr><td class="en"><b>symbolism</b></td><td>象征</td><td>以具体细节指代抽象主题。</td></tr>
+<tr><td class="en"><b>subtext</b></td><td>潜台词</td><td>字面之下未明说的意味。</td></tr>
+<tr><td class="en"><b>complex text</b></td><td>复杂文本</td><td>在结构、视角或意义上具有多重解释可能性的作品。</td></tr>
+<tr><td class="en"><b>interpretation</b></td><td>阐释</td><td>基于证据对文本意义的解释，允许多元但须可辩护。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u7">
+<div class="unit-head"><span class="unit-tag">UNIT 7 · Short Fiction（Units 1,4,7）42–49%</span>
+<h2>Short Fiction III<span class="cn">短篇小说 III</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Short Fiction（Units 1,4,7）42–49% · 共 4 个学习主题</p>
+<p class="unit-intro">短篇小说 III 是短篇循环的终轮，使命是把前两轮技能整合为成熟的独立解读。本单元聚焦跨文化人物、社会结构、叙事可靠性与技能综合，官方对齐全部六大 Big Idea。尤其重要的是不可靠叙述者——它把「视角」升级为「信任」问题，要求读者对叙述本身保持批判距离，是高阶文学思维的标志。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t7-7-1">7.1</a></td><td class="en">Cross-Cultural Characters 跨文化人物</td><td>跨文化人物</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t7-7-2">7.2</a></td><td class="en">Social Structures 社会结构</td><td>社会结构</td><td><code>SET</code></td></tr>
+<tr><td><a href="#t7-7-3">7.3</a></td><td class="en">Narrative Reliability 叙事可靠性</td><td>叙事可靠性</td><td><code>NAR</code></td></tr>
+<tr><td><a href="#t7-7-4">7.4</a></td><td class="en">Synthesis of Skills 技能综合</td><td>技能综合</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t7-7-1">
+<header><span class="tno">学习主题 7.1</span><h3>Cross-Cultural Characters 跨文化人物 <span class="cn">/ 跨文化人物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析跨文化语境中人物的身份与文化冲突，并解释其功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>跨文化人物处于多种价值体系交汇处，身份常呈混合或撕裂状态。</li>
+<li>语言、习俗与代际差异是呈现文化冲突的主要细节。</li>
+<li>文化冲突常与人物内在冲突交织，推动人物变化（1.B）。</li>
+<li>分析须避免刻板印象，落到具体文本细节与人物处境。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>跨文化短篇中的人物往往同时属于多个共同体，其困境源于不同文化期待的拉扯。分析要抓具体细节：人物在不同场合切换语言、对同一行为给出不同解释、在代际间充当翻译或调解者。官方 1.B／1.D 要求解释人物变化与关系复杂性，这些细节正是证据。答题应说明文化冲突如何塑造人物的选择与自我认识。</p>
+<p>易混点是把文化当作静态标签，或把人物简化为某种文化的「代表」。真正的人物是具体的、矛盾的，文化只是其处境的一个维度。FRQ 若涉及此类文本，应把文化冲突与普遍主题（归属、身份、忠诚）连接，说明特殊经验如何通向普遍洞察。把跨文化分析与可靠性、结构联动，能体现第三轮的综合性。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>跨文化人物 Cross-Cultural Character</code></div>
+<div>· <code>身份认同 Identity</code></div>
+<div>· <code>文化冲突 Cultural Conflict</code></div>
+<div>· <code>代际差异 Generational Divide</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-2">
+<header><span class="tno">学习主题 7.2</span><h3>Social Structures 社会结构 <span class="cn">/ 社会结构</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>SET</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析文本中的社会结构如何塑造人物处境与冲突。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>社会结构指阶层、性别、种族、职业与家庭等制度性关系网络。</li>
+<li>社会规范通过场景细节与人物互动显现，限制或赋能人物选择。</li>
+<li>场景作为社会语境（2.B／2.C）是理解冲突根源的关键。</li>
+<li>分析应说明结构如何制造不公或秩序，并服务于主题批判。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>社会结构分析要把「个人困境」还原为「制度处境」。人物的选择空间常被阶层、性别角色或家庭等级所限定：谁能发言、谁被沉默、谁承担代价，都是结构的体现。官方 2.B／2.C 要求解释场景功能与人物—场景关系，社会语境正是场景的深层含义。答题时先从细节中辨认结构力量，再说明它如何推动冲突。</p>
+<p>易混点是把社会结构当作可忽略的背景，或做脱离文本的泛泛社会批判。分析必须锚定具体细节：一个称呼、一道门槛、一项禁忌，都能揭示结构如何运作。FRQ 中若要求分析场景或冲突，应把社会结构与人物选择相连，说明作品如何呈现对秩序的肯定或质疑。把社会结构与象征、视角结合，是综合轮的体现。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>社会结构 Social Structure</code></div>
+<div>· <code>社会规范 Social Norms</code></div>
+<div>· <code>制度性权力 Institutional Power</code></div>
+<div>· <code>场景语境 Setting Context</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-3">
+<header><span class="tno">学习主题 7.3</span><h3>Narrative Reliability 叙事可靠性 <span class="cn">/ 叙事可靠性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>NAR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>判断叙述者的可靠性，并解释其如何影响读者的解读。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>不可靠叙述者（4.D）指其陈述因偏见、无知、自欺或恶意而值得怀疑。</li>
+<li>可靠性是程度问题，需据文本证据判断，而非凭直觉。</li>
+<li>矛盾陈述、他人反驳与叙述者自相矛盾的行为，是识别不可靠的线索。</li>
+<li>不可靠叙述制造反讽，迫使读者在字面之外重建真相。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>判断可靠性要寻找「裂缝」：叙述者的说法与事件结果不符、对不同对象采用双重标准、或对明显事实表现出离谱无知。这些裂缝提示我们，叙述是被利益与认知过滤过的。官方 4.D 要求解释可靠性如何影响叙事，答题须说明读者为何、在何处开始怀疑，以及这种怀疑如何改变对主题的理解。</p>
+<p>易混点是把「不可靠」等同于「说谎」。叙述者可能只是天真、偏执或被误导，其局限本身正是作者批判的对象。FRQ 若涉及可靠性，应区分「叙述者说了什么」与「文本让我们相信什么」，并解释二者差距制造的反讽。把可靠性与视角（4.B）、措辞（4.C）联动分析，能写出极具深度的解读，是第三轮的亮点。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>不可靠叙述者 Unreliable Narrator</code></div>
+<div>· <code>叙述可靠性 Reliability</code></div>
+<div>· <code>反讽 Irony</code></div>
+<div>· <code>叙述者偏见 Narrator Bias</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-4">
+<header><span class="tno">学习主题 7.4</span><h3>Synthesis of Skills 技能综合 <span class="cn">/ 技能综合</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>综合人物、场景、结构、叙述与修辞技能，形成完整而自洽的文学解读。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>技能综合要求同时调度多个 Big Idea，形成统一阐释。</li>
+<li>综合不是技能罗列，而是说明各要素如何共同服务于主题。</li>
+<li>论点须统摄全篇证据，评论须打通技法与意义。</li>
+<li>综合解读体现为连贯、有层次、可辩护的分析文章。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>综合轮的标志是能从一篇短篇中同时看到人物、场景、结构与叙述的协同：例如叙述的不可靠如何与结构的延迟揭示配合，共同制造主题反讽。练习时可用一个问题统摄全文——「作者最想让我们如何理解这场冲突？」——再把各要素作为回答的证据组织起来。官方 LAN 技能要求论点可辩护、行文思路连贯，综合正是其体现。</p>
+<p>易混点是把综合写成「逐项检查清单」，每段各讲一个技巧却彼此无关。真正的综合要让要素互相解释，形成累积论证。FRQ 的 Q1／Q2 虽聚焦单篇分析，高分答案无不体现综合视野。把短篇三轮所学熔为一炉，读者应能在 limited 篇幅内读出完整意义网络，为最后的 Longer Fiction 综合做准备。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>技能综合 Synthesis</code></div>
+<div>· <code>多要素协同 Integration</code></div>
+<div>· <code>统一阐释 Unified Interpretation</code></div>
+<div>· <code>分析层次 Analytical Layers</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 7 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>social structure</b></td><td>社会结构</td><td>文本中权力、阶层、性别等制度性关系。</td></tr>
+<tr><td class="en"><b>culture</b></td><td>文化</td><td>人物的信仰、习俗与价值体系。</td></tr>
+<tr><td class="en"><b>reliability</b></td><td>可靠性</td><td>叙述者陈述可被信任的程度。</td></tr>
+<tr><td class="en"><b>narrative reliability</b></td><td>叙事可靠性</td><td>叙述者的可信度及其对读者判断的影响。</td></tr>
+<tr><td class="en"><b>irony</b></td><td>反讽</td><td>字面意义与实际意义之间的反差，含言语、情境与戏剧反讽。</td></tr>
+<tr><td class="en"><b>verbal irony</b></td><td>言语反讽</td><td>说出的话与真实意图相反。</td></tr>
+<tr><td class="en"><b>situational irony</b></td><td>情境反讽</td><td>结果与预期相反。</td></tr>
+<tr><td class="en"><b>dramatic irony</b></td><td>戏剧反讽</td><td>读者知道而人物不知道的信息落差。</td></tr>
+<tr><td class="en"><b>synthesis</b></td><td>综合</td><td>把多项技能与理解整合为连贯解读的能力。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u8">
+<div class="unit-head"><span class="unit-tag">UNIT 8 · Poetry（Units 2,5,8）36–45%</span>
+<h2>Poetry III<span class="cn">诗歌 III</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 体裁官方权重 Poetry（Units 2,5,8）36–45% · 共 4 个学习主题</p>
+<p class="unit-intro">诗歌 III 是诗歌循环的终轮，面向最难的诗与最成熟的读者。本单元聚焦歧义与复杂性、互文联系、形式与意义的统一及可辩护阐释，官方对齐 STR、FIG 与 LAN。这一轮不再满足于「用了什么技巧」，而追问「多种读法何者更成立」「诗如何与其它文本对话」，把术语敏感度与论证能力合流，对接诗歌分析高分要求。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t8-8-1">8.1</a></td><td class="en">Ambiguity and Complexity 歧义与复杂性</td><td>歧义与复杂性</td><td><code>FIG, STR</code></td></tr>
+<tr><td><a href="#t8-8-2">8.2</a></td><td class="en">Intertextual Connections 互文联系</td><td>互文联系</td><td><code>FIG, LAN</code></td></tr>
+<tr><td><a href="#t8-8-3">8.3</a></td><td class="en">Form and Meaning 形式与意义</td><td>形式与意义</td><td><code>STR</code></td></tr>
+<tr><td><a href="#t8-8-4">8.4</a></td><td class="en">Defensible Interpretation 可辩护阐释</td><td>可辩护阐释</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t8-8-1">
+<header><span class="tno">学习主题 8.1</span><h3>Ambiguity and Complexity 歧义与复杂性 <span class="cn">/ 歧义与复杂性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG, STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>辨识诗中的歧义，并解释复杂性如何生成多层意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>歧义（ambiguity）指文本允许多种合理理解，是诗歌丰富性的来源。</li>
+<li>悖论（paradox）与张力把矛盾并置，揭示深层真理。</li>
+<li>歧义须由语境约束，解读不能漫无边际。</li>
+<li>分析应说明多种读法如何共存，以及主导读法为何更有说服力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>诗歌的歧义常来自关键词的多义、句法的开放或意象的未定。一个词同时指向具体与抽象，一句诗既可作陈述也可作反讽，这些不确定性不是缺陷，而是意义的生成机制。分析时先列出两种合理读法，再比较各自能解释多少文本证据。官方 FIG／STR 技能提醒我们，歧义往往被形式（如断行）或修辞（如悖论）刻意制造。</p>
+<p>易混点是把歧义当成「作者没想清楚」或「怎么读都行」。真正的歧义受语境约束，强读法能覆盖更多细节。FRQ 诗歌分析的高分答案常主动承认复杂性，再论证自己的主导阐释。把歧义与语气、结构联动，能展示成熟读者对文本开放性的尊重与判断力。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>歧义 Ambiguity</code></div>
+<div>· <code>悖论 Paradox</code></div>
+<div>· <code>张力 Tension</code></div>
+<div>· <code>多义性 Polysemy</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-2">
+<header><span class="tno">学习主题 8.2</span><h3>Intertextual Connections 互文联系 <span class="cn">/ 互文联系</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>FIG, LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别诗中的典故与互文联系，并解释其意义生成作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>互文性（intertextuality）指文本与其它文本之间的呼应、改写或指涉。</li>
+<li>典故（allusion，6.D）是对神话、历史或文学作品的暗示性引用。</li>
+<li>典故须被辨认并解释其携带的意义，而非仅指出出处。</li>
+<li>互文联系可制造反讽、深化主题或建立传统对话。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>典故是把外部意义压缩进单个词或意象的装置。识别典故需要文化知识，但分析的重心是它在诗中做什么：是把当代情境置于古老框架以制造反讽，还是借前人的权威为自己的情感背书？官方 6.D 要求解释典故的功能，答题须说明读者若不了解典故会损失什么，以及典故如何与诗的主题呼应。</p>
+<p>易混点是把典故罗列成「知识展示」，堆砌出处却不解释效果。互文分析同样适用于与同一传统或同一题材的其它诗作比较。FRQ 中若诗的典故密集，应选取最关键的一两个深挖。把互文与结构、语气结合，能说明一首诗如何站在传统之上说话，是第三轮综合的高阶体现。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>互文性 Intertextuality</code></div>
+<div>· <code>典故 Allusion</code></div>
+<div>· <code>文本对话 Dialogue with Texts</code></div>
+<div>· <code>文化指涉 Cultural Reference</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-3">
+<header><span class="tno">学习主题 8.3</span><h3>Form and Meaning 形式与意义 <span class="cn">/ 形式与意义</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>STR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>论证诗的形式要素如何与意义不可分割。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>形式与意义统一：断行、节奏、结构的选择本身就是意义的载体。</li>
+<li>形式与内容的张力（如规整格律写混乱主题）常是核心洞见。</li>
+<li>分析须把形式描述转化为效果解释，避免技术标签堆砌。</li>
+<li>结构选择（3.C）与对照（3.D）在高级解读中承担论证功能。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>「形式即内容」在高级诗歌分析中不是口号而是方法：若一首诗用十四行诗写无法解决的矛盾，其结构本身就表演了困境。分析要追踪形式如何引导阅读——转折出现在哪一行，跨行把哪个词推到显眼位置，格律的打破标记何种情绪突变。官方 3.C／3.D 要求解释结构与对照的功能，正是要把形式观察推进为意义解释。</p>
+<p>易混点是只做形式识别（「这是自由诗／有押韵」）而不解释效果。高分答案会让每一个形式判断都回答「所以呢」。FRQ 诗歌分析若要求讨论形式如何贡献于意义，应锁定两三个关键特征深挖，而非扫描全部技巧。把形式与歧义、语气结合，能论证诗的经验如何被其形状所塑造。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>形式与意义 Form and Meaning</code></div>
+<div>· <code>形式—内容张力 Form–Content Tension</code></div>
+<div>· <code>结构功能 Function of Structure</code></div>
+<div>· <code>对照 Contrast</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-4">
+<header><span class="tno">学习主题 8.4</span><h3>Defensible Interpretation 可辩护阐释 <span class="cn">/ 可辩护阐释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>形成并以证据捍卫对一首诗的可辩护阐释。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>可辩护阐释指主张有充分文本证据、逻辑自洽、能回应反证。</li>
+<li>论点须具体且可争辩，能建立清晰的行文思路。</li>
+<li>评论须解释证据如何支撑论点，打通主张与文本。</li>
+<li>承认复杂性并说明取舍，是成熟论证的标志。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>可辩护性是 FRQ 评分的核心：你的阐释不仅要成立，还要能说明为何比另一种读法更成立。构建时先提出明确论点，再选覆盖全诗的证据，最后用评论解释证据与论点的必然联系。官方 7.B–7.E 要求论点可辩护、行文思路连贯、证据相关充分、表达清晰，这些共同构成高分答案的骨架。</p>
+<p>易混点是把「可辩护」理解为「语气坚定」。真正的可辩护来自证据的质量与逻辑的严密，而非断言的强弱。练习时可用反证自问：若有人反对我，他们会指向哪些诗句？我如何回应？能把反证纳入论证的人，写出的是有深度的解读。把前三轮的诗学积累汇入论证，即完成诗歌体裁的完整循环。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>可辩护阐释 Defensible Interpretation</code></div>
+<div>· <code>论点 Thesis</code></div>
+<div>· <code>证据 Evidence</code></div>
+<div>· <code>评论 Commentary</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 8 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>ambiguity</b></td><td>歧义</td><td>文本允许多种合理理解的开放性。</td></tr>
+<tr><td class="en"><b>intertextuality</b></td><td>互文性</td><td>文本与其它文本之间的呼应、改写或指涉关系。</td></tr>
+<tr><td class="en"><b>allusion</b></td><td>典故</td><td>对外部文本或事件的暗示性引用。</td></tr>
+<tr><td class="en"><b>form and meaning</b></td><td>形式与意义</td><td>形式要素如何参与主题建构。</td></tr>
+<tr><td class="en"><b>defensible interpretation</b></td><td>可辩护阐释</td><td>由充分文本证据支撑、能自圆其说的解读。</td></tr>
+<tr><td class="en"><b>paradox</b></td><td>悖论</td><td>表面矛盾却揭示深层真理的陈述。</td></tr>
+<tr><td class="en"><b>tone</b></td><td>语气</td><td>说话者的态度基调。</td></tr>
+<tr><td class="en"><b>enjambment</b></td><td>跨行</td><td>诗行意义未完成而延续到下一行的现象。</td></tr>
+<tr><td class="en"><b>caesura</b></td><td>顿断</td><td>诗行中间的停顿。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u9">
+<div class="unit-head"><span class="unit-tag">UNIT 9 · Longer Fiction or Drama（Units 3,6,9）15–18%</span>
+<h2>Longer Fiction or Drama III<span class="cn">长篇小说或戏剧 III</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 体裁官方权重 Longer Fiction or Drama（Units 3,6,9）15–18% · 共 4 个学习主题</p>
+<p class="unit-intro">长篇小说或戏剧 III 是全课程收束单元，要求把三轮循环所得能力用于整本作品，官方对齐 CHR、STR、NAR 与 LAN。四大主题——整本解读、人物弧光、主题综合、论证文写作——对应毕业核心素养：在长文本尺度把握结构与人物，在多条线索间综合主题，并以成熟文章提出并捍卫阐释，也是 Q3 文学论证的最终演练场。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元学习主题总览 / Topics at a Glance（本手册自编，基于官方 Big Ideas 与 Skills）（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>学习主题（英）</th><th>中文</th><th>关联 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t9-9-1">9.1</a></td><td class="en">Whole-Text Interpretation 整本解读</td><td>整本解读</td><td><code>LAN</code></td></tr>
+<tr><td><a href="#t9-9-2">9.2</a></td><td class="en">Character Arc 人物弧光</td><td>人物弧光</td><td><code>CHR</code></td></tr>
+<tr><td><a href="#t9-9-3">9.3</a></td><td class="en">Thematic Synthesis 主题综合</td><td>主题综合</td><td><code>LAN</code></td></tr>
+<tr><td><a href="#t9-9-4">9.4</a></td><td class="en">Argument Essay 论证文写作</td><td>论证文写作</td><td><code>LAN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t9-9-1">
+<header><span class="tno">学习主题 9.1</span><h3>Whole-Text Interpretation 整本解读 <span class="cn">/ 整本解读</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>基于全书情节、结构与主题形成连贯的整本解读。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>整本解读要求统摄全书，而非孤立分析名场面。</li>
+<li>须把开头、中段与结尾连成意义演进的轨迹。</li>
+<li>重大事件与冲突（3.E／3.F）是全书结构的支点。</li>
+<li>解读须提出能覆盖全书证据的中心主张。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>整本解读的难点在「既不淹没于细节，又不空泛概括」。方法是先建立全书骨架——主线冲突、关键转折、人物弧光——再问这些部分如何共同指向一个中心洞见。官方 LAN 技能要求论点可辩护，整本解读的中心主张必须能解释开篇与结尾的呼应、主要与次要情节的关系。答题时以结构为经、主题为纬，组织证据。</p>
+<p>易混点是把整本解读写成情节梗概，或只挑最戏剧化的场景反复论说。真正的整本解读让每个部分都在论证中各得其所。FRQ 的 Q3 常基于指定长篇，正是整本解读的实战。把全书视为一个自洽的意义系统，说明其如何开场、如何转向、如何落定，是收束轮应交出的答卷。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>整本解读 Whole-Text Interpretation</code></div>
+<div>· <code>全书结构 Overall Structure</code></div>
+<div>· <code>中心主张 Central Claim</code></div>
+<div>· <code>情节整合 Plot Integration</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-2">
+<header><span class="tno">学习主题 9.2</span><h3>Character Arc 人物弧光 <span class="cn">/ 人物弧光</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>CHR</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>追踪人物全书的成长轨迹，并解释其主题功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>人物弧光（character arc）指人物在全书中的成长或变化轨迹。</li>
+<li>弧光可由选择与行动（1.E）驱动，呈现为提升、堕落或幻灭。</li>
+<li>静态人物的不变亦可构成弧光的对照。</li>
+<li>弧光的功能在于把个人变化与作品主题连接起来。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>追踪人物弧光要沿时间轴记录关键选择与代价：人物在开端相信什么、在中段遭遇什么、在结局成为什么。官方 1.B／1.E 要求解释人物变化及其复杂性，弧光正是这一变化的形式化。分析须说明变化是渐进还是突变、由何触发、是否可逆。把弧光与全书结构对应，常能发现转折场景正是人物改变的临界点。</p>
+<p>易混点是把弧光等同于「人物经历了事件」，或把任何变化都称为成长。弧光的核心是内在转变及其意义：失败、幻灭、僵化同样是弧光。FRQ 论证若围绕人物，应把弧光作为中心论点，用前后对照的证据展示变化，并以评论解释变化如何揭示主题。人物弧光是长篇区别于短篇的最显著特征，应重点把握。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>人物弧光 Character Arc</code></div>
+<div>· <code>成长与幻灭 Growth and Disillusionment</code></div>
+<div>· <code>人物转变 Transformation</code></div>
+<div>· <code>主题功能 Thematic Function</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-3">
+<header><span class="tno">学习主题 9.3</span><h3>Thematic Synthesis 主题综合 <span class="cn">/ 主题综合</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>把分散的主题线索综合为中心洞察，并论证其成立。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>主题综合把人物、场景、冲突、意象等多条线索汇入中心洞察。</li>
+<li>主题须以可辩护主张表述，能统摄全书证据。</li>
+<li>多重主题须辨明主次，说明其如何相互关联。</li>
+<li>综合须落到论点—证据—评论的有序论证。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>主题综合要求从「这本书涉及什么话题」上升到「这本书主张什么」。先列出反复出现的主题线索，再追问它们之间的逻辑关系：是并列、递进还是互为条件？中心洞察应能解释为何这些线索被组织在一起。官方 LAN 技能要求论点可辩护、行文思路连贯，主题综合正是把分散证据收束为统一论证的过程。</p>
+<p>易混点是把主题综合写成主题词清单（「爱情、死亡、自由」）。词不是主张，须转化为可争辩的句子。FRQ 的 Q3 最看重这一点：中心论点是否统摄全书、证据是否覆盖开头结尾、评论是否打通线索。把主题综合与人物弧光、结构呼应结合，能写出既全面又有焦点的论证，体现整门课程的积累。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>主题综合 Thematic Synthesis</code></div>
+<div>· <code>中心洞察 Central Insight</code></div>
+<div>· <code>主题线索 Thematic Threads</code></div>
+<div>· <code>论证统摄 Unifying Argument</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-4">
+<header><span class="tno">学习主题 9.4</span><h3>Argument Essay 论证文写作 <span class="cn">/ 论证文写作</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / SKILL</span>Big Idea <code>LAN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>写出结构完整、论证严密的文学论证文，作为课程综合输出。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Key Concepts</h4>
+<ul class="tight">
+<li>论证文以可辩护论点为核心， organized 为引言、主体段与结论。</li>
+<li>每段聚焦一个分论点，用证据与评论支撑主线。</li>
+<li>行文思路（line of reasoning）须清晰、连贯、有推进。</li>
+<li>语言须清晰克制，掌控行文要素（7.E）以传达分析。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>完整的文学论证文从明确的论点陈述开始，引言交代作品与主张，主体段各论证一个分论点，结论回扣并深化主张。关键在评论的质量：它要解释证据如何导向分论点，而非复述证据。官方 7.B–7.E 依次要求论点可辩护、评论建立关系、证据相关充分、表达清晰，这四项构成评分主轴。写作时应让每段都推进而非重复。</p>
+<p>易混点是把论证文写成读后感或主题概述，或以华丽的辞藻代替严密的分析。高分来自逻辑清晰与证据精准，而非篇幅或修辞。考前训练应有意识地在 40 分钟内完成 Q3：先花几分钟立意并列证据，再写作。把三轮所学的全部细读与论证能力汇于此文，即完成 AP 英语文学与写作的完整闭环。</p>
+</div>
+<div class="figure"><b>关键概念与技能 / Key Concepts &amp; Skills</b>
+<div>· <code>论证文 Argument Essay</code></div>
+<div>· <code>论点陈述 Thesis</code></div>
+<div>· <code>行文思路 Line of Reasoning</code></div>
+<div>· <code>评论与证据 Commentary and Evidence</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 9 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>whole-text interpretation</b></td><td>整本解读</td><td>基于全书情节、结构与主题的综合理解。</td></tr>
+<tr><td class="en"><b>character arc</b></td><td>人物弧光</td><td>人物在整个作品中的成长或变化轨迹。</td></tr>
+<tr><td class="en"><b>thematic synthesis</b></td><td>主题综合</td><td>把分散的主题线索整合为中心洞察。</td></tr>
+<tr><td class="en"><b>argument essay</b></td><td>论证文</td><td>围绕可辩护主张、以证据与评论展开的分析文章。</td></tr>
+<tr><td class="en"><b>line of reasoning</b></td><td>行文思路</td><td>论点、证据与评论之间的逻辑推进脉络。</td></tr>
+<tr><td class="en"><b>commentary</b></td><td>评论</td><td>解释证据如何支撑主张的分析性文字。</td></tr>
+<tr><td class="en"><b>evidence</b></td><td>证据</td><td>用于支撑论点的具体文本细节与引文。</td></tr>
+<tr><td class="en"><b>motif</b></td><td>母题</td><td>反复出现的意象、主题或结构元素。</td></tr>
+<tr><td class="en"><b>resolution</b></td><td>结局</td><td>叙事冲突的收束与意义的落定。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册依据官方 CED（V.1，© 2024）的 9 单元、6 大 Big Idea 与 7 类技能组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. 官方无数字 Topic 编号，本册 36 个「学习主题」为自编。</strong>AP English Literature and Composition 的 CED 没有 1.1、1.2 这样的数字 Topic，而是按体裁三轮循环的 9 个 Unit，框架为 6 Big Ideas、Skills 与 Enduring Understandings，无 LO／EK 编号。本册把每单元拆为 4 个学习主题、编号 1.1–9.4，是编者为便于循序渐进学习而作的<strong>教学性划分，并非官方 Topic 编号</strong>；每主题的 lo 栏标注的是其关联的官方 Big Idea 代码（CHR／SET／STR／NAR／FIG／LAN），而非官方学习主题编号。<br><br>
+<strong>2. 6 大 Big Idea 的 Enduring Understandings 未逐条中英双列。</strong>官方每个 Big Idea 下配有一段 Enduring Understanding 与若干 Essential Knowledge 陈述，本册仅在导读与详解中作教学性归纳，未逐句照搬或中英对照列出。<br><br>
+<strong>3. 官方推荐的阅读书单（Reading List）未收录。</strong>CED 附录推荐的代表性作家与作品清单（按单元与时期划分）未纳入，本册以术语与技能讲解为主，不替代原作阅读。<br><br>
+<strong>4. 样题与评分细则未逐条照搬。</strong>CED 的 Sample Exam Questions、Sample Responses 与 Scoring Guidelines 未纳入；三种 FRQ 题型、6 分制与考试时间已按 Exam Information 录入，但具体评分标准与范文未提供。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有学习主题、Big Idea 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名与官方代码已逐条并列，请以英文为准。<br><br>
+<strong>6. 详解内容为教学性拓展。</strong>各主题「核心知识」「详解拓展」均为在官方框架基础上的教学性归纳与拓展，含文本分析方法、易混点与典型考法，非官方原文翻译，亦不构成官方备考建议。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP English Literature and Composition · 依据 College Board《AP® English Literature and Composition Course and Exam Description》（V.1，© 2024）整理</footer>
+</body>
+</html>

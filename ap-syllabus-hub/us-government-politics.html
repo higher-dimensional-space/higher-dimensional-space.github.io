@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 美国政府与政治逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP U.S. Government and Politics · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® U.S. Government and Politics<br>Course and Exam Description》（Effective Fall 2026，© 2026，V.1）整理<br>共 5 个单元 · 60 个 Topic · 71 个官方 LO · 美国政治制度与政治行为</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 美国民主的基础</a>
+<a class="sub" href="#t1-1-1">1.1 民主的理想</a>
+<a class="sub" href="#t1-1-2">1.2 民主的类型</a>
+<a class="sub" href="#t1-1-3">1.3 政府权力与个人权利</a>
+<a class="sub" href="#t1-1-4">1.4 《邦联条例》的挑战</a>
+<a class="sub" href="#t1-1-5">1.5 《美国宪法》的批准</a>
+<a class="sub" href="#t1-1-6">1.6 美国政府的原则</a>
+<a class="sub" href="#t1-1-7">1.7 州与联邦政府的关系</a>
+<a class="sub" href="#t1-1-8">1.8 联邦制的宪法解释</a>
+<a class="sub" href="#t1-1-9">1.9 运作中的联邦制</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 政府各部门之间的互动</a>
+<a class="sub" href="#t2-2-1">2.1 国会：参议院与众议院</a>
+<a class="sub" href="#t2-2-2">2.2 国会的结构、权力与功能</a>
+<a class="sub" href="#t2-2-3">2.3 国会议员行为</a>
+<a class="sub" href="#t2-2-4">2.4 总统的角色与权力</a>
+<a class="sub" href="#t2-2-5">2.5 对总统的制衡</a>
+<a class="sub" href="#t2-2-6">2.6 总统权力的扩张</a>
+<a class="sub" href="#t2-2-7">2.7 总统沟通</a>
+<a class="sub" href="#t2-2-8">2.8 司法部门</a>
+<a class="sub" href="#t2-2-9">2.9 司法部门的角色</a>
+<a class="sub" href="#t2-2-10">2.10 最高法院的运作</a>
+<a class="sub" href="#t2-2-11">2.11 对司法部门的制衡</a>
+<a class="sub" href="#t2-2-12">2.12 官僚机构</a>
+<a class="sub" href="#t2-2-13">2.13 裁量权与规则制定权</a>
+<a class="sub" href="#t2-2-14">2.14 对官僚机构的问责</a>
+<a class="sub" href="#t2-2-15">2.15 政策与政府各部门</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 公民自由与公民权利</a>
+<a class="sub" href="#t3-3-1">3.1 《权利法案》</a>
+<a class="sub" href="#t3-3-2">3.2 第一修正案：宗教自由</a>
+<a class="sub" href="#t3-3-3">3.3 第一修正案：言论自由</a>
+<a class="sub" href="#t3-3-4">3.4 第一修正案：出版自由</a>
+<a class="sub" href="#t3-3-5">3.5 第二修正案：持枪权</a>
+<a class="sub" href="#t3-3-6">3.6 修正案：在个人自由与公共秩序安全之间平衡</a>
+<a class="sub" href="#t3-3-7">3.7 选择性合并</a>
+<a class="sub" href="#t3-3-8">3.8 修正案：正当程序与被指控者的权利</a>
+<a class="sub" href="#t3-3-9">3.9 修正案：正当程序与隐私权</a>
+<a class="sub" href="#t3-3-10">3.10 社会运动与平等保护</a>
+<a class="sub" href="#t3-3-11">3.11 政府对社会运动的回应</a>
+<a class="sub" href="#t3-3-12">3.12 少数群体权利与多数权利的平衡</a>
+<a class="sub" href="#t3-3-13">3.13 平权行动</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 美国政治意识形态与信念</a>
+<a class="sub" href="#t4-4-1">4.1 美国人对政府与政治的态度</a>
+<a class="sub" href="#t4-4-2">4.2 政治社会化</a>
+<a class="sub" href="#t4-4-3">4.3 意识形态的变化</a>
+<a class="sub" href="#t4-4-4">4.4 政治事件对意识形态的影响</a>
+<a class="sub" href="#t4-4-5">4.5 民意测量</a>
+<a class="sub" href="#t4-4-6">4.6 民意数据的评估</a>
+<a class="sub" href="#t4-4-7">4.7 政党的意识形态</a>
+<a class="sub" href="#t4-4-8">4.8 意识形态与政策制定</a>
+<a class="sub" href="#t4-4-9">4.9 意识形态与经济政策</a>
+<a class="sub" href="#t4-4-10">4.10 意识形态与社会政策</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 政治参与</a>
+<a class="sub" href="#t5-5-1">5.1 投票权与投票行为模型</a>
+<a class="sub" href="#t5-5-2">5.2 投票率</a>
+<a class="sub" href="#t5-5-3">5.3 政党</a>
+<a class="sub" href="#t5-5-4">5.4 政党如何以及为何改变与适应</a>
+<a class="sub" href="#t5-5-5">5.5 第三党政治</a>
+<a class="sub" href="#t5-5-6">5.6 利益集团对政策制定的影响</a>
+<a class="sub" href="#t5-5-7">5.7 影响政策结果的团体</a>
+<a class="sub" href="#t5-5-8">5.8 总统选举</a>
+<a class="sub" href="#t5-5-9">5.9 国会选举</a>
+<a class="sub" href="#t5-5-10">5.10 现代竞选</a>
+<a class="sub" href="#t5-5-11">5.11 竞选资金</a>
+<a class="sub" href="#t5-5-12">5.12 媒体</a>
+<a class="sub" href="#t5-5-13">5.13 变化的媒体</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP U.S. Government and Politics（AP 美国政府与政治）</strong>是 College Board 开设的大学先修课程，相当于美国大学一年级的「美国政府导论」。课程覆盖三大板块：<strong>美国政府制度</strong>（立国原则、联邦制、立法/行政/司法/官僚机构）、<strong>政治过程</strong>（选举、政党、利益集团、媒体、竞选资金）与<strong>政治行为与信念</strong>（政治社会化、意识形态、民意调查、投票行为）。它要求考生既理解制度设计的原理，又能用具体判例、数据与史料来分析和论证。<br><br>
+官方课程框架由<strong>五大 Big Ideas（大观念）、五项 Science Practices（科学实践）以及 LO/EK 三级结构</strong>构成。五大 Big Ideas 分别是：<strong>Constitutionalism（宪政）</strong>——政府权力源于宪法并受其约束；<strong>Liberty and Order（自由与秩序）</strong>——在个人自由与社会秩序之间取得平衡；<strong>Civic Participation in a Representative Democracy（代议民主中的公民参与）</strong>——公民通过多种渠道影响政府；<strong>Competing Policymaking Interests（竞争的政策制定利益）</strong>——多元利益在分权体制中博弈；<strong>Methods of Political Analysis（政治分析方法）</strong>——用数据与证据进行政治科学研究。每个 Topic 对齐真实的学习目标（LO，形如 1.1.A）与必备知识（EK，形如 1.1.A.1），全书共 71 个 LO。<br><br>
+<strong>考试结构：全长 3 小时。</strong>Section I 为 55 道选择题（80 分钟，占 50%）；Section II 为 4 道自由反应题（100 分钟，占 50%），依次为 Q1 Concept Application（概念应用，20 分钟）、Q2 Quantitative Analysis（定量分析，20 分钟）、Q3 SCOTUS Comparison（最高法院判例比较，20 分钟）、Q4 Argument Essay（论证文，40 分钟）。考试还要求熟悉一批<strong>必读最高法院判例（Required SCOTUS Cases）</strong>与<strong>奠基性文献（Foundational Documents）</strong>。成绩采用 1–5 分制。<br><br>
+<strong>本手册体例与阅读建议：</strong>按官方 5 个单元、60 个 Topic 逐条展开，给出官方英文标题与中文译名、从 CED 原文核出的真实 LO/EK 编号、学习目标、核心知识要点、两段详解拓展、关键概念与判例，并在每单元末附核心术语中英对照表。建议先读导读与「考试结构与权重」建立骨架，再读每单元导语与 Topic 总览表，最后逐 Topic 精读「核心知识」与「详解拓展」；Q3 判例比较与 Q4 论证文是备考重点，宜尽早开始积累判例事实与论证素材。所有中文详解均为教学性拓展，编号与判例以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>3 小时</strong>，分为选择题（Section I）与自由反应题（Section II）两部分。</td></tr>
+<tr><td>Section I · 选择题</td><td><strong>55 道单项选择题，80 分钟，占总分 50%</strong>。考查对政治原则、制度、过程、政策与行为的理解，以及数据分析与史料解读能力。</td></tr>
+<tr><td>Section II · 自由反应题</td><td><strong>4 道 FRQ，100 分钟，占总分 50%</strong>。固定题型：<strong>Q1 Concept Application</strong>（概念应用，20 分钟，12.5%）、<strong>Q2 Quantitative Analysis</strong>（定量分析，20 分钟，12.5%）、<strong>Q3 SCOTUS Comparison</strong>（最高法院判例比较，20 分钟，12.5%）、<strong>Q4 Argument Essay</strong>（论证文，40 分钟，12.5%）。</td></tr>
+<tr><td>五大 Big Ideas</td><td><strong>Constitutionalism 宪政</strong>；<strong>Liberty and Order 自由与秩序</strong>；<strong>Civic Participation in a Representative Democracy 代议民主中的公民参与</strong>；<strong>Competing Policymaking Interests 竞争的政策制定利益</strong>；<strong>Methods of Political Analysis 政治分析方法</strong>。</td></tr>
+<tr><td>Required SCOTUS Cases</td><td>官方指定必读最高法院判例，是 Q3 判例比较题的素材库，典型包括 <strong>Marbury v. Madison (1803)</strong>（司法审查）、<strong>McCulloch v. Maryland (1819)</strong>（隐含权力与联邦至上）、<strong>Dred Scott v. Sandford (1857)</strong>、<strong>Plessy v. Ferguson (1896)</strong>、<strong>Brown v. Board of Education (1954)</strong>、<strong>Miranda v. Arizona (1966)</strong>、<strong>Roe v. Wade (1973)</strong>、<strong>Citizens United v. FEC (2010)</strong> 等；完整清单与判决要点详见官方 CED。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP <strong>1–5 分制</strong>；多数大学对 4 分或 5 分授予学分或免修相应入门课程，具体政策由各校自定。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Foundations of American Democracy</td><td><b>美国民主的基础</b></td><td>15–22%</td><td>~16 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Interactions Among Branches of Government</td><td><b>政府各部门之间的互动</b></td><td>25–36%</td><td>~18 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Civil Liberties and Civil Rights</td><td><b>公民自由与公民权利</b></td><td>13–18%</td><td>~12 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">American Political Ideologies and Beliefs</td><td><b>美国政治意识形态与信念</b></td><td>10–15%</td><td>~10 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Political Participation</td><td><b>政治参与</b></td><td>20–27%</td><td>~16 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>概念应用</b></td><td class="en">Concept Application</td><td>技能 1.A 描述政治原则、制度、过程、政策或行为；1.B 解释政治原则、制度、过程、政策或行为如何运作及其影响。</td></tr>
+<tr><td><b>最高法院判例应用与分析</b></td><td class="en">SCOTUS Application and Analysis</td><td>技能 2.A 描述判例的事实、宪法问题、结论与推理；2.B 解释判例的推理与结论；2.C 比较两个判例的事实、问题、结论或推理。</td></tr>
+<tr><td><b>数据分析</b></td><td class="en">Data Analysis</td><td>技能 3.A 描述数据中的模式与关系；3.B 分析数据以得出政治结论；3.C 计算百分比、推导数值并进行定量比较。</td></tr>
+<tr><td><b>史料分析</b></td><td class="en">Source Analysis</td><td>技能 4.A 描述史料中的主张或论点；4.B 解释观点、目的与历史情境；4.C 解释证据如何支持、修正或反驳某一论点。</td></tr>
+<tr><td><b>论证</b></td><td class="en">Argumentation</td><td>技能 5.A 提出一个可辩护的主张（论点）；5.B 用具体且相关的证据支持主张；5.C 用推理解释证据如何支持主张。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 15–22%</span>
+<h2>Foundations of American Democracy<span class="cn">美国民主的基础</span></h2>
+<p class="unit-meta">建议课时 ~16 课时 · 官方选择题权重 15–22% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元追问美国政府「从何而来、依据何种原则运行」。从启蒙思想与自然权利出发，依次考察《独立宣言》与《邦联条例》的失败、《宪法》的制定与批准之争，进而确立分权制衡、共和主义与联邦制等核心原则。联邦制作为本单元主线，贯穿权力在联邦与州之间的纵向分配及其历史演变。理解这些立国原则，是后续分析各部门互动、公民自由与政治参与的前提。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Ideals of Democracy</td><td>民主的理想</td><td><code>1.1.A</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Types of Democracy</td><td>民主的类型</td><td><code>1.2.A</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Government Power and Individual Rights</td><td>政府权力与个人权利</td><td><code>1.3.A</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Challenges of the Articles of Confederation</td><td>《邦联条例》的挑战</td><td><code>1.4.A</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Ratification of the U.S. Constitution</td><td>《美国宪法》的批准</td><td><code>1.5.A</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Principles of American Government</td><td>美国政府的原则</td><td><code>1.6.A, 1.6.B</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">Relationship Between the States and National Government</td><td>州与联邦政府的关系</td><td><code>1.7.A</code></td></tr>
+<tr><td><a href="#t1-1-8">1.8</a></td><td class="en">Constitutional Interpretations of Federalism</td><td>联邦制的宪法解释</td><td><code>1.8.A</code></td></tr>
+<tr><td><a href="#t1-1-9">1.9</a></td><td class="en">Federalism in Action</td><td>运作中的联邦制</td><td><code>1.9.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Ideals of Democracy <span class="cn">/ 民主的理想</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.1.A</code> · EK <code>1.1.A.1–1.1.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释天赋人权、社会契约、人民主权与有限政府等民主理想如何体现在《独立宣言》《美国宪法》与《葛底斯堡演说》中。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>天赋人权（natural rights）：生命、自由与追求幸福等权利先于政府而存在，政府不得任意剥夺。</li>
+<li>社会契约（social contract）：人民通过隐含协议让渡部分自由以换取社会秩序，政府权力来自被治者同意。</li>
+<li>人民主权与有限政府：一切权力源于人民，政府权力必须受到明确限制。</li>
+<li>有限政府通过分权制衡、联邦制与共和主义三组机制加以保障。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>洛克《政府论》与霍布斯的「自然状态」构成两种对照的思想起点：前者认为自然状态下权利本就存在，政府是为保护权利而设；后者强调无政府状态的不便，主张以契约换取安全。麦迪逊在《联邦党人文集》中进一步发展了「大国共和」论证，认为广袤领土与多元利益反而能抑制多数暴政。这些思想并非抽象哲学，而是被写入《独立宣言》的政治语言。</p>
+<p>典型考法是史料分析：给出《独立宣言》或《葛底斯堡演说》片段，要求指出其中体现的民主理想，并解释某一原则如何限制政府权力。易混点在于「天赋人权」与「宪法权利」的区别——前者是先于政府的哲学主张，后者是宪法文本明确列举的保障；写作时须用具体语句对应具体原则，避免空泛。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>《独立宣言》(1776)：天赋人权与人民主权</code></div>
+<div>· <code>John Locke, Second Treatise (1690)：社会契约</code></div>
+<div>· <code>《葛底斯堡演说》(1863)：民有、民治、民享</code></div>
+</div>
+<div class="note"><b>要点提示：</b>概念应用题常给出新情境，要求判断其中体现哪一项民主理想；答题时先点明原则，再用情境中的事实解释。</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Types of Democracy <span class="cn">/ 民主的类型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.2.A</code> · EK <code>1.2.A.1–1.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释参与式民主、代议式民主与精英式民主等模型如何在美国主要制度、政策、事件或辩论中体现。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>参与式民主（participatory democracy）：强调公民广泛、直接参与政治与公民社会。</li>
+<li>代议式民主（representative democracy）：由民选代表代为决策，美国体制以共和形式实现。</li>
+<li>精英式民主（elite democracy）：少数精英在决策中居主导地位，多元精英相互竞争。</li>
+<li>三种模型并非互斥，同一制度常同时体现多种模型的特征。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三种模型是理解美国政治「民主程度」争论的分析工具。参与式民主的近例包括公民倡议、召回与全民公投等直接民主机制，尤其在州与地方层面常见；代议式民主体现为国会与州议会的代表制度；精英式民主则体现在候选人遴选、游说与捐助者在政策中的显著影响。学者达尔的多元主义与米尔斯的精英主义提供了两种对立理论视角。</p>
+<p>论证文中常见要求是「选择一种民主模型，论证其最能解释某一政治现象」。高分作答应先明确定义所选模型，再用制度设计（如参议员原由州议会选举、第十七修正案改为直选）作为证据，并解释证据与主张的逻辑关联。易错点是把「共和制」误当作与民主对立的概念——在美国语境下，共和制是代议民主的一种制度形式。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Participatory democracy 参与式民主</code></div>
+<div>· <code>Representative democracy 代议式民主</code></div>
+<div>· <code>Elite democracy 精英式民主</code></div>
+<div>· <code>Federalist No. 10：多元利益与多数暴政</code></div>
+</div>
+<div class="note"><b>要点提示：</b> SCOTUS 比较题偶尔要求联系民主模型；把判例视为「谁在决策中拥有发言权」的证据即可。</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Government Power and Individual Rights <span class="cn">/ 政府权力与个人权利</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.3.A</code> · EK <code>1.3.A.1–1.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释联邦党人与反联邦党人关于中央政府权力与民主的观点分歧。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>联邦党人支持批准宪法，主张强有力的中央政府以维持秩序与统一。</li>
+<li>反联邦党人担忧中央集权威胁个人自由与州权，要求增加权利保障条款。</li>
+<li>《联邦党人文集》第 10 篇：麦迪逊论证大共和国优于小共和国，多元利益可抑制派系。</li>
+<li>《联邦党人文集》第 51 篇：以野心对抗野心，分权制衡是自由的根本保障。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>批准之争是理解美国宪政基因的关键。联邦党人以「派系」为分析单位，认为在共和制下，多数派系的暴政才是主要危险，而广大的共和国能容纳众多利益，使任何单一派系难以垄断权力（Fed. 10）。反联邦党人（如「中央城镇人」）则坚持共和国规模不宜过大，担心遥远政府脱离民意，并强烈要求以成文权利清单限制政府。双方争论直接催生了《权利法案》。</p>
+<p>典型考法是概念应用：给出一段关于「政府应强大还是受限」的史料，要求判断属于哪一派立场并说明其制度诉求。易混点在于两派都自称捍卫自由，分歧在于「通过强政府维持秩序」还是「通过限制政府保护自由」，而非自由与专制的对立。Q4 论证文常以此为主题，可从联邦主义、共和主义、分权制衡三条线索组织论证。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Federalist No. 10 (1787)：派系与大共和国</code></div>
+<div>· <code>Federalist No. 51 (1788)：分权制衡</code></div>
+<div>· <code>Anti-Federalist 反联邦党人</code></div>
+<div>· <code>Brutus I：对中央集权政府的批评</code></div>
+</div>
+<div class="note"><b>要点提示：</b>记住「联邦党人＝支持批准宪法」，不要把立场与后来的联邦党、民主共和党之争混为一谈。</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>Challenges of the Articles of Confederation <span class="cn">/ 《邦联条例》的挑战</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.4.A</code> · EK <code>1.4.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释《邦联条例》关键条款与凸显其主要弱点的重要事件及法律挑战之间的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>《邦联条例》(1781) 建立一个松散的州际联盟，中央政府极为软弱。</li>
+<li>致命弱点：国会无权征税、无权管制州际与对外贸易、无统一行政与司法、修订须全体州一致同意。</li>
+<li>谢斯起义 (Shays’s Rebellion, 1786–87) 暴露中央政府无力维持秩序。</li>
+<li>1787 年制宪会议旨在修补这些缺陷，转而建立强有力的联邦政府。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>《邦联条例》体现了对中央集权的警惕：它设立一院制国会，每州一票，重要决定需九州同意，修宪须十三州全体一致。其后果是中央政府既无征税权也无执行力，只能依赖各州自愿摊款；各州之间设置关税壁垒、发行各自货币，经济秩序混乱。谢斯起义中，马萨诸塞州不得不自行动用民兵平乱，凸显中央的无力。</p>
+<p>典型考法是把具体事件「映射」到制度缺陷：谢斯起义对应「缺乏统一军事与征税能力」，州际贸易摩擦对应「商业条款缺失」。史料分析题常给出《邦联条例》条文或当时书信，要求指出缺陷并提出制宪会议对应的解决方案（如商业条款、征税权、两院制）。易混点在于《邦联条例》并非「第一部宪法」的同义词——它是美国第一份成文宪法性文件，但建立的是邦联而非联邦。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Articles of Confederation (1781)</code></div>
+<div>· <code>Shays’s Rebellion (1786–1787)</code></div>
+<div>· <code>Annapolis Convention (1786)</code></div>
+<div>· <code>Federalist No. 40：制宪会议的正当性</code></div>
+</div>
+<div class="note"><b>要点提示：</b>定量分析题偶尔以邦联时期各州债务或关税数据为背景，需把数据变化与制度缺陷联系起来。</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Ratification of the U.S. Constitution <span class="cn">/ 《美国宪法》的批准</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.5.A</code> · EK <code>1.5.A.1–1.5.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释制宪会议中的政治谈判与妥协对宪法制定与批准过程的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>弗吉尼亚方案（大州）与新泽西方案（小州）的对抗催生「大妥协」。</li>
+<li>大妥协（康涅狄格妥协）：参议院每州两席、众议院按人口分配，确立两院制。</li>
+<li>五分之三妥协：奴隶按五分之三计入人口分配与税收，反映奴隶制与代表权的交易。</li>
+<li>批准之争中《联邦党人文集》与反联邦党人的论战，促成《权利法案》作为批准条件。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>1787 年制宪会议的核心冲突是代表权分配。大州主张按人口分配（弗吉尼亚方案），小州主张各州平等（新泽西方案），最终以康涅狄格妥协建立两院制：众议院按人口、参议院每州两席。五分之三妥协则把奴隶人口按 3/5 计入分配，是围绕奴隶制的系列交易之一，另含奴隶贸易条款与逃奴条款。这些妥协使宪法得以通过，却把奴隶制问题延后。</p>
+<p>批准阶段，联邦党人以《联邦党人文集》系统论证，反联邦党人则担忧权力过于集中。为保障个人自由，麦迪逊在首届国会提出修正案，1791 年通过前十条即《权利法案》。典型考法是史料分析：给出制宪会议代表关于妥协的记录或《联邦党人文集》片段，要求指出妥协内容及其政治代价。易混点在于「大妥协」与「五分之三妥协」解决的问题不同，前者是大小州之争，后者是奴隶制与代表权之争。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Great (Connecticut) Compromise (1787)</code></div>
+<div>· <code>Three-Fifths Compromise (1787)</code></div>
+<div>· <code>The Federalist Papers (1787–88)</code></div>
+<div>· <code>Bill of Rights (1791)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>论证文常要求评价「妥协」的得与失；可用具体妥协条款作为证据，并承认其遗留问题，体现论证的平衡性。</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>Principles of American Government <span class="cn">/ 美国政府的原则</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.6.A, 1.6.B</code> · EK <code>1.6.A.1–1.6.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释分权制衡的宪法原则，以及该原则为利益相关者与制度提供多个影响公共政策的切入点的效果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>分权（separation of powers）：立法、行政、司法三权分别授予国会、总统与法院。</li>
+<li>制衡（checks and balances）：每一部门都有手段约束其他部门，如总统否决、参议院确认、司法审查。</li>
+<li>联邦党人视角：分权制衡防止任一部门积聚过多权力，从而保障自由。</li>
+<li>效果：多重「否决点」使政策制定更审慎，但也可能造成僵局与效率低下。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>《联邦党人文集》第 51 篇给出经典论证：「如果人都是天使，就不需要任何政府了」，分权制衡以制度设计弥补人性的自利倾向。宪法第一条、第二条、第三条分别设立立法、行政、司法部门，并通过否决权、参议院建议与同意权、司法审查、弹劾等机制相互制约。这种结构把权力「切碎」，使任何重大政策都需跨部门协作。</p>
+<p>其双重效果常成为考点：积极面是防止暴政、保护少数；消极面是「否决点」过多导致政府僵局、责任模糊。概念应用题给出政策制定受阻的情境，要求解释分权如何既能约束权力又能造成僵局。易混点在于「分权」与「联邦制」——前者是政府内部横向权力划分，后者是联邦与州之间的纵向划分，两者都属于「多重切入点」的来源。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Federalist No. 51：以野心对抗野心</code></div>
+<div>· <code>Checks and balances 制衡</code></div>
+<div>· <code>Separation of powers 分权</code></div>
+<div>· <code>Montesquieu, The Spirit of the Laws (1748)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q4 论证文高频主题；准备「分权制衡如何既保障自由又导致低效」的正反两方证据。</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>Relationship Between the States and National Government <span class="cn">/ 州与联邦政府的关系</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.7.A</code> · EK <code>1.7.A.1–1.7.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释宪法对联邦与州之间权力的分配如何影响社会，包括财政转移与卡特里娜飓风等的具体情形。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>联邦制（federalism）：权力在联邦与州之间共享，宪法划分各自权限。</li>
+<li>联邦权力形式包括税收与支出权、商业条款权，以及通过财政补助（grants-in-aid）引导州政策。</li>
+<li>保留权力（第十修正案）：未授予联邦也未禁止州行使的权力保留给州或人民。</li>
+<li>卡特里娜飓风等灾害应对体现联邦与州在应急管理中的权责划分与协调难题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>美国联邦制的核心是「权力共享」而非「权力分立」。宪法列举了联邦的明示权力（征税、管理州际与对外贸易、国防等），第十修正案把其余权力保留给州。联邦通过「财政补助」影响州政策： categorical grants 附带明确用途条件，block grants 限制较少，收入分享（revenue sharing）几乎无限制但使用最少。这种纵向权力分配使同一政策领域常出现联邦与州并行的项目。</p>
+<p>卡特里娜飓风（2005）是常见案例：灾害应对需要地方政府的第一时间响应、州政府协调与联邦救援（FEMA）协同，权责重叠导致混乱，成为讨论联邦制效率的典型素材。定量分析题常给出各州教育或医疗支出数据，要求描述地区差异并联系联邦补助的影响。易混点在于不同补助类型的条件严格程度，答题时应具体指明是分类补助还是整笔补助。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Tenth Amendment (1791)</code></div>
+<div>· <code>Commerce Clause, Art. I, Sec. 8</code></div>
+<div>· <code>Grants-in-aid 财政补助</code></div>
+<div>· <code>Federal Emergency Management Agency (FEMA)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q2 定量分析常围绕州级支出数据；先准确描述数据模式，再解释联邦制结构成因。</div>
+</div></article>
+<article class="topic" id="t1-1-8">
+<header><span class="tno">TOPIC 1.8</span><h3>Constitutional Interpretations of Federalism <span class="cn">/ 联邦制的宪法解释</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.8.A</code> · EK <code>1.8.A.1–1.8.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释基于最高法院对联邦制解释的变化，联邦与州之间的权力平衡如何随时间改变。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第十四修正案的正当程序与平等保护条款使联邦得以约束州政府。</li>
+<li>McCulloch v. Maryland (1819)：确认隐含权力与联邦法律至上，扩大联邦权限。</li>
+<li>United States v. Lopez (1995)：限制商业条款适用范围，回归州权。</li>
+<li>最高法院组成的意识形态变化会影响联邦与州权力边界的走向。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>联邦制的边界主要由最高法院判例塑造。早期 McCulloch v. Maryland 确立「隐含权力」原则（宪法未明示但为执行明示权力所必要的手段）与联邦至上条款，为联邦扩张铺路。新政时期法院扩大商业条款解释，使联邦得以广泛干预经济。20 世纪后期「联邦制革命」中，United States v. Lopez 首次在数十年间限制商业条款，要求被规制活动须「实质影响」州际商业。</p>
+<p>判例比较题（Q3）常给出 McCulloch 与 Lopez 或 National League of Cities 等判例，要求比较其事实、宪法问题与结论。高分作答要抓住「权力向联邦扩张」与「权力向州回归」两种趋向，并联系法院组成的意识形态变化。易混点在于「纵向下（devolution，权力下放）」与「联邦优先权（preemption，联邦法优先）」是相反方向的趋势，不可混用。此外，答题应落到具体宪法条款（如商业条款或至上条款），以证明结论具有文本依据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>McCulloch v. Maryland (1819)：隐含权力</code></div>
+<div>· <code>United States v. Lopez (1995)：商业条款界限</code></div>
+<div>· <code>Fourteenth Amendment (1868)</code></div>
+<div>· <code>Federalism revolution 联邦制革命</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q3 判例比较务必落到「宪法条款 + 结论 + 推理」三要素；死记判例名称不足以得分。</div>
+</div></article>
+<article class="topic" id="t1-1-9">
+<header><span class="tno">TOPIC 1.9</span><h3>Federalism in Action <span class="cn">/ 运作中的联邦制</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.9.A</code> · EK <code>1.9.A.1–1.9.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释联邦与州之间权力分配如何为利益相关者与制度提供多个影响公共政策的机会。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>联邦制制造多个「政策切入点」（access points），利益集团可在联邦或州层面游说。</li>
+<li>州作为「民主实验室」，可率先试验不同政策，再被其他州或联邦效仿。</li>
+<li>竞争性的州政策可能导致「逐底竞争」或政策扩散，影响全国格局。</li>
+<li>政策结果因而具有地域差异，取决于权力在具体议题上的纵向分配。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>联邦制的实践意义在于「多重机会」。利益集团若在联邦层面受挫，可转向州议会或州长；反之亦然。州政府常被比喻为「民主实验室」，如马萨诸塞州的医疗改革为后来的联邦《平价医疗法案》提供蓝本，加州的环境标准常影响全国汽车排放规范。这种分散结构鼓励政策创新，但也造成各州在权利保护与公共政策上的显著差异。</p>
+<p>典型考法是概念应用：给出某利益集团在州层面推动政策的案例，要求解释联邦制如何提供影响渠道。易混点在于「实验室」比喻与「逐底竞争」（各州为吸引投资而降低监管标准）指向不同后果，答题时应根据案例判断是政策扩散还是标准竞赛。Q4 论证文可用联邦制论证「政策为何因州而异」，并以具体案例支撑。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Laboratories of democracy 民主实验室</code></div>
+<div>· <code>Access points 政策切入点</code></div>
+<div>· <code>Devolution 权力下放</code></div>
+<div>· <code>Competitive federalism 竞争性联邦制</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「多重切入点」与 Unit 1.6 的三权分立切入点区分开：前者纵向（联邦—州），后者横向（三部门）。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Federalism</b></td><td>联邦制</td><td>权力在联邦与州之间共享的制度安排，是本单元的核心组织原则。</td></tr>
+<tr><td class="en"><b>Natural rights</b></td><td>天赋人权</td><td>先于政府存在的权利，如生命、自由与追求幸福，政府不得任意剥夺。</td></tr>
+<tr><td class="en"><b>Social contract</b></td><td>社会契约</td><td>人民让渡部分自由以换取社会秩序的隐含协议，是政府合法性的来源。</td></tr>
+<tr><td class="en"><b>Popular sovereignty</b></td><td>人民主权</td><td>一切政府权力源于人民同意的原则。</td></tr>
+<tr><td class="en"><b>Limited government</b></td><td>有限政府</td><td>政府权力受宪法明确限制，防止绝对权力的原则。</td></tr>
+<tr><td class="en"><b>Separation of powers</b></td><td>分权</td><td>将立法、行政、司法权分别授予不同部门的制度设计。</td></tr>
+<tr><td class="en"><b>Checks and balances</b></td><td>制衡</td><td>各部门以特定手段约束其他部门，防止权力集中。</td></tr>
+<tr><td class="en"><b>Republicanism</b></td><td>共和主义</td><td>由民选代表进行决策的民主形式，美国以此实现代议民主。</td></tr>
+<tr><td class="en"><b>Articles of Confederation</b></td><td>《邦联条例》</td><td>1781 年生效的第一份成文宪法性文件，建立软弱的邦联政府。</td></tr>
+<tr><td class="en"><b>Shays’s Rebellion</b></td><td>谢斯起义</td><td>1786–87 年马萨诸塞州的农民起义，暴露邦联政府无力维持秩序。</td></tr>
+<tr><td class="en"><b>Great Compromise</b></td><td>大妥协</td><td>1787 年确立两院制的妥协：参议院每州两席，众议院按人口分配。</td></tr>
+<tr><td class="en"><b>Three-Fifths Compromise</b></td><td>五分之三妥协</td><td>将奴隶按五分之三计入人口分配的制宪妥协。</td></tr>
+<tr><td class="en"><b>Federalist Papers</b></td><td>《联邦党人文集》</td><td>麦迪逊、汉密尔顿与杰伊为支持批准宪法所写的系列论文。</td></tr>
+<tr><td class="en"><b>Anti-Federalists</b></td><td>反联邦党人</td><td>反对批准宪法、担忧中央集权威胁自由的阵营。</td></tr>
+<tr><td class="en"><b>Bill of Rights</b></td><td>《权利法案》</td><td>1791 年通过的前十条宪法修正案，列举个人自由与权利。</td></tr>
+<tr><td class="en"><b>Tenth Amendment</b></td><td>第十修正案</td><td>将未授予联邦的权力保留给州或人民，是州权的宪法基础。</td></tr>
+<tr><td class="en"><b>Commerce Clause</b></td><td>商业条款</td><td>宪法第一条授权国会管理州际与对外贸易，是联邦扩权的重要依据。</td></tr>
+<tr><td class="en"><b>Grants-in-aid</b></td><td>财政补助</td><td>联邦向州提供资金以引导其政策，附带程度不等的条件。</td></tr>
+<tr><td class="en"><b>Required Course Content</b></td><td>必备课程内容</td><td>CED 中每个 Topic 对应 LO 与 EK 的强制内容框架。</td></tr>
+<tr><td class="en"><b>Block grant</b></td><td>整笔补助</td><td>附带较少条件、由州自主决定用途的联邦补助形式。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 25–36%</span>
+<h2>Interactions Among Branches of Government<span class="cn">政府各部门之间的互动</span></h2>
+<p class="unit-meta">建议课时 ~18 课时 · 官方选择题权重 25–36% · 共 15 个 Topic</p>
+<p class="unit-intro">本单元是考试权重最高的部分，系统考察立法、行政、司法与官僚机构四大权力中心的结构、职权及相互作用。从国会的两院制与立法程序，到总统的正式与非正式权力、司法审查与法院运作，再到官僚机构的规则制定与问责，重点始终是「分权制衡如何塑造政策」。学习时应把每一部门的结构特征与其政策影响力联系起来，并熟练用判例说明部门间权力边界。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Congress: The Senate and the House of Representatives</td><td>国会：参议院与众议院</td><td><code>2.1.A</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Structures, Powers, and Functions of Congress</td><td>国会的结构、权力与功能</td><td><code>2.2.A</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Congressional Behavior</td><td>国会议员行为</td><td><code>2.3.A</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Roles and Powers of the President</td><td>总统的角色与权力</td><td><code>2.4.A</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">Checks on the Presidency</td><td>对总统的制衡</td><td><code>2.5.A</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Expansion of Presidential Power</td><td>总统权力的扩张</td><td><code>2.6.A</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Presidential Communication</td><td>总统沟通</td><td><code>2.7.A</code></td></tr>
+<tr><td><a href="#t2-2-8">2.8</a></td><td class="en">The Judicial Branch</td><td>司法部门</td><td><code>2.8.A</code></td></tr>
+<tr><td><a href="#t2-2-9">2.9</a></td><td class="en">The Role of the Judicial Branch</td><td>司法部门的角色</td><td><code>2.9.A</code></td></tr>
+<tr><td><a href="#t2-2-10">2.10</a></td><td class="en">The Court in Action</td><td>最高法院的运作</td><td><code>2.10.A</code></td></tr>
+<tr><td><a href="#t2-2-11">2.11</a></td><td class="en">Checks on the Judicial Branch</td><td>对司法部门的制衡</td><td><code>2.11.A, 2.11.B</code></td></tr>
+<tr><td><a href="#t2-2-12">2.12</a></td><td class="en">The Bureaucracy</td><td>官僚机构</td><td><code>2.12.A</code></td></tr>
+<tr><td><a href="#t2-2-13">2.13</a></td><td class="en">Discretionary and Rulemaking Authority</td><td>裁量权与规则制定权</td><td><code>2.13.A</code></td></tr>
+<tr><td><a href="#t2-2-14">2.14</a></td><td class="en">Holding the Bureaucracy Accountable</td><td>对官僚机构的问责</td><td><code>2.14.A, 2.14.B</code></td></tr>
+<tr><td><a href="#t2-2-15">2.15</a></td><td class="en">Policy and the Branches of Government</td><td>政策与政府各部门</td><td><code>2.15.A, 2.15.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Congress: The Senate and the House of Representatives <span class="cn">/ 国会：参议院与众议院</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.1.A</code> · EK <code>2.1.A.1–2.1.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述国会两院在结构、权力与功能上的差异，并联系共和主义原则如何体现在两院制设计中。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>众议院按各州人口分配席位，共 435 席，任期 2 年，更贴近民意。</li>
+<li>参议院每州 2 席共 100 席，任期 6 年，原由州议会选举（第十七修正案改为直选）。</li>
+<li>专属权力差异：众议院独有征税法案发起权与弹劾发起权；参议院独有确认任命与条约批准权。</li>
+<li>两院制体现共和主义：代表们在辩论与决策中反映人民意志，同时以不同设计平衡大小州利益。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>两院制是「大妥协」的直接产物。众议院按人口分配、任期短、权力集中于筹款与弹劾，设计上更直接回应选民；参议院每州平等、任期长、 staggered 选举，设计上更稳定、更审慎，并承担「建议与同意」（确认内阁与法官任命、批准条约）职能。第十七修正案（1913）把参议员改为民选，增强了民主正当性，也改变了州政府对参议院的影响。</p>
+<p>典型考法是描述结构差异并解释其政策后果：例如参议院较长的任期与较少选区压力，使其更倾向于独立判断；众议院两年一选则对民意波动更敏感。易混点在于「征税法案须由众议院发起」是宪法明文（原产条款），但参议院有权修改；「弹劾」由众议院发起、参议院审判，两者角色不可颠倒。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Article I of the U.S. Constitution</code></div>
+<div>· <code>Seventeenth Amendment (1913)：参议员直选</code></div>
+<div>· <code>Origination Clause 征税法案发起条款</code></div>
+<div>· <code>Impeachment 弹劾：众议院发起、参议院审判</code></div>
+</div>
+<div class="note"><b>要点提示：</b>比较两院时按「人数分配—任期—专属权力—选举方式」四条线索展开，避免遗漏。</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Structures, Powers, and Functions of Congress <span class="cn">/ 国会的结构、权力与功能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.2.A</code> · EK <code>2.2.A.1–2.2.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释国会两院的结构、权力与功能如何影响政策制定过程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国会主要职能：立法、代表选民、监督行政、确认任命与财政权。</li>
+<li>委员会制度是立法核心：多数法案在委员会阶段即被过滤、修订或搁置。</li>
+<li>两院通过不同法案时，由两院协商委员会（conference committee）协调文本差异。</li>
+<li>国会领导层（如众议院议长、参议院多数党领袖）掌控议程设置，影响立法成败。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国会并非简单的「投票机器」，其结构深刻塑造政策。法案须经委员会审议、小组委员会听证、院会辩论等程序，多数在委员会阶段即告终止。两院各自独立的程序意味着同一议题需两次通过，若文本有差异则由协商委员会调和。这种设计使立法门槛很高，政府停摆与立法僵局由此常见。</p>
+<p>概念应用题常给出法案在委员会受阻或两院文本冲突的情境，要求解释国会结构如何影响政策结果。易混点在于「委员会主席」与「党团领袖」权力来源不同：前者来自资历与委员会制度，后者来自党团选举与议程控制。定量分析题偶尔以国会通过率、投票政党分化数据为背景，需把数据变化与政党极化、两院结构联系起来。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Committee system 委员会制度</code></div>
+<div>· <code>Conference committee 两院协商委员会</code></div>
+<div>· <code>Speaker of the House 众议院议长</code></div>
+<div>· <code>Filibuster 阻挠议事（参议院）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「委员会搁置」理解为国会结构影响政策的最直接例证，常用于概念应用题。</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Congressional Behavior <span class="cn">/ 国会议员行为</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.3.A</code> · EK <code>2.3.A.1–2.3.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释选举过程、党派纷争与分裂政府如何影响国会议员行为与治理效能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>议员角色认知影响投票：受托人（trustee）依自身判断，代表（delegate）依选民意愿。</li>
+<li>政党极化（partisanship）使跨党派合作减少，影响立法效率。</li>
+<li>分裂政府（divided government）指总统与国会多数分属两党，加剧政策僵局。</li>
+<li>选举周期与选区安全度影响议员是否妥协或迎合基本盘选民。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>议员行为由三重约束塑造：选民、政党与制度。受托人模式认为议员应凭独立判断决策，代表模式则要求严格遵从选民偏好；现实中议员常在两者间权衡。政党极化指两党在意识形态上日益分离，导致跨党表决减少；分裂政府（总统与国会多数分属两党）进一步抬高立法门槛，使「否决点」增多、政府停摆风险上升。</p>
+<p>典型考法是把选举制度特征与议员行为相连：例如初选（primary）中温和派易被挑战，使议员倾向于迎合党的基本盘； gerrymandering（选区划分操纵）制造安全选区，降低妥协动机。易混点在于「党派纷争」与「分裂政府」：前者是党内与党间的意识形态对立，后者是权力分布状态，两者相互强化但并非同义。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Trustee vs. delegate 受托人与代表模型</code></div>
+<div>· <code>Partisanship 党派纷争</code></div>
+<div>· <code>Divided government 分裂政府</code></div>
+<div>· <code>Gerrymandering 选区划分操纵</code></div>
+</div>
+<div class="note"><b>要点提示：</b>注意：初选与选区划分的详细机制在 Unit 5 政治参与中展开，本处重在其对议员行为的影响。</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Roles and Powers of the President <span class="cn">/ 总统的角色与权力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.4.A</code> · EK <code>2.4.A.1–2.4.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释总统如何借助副总统、内阁与总统行政办公室实施政策议程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>正式权力：否决法案、任命内阁与联邦法官、缔结条约、担任三军统帅、赦免。</li>
+<li>非正式权力：依靠公众支持、行政命令、新闻发言与「权力 persuasion」推动议程。</li>
+<li>副总统、内阁与总统行政办公室（EOP）构成总统的决策与执行支持体系。</li>
+<li>行政命令（executive order）是总统单方面指导行政部门的常用工具，但可被法院推翻或国会立法覆盖。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>总统权力分为正式与非正式两类。正式权力直接来自宪法第二条：否决权、任命权（须参议院确认）、条约权（须参议院三分之二批准）、统帅权与赦免权。非正式权力则来自政治惯例与公众对总统职位的期待，如通过「向国民讲话」争取舆论支持、发布行政命令、利用行政特权。副总统、内阁与白宫幕僚构成的 EOP 为总统提供信息与执行能力。</p>
+<p>概念应用题常给出总统发布行政命令或否决法案的情境，要求判断权力类型并解释其局限。易混点在于「行政命令」与「立法」的区别：前者无需国会通过，但效力层级低于法律，可被后续总统撤销、国会立法取代或法院判定违宪。Q4 论证文中总统权力扩张是高频主题，需区分「宪法明示权力」与「基于危机的权力扩张」。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Article II of the U.S. Constitution</code></div>
+<div>· <code>Executive Order 行政命令</code></div>
+<div>· <code>Executive Office of the President (EOP)</code></div>
+<div>· <code>Veto power 否决权</code></div>
+</div>
+<div class="note"><b>要点提示：</b>权力扩张的论据常来自 Unit 2.6；本处先夯实「正式 vs. 非正式」分类。</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>Checks on the Presidency <span class="cn">/ 对总统的制衡</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.5.A</code> · EK <code>2.5.A.1–2.5.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释总统议程如何与国会的制衡权力产生张力，尤其是参议院对任命的确认。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国会可通过立法覆盖否决（两院三分之二多数）、拒绝拨款、确认或否决任命来制衡总统。</li>
+<li>参议院「建议与同意」权是任命与条约的关键制约，如否决最高法院大法官提名。</li>
+<li>司法审查可判定总统行动违宪，法院可发布禁令阻止行政措施。</li>
+<li>制衡使总统议程常需与国会协商，制造张力并可能导致政策僵局。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对总统的制衡横跨三个部门。国会的「钱袋权」可切断政策资金；两院三分之二多数可推翻否决；参议院对内阁与法官任命的确认权，使总统的人事选择受政党博弈影响——如 2016 年最高法院大法官提名被参议院拒绝听证。司法部门通过司法审查判定总统令违宪，如 Youngstown 案限制总统在朝鲜战争期间接管钢厂。</p>
+<p>典型考法是概念应用：给出总统行政行动受阻的情境，要求指出哪一部门的何种权力在发挥制衡作用。易混点在于「推翻否决需两院各三分之二多数」的门槛常被误记为简单多数；「确认权」仅适用于需参议院确认的职位，并非所有行政任命。判例比较可联系 Youngstown 与总统紧急权力案例。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Senate confirmation 参议院确认</code></div>
+<div>· <code>Veto override 推翻否决（两院三分之二）</code></div>
+<div>· <code>Youngstown Sheet &amp; Tube v. Sawyer (1952)</code></div>
+<div>· <code>Power of the purse 钱袋权</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「制衡」理解为具体机制而非抽象口号；答题须点明哪一部门、用何种权力、产生何种张力。</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Expansion of Presidential Power <span class="cn">/ 总统权力的扩张</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.6.A</code> · EK <code>2.6.A.1–2.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释总统如何解读并论证其对正式与非正式权力的使用，包括《联邦党人文集》第 70 篇的论证。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>《联邦党人文集》第 70 篇为单一行政首长辩护，认为强有力的行政是保护国家所必需。</li>
+<li>「职务权力（inherent powers）」论认为总统拥有宪法未明示但隐含于行政权的权力。</li>
+<li>危机与战争常成为总统扩权的契机，如林肯发布《解放宣言》、罗斯福新政、小布什反恐政策。</li>
+<li>权力扩张引发与国会、法院的持续张力，是宪政辩论的核心议题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>总统权力扩张是美国宪政的长期主题。联邦党人第 70 篇主张单一行政首长具备「能量、决断与保密」优势，为强总统制奠定理论。此后总统通过多种路径扩权：以「隐含权力」处理危机（林肯在南北战争中暂停人身保护令）、以行政命令推进国内政策（罗斯福新政机构）、以「统一行政理论」主张对行政部门的完全控制。</p>
+<p>典型考法是史料分析：给出总统关于自身权力正当性的言论（如「our Chief Magistrate」相关文本），要求识别其援引的权力理论并解释背景。易混点在于「权力扩张」并非「违宪」的同义词——许多扩张行动事后获得法院或国会追认；正确作答应呈现行政、立法、司法三方的互动，而非单向叙事。Q4 论证文可围绕「总统权力是否过度扩张」组织正反论证。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Federalist No. 70 (1788)：单一行政首长</code></div>
+<div>· <code>Inherent powers 职务权力</code></div>
+<div>· <code>Executive Order 行政命令</code></div>
+<div>· <code>Youngstown 案中的权力分类框架</code></div>
+</div>
+<div class="note"><b>要点提示：</b>准备 2–3 个总统扩权的具体史实作为论证证据，注意平衡其正当性论据与批评意见。</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Presidential Communication <span class="cn">/ 总统沟通</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.7.A</code> · EK <code>2.7.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释传播技术如何改变总统与全国选民及其他权力部门的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>总统通过「向国民讲话」等渠道直接诉诸公众，以争取政策支持。</li>
+<li>技术进步（广播、电视、社交媒体）扩大了总统直接触达公众的能力。</li>
+<li>社交媒体使总统能快速回应政治议题，但也放大信息碎片化与虚假信息风险。</li>
+<li>公众支持度影响总统在与其他部门博弈中的谈判能力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>总统沟通能力的演变与媒介技术同步。早期总统主要通过书面咨文与国会沟通；20 世纪广播与电视使「炉边谈话」与电视演讲成为动员公众的工具，罗斯福与里根堪称典范。社交媒体时代，总统可绕过传统媒体直接发布信息、快速回应事件，这既增强了议程设置能力，也带来误信息与极化传播的风险。</p>
+<p>典型考法是概念应用：给出总统通过某媒介直接表态的案例，要求解释技术如何改变其与选民及国会的关系。易混点在于「公众支持」不等于「制度权力」——高支持度能增强总统的政治影响力，但并不能绕过宪法程序或司法审查。答题时应强调技术是「放大」而非「创造」总统的影响力。Q4 论证文可把沟通策略作为总统「软权力」的证据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Fireside Chats 炉边谈话</code></div>
+<div>· <code>Bully pulpit 强有力讲坛</code></div>
+<div>· <code>Social media 社交媒体</code></div>
+<div>· <code>Public approval 公众支持度</code></div>
+</div>
+<div class="note"><b>要点提示：</b>区分「诉诸公众」与「法定权力」：前者是政治策略，后者由宪法与法律界定。</div>
+</div></article>
+<article class="topic" id="t2-2-8">
+<header><span class="tno">TOPIC 2.8</span><h3>The Judicial Branch <span class="cn">/ 司法部门</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.8.A</code> · EK <code>2.8.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释司法审查原则及其如何制衡其他部门的权力，并联系确立该原则的奠基性文献。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>司法审查（judicial review）：法院有权判定法律或行政行为是否违宪。</li>
+<li>Marbury v. Madison (1803) 确立司法审查，使法院成为宪法最终解释者之一。</li>
+<li>《联邦党人文集》第 78 篇：汉密尔顿论证司法部门是「最不危险」的部门，因其既无军权也无财权。</li>
+<li>司法独立（终身任期、不可减薪）保障法院能制约民选部门。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>司法审查并非宪法明文规定，而是 1803 年 Marbury v. Madison 案确立。马歇尔法院在该案中裁定：《司法法案》中赋予最高法院发出指令令状的部分违反宪法，从而首次宣布国会法律无效，确立法院作为宪法守护者的角色。《联邦党人文集》第 78 篇早已论证：司法部门既无刀剑也无钱袋，只能依靠判断，因此是最不可能侵犯自由的部门。</p>
+<p>典型考法是 SCOTUS 比较：把 Marbury 与其他确立司法权力的判例对比，要求指出宪法依据（第三条、至上条款）与推理。易混点在于「司法审查权」与「司法独立」不同——前者是法院制约其他部门的工具，后者是保障法院不受政治干预的地位（终身任期、薪酬保障）。Q4 论证文常要求评价司法审查的民主正当性。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Marbury v. Madison (1803)：司法审查</code></div>
+<div>· <code>Federalist No. 78 (1788)</code></div>
+<div>· <code>Judicial review 司法审查</code></div>
+<div>· <code>Article III of the U.S. Constitution</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Marbury 是必读判例，务必记住其事实（马伯里委任状）、问题（法院能否强令交付）与结论。</div>
+</div></article>
+<article class="topic" id="t2-2-9">
+<header><span class="tno">TOPIC 2.9</span><h3>The Role of the Judicial Branch <span class="cn">/ 司法部门的角色</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.9.A</code> · EK <code>2.9.A.1–2.9.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释法律先例在司法决策中的作用，以及法院组成意识形态变化的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>遵循先例（stare decisis）：法院在事实相似的案件中遵循既往判决。</li>
+<li>先例提供稳定性与可预测性，但重大案件中法院可能推翻先例。</li>
+<li>法院组成的意识形态变化会影响判决走向，如不同总统任命的大法官立场差异。</li>
+<li>推翻先例的典型案例：Brown v. Board 推翻 Plessy 的「隔离但平等」原则。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>普通法传统中的「遵循先例」要求法院在类似案件中尊重既往裁决，以增强法律的稳定性与可预期性。然而先例并非不可动摇：当社会条件或宪法理解发生根本变化时，最高法院可能明确推翻先例，Brown v. Board (1954) 推翻 Plessy (1896) 即著名例证。大法官的意识形态构成因而成为影响判决的重要变量，总统通过任命塑造法院的长期走向。</p>
+<p>典型考法是 SCOTUS 比较：给出两个在先例问题上立场不同的判例，要求解释法院遵循或推翻先例的理由。易混点在于「推翻先例」与「区分案件（distinguishing）」——前者是明确否定旧判决，后者是主张本案事实不同因而先例不适用，是更常见的司法技巧。答题时应具体指出法院采用了哪种方式，并可联系法院组成的意识形态变化，说明先例命运往往随大法官更替而转向。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Stare decisis 遵循先例</code></div>
+<div>· <code>Brown v. Board of Education (1954)</code></div>
+<div>· <code>Plessy v. Ferguson (1896)</code></div>
+<div>· <code>Judicial activism vs. restraint 司法能动与克制</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「先例」与「意识形态」结合复习：先例约束法院，而法院组成决定何时重新解释先例。</div>
+</div></article>
+<article class="topic" id="t2-2-10">
+<header><span class="tno">TOPIC 2.10</span><h3>The Court in Action <span class="cn">/ 最高法院的运作</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.10.A</code> · EK <code>2.10.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释终身任期如何引发关于最高法院权力的辩论，并说明其带来的独立性与争议性判决。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>宪法第三条赋予联邦法官「良好行为」期间的终身任期，保障司法独立。</li>
+<li>终身任期使法院可不受当前政治气候影响，作出有争议或不受欢迎的判决。</li>
+<li>批评者认为终身任期缺乏民主问责，支持者强调其保障独立判断。</li>
+<li>法院通过调卷令（certiorari）选择审理案件，主动塑造议程。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>终身任期是司法独立的关键制度设计：大法官一经参议院确认即可任职终身（除非自愿退休、被弹劾），薪酬不得削减。其支持者认为，这使法院能抵制短期政治压力，保护少数权利与宪法原则，即使判决不受欢迎也无惧选举后果。批评者则指出，终身任职的法官缺乏选民问责，使法院在民主社会中具有「反多数」难题。</p>
+<p>典型考法是把终身任期与具体判例联系：法院因独立而能作出如 Brown 或 Roe 等争议判决。易混点在于「终身任期」不等于「绝对权力」——法院仍受案件受理范围限制（须有具体争议、当事人具备诉讼资格），且判决依赖行政与立法部门执行。答题时应呈现独立性与问责性的双面张力，避免单向论断。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Life tenure 终身任期</code></div>
+<div>· <code>Good Behaviour Clause, Art. III</code></div>
+<div>· <code>Certiorari 调卷令</code></div>
+<div>· <code>Countermajoritarian difficulty 反多数难题</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q4 论证文常见命题：司法独立是保护宪法还是削弱民主？准备两手论据。</div>
+</div></article>
+<article class="topic" id="t2-2-11">
+<header><span class="tno">TOPIC 2.11</span><h3>Checks on the Judicial Branch <span class="cn">/ 对司法部门的制衡</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.11.A, 2.11.B</code> · EK <code>2.11.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释司法审查权如何引发关于最高法院权力的辩论，以及其他部门如何限制其权力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>司法能动（activism）主张法院应积极纠正民选部门的不公；司法克制（restraint）主张法院应尊重民选部门决定。</li>
+<li>「法院填塞（court-packing）」争论体现对法院组成与司法审查界限的政治博弈。</li>
+<li>国会可通过立法修改判决效力、设置法院席位与管辖权来制约法院。</li>
+<li>总统与州可通过宪法修正案推翻法院判决（如第十六修正案回应所得税判决）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对司法部门的制衡主要来自立法与行政。国会可修改法律以消解判决效果、调整联邦法院的管辖权与席位数、控制预算；总统通过任命法官影响法院的长期走向；宪法修正案则可正式推翻法院解释（如第十六修正案确立联邦所得税，回应 1895 年 Pollock 案）。「法院填塞」指通过增加大法官席位改变法院意识形态构成，是罗斯福新政时期与当代持续争论的话题。</p>
+<p>典型考法是概念应用：给出国会立法回应某判决的案例，要求指出制衡机制。易混点在于司法能动与司法克制是「司法哲学」而非「政党立场」，同一法官在不同议题上可能持不同态度；不应把两者简单等同于自由派或保守派。答题时应以具体判例或制度机制为证据，说明制衡如何运作。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Judicial activism vs. restraint 司法能动与克制</code></div>
+<div>· <code>Court-packing 法院填塞</code></div>
+<div>· <code>Congressional legislation 国会立法回应</code></div>
+<div>· <code>Sixteenth Amendment (1913)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>区分「制衡法院的机制」（立法、任命、修宪）与「司法哲学之争」（能动、克制），二者常同时出现在题目中。</div>
+</div></article>
+<article class="topic" id="t2-2-12">
+<header><span class="tno">TOPIC 2.12</span><h3>The Bureaucracy <span class="cn">/ 官僚机构</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.12.A</code> · EK <code>2.12.A.1–2.12.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释联邦官僚机构如何通过各部、局、委员会与政府公司执行政策并承担责任。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>联邦官僚机构由内阁各部（如国务院、国防部）、独立局、委员会与政府公司组成。</li>
+<li>官僚机构负责执行法律、提供公共服务、监管社会经济活动。</li>
+<li>文官制度（merit system）以功绩制取代「分赃制」，保障行政专业性与稳定性。</li>
+<li>官僚机构是「第四部门」，在政策制定中拥有实质性的裁量与专业影响力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>联邦官僚机构是政策执行的主力，也是「第四次权力中心」。其组织形态包括 15 个内阁部、众多独立机构（如 EPA、FCC）与政府公司（如 Amtrak）。文官制度（1883 年《彭德尔顿法》）以考试与功绩取代分赃制，使行政人员相对政治任命官员更具专业性与稳定性。由于法律常以宽泛语言授权，官僚在将法律转化为具体规则时拥有实质裁量。</p>
+<p>概念应用题常给出某机构（如运输安全管理局 TSA）的具体行动，要求说明其如何在执行法律的同时行使准立法、准司法职能。易混点在于「政治任命官员」与「职业文官」的区别：前者随总统换届更替、体现政治方向，后者长期任职、保障政策连续性。答题时应指出官僚机构既是执行者，也是事实上的规则制定者。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Pendleton Act (1883)：文官制度改革</code></div>
+<div>· <code>Independent agencies 独立机构（EPA、FCC）</code></div>
+<div>· <code>Merit system 功绩制</code></div>
+<div>· <code>Bureaucratic discretion 官僚裁量</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把官僚机构视为「政策执行+规则制定」双重角色，是理解 2.13 与 2.14 的基础。</div>
+</div></article>
+<article class="topic" id="t2-2-13">
+<header><span class="tno">TOPIC 2.13</span><h3>Discretionary and Rulemaking Authority <span class="cn">/ 裁量权与规则制定权</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.13.A</code> · EK <code>2.13.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释联邦官僚机构如何运用国会授予的酌情权进行规则制定与政策实施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>授权（delegation）：国会以宽泛法律把具体规则的制定交给行政机构。</li>
+<li>规则制定（rulemaking）通常经「通告—评议」程序，允许公众参与。</li>
+<li>裁量权（discretion）使机构能因地制宜，但也引发「行政国家是否过度」的争论。</li>
+<li>行政程序法（APA）规范规则制定程序，保障透明与公众参与。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现代立法常以概括性标准授权行政机构填补细节，例如《清洁空气法》要求 EPA 设定「适当」的排放标准。这种授权催生了「行政国家」，机构通过规则制定把抽象法律转化为可执行的具体规范。行政程序法（1946）要求机构在制定规则时发布提案、征求公众意见并说明理由，以提高透明度与正当性。</p>
+<p>典型考法是概念应用：给出机构发布新规或拒绝某个案的情境，要求解释裁量权如何体现及其边界。易混点在于「授权过宽」的批评与「必要性」的辩护并存——批评者认为国会让渡了立法权、削弱问责，支持者强调专业机构更能应对复杂技术议题。Q4 论证文常围绕「行政裁量是否应受更多限制」展开，需列举制度性制衡（国会监督、司法审查、总统控制）作为论据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Delegation of power 权力授权</code></div>
+<div>· <code>Administrative Procedure Act (1946)</code></div>
+<div>· <code>Notice-and-comment rulemaking 通告评议程序</code></div>
+<div>· <code>Nondelegation doctrine 禁止授权原则</code></div>
+</div>
+<div class="note"><b>要点提示：</b>用「法律宽泛→机构细化→公众参与」的链条说明规则制定，是概念应用题的清晰结构。</div>
+</div></article>
+<article class="topic" id="t2-2-14">
+<header><span class="tno">TOPIC 2.14</span><h3>Holding the Bureaucracy Accountable <span class="cn">/ 对官僚机构的问责</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.14.A, 2.14.B</code> · EK <code>2.14.A.1–2.14.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释国会如何运用监督权、总统如何确保行政机构贯彻其目标，从而对官僚机构问责。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国会监督手段：听证会、调查、预算控制、立法细化授权、政府问责局（GAO）审计。</li>
+<li>总统通过任命政治负责人、行政命令与预算办公室（OMB）审查来引导机构。</li>
+<li>总统的意识形态与权威影响行政机构落实政策目标的方式。</li>
+<li>问责是「分权制衡」在行政国家中的延伸，体现三部门对官僚的共同约束。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>由于官僚机构拥有广泛裁量，如何问责成为核心问题。国会的监督工具包括举行听证、传唤文件、通过预算拨款附加条件、以立法收窄授权，以及借助政府问责局进行审计。总统则通过任命忠诚的政治负责人、发布行政命令、要求管理与预算办公室审查重要规则，确保机构贯彻执政目标。</p>
+<p>典型考法是概念应用：给出国会举行听证调查机构行为的情境，要求指出监督机制及其效果。易混点在于「国会监督」与「总统控制」的目标不同：前者多为制约与问责，后者多为引导与贯彻；两者可能指向相反方向（如国会与总统分属两党时）。答题时应说明官僚机构同时面对政治上级与立法者的双重压力，这正是其「第四部门」特征的体现。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Congressional oversight 国会监督</code></div>
+<div>· <code>Government Accountability Office (GAO)</code></div>
+<div>· <code>Office of Management and Budget (OMB)</code></div>
+<div>· <code>Impoundment Control Act (1974)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把国会监督、总统控制与司法审查并列为问责「三驾马车」，便于应对综合性问题。</div>
+</div></article>
+<article class="topic" id="t2-2-15">
+<header><span class="tno">TOPIC 2.15</span><h3>Policy and the Branches of Government <span class="cn">/ 政策与政府各部门</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.15.A, 2.15.B</code> · EK <code>2.15.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释在利益竞争下各部门对官僚机构的问责程度，以及三权分配如何塑造政策制定。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国会、总统与法院均以正式与非正式权力影响官僚机构的问责。</li>
+<li>三权分立创造多个「切入点」，利益相关者可在不同部门争取政策影响。</li>
+<li>政策制定受制于权力分配，需跨部门协商，常导致妥协或僵局。</li>
+<li>多重问责既防止权力滥用，也可能造成责任分散与效率低下。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>本 Topic 综合前两单元：政策制定是分权制衡与多重切入点共同作用的结果。对官僚机构的问责来自三个方向——国会的监督与立法、总统的行政控制、法院的司法审查；不同利益集团则利用这些切入点施加影响。例如环保政策可能由国会立法设定框架、EPA 制定细则、总统通过行政命令调整方向、法院裁决细则是否合法。</p>
+<p>典型考法是把具体政策领域作为案例，要求说明各部门如何互动、利益集团如何利用切入点。易混点在于「问责」与「影响」并非同一过程：前者是部门对官僚的纵向约束，后者是利益集团对决策的横向渗透。Q4 论证文可用本 Topic 整合「分权制衡」与「多元主义」两条主线，论证美国政策为何呈现妥协、渐进与地域差异的特征。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Multiple access points 多重切入点</code></div>
+<div>· <code>Separation of powers 分权</code></div>
+<div>· <code>Bureaucratic accountability 官僚问责</code></div>
+<div>· <code>Competing interests 利益竞争</code></div>
+</div>
+<div class="note"><b>要点提示：</b>这是 Unit 2 的综合收束；把国会、总统、法院、官僚四者在一项政策中的角色串成完整链条。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Bicameralism</b></td><td>两院制</td><td>国会由参议院与众议院组成的制度，源于制宪时期的大妥协。</td></tr>
+<tr><td class="en"><b>Senate</b></td><td>参议院</td><td>每州两席、任期六年的上院，拥有确认任命与批准条约的专属权。</td></tr>
+<tr><td class="en"><b>House of Representatives</b></td><td>众议院</td><td>按人口分配、任期两年的下院，独有征税法案发起与弹劾发起权。</td></tr>
+<tr><td class="en"><b>Seventeenth Amendment</b></td><td>第十七修正案</td><td>1913 年将参议员选举由州议会改为选民直选。</td></tr>
+<tr><td class="en"><b>Committee system</b></td><td>委员会制度</td><td>国会中审议、修订与过滤法案的核心工作单元。</td></tr>
+<tr><td class="en"><b>Conference committee</b></td><td>两院协商委员会</td><td>协调两院通过法案文本差异的临时委员会。</td></tr>
+<tr><td class="en"><b>Filibuster</b></td><td>阻挠议事</td><td>参议员以延长辩论阻止表决的策略，常需 60 票终结。</td></tr>
+<tr><td class="en"><b>Partisanship</b></td><td>党派纷争</td><td>议员按党派立场投票、跨党合作减少的现象。</td></tr>
+<tr><td class="en"><b>Divided government</b></td><td>分裂政府</td><td>总统与国会多数分属不同政党的权力格局。</td></tr>
+<tr><td class="en"><b>Gerrymandering</b></td><td>选区划分操纵</td><td>为政党利益而设计选区边界的做法。</td></tr>
+<tr><td class="en"><b>Veto</b></td><td>否决权</td><td>总统否决国会法案的权力，可被两院三分之二多数推翻。</td></tr>
+<tr><td class="en"><b>Executive Order</b></td><td>行政命令</td><td>总统指导行政部门运作的单方面指令，效力低于法律。</td></tr>
+<tr><td class="en"><b>Cabinet</b></td><td>内阁</td><td>由总统任命、经参议院确认的各部门首长组成的顾问团。</td></tr>
+<tr><td class="en"><b>Executive Office of the President</b></td><td>总统行政办公室</td><td>为总统提供决策与执行支持的白宫机构体系。</td></tr>
+<tr><td class="en"><b>Judicial review</b></td><td>司法审查</td><td>法院判定法律或行政行为是否违宪的权力，源于 Marbury 案。</td></tr>
+<tr><td class="en"><b>Stare decisis</b></td><td>遵循先例</td><td>法院在类似案件中遵循既往判决的原则。</td></tr>
+<tr><td class="en"><b>Life tenure</b></td><td>终身任期</td><td>联邦法官在「良好行为」期间任职终身，保障司法独立。</td></tr>
+<tr><td class="en"><b>Federal bureaucracy</b></td><td>联邦官僚机构</td><td>执行法律与提供公共服务的各部、局、委员会与政府公司。</td></tr>
+<tr><td class="en"><b>Rulemaking</b></td><td>规则制定</td><td>行政机构把宽泛法律细化为具体规则的准立法过程。</td></tr>
+<tr><td class="en"><b>Congressional oversight</b></td><td>国会监督</td><td>国会通过听证、调查、预算控制等方式监督行政与官僚机构。</td></tr>
+<tr><td class="en"><b>Nondelegation doctrine</b></td><td>禁止授权原则</td><td>主张国会不得把立法权无限制让渡给行政机构的宪政理论。</td></tr>
+<tr><td class="en"><b>Impoundment</b></td><td>扣发拨款</td><td>总统拒绝支出国会已拨款项目资金的做法，受 1974 年法律约束。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 13–18%</span>
+<h2>Civil Liberties and Civil Rights<span class="cn">公民自由与公民权利</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 13–18% · 共 13 个 Topic</p>
+<p class="unit-intro">本单元区分两条主线：<strong>公民自由（civil liberties）</strong>关注政府「不得做什么」，即宪法对政府干预个人自由的禁止；<strong>公民权利（civil rights）</strong>关注政府「必须做什么」，即政府保护特定群体免受歧视的积极义务。内容从《权利法案》与各修正案切入，经宗教自由、言论出版自由、持枪权、正当程序与隐私权，延伸至平等保护与社会运动。判例是本单元的绝对核心，几乎每个 Topic 都需以具体 SCOTUS 判例支撑，务必记清判例的事实、问题、结论与推理。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">The Bill of Rights</td><td>《权利法案》</td><td><code>3.1.A, 3.1.B</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">First Amendment: Freedom of Religion</td><td>第一修正案：宗教自由</td><td><code>3.2.A</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">First Amendment: Freedom of Speech</td><td>第一修正案：言论自由</td><td><code>3.3.A</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">First Amendment: Freedom of the Press</td><td>第一修正案：出版自由</td><td><code>3.4.A</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Second Amendment: Right to Bear Arms</td><td>第二修正案：持枪权</td><td><code>3.5.A</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">Amendments: Balancing Individual Freedom with Public Order and Safety</td><td>修正案：在个人自由与公共秩序安全之间平衡</td><td><code>3.6.A</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">Selective Incorporation</td><td>选择性合并</td><td><code>3.7.A</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">Amendments: Due Process and the Rights of the Accused</td><td>修正案：正当程序与被指控者的权利</td><td><code>3.8.A</code></td></tr>
+<tr><td><a href="#t3-3-9">3.9</a></td><td class="en">Amendments: Due Process and the Right to Privacy</td><td>修正案：正当程序与隐私权</td><td><code>3.9.A</code></td></tr>
+<tr><td><a href="#t3-3-10">3.10</a></td><td class="en">Social Movements and Equal Protection</td><td>社会运动与平等保护</td><td><code>3.10.A</code></td></tr>
+<tr><td><a href="#t3-3-11">3.11</a></td><td class="en">Government Responses to Social Movements</td><td>政府对社会运动的回应</td><td><code>3.11.A</code></td></tr>
+<tr><td><a href="#t3-3-12">3.12</a></td><td class="en">Balancing Minority and Majority Rights</td><td>少数群体权利与多数权利的平衡</td><td><code>3.12.A</code></td></tr>
+<tr><td><a href="#t3-3-13">3.13</a></td><td class="en">Affirmative Action</td><td>平权行动</td><td><code>3.13.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>The Bill of Rights <span class="cn">/ 《权利法案》</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.1.A, 3.1.B</code> · EK <code>3.1.A.1–3.1.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释宪法如何保护个人自由与权利，并描述《权利法案》所保障的具体权利。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>公民自由（civil liberties）是宪法保障、保护公民免受政府侵犯的自由与权利。</li>
+<li>《权利法案》即宪法前十条修正案（1791 年通过），列举信仰、言论、出版、集会、持枪等权利。</li>
+<li>第九修正案：未列举的权利由人民保留；第十修正案：未授予联邦的权力保留给州或人民。</li>
+<li>《权利法案》最初仅约束联邦政府，后经「选择性合并」逐步适用于各州。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>《权利法案》是反联邦党人要求下于 1791 年通过的前十条修正案，以成文方式列举政府对个人自由不得逾越的边界。第一至第八修正案保障具体的实体与程序权利；第九修正案声明未列举的权利仍由人民保留，为后来的隐私权论证提供依据；第十修正案则划定联邦与州的权力边界。理解「列举权利」与「未列举权利」的区分，是后续各 Topic 的基础。</p>
+<p>典型考法是概念应用或史料分析：给出某修正案文本，要求指出所保障的自由类型并说明其针对的政府行为。易混点在于「公民自由」与「公民权利」：前者是免受政府干预的消极自由（如言论自由），后者是要求政府平等保护的积极主张（如平等保护条款），两者在本单元后半部分交汇。答题时应先明确属于哪一类，再引用具体修正案。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Bill of Rights (1791)：前十条修正案</code></div>
+<div>· <code>Ninth Amendment 第九修正案</code></div>
+<div>· <code>Tenth Amendment 第十修正案</code></div>
+<div>· <code>Civil liberties vs. civil rights 自由与权利之别</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把修正案序号与权利类型一一对应记忆，是应对选择题与判例题的前提。</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>First Amendment: Freedom of Religion <span class="cn">/ 第一修正案：宗教自由</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.2.A</code> · EK <code>3.2.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院对第一修正案的解释如何在政府立法权与个人宗教自由权之间体现持续张力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第一修正案的宗教条款含两部分：国教条款（Establishment Clause）与自由行使条款（Free Exercise Clause）。</li>
+<li>国教条款禁止政府确立国教或过度卷入宗教，Everson v. Board (1947) 确立「政教分离」原则。</li>
+<li>自由行使条款保护个人宗教实践，但政府可基于「 compelling interest」施加中立限制。</li>
+<li>两项条款之间存在张力：对宗教的过度优待可能违反国教条款，中立规制又可能限制宗教实践。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>宗教条款的张力是判例高频区。国教条款要求政府保持中立，Everson 案把「政教分离之墙」适用于各州，Lemon v. Kurtzman (1971) 提出「Lemon 测试」（目的须世俗、效果不得助长宗教、不得过度纠缠）。自由行使条款则保护宗教实践，但 Employment Division v. Smith (1990) 裁定：对宗教实践中立的一般性法律无需提供宗教豁免，引发国会通过《宗教自由恢复法》(RFRA) 回应。</p>
+<p>典型考法是 SCOTUS 比较：给出涉及宗教标志展示、宗教学校资助或宗教食品规制的两案，要求比较法院在两项条款上的推理。易混点在于「国教条款」限制政府支持宗教，「自由行使条款」保护个人宗教行为，方向相反；同一事实（如在公共场地摆放宗教雕塑）可能同时触发两项条款的分析。答题时须分别讨论，不能混为一谈。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Everson v. Board of Education (1947)</code></div>
+<div>· <code>Lemon v. Kurtzman (1971)</code></div>
+<div>· <code>Employment Division v. Smith (1990)</code></div>
+<div>· <code>Establishment Clause / Free Exercise Clause</code></div>
+</div>
+<div class="note"><b>要点提示：</b>判例比较时先分清是哪一条款，再写法院结论；「中立性」是贯穿两条款的核心概念。</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>First Amendment: Freedom of Speech <span class="cn">/ 第一修正案：言论自由</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.3.A</code> · EK <code>3.3.A.1–3.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院对第一修正案的解释如何体现对言论（包括象征性言论）的保护。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>言论自由涵盖政治言论、象征性言论（symbolic speech）与表达性行为，如焚烧国旗、佩戴臂章。</li>
+<li>Tinker v. Des Moines (1969)：学生佩戴黑臂章受保护，除非造成「实质性扰乱」。</li>
+<li>Texas v. Johnson (1989)：焚烧国旗属受保护的象征性言论；政府不能仅因不悦而禁止。</li>
+<li>限制言论须符合严格审查：基于内容的限制须证明有 compelling interest 且手段必要。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>言论自由判例围绕「保护什么」与「何时可限制」展开。象征性言论（非语言的表达行为）自 Stromberg 与 Barnette 起获保护，Tinker 案把保护延伸到在校学生，确立了「实质性扰乱」标准。Texas v. Johnson 裁定焚烧国旗为政治表达，政府不得仅因观点不悦而入罪；随后国会推动通过国旗保护修正案的尝试未获成功。相反，真实威胁（true threats）、煽动即刻违法（incitement，Brandenburg 案）与淫秽言论不受保护。</p>
+<p>典型考法是 SCOTUS 比较：比较 Tinker 与 Morse v. Frederick（校园「BONG HiTS 4 JESUS」横幅案）中学生言论的保护边界。易混点在于「基于内容的限制」与「基于时间、地点、方式的限制」审查标准不同：前者须严格审查，后者只需合理且内容中立。Q4 论证文常围绕「言论自由是否应有边界」组织，需援引具体判例与标准；还应指出政府若以维护公共秩序为由限制表达，须说明限制的必要性与手段比例。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Tinker v. Des Moines (1969)</code></div>
+<div>· <code>Texas v. Johnson (1989)</code></div>
+<div>· <code>Brandenburg v. Ohio (1969)：煽动标准</code></div>
+<div>· <code>Symbolic speech 象征性言论</code></div>
+</div>
+<div class="note"><b>要点提示：</b>记牢「内容中立的时间/地点/方式限制」与「基于内容的限制」两套不同审查标准。</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>First Amendment: Freedom of the Press <span class="cn">/ 第一修正案：出版自由</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.4.A</code> · EK <code>3.4.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院对第一修正案的解释如何体现对出版自由与「事前限制」的强力反对。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>出版自由禁止政府实施事前审查（prior restraint），即出版前的审查与禁止。</li>
+<li>Near v. Minnesota (1931)：确立对事前限制的「沉重推定反对」，即使在国家安全情形亦如此。</li>
+<li>New York Times v. Sullivan (1964)：公职人员诽谤诉讼须证明「实际恶意」，大幅提高批评政府的门槛。</li>
+<li>New York Times v. United States (1971)：「五角大楼文件案」裁定政府难以以国家安全为由事前封锁出版物。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>出版自由的核心原则是「事前限制违宪」。Near v. Minnesota 首次把这一原则适用于州，宣布授权关闭「恶意、诽谤性」报纸的法律违宪。「五角大楼文件案」中，法院裁定政府未能证明出版会带来「直接、即刻且灾难性」的危害，因而不得事前禁令。New York Times v. Sullivan 则通过「实际恶意」标准保护对公职人员的批评，使诽谤诉讼难以压制新闻监督。</p>
+<p>典型考法是 SCOTUS 比较：比较 Near 与 Pentagon Papers 案中法院对事前限制的态度，或把 Sullivan 与言论自由案对照。易混点在于「事前限制」与「事后追责」：前者是出版前的禁止（几乎当然违宪），后者是出版后的诽谤或泄密追诉（须符合相应标准），二者不可混淆。答题时应明确案件属于哪一类，并引用法院使用的审查标准。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Near v. Minnesota (1931)</code></div>
+<div>· <code>New York Times v. Sullivan (1964)：实际恶意</code></div>
+<div>· <code>New York Times v. United States (1971)：五角大楼文件</code></div>
+<div>· <code>Prior restraint 事前限制</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「事前限制」理解为出版前的禁令，与出版后的诽谤追责严格区分。</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Second Amendment: Right to Bear Arms <span class="cn">/ 第二修正案：持枪权</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.5.A</code> · EK <code>3.5.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院对第二修正案「持有与携带武器权」的宪法解释。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第二修正案文本：「纪律良好的民兵对于自由州的安全必要，人民持有与携带武器的权利不得侵犯」。</li>
+<li>District of Columbia v. Heller (2008)：确认个人为自卫在家持有枪支的权利，与民兵服役无关。</li>
+<li>McDonald v. Chicago (2010)：通过第十四修正案正当程序条款把持枪权合并适用于各州。</li>
+<li>该权利并非绝对，政府仍可实施合理规制（如背景审查、禁售特定武器）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第二修正案判例在 21 世纪发生转折。长期以来，法院较少直接解释该修正案；2008 年 Heller 案首次明确其核心是个人自卫权，推翻哥伦比亚特区 banning 手枪的规定，同时承认该权利「并非无限」，列举长期存在的禁止（如禁枪于敏感场所、限制危险人物持枪）为「 presumptively lawful」。2010 年 McDonald 案通过第十四修正案正当程序条款将此权适用于各州。</p>
+<p>典型考法是 SCOTUS 比较：比较 Heller 与 McDonald 的宪法路径（前者针对联邦特区、后者借助第十四修正案合并）。易混点在于「权利的存在」与「权利的范围」——确认个人持枪权并不等于取消一切枪支管制，后续案件（如 NYSRPA v. Bruen, 2022）仍围绕政府规制的合宪性标准展开。答题时应承认权利与规制并存，避免绝对化表述。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Second Amendment (1791)</code></div>
+<div>· <code>District of Columbia v. Heller (2008)</code></div>
+<div>· <code>McDonald v. Chicago (2010)</code></div>
+<div>· <code>Selective incorporation 选择性合并（见 3.7）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把持枪权作为选择性合并的延伸案例复习，联系第十四修正案正当程序条款。</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>Amendments: Balancing Individual Freedom with Public Order and Safety <span class="cn">/ 修正案：在个人自由与公共秩序安全之间平衡</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.6.A</code> · EK <code>3.6.A.1–3.6.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院如何在个人自由主张与法律执行程序之间寻求平衡，尤其涉及第八修正案的残酷与非常惩罚。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第八修正案禁止「过高的保释金」与「残酷与非常惩罚」，是平衡自由与秩序的关键条文。</li>
+<li>死刑案件判例（如 Furman v. Georgia、Gregg v. Georgia）塑造了「guide discretion」的审判程序要求。</li>
+<li>法院须在个案中权衡惩罚的必要性、比例性与社会秩序需求。</li>
+<li>此类平衡体现「自由与秩序」这一 Big Idea 的核心张力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第八修正案的「残酷与非常惩罚」条款要求法院判断惩罚是否符合「 evolving standards of decency」（不断演进的体面标准）。Furman v. Georgia (1972) 一度中止死刑执行，因陪审团裁量缺乏指引导致任意性；Gregg v. Georgia (1976) 通过要求量刑与定罪分离、提供减轻情节考量，恢复了受规范约束的死刑。后续判例进一步限制对特定群体（如未成年人、智障者）适用死刑。</p>
+<p>典型考法是概念应用：给出涉及保释金额、监禁条件或死刑程序的情境，要求判断第八修正案是否适用并说明平衡逻辑。易混点在于「残酷与非常惩罚」并非禁止一切严厉刑罚，而是要求惩罚与罪行相称、程序公正。Q4 论证文可用本 Topic 论证「自由与秩序的平衡如何随社会标准演进而变化」，注意客观陈述双方论据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Eighth Amendment (1791)</code></div>
+<div>· <code>Furman v. Georgia (1972)</code></div>
+<div>· <code>Gregg v. Georgia (1976)</code></div>
+<div>· <code>Cruel and unusual punishment 残酷与非常惩罚</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「不断演进的体面标准」理解为法院解释宪法时的社会情境考量，常用于论证文。</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>Selective Incorporation <span class="cn">/ 选择性合并</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.7.A</code> · EK <code>3.7.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释选择性合并原则如何将《权利法案》的部分保护通过第十四修正案正当程序条款适用于各州。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>《权利法案》最初仅约束联邦政府（Barron v. Baltimore, 1833）。</li>
+<li>第十四修正案（1868）的正当程序条款成为「合并」的宪法载体。</li>
+<li>选择性合并（selective incorporation）：法院逐项判断某项权利是否「对有序自由不可或缺」，从而适用于州。</li>
+<li>大多数《权利法案》核心权利已陆续合并，形成全国性的权利保护底线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>选择性合并是理解美国公民自由「全国化」的关键机制。建国初期，Barron v. Baltimore 确立《权利法案》只约束联邦。内战后通过第十四修正案，法院逐步把各项权利「合并」适用于州：Gitlow v. New York 涉及言论自由，Mapp v. Ohio 涉及排除规则，Gideon v. Wainwright 涉及律师权，McDonald 涉及持枪权。判断标准是该权利是否「implicit in the concept of ordered liberty」，即是否对有序自由不可或缺。注意合并是逐项、渐进的过程，并非《权利法案》整体自动适用于州，这是选择题常见陷阱。</p>
+<p>典型考法是概念应用或判例比较：给出某权利被适用于州的情境，要求指出所依据的宪法条款与合并逻辑。易混点在于「选择性合并」（逐项、渐进）与「完全合并」（整体适用）的区别——美国采纳的是前者，尽管多数核心权利已合并。答题时须点明第十四修正案的正当程序条款是合并的「桥梁」，而非《权利法案》本身自动适用于州。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Fourteenth Amendment (1868)：正当程序条款</code></div>
+<div>· <code>Barron v. Baltimore (1833)</code></div>
+<div>· <code>Gitlow v. New York (1925)</code></div>
+<div>· <code>Gideon v. Wainwright (1963)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>合并的「桥梁」是第十四修正案；每一项被合并的权利都要能说出对应的判例。</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>Amendments: Due Process and the Rights of the Accused <span class="cn">/ 修正案：正当程序与被指控者的权利</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.8.A</code> · EK <code>3.8.A.1–3.8.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释正当程序条款如何限制政府侵犯个人权利，尤其是程序性正当程序与被指控者权利。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>第五与第十四修正案均含正当程序条款：未经正当法律程序不得剥夺生命、自由或财产。</li>
+<li>程序性正当程序要求公平的程序：告知指控、听证机会、律师协助、 against self-incrimination。</li>
+<li>Miranda v. Arizona (1966)：羁押讯问前须告知沉默权与律师权，否则供述不得采信。</li>
+<li>Gideon v. Wainwright (1963)：州法院须为重罪被告提供律师；Mapp v. Ohio (1961)：非法证据排除规则适用于州。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>程序性正当程序关注「政府如何做」而非「政府做什么」。Miranda v. Arizona 要求警方在羁押讯问前告知「你有权保持沉默」「有权聘请律师」，否则供述通常不得作为证据，这一「米兰达警告」成为美国刑事程序的标志。Gideon 案确立州为重罪被告指定律师的义务，Mapp 案把排除规则（非法搜查所得证据不得使用）合并适用于州，确立「证据之树果实」理论。</p>
+<p>典型考法是 SCOTUS 比较：比较 Miranda、Gideon、Mapp 三案各自保障的程序权利及其合并路径。易混点在于「程序性正当程序」与「实体性正当程序」（见 3.9）：前者关注程序公平，后者关注某些权利本身不受政府侵犯。答题时须明确案件属于程序性还是实体性，并指出宪法依据（第五或第十四修正案）；还应能说明米兰达警告的适用前提（羁押讯问）与排除规则的例外情形，以展示理解深度。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Miranda v. Arizona (1966)</code></div>
+<div>· <code>Gideon v. Wainwright (1963)</code></div>
+<div>· <code>Mapp v. Ohio (1961)：排除规则</code></div>
+<div>· <code>Fifth / Fourteenth Amendment Due Process</code></div>
+</div>
+<div class="note"><b>要点提示：</b>注意 Miranda 权利是「程序性保障」而非「绝对权利」；其适用有条件（羁押讯问），例外情形亦须了解。</div>
+</div></article>
+<article class="topic" id="t3-3-9">
+<header><span class="tno">TOPIC 3.9</span><h3>Amendments: Due Process and the Right to Privacy <span class="cn">/ 修正案：正当程序与隐私权</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.9.A</code> · EK <code>3.9.A.1–3.9.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释最高法院如何在实体性正当程序下认定宪法未明文列举的隐私权保护。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>实体性正当程序（substantive due process）：某些权利即便未列举，政府亦不得任意侵犯。</li>
+<li>Griswold v. Connecticut (1965)：认定婚姻隐私权，推翻禁止避孕的州法。</li>
+<li>Roe v. Wade (1973)：以隐私权为基础认可堕胎权，并按孕期分期设定规制标准；2022 年 Dobbs 案推翻 Roe。</li>
+<li>隐私权论证常援引第九修正案与第十四修正案正当程序条款。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>实体性正当程序使法院得以保护宪法未明示的基本权利。Griswold v. Connecticut 通过「权利阴影与半影」论确认婚姻隐私，推翻禁止避孕的州法；其推理在 Roe v. Wade 中被延伸，认可妇女在孕期一定阶段内的堕胎选择自由，并设定「trimesters」分期审查框架。2022 年 Dobbs v. Jackson 推翻 Roe，认为堕胎权并非「deep rooted」的历史权利，应交由民选代表决定。这一转折说明实体性正当程序的边界随法院对历史与传统的理解而重新界定。</p>
+<p>典型考法是 SCOTUS 比较：比较 Roe 与 Dobbs 在「何种权利受实体性正当程序保护」上的根本分歧，或比较 Griswold 与 Ozark 等案件的方法论。易混点在于「实体性」与「程序性」正当程序——前者审查法律内容是否侵犯基本权利（适用严格审查），后者审查程序是否公平。本 Topic 涉及高度争议的议题，作答应客观呈现法院推理与历史变迁，不作价值判断。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Griswold v. Connecticut (1965)</code></div>
+<div>· <code>Roe v. Wade (1973)</code></div>
+<div>· <code>Dobbs v. Jackson (2022)：推翻 Roe</code></div>
+<div>· <code>Substantive due process 实体性正当程序</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Dobbs 推翻 Roe 是近年重大变化；答题以「法院如何推理」为焦点，客观陈述，不掺入个人立场。</div>
+</div></article>
+<article class="topic" id="t3-3-10">
+<header><span class="tno">TOPIC 3.10</span><h3>Social Movements and Equal Protection <span class="cn">/ 社会运动与平等保护</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.10.A</code> · EK <code>3.10.A.1–3.10.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释宪法条款如何支持并推动社会运动，以及公民权利如何保护个人免受基于种族、性别等因素的歧视。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>公民权利（civil rights）保障个人免受基于种族、民族、宗教、性别等特征的歧视。</li>
+<li>第十四修正案平等保护条款（Equal Protection Clause）是反歧视的核心宪法依据。</li>
+<li>Brown v. Board of Education (1954)：推翻「隔离但平等」，认定种族隔离违反平等保护。</li>
+<li>民权运动推动 1964 年《民权法案》与 1965 年《投票权法案》的立法。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>平等保护条款要求州对「处于类似地位的人」给予平等对待，成为民权运动的宪法武器。Brown v. Board 汇集多起教育隔离案，法院一致认定「隔离本身即不平等」，推翻 Plessy 的「隔离但平等」原则，成为民权运动的里程碑。运动进一步推动国会立法：1964 年《民权法案》禁止公共场所与就业歧视（Title VII 涵盖就业性别平等），1965 年《投票权法案》保障少数族裔投票权。</p>
+<p>典型考法是史料分析或 SCOTUS 比较：给出民权运动文献或 Brown 判决片段，要求指出宪法依据并解释社会运动与宪法解释的互动。易混点在于「公民自由」与「公民权利」在本单元的分工：前者限制政府干预（如言论自由），后者要求政府平等保护（如反歧视）。答题时应明确 Brown 等案件属权利命题，并联系平等保护条款。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Fourteenth Amendment: Equal Protection Clause</code></div>
+<div>· <code>Brown v. Board of Education (1954)</code></div>
+<div>· <code>Civil Rights Act of 1964</code></div>
+<div>· <code>Voting Rights Act of 1965</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把 Brown 视为「宪法解释推动社会变革」的范例，常与 3.11 政府回应联合考查。</div>
+</div></article>
+<article class="topic" id="t3-3-11">
+<header><span class="tno">TOPIC 3.11</span><h3>Government Responses to Social Movements <span class="cn">/ 政府对社会运动的回应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.11.A</code> · EK <code>3.11.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政府如何通过法院判决与政策回应社会运动。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政府回应社会运动的途径包括最高法院判决、国会立法与行政政策。</li>
+<li>法院判决方面，Brown 等案宣告种族隔离违宪；Baker v. Carr 推动「一人一票」的选区重划。</li>
+<li>立法方面，1964 年《民权法案》、1965 年《投票权法案》与 1990 年《美国残疾人法》回应不同群体的诉求。</li>
+<li>行政方面，总统可执行行政命令（如杜鲁门主义时期军队去种族隔离）推动政策改变。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>社会运动推动政府变革常被描述为「法院、国会、行政」三条路径的交互。Brown 是司法路径的代表；Baker v. Carr (1962) 将选区重划纳入司法审查，推动「一人一票」原则；Reynolds v. Sims 进一步应用于州议会。立法路径则体现在国会通过《民权法案》《投票权法案》《美国残疾人法》(ADA, 1990)，把运动诉求转化为成文法。行政路径如艾森豪威尔派兵保护小石城学校 Integrate、杜鲁门签署行政命令解除军队隔离。</p>
+<p>典型考法是概念应用：给出某社会运动及其成果（判决或法律），要求指出政府回应的路径并解释机制。易混点在于「法院判决」与「立法回应」的效力差异：法院判决适用于具体案件与同类情形，立法则建立普遍规则与执行机制。Q4 论证文可用本题论证「社会运动如何改变美国政府与法律」。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Brown v. Board of Education (1954)</code></div>
+<div>· <code>Baker v. Carr (1962)：一人一票</code></div>
+<div>· <code>Americans with Disabilities Act (1990)</code></div>
+<div>· <code>Civil Rights Act of 1964</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「法院—国会—行政」三条回应路径作为分类框架，应对概念应用与论证文。</div>
+</div></article>
+<article class="topic" id="t3-3-12">
+<header><span class="tno">TOPIC 3.12</span><h3>Balancing Minority and Majority Rights <span class="cn">/ 少数群体权利与多数权利的平衡</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.12.A</code> · EK <code>3.12.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政府如何在某些情形下允许限制少数群体的公民权利，又在另一些情形下保护这些权利。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>平等保护条款既可用于保护少数群体，也可能在多数意志下被限缩解释。</li>
+<li>Korematsu v. United States (1944)：法院以国家安全为由支持对日裔美国人的强制迁移，是多数利益压倒少数权利的反面案例。</li>
+<li>Brown、Loving v. Virginia (1967) 等判例则体现了对少数/受歧视群体权利的保护。</li>
+<li>多数暴政（tyranny of the majority）是共和主义与宪政设计试图防范的核心风险。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>本 Topic 聚焦「多数暴政」与宪法保护的张力。Korematsu v. United States 在二战期间以「军事必要性」为由支持对日裔美国人的强制迁移与拘留，后被广泛视为法院未能保护少数权利的著名失败（1984 年经 coram nobis 程序撤销定罪）。与此对照，Brown 与 Loving v. Virginia（推翻禁止跨种族通婚的州法）体现了法院对平等保护的强力适用。答题时应把两案的事实背景（战争安全与平等原则）写清楚，再比较法院的推理路径。</p>
+<p>典型考法是 SCOTUS 比较：比较 Korematsu 与 Brown 在对待少数群体权利上的不同结论，要求解释背景差异（战争 vs. 和平、安全主张 vs. 平等原则）。易混点在于「多数民主」与「少数权利保护」并非零和——宪法设计（分权、司法审查、权利法案）正是为使少数权利不被多数随意剥夺。答题应客观呈现两种判例逻辑，避免简单道德评判。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Korematsu v. United States (1944)</code></div>
+<div>· <code>Loving v. Virginia (1967)</code></div>
+<div>· <code>Tyranny of the majority 多数暴政</code></div>
+<div>· <code>Equal Protection Clause 平等保护条款</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Korematsu 是常考的「法院失误」案例；答题聚焦其推理与历史背景，客观分析即可。</div>
+</div></article>
+<article class="topic" id="t3-3-13">
+<header><span class="tno">TOPIC 3.13</span><h3>Affirmative Action <span class="cn">/ 平权行动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.13.A</code> · EK <code>3.13.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述最高法院围绕平权行动政策的主要辩论与立场。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>平权行动（affirmative action）指为弥补种族、民族、性别等历史性不平等而采取的积极措施。</li>
+<li>Regents of the University of California v. Bakke (1978)：禁止严格的种族配额，但允许把种族作为录取的「加分因素」之一。</li>
+<li>Grutter v. Bollinger (2003) 认可法学院录取中对种族的有限考虑；2023 年 Students for Fair Admissions 案大幅收紧高校种族考量。</li>
+<li>争议焦点在于：平权行动是纠正历史歧视的必要手段，还是对「 colorblind」平等原则的违背。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>平权行动是平等保护条款解释中最具争议的问题之一。Bakke 案中，法院推翻加州大学戴维斯分校医学院为少数族裔保留固定名额的做法，但 Powell 大法官允许将种族作为多元化录取中的考量因素。Grutter 案延续这一立场，认可「整体性考量」中的种族因素；然而 2023 年 Students for Fair Admissions v. Harvard/UNC 案裁定高校招生中的种族考量违反平等保护条款与民权法案第六章，实质上终结了此前的做法。</p>
+<p>典型考法是 SCOTUS 比较：比较 Bakke、Grutter 与 SFFA 三案在「种族考量是否合宪」上的立场演变，要求结合平等保护条款与严格审查标准。易混点在于「配额（quota）」与「加分因素（plus factor）」的区别——前者通常被禁止，后者曾被允许但如今亦受严格限制。本议题社会争议度高，作答须客观呈现法院推理与各方论据，不作价值判断。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Regents of the Univ. of California v. Bakke (1978)</code></div>
+<div>· <code>Grutter v. Bollinger (2003)</code></div>
+<div>· <code>Students for Fair Admissions v. Harvard (2023)</code></div>
+<div>· <code>Strict scrutiny 严格审查</code></div>
+</div>
+<div class="note"><b>要点提示：</b>注意 2023 年 SFFA 案带来的重大转折；答题以判例时间线呈现演变，客观陈述。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Civil liberties</b></td><td>公民自由</td><td>宪法保障、保护公民免受政府干预的自由，如言论与宗教自由。</td></tr>
+<tr><td class="en"><b>Civil rights</b></td><td>公民权利</td><td>政府保护特定群体免受歧视的积极义务，以平等保护条款为基础。</td></tr>
+<tr><td class="en"><b>Bill of Rights</b></td><td>《权利法案》</td><td>宪法前十条修正案，列举个人自由与政府权力的边界。</td></tr>
+<tr><td class="en"><b>Establishment Clause</b></td><td>国教条款</td><td>第一修正案中禁止政府确立国教或过度卷入宗教的条款。</td></tr>
+<tr><td class="en"><b>Free Exercise Clause</b></td><td>自由行使条款</td><td>第一修正案中保护个人宗教实践自由的条款。</td></tr>
+<tr><td class="en"><b>Prior restraint</b></td><td>事前限制</td><td>政府在游戏出版前实施审查或禁止，通常被推定违宪。</td></tr>
+<tr><td class="en"><b>Symbolic speech</b></td><td>象征性言论</td><td>以非语言行为表达观点，如焚烧国旗、佩戴臂章，受第一修正案保护。</td></tr>
+<tr><td class="en"><b>Actual malice</b></td><td>实际恶意</td><td>公职人员诽谤诉讼中须证明的「明知虚假或罔顾真相」标准。</td></tr>
+<tr><td class="en"><b>Selective incorporation</b></td><td>选择性合并</td><td>通过第十四修正案正当程序条款逐项把权利法案适用于各州。</td></tr>
+<tr><td class="en"><b>Substantive due process</b></td><td>实体性正当程序</td><td>主张某些基本权利即便未列举，政府亦不得任意侵犯。</td></tr>
+<tr><td class="en"><b>Procedural due process</b></td><td>程序性正当程序</td><td>要求政府在剥夺权利前提供公平的程序保障。</td></tr>
+<tr><td class="en"><b>Miranda rights</b></td><td>米兰达权利</td><td>羁押讯问前须告知的沉默权与律师权，源于 Miranda 案。</td></tr>
+<tr><td class="en"><b>Exclusionary rule</b></td><td>排除规则</td><td>非法搜查所得证据不得在审判中使用，Mapp 案将其适用于州。</td></tr>
+<tr><td class="en"><b>Equal Protection Clause</b></td><td>平等保护条款</td><td>第十四修正案要求州对类似地位者平等保护的条款。</td></tr>
+<tr><td class="en"><b>Strict scrutiny</b></td><td>严格审查</td><td>法院审查涉及基本权利或可疑分类法律的最高级别审查标准。</td></tr>
+<tr><td class="en"><b>Affirmative action</b></td><td>平权行动</td><td>为弥补历史歧视而对少数群体给予考虑的政策，近年判例大幅收紧。</td></tr>
+<tr><td class="en"><b>Separation of church and state</b></td><td>政教分离</td><td>政府与宗教保持距离的原则，源于 Everson 案的表述。</td></tr>
+<tr><td class="en"><b>Compelling interest</b></td><td>极其重要的利益</td><td>政府限制权利时须证明的「极其重要」的利益，是严格审查的要件。</td></tr>
+<tr><td class="en"><b>Fundamental rights</b></td><td>基本权利</td><td>法院认定对有序自由不可或缺、受强化保护的权利。</td></tr>
+<tr><td class="en"><b>Suspect classification</b></td><td>可疑分类</td><td>基于种族等分类的法律须适用严格审查，因易反映歧视。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 10–15%</span>
+<h2>American Political Ideologies and Beliefs<span class="cn">美国政治意识形态与信念</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 10–15% · 共 10 个 Topic</p>
+<p class="unit-intro">本单元从「人」的角度解释政治：公民如何形成政治态度、意识形态与投票倾向，以及这些信念如何塑造公共政策。内容涵盖政治社会化的 agents（家庭、学校、媒体、同侪）、代际与生命周期效应、重大政治事件对信念的影响、民意调查的科学方法与质量评估，以及自由派、保守派、自由意志派在经济与社会议题上的分歧。本单元与 Unit 5 的政治行为紧密衔接，也是 Q2 定量分析（民意数据）与 Q4 论证文的主要素材来源。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">American Attitudes About Government and Politics</td><td>美国人对政府与政治的态度</td><td><code>4.1.A</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Political Socialization</td><td>政治社会化</td><td><code>4.2.A</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Changes in Ideology</td><td>意识形态的变化</td><td><code>4.3.A</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Influence of Political Events on Ideology</td><td>政治事件对意识形态的影响</td><td><code>4.4.A</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">Measuring Public Opinion</td><td>民意测量</td><td><code>4.5.A</code></td></tr>
+<tr><td><a href="#t4-4-6">4.6</a></td><td class="en">Evaluating Public Opinion Data</td><td>民意数据的评估</td><td><code>4.6.A</code></td></tr>
+<tr><td><a href="#t4-4-7">4.7</a></td><td class="en">Ideologies of Political Parties</td><td>政党的意识形态</td><td><code>4.7.A</code></td></tr>
+<tr><td><a href="#t4-4-8">4.8</a></td><td class="en">Ideology and Policymaking</td><td>意识形态与政策制定</td><td><code>4.8.A</code></td></tr>
+<tr><td><a href="#t4-4-9">4.9</a></td><td class="en">Ideology and Economic Policy</td><td>意识形态与经济政策</td><td><code>4.9.A, 4.9.B</code></td></tr>
+<tr><td><a href="#t4-4-10">4.10</a></td><td class="en">Ideology and Social Policy</td><td>意识形态与社会政策</td><td><code>4.10.A, 4.10.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>American Attitudes About Government and Politics <span class="cn">/ 美国人对政府与政治的态度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.1.A</code> · EK <code>4.1.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释美国公民的核心政治价值观与其对政府态度之间的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>美国政治文化的核心价值包括自由、平等、个人主义、法治与对政府的怀疑。</li>
+<li>对不同价值的权衡取舍，影响公民对政府规模与角色的态度。</li>
+<li>托克维尔《论美国的民主》与米特勒《Confronting the New Inequality》提供观察美国信念的经典与当代视角。</li>
+<li>价值观与态度的变化会影响政治参与与政策偏好。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>美国政治文化由若干相互张力核心价值构成：自由（liberty）强调个人不受干预，平等（equality）强调机会与待遇公平，个人主义强调自力更生，对政府的怀疑源于立国时期对中央集权的警惕。公民在不同价值之间的排序，决定了其「政府应大还是小」「应否干预经济或社会」的态度。米特勒等学者指出，美国人在「机会平等」与「结果平等」上的矛盾，是理解其政策态度的关键。</p>
+<p>典型考法是史料分析：给出托克维尔或当代民调片段，要求指出其中体现的核心价值，并解释价值冲突如何影响政府态度。易混点在于「自由」与「平等」常被同时援引却指向相反政策（自由市场强调自由、社会福利强调平等），答题时应说明具体情境下哪一价值占优。Q4 论证文常围绕「美国政治文化的核心是否一致」展开，需引用具体文献或数据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Democracy in America (1835)：托克维尔</code></div>
+<div>· <code>Core values 自由、平等、个人主义</code></div>
+<div>· <code>Political culture 政治文化</code></div>
+<div>· <code>Suzanne Mettler：美国政府态度研究</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把核心价值当作「解释工具」：看到政策态度时，先判断背后是哪种价值在起作用。</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Political Socialization <span class="cn">/ 政治社会化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.2.A</code> · EK <code>4.2.A.1–4.2.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释文化因素如何影响个人的政治社会化过程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>政治社会化（political socialization）是个人形成政治信念、价值、意见与行为的过程。</li>
+<li>主要代理人（agents）：家庭、学校、同侪群体、媒体、宗教组织与社区。</li>
+<li>家庭与学校在儿童期奠定基本政治倾向，媒体与同侪在青少年与成年期持续影响。</li>
+<li>社会化过程并非单向，个人也会在重大事件与经历中修正既有信念。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政治社会化是「政治人」的形成过程。家庭通常是最早且最持久的代理人，父母的政治倾向通过日常对话与榜样传递；学校通过公民教育、历史课程与仪式（如向国旗致敬）塑造国家认同；同侪群体、媒体与宗教社区则在个体成长中不断强化或挑战既有态度。社会化并非「洗脑」式单向灌输，个体在接触新信息与重大事件时会主动反思与调整。</p>
+<p>典型考法是概念应用：给出某个人物（如参加童子军或在校董事会服务的经历）的案例，要求指出哪些社会化代理人在起作用。易混点在于「政治社会化」与 Unit 4.3/4.4 的「意识形态变化」——前者是广义的信念形成过程，后者聚焦信念的内容与变化方向；本 Topic 重「如何形成」，后两者重「形成什么、如何变化」。答题时应明确区分过程与内容。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Political socialization 政治社会化</code></div>
+<div>· <code>Agents of socialization 社会化代理人</code></div>
+<div>· <code>Family and schools 家庭与学校</code></div>
+<div>· <code>Peer groups and media 同侪与媒体</code></div>
+</div>
+<div class="note"><b>要点提示：</b>列举代理人时用「家庭—学校—媒体—同侪—宗教」清单，避免遗漏；注意区分过程与内容。</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Changes in Ideology <span class="cn">/ 意识形态的变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.3.A</code> · EK <code>4.3.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释社会因素如何影响政治意识形态。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>代际效应（generational effect）：同一年龄段人群因共同经历形成相似的政治倾向。</li>
+<li>生命周期效应（life cycle effect）：个人在不同人生阶段因年龄与角色变化而转变态度。</li>
+<li>教育水平、收入、职业与地域等社会因素与意识形态立场存在统计关联。</li>
+<li>代际与生命周期效应需加以区分，方能正确解释民调中的年龄差异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>年龄与意识形态的关系有两种解释机制。代际效应指某代人因共同历史事件（如大萧条、越战、金融危机）形成持久的政治烙印；生命周期效应指个人随年龄增长、成家、置业、收入变化而自然趋向保守。区分二者对解读民调至关重要：若年轻人与老年人态度不同，究竟是「代际差异」还是「年龄阶段差异」，需纵向数据才能判定。</p>
+<p>典型考法是定量分析：给出不同年龄组的民调数据，要求描述模式并判断是代际效应还是生命周期效应。易混点在于两者常被混用，正确作答应说明区分方法（比较同一群体在不同年龄的态度，或比较不同群体在同一时间的态度）。Q4 论证文可用社会因素解释意识形态差异，但须注意相关不等于因果，避免过度推断。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Generational effect 代际效应</code></div>
+<div>· <code>Life cycle effect 生命周期效应</code></div>
+<div>· <code>Political ideology 政治意识形态</code></div>
+<div>· <code>Educational attainment 教育程度</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q2 数据分析出现年龄分组时，优先考虑代际 vs 生命周期两种解释并明确区分。</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Influence of Political Events on Ideology <span class="cn">/ 政治事件对意识形态的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.4.A</code> · EK <code>4.4.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释重大政治事件如何影响个人政治态度的形成与变化。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>重大政治事件（战争、经济危机、社会运动、丑闻）可重构个人的政治态度。</li>
+<li>事件通过政治社会化过程影响信念，进而塑造意识形态。</li>
+<li>越战、水门事件、九一一事件、金融危机等常被用作分析案例。</li>
+<li>事件影响的强度因个人既有立场与信息环境而异。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>重大事件是政治社会化的「加速器」。越战与民权运动在 1960 年代重塑了一代人的政治态度；水门事件加深了对政府的不信任；九一一事件提升了国家安全议题的权重；2008 年金融危机与新冠疫情则改变了对政府经济与社会角色的看法。事件并非自动决定态度，其影响经由个人的信息源、既有立场与群体归属过滤，因此同一事件可能在不同群体中引发相反反应。</p>
+<p>典型考法是史料分析或概念应用：给出关于某事件前后态度变化的民调或文献，要求解释事件如何通过社会化影响意识形态。易混点在于「事件影响」与「长期趋势」的区别——短期波动可能只是事件冲击，未必代表意识形态的根本转向。答题时应结合时间跨度与群体差异，说明影响的条件性，避免断定单一因果。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Watergate 水门事件</code></div>
+<div>· <code>September 11 attacks 九一一事件</code></div>
+<div>· <code>Great Recession 金融危机</code></div>
+<div>· <code>Political socialization 政治社会化（见 4.2）</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「事件→社会化→态度→意识形态」写成因果链，是概念应用题的清晰作答结构。</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">TOPIC 4.5</span><h3>Measuring Public Opinion <span class="cn">/ 民意测量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.5.A</code> · EK <code>4.5.A.1–4.5.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述科学民意调查的构成要素及其对选举与政策辩论的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>科学民调（scientific poll）须具备随机抽样、具有代表性的样本、明确的问题措辞与透明的调查方法。</li>
+<li>抽样误差（margin of error）反映样本结果与总体真实值的可能偏差范围。</li>
+<li>常见民调类型：意见民调、全国性民调、州级民调、跟踪民调与 exit polls（投票后民调）。</li>
+<li>民调数据可影响候选人的竞选策略、媒体叙事与政策辩论。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>科学民调的可靠性建立在概率抽样之上：每个总体成员都有已知的被抽中几率，样本量越大，抽样误差通常越小。除抽样外，问题措辞、提问顺序、访问方式（电话、网络、面对面）与加权方法都会影响结果。民调通过量化公众态度，成为选举预测、政策反馈与媒体叙事的重要依据，但也常被不当引用。</p>
+<p>典型考法是概念应用或定量分析：给出一份民调摘要（样本量、误差范围、问题措辞），要求评价其科学性或解释数据含义。易混点在于「抽样误差」只反映随机抽样带来的不确定性，不涵盖问题措辞偏差、无回应偏差等非抽样误差。答题时应同时指出民调的方法优势与局限，避免把单一数字当作确定结论。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Random sampling 随机抽样</code></div>
+<div>· <code>Margin of error 抽样误差</code></div>
+<div>· <code>Representative sample 代表性样本</code></div>
+<div>· <code>Exit polls 投票后民调</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q2 定量分析常给出民调表格；先读样本量与误差，再描述模式，最后评价可信度。</div>
+</div></article>
+<article class="topic" id="t4-4-6">
+<header><span class="tno">TOPIC 4.6</span><h3>Evaluating Public Opinion Data <span class="cn">/ 民意数据的评估</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.6.A</code> · EK <code>4.6.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释基于民意数据的主张的质量与可信度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>评估民调主张须考察样本代表性、问题措辞、调查时间、抽样误差与资助方。</li>
+<li>「推送民调（push poll）」以误导性信息影响受访者，不属科学民调。</li>
+<li>民调结果受「问题措辞效应」影响：不同表述可得出不同结论。</li>
+<li>民意作为政治影响力来源的重要性，随选举与政策情境而变化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>并非所有冠以「民调」之名的数据都可信。评估时应检查：样本是否随机且有代表性、问题是否中立清晰、调查是否在相关时间点进行、是否公布抽样误差与加权方法、资助方是否有立场偏向。「推送民调」借调查之名散布负面信息，属于操纵而非测量。问题措辞效应则说明，同一议题用不同表述会显著改变受访者的回答。</p>
+<p>典型考法是史料分析或定量分析：给出一则引用民调的政治言论或图表，要求评价其可信度并指出潜在偏差。易混点在于「抽样误差」与「偏差（bias）」不同：前者是随机波动，后者是系统性偏离，增大样本量只能减小前者而不能消除后者。答题时应具体指出可能的偏差来源，而非笼统质疑数据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Push poll 推送民调</code></div>
+<div>· <code>Question-wording effect 问题措辞效应</code></div>
+<div>· <code>Sampling bias 抽样偏差</code></div>
+<div>· <code>Nonresponse bias 无回应偏差</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「随机误差 vs 系统偏差」作为评估民调的核心框架，既能评价数据又能写清楚理由。</div>
+</div></article>
+<article class="topic" id="t4-4-7">
+<header><span class="tno">TOPIC 4.7</span><h3>Ideologies of Political Parties <span class="cn">/ 政党的意识形态</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.7.A</code> · EK <code>4.7.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释两大政党的意识形态如何塑造政策辩论。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>美国两大主要政党：民主党（D）与共和党（R，GOP）。</li>
+<li>民主党纲领总体更贴近自由主义（liberal），共和党纲领更贴近保守主义（conservative）。</li>
+<li>两党内部均存在派系，意识形态并非铁板一块。</li>
+<li>政党意识形态通过候选人、政纲与国会党团影响政策辩论的议程与措辞。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政党意识形态是理解美国政策辩论的捷径。民主党通常在社会议题上持自由立场（支持堕胎权、同性婚姻、扩大政府社会项目），在经济议题上倾向更多监管与再分配；共和党通常在社会议题上持保守立场（反对堕胎、强调宗教传统、限制政府社会项目），在经济议题上倾向自由市场与减税。但需强调两党内部存在显著派系（如民主党进步派与温和派、共和党自由意志派与福音派）。</p>
+<p>典型考法是定量分析：给出国会投票的政党分化数据，要求描述两党意识形态差异并解释对立法的影响。易混点在于「政党」与「意识形态」并非一一对应——独立人士与跨党投票者普遍存在，且意识形态随时间演变（如两党在民权议题上的立场曾在 20 世纪中叶发生逆转）。答题时应避免绝对化表述，注意历史情境。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Democratic Party 民主党</code></div>
+<div>· <code>Republican Party 共和党</code></div>
+<div>· <code>Liberalism 自由主义</code></div>
+<div>· <code>Conservatism 保守主义</code></div>
+</div>
+<div class="note"><b>要点提示：</b>注意两党意识形态在历史上曾发生「立场互换」（如民权议题），答题时结合时间情境。</div>
+</div></article>
+<article class="topic" id="t4-4-8">
+<header><span class="tno">TOPIC 4.8</span><h3>Ideology and Policymaking <span class="cn">/ 意识形态与政策制定</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.8.A</code> · EK <code>4.8.A.1–4.8.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释美国政治文化如何影响特定时期产生的公共政策。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>美国是多元民主社会，公共政策反映当时选择参与政治的公民的信念与态度。</li>
+<li>政治文化（民主理想、原则与核心价值）通过民意与参与传导至政策。</li>
+<li>政策结果是不同意识形态与利益竞争的产物，随参与结构变化而调整。</li>
+<li>「谁能参与、谁参与」影响政策议程，呼应 Unit 5 的政治参与主题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>意识形态影响政策的关键中介是「参与」。在民主社会中，政策反映的是在特定时点选择参与政治的公民的态度，而非全体公民的偏好均值。因此，投票率、动员与利益表达渠道的变化会改变政策结果。例如民权运动的参与扩张推动 1960 年代民权立法；近年某些群体的动员又推动堕胎、枪支等议题的政策分歧加剧。</p>
+<p>典型考法是概念应用：给出某政策出台时的民意与参与背景，要求解释政治文化如何塑造政策。易混点在于「民意」与「政策」之间并非简单线性关系——制度结构（分权、联邦制）与精英博弈会过滤和重塑民意，因此多数民意未必立即转化为政策。答题时可引入 Unit 1–2 的制度框架，说明意识形态通过制度运作才能转化为政策。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Political culture 政治文化</code></div>
+<div>· <code>Public policy 公共政策</code></div>
+<div>· <code>Participation 政治参与</code></div>
+<div>· <code>Majority vs. policy 民意与政策的落差</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「政治文化→参与→政策」写成传导链，并提醒制度过滤，避免简单化线性推断。</div>
+</div></article>
+<article class="topic" id="t4-4-9">
+<header><span class="tno">TOPIC 4.9</span><h3>Ideology and Economic Policy <span class="cn">/ 意识形态与经济政策</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.9.A, 4.9.B</code> · EK <code>4.9.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释不同政治意识形态如何影响政府在市场监管中的角色，以及财政与货币政策如何影响经济状况。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自由主义倾向更多市场监管与再分配；保守主义倾向减少监管；自由意志主义倾向极少或无监管。</li>
+<li>财政政策（fiscal policy）由国会与总统通过税收与支出影响经济，含凯恩斯主义与供给侧立场。</li>
+<li>货币政策（monetary policy）由联邦储备委员会通过利率与货币供给影响经济。</li>
+<li>凯恩斯主义主张需求侧管理，供给侧主张减税与放松管制以刺激生产。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经济政策是意识形态分歧最清晰的领域。自由主义支持通过监管纠正市场失灵、通过税收与福利缩小不平等；保守主义强调市场效率与有限政府；自由意志主义则主张最小政府。财政政策工具包括税率与政府支出：凯恩斯主义在经济衰退时主张增加支出以刺激总需求，供给侧经济学则主张减税与放松管制以释放生产力。货币政策由联邦储备系统（Fed）执行，通过调节利率影响通胀与就业。</p>
+<p>典型考法是概念应用或定量分析：给出税率变化、通胀或失业数据，要求判断属于何种经济政策立场并解释预期效果。易混点在于「财政政策」与「货币政策」的主体不同——前者由国会与总统制定，后者由独立的美联储执行；答题时不可混淆。Q4 论证文可围绕「政府应否干预经济」组织，援引意识形态与政策工具作为证据。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Fiscal policy 财政政策</code></div>
+<div>· <code>Monetary policy 货币政策</code></div>
+<div>· <code>Keynesian economics 凯恩斯主义</code></div>
+<div>· <code>Supply-side economics 供给侧经济学</code></div>
+</div>
+<div class="note"><b>要点提示：</b>区分财政（国会/总统，税收支出）与货币（美联储，利率货币供给）两大政策工具及其制定主体。</div>
+</div></article>
+<article class="topic" id="t4-4-10">
+<header><span class="tno">TOPIC 4.10</span><h3>Ideology and Social Policy <span class="cn">/ 意识形态与社会政策</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.10.A, 4.10.B</code> · EK <code>4.10.A.1–4.10.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释不同政治意识形态在社会议题政府角色上的差异，以及意识形态如何影响社会政策趋势。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自由主义通常支持更多联邦政府介入社会议题（如教育、公共医疗），保守主义更强调州与私人部门责任。</li>
+<li>Zelman v. Simmons-Harris (2002) 涉及教育券与宗教学校的政府资助问题。</li>
+<li>社会政策趋势反映政党与意识形态在选举中的成败，随政治力量对比而变化。</li>
+<li>社会议题（教育、医疗、堕胎、移民）是当代意识形态冲突的主要战场。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>社会政策领域，自由主义倾向通过联邦政府扩大教育、医疗等公共项目的覆盖面，保守主义倾向限制联邦角色、强调州权、家庭与市场的责任。Zelman v. Simmons-Harris 案裁定：政府向家长提供可用于宗教学校的教育券，若基于家长真实中立选择，并不违反国教条款，体现了在教育议题上自由市场与宗教自由主张的胜利。政策趋势随选举结果摆动，反映哪一方的意识形态在选举中占据优势。</p>
+<p>典型考法是 SCOTUS 比较或概念应用：给出教育券、医疗政策或堕胎规制的案例，要求指出意识形态立场并联系判例。易混点在于「联邦角色」与「州角色」的立场并非固定——同一政党在不同议题上可能采取不同联邦制立场，答题时须就具体议题分析，避免贴标签。Q4 论证文可用社会政策议题比较自由与保守两种治理理念。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Zelman v. Simmons-Harris (2002)</code></div>
+<div>· <code>School vouchers 教育券</code></div>
+<div>· <code>Social policy 社会政策</code></div>
+<div>· <code>Federal vs. state role 联邦与州角色</code></div>
+</div>
+<div class="note"><b>要点提示：</b>注意意识形态立场随议题而变，答题以具体议题与判例为依据，避免简单贴标签。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Political socialization</b></td><td>政治社会化</td><td>个人形成政治信念、价值与行为的过程，受家庭、学校、媒体等影响。</td></tr>
+<tr><td class="en"><b>Agent of socialization</b></td><td>社会化代理人</td><td>影响政治态度形成的因素，如家庭、学校、同侪、媒体与宗教。</td></tr>
+<tr><td class="en"><b>Generational effect</b></td><td>代际效应</td><td>同一代人因共同历史经历形成持久相似的政治倾向。</td></tr>
+<tr><td class="en"><b>Life cycle effect</b></td><td>生命周期效应</td><td>个人在不同人生阶段因年龄与角色变化而产生的态度转变。</td></tr>
+<tr><td class="en"><b>Political ideology</b></td><td>政治意识形态</td><td>一套关于政府与社会应有角色的信念体系。</td></tr>
+<tr><td class="en"><b>Liberalism</b></td><td>自由主义</td><td>倾向更多政府干预经济与社会、支持社会平等与现代自由价值的立场。</td></tr>
+<tr><td class="en"><b>Conservatism</b></td><td>保守主义</td><td>倾向有限政府、传统价值、市场秩序与州权的立场。</td></tr>
+<tr><td class="en"><b>Libertarianism</b></td><td>自由意志主义</td><td>主张政府角色最小化、强调个人自由与自由市场的立场。</td></tr>
+<tr><td class="en"><b>Public opinion</b></td><td>民意</td><td>公众对政治议题与人物的态度集合，是政治影响力的重要来源。</td></tr>
+<tr><td class="en"><b>Scientific poll</b></td><td>科学民调</td><td>基于随机抽样、代表性样本与透明方法的民意调查。</td></tr>
+<tr><td class="en"><b>Random sample</b></td><td>随机样本</td><td>每个总体成员都有已知被抽中机会的抽样方式。</td></tr>
+<tr><td class="en"><b>Margin of error</b></td><td>抽样误差</td><td>反映样本结果与总体真实值偏差范围的统计指标。</td></tr>
+<tr><td class="en"><b>Push poll</b></td><td>推送民调</td><td>以误导信息操纵受访者、借民调之名行宣传之实的做法。</td></tr>
+<tr><td class="en"><b>Question-wording effect</b></td><td>问题措辞效应</td><td>问题表述方式改变受访者回答的现象。</td></tr>
+<tr><td class="en"><b>Sampling bias</b></td><td>抽样偏差</td><td>样本系统性偏离总体、无法通过增大样本量消除的误差。</td></tr>
+<tr><td class="en"><b>Fiscal policy</b></td><td>财政政策</td><td>政府通过税收与支出影响经济的手段，由国会与总统制定。</td></tr>
+<tr><td class="en"><b>Monetary policy</b></td><td>货币政策</td><td>中央银行通过利率与货币供给影响经济的手段，由美联储执行。</td></tr>
+<tr><td class="en"><b>Keynesian economics</b></td><td>凯恩斯主义</td><td>主张通过需求侧管理（政府支出）来稳定经济的理论。</td></tr>
+<tr><td class="en"><b>Supply-side economics</b></td><td>供给侧经济学</td><td>主张减税与放松管制以刺激生产与增长的理论。</td></tr>
+<tr><td class="en"><b>Party platform</b></td><td>政党纲领</td><td>政党在选举中公开的立场与政策主张集合。</td></tr>
+<tr><td class="en"><b>Divided/Unified government</b></td><td>分裂/统一政府</td><td>总统与国会多数是否同属一党的权力格局。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 20–27%</span>
+<h2>Political Participation<span class="cn">政治参与</span></h2>
+<p class="unit-meta">建议课时 ~16 课时 · 官方选择题权重 20–27% · 共 13 个 Topic</p>
+<p class="unit-intro">本单元考察公民如何影响政府：投票权与投票行为、投票率、政党、第三党、利益集团、总统与国会选举、现代竞选、竞选资金与媒体。核心分析工具是「连接机构（linkage institutions）」——政党、利益集团、媒体与选举把公民偏好传递给决策者。本单元与 Q4 论证文关系最密切（论证题常要求围绕参与、平等或民主设计提出主张），也是 Q2 定量分析中投票率、人口统计与竞选资金数据的主要来源。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Voting Rights and Models of Voting Behavior</td><td>投票权与投票行为模型</td><td><code>5.1.A, 5.1.B</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Voter Turnout</td><td>投票率</td><td><code>5.2.A</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Political Parties</td><td>政党</td><td><code>5.3.A, 5.3.B</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">How and Why Political Parties Change and Adapt</td><td>政党如何以及为何改变与适应</td><td><code>5.4.A</code></td></tr>
+<tr><td><a href="#t5-5-5">5.5</a></td><td class="en">Third-Party Politics</td><td>第三党政治</td><td><code>5.5.A</code></td></tr>
+<tr><td><a href="#t5-5-6">5.6</a></td><td class="en">Interest Groups Influencing Policymaking</td><td>利益集团对政策制定的影响</td><td><code>5.6.A, 5.6.B</code></td></tr>
+<tr><td><a href="#t5-5-7">5.7</a></td><td class="en">Groups Influencing Policy Outcomes</td><td>影响政策结果的团体</td><td><code>5.7.A</code></td></tr>
+<tr><td><a href="#t5-5-8">5.8</a></td><td class="en">Electing a President</td><td>总统选举</td><td><code>5.8.A, 5.8.B</code></td></tr>
+<tr><td><a href="#t5-5-9">5.9</a></td><td class="en">Congressional Elections</td><td>国会选举</td><td><code>5.9.A</code></td></tr>
+<tr><td><a href="#t5-5-10">5.10</a></td><td class="en">Modern Campaigns</td><td>现代竞选</td><td><code>5.10.A</code></td></tr>
+<tr><td><a href="#t5-5-11">5.11</a></td><td class="en">Campaign Finance</td><td>竞选资金</td><td><code>5.11.A</code></td></tr>
+<tr><td><a href="#t5-5-12">5.12</a></td><td class="en">The Media</td><td>媒体</td><td><code>5.12.A</code></td></tr>
+<tr><td><a href="#t5-5-13">5.13</a></td><td class="en">Changing Media</td><td>变化的媒体</td><td><code>5.13.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>Voting Rights and Models of Voting Behavior <span class="cn">/ 投票权与投票行为模型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.1.A, 5.1.B</code> · EK <code>5.1.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述宪法与立法中的投票权保护，并说明解释投票行为差异的不同模型。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>宪法修正案与立法逐步扩大投票权：第十五修正案（种族）、第十九修正案（性别）、第二十四修正案（poll tax）与 1965 年《投票权法案》。</li>
+<li>理性选择投票（rational choice）：选民依据自身利益判断投票成本与收益。</li>
+<li>回顾式投票（retrospective）：依据现任者过往表现；前瞻式投票（prospective）：依据对未来的预期。</li>
+<li>党派认同与问题投票（issue voting）也是解释投票行为的重要模型。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>投票权的历史是「排除与扩展」的辩证过程。建国初期选举权多限于有产白人男性，经内战与民权运动，第十五、十九、二十四修正案与《投票权法案》逐步取消种族、性别与财产限制；1965 年《投票权法案》第五章的「预清除」机制要求特定州在改变选举规则前须获联邦批准，以遏制歧视性做法（ Shelby County v. Holder, 2013 裁定该机制违宪，后由 2022 年 John Lewis 法案回应）。</p>
+<p>投票行为模型提供解释框架：理性选择强调成本收益计算（which 可解释投票率低），党派认同强调长期心理归属，回顾式与前瞻式则分别关注「过去表现」与「未来承诺」。典型考法是概念应用：给出某选民的投票理由，要求判断属于哪种模型。易混点在于回顾式与前瞻式投票的方向相反——前者「向后看」惩罚或奖励现任者，后者「向前看」押注未来政策，答题时须依据情境中的时间指向判断。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Fifteenth / Nineteenth / Twenty-fourth Amendment</code></div>
+<div>· <code>Voting Rights Act of 1965</code></div>
+<div>· <code>Rational choice voting 理性选择投票</code></div>
+<div>· <code>Retrospective vs. prospective voting 回顾式与前瞻式投票</code></div>
+</div>
+<div class="note"><b>要点提示：</b>投票行为模型是概念应用高频点；抓住「依据什么做决定」这一判断线索区分各模型。</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Voter Turnout <span class="cn">/ 投票率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.2.A</code> · EK <code>5.2.A.1–5.2.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释个人选择与州层面的结构性因素如何影响投票率。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>结构性障碍（structural barriers）：投票时间、登记程序、提前投票与缺席投票的可得性。</li>
+<li>个人选择因素：教育程度、收入、年龄、党派认同与政治效能感影响投票意愿。</li>
+<li>州法律差异（如选民登记便利度、投票日是否为假日）造成投票率的州际差异。</li>
+<li>投票率在不同群体与选举类型间差异显著，影响选举的代表性与政策回应。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>投票率是政治参与研究的核心指标。结构性因素包括登记门槛（同日登记、自动登记）、投票站分布、投票时长与缺席/提前投票的便利度；州与州之间制度差异显著，例如俄勒冈州全面邮寄投票。个人层面，教育程度通常是最强预测变量，收入、年龄与政治效能感亦正相关；年轻人投票率长期低于年长者。选举类型也重要：中期选举与初选投票率往往远低于总统大选。</p>
+<p>典型考法是定量分析：给出各州或各群体投票率数据，要求描述差异并联系制度与个人因素解释。易混点在于「结构性障碍」与「个人选择」并非互斥——登记便利度既影响结构性成本，也可能与教育等个人因素交互。答题时应区分两类因素，并指出投票率差异对代表性（谁被代表）的影响，呼应代议民主的 Big Idea。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Voter turnout 投票率</code></div>
+<div>· <code>Structural barriers 结构性障碍</code></div>
+<div>· <code>Registration laws 选民登记法</code></div>
+<div>· <code>Political efficacy 政治效能感</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q2 定量分析常见投票率表格；先描述模式，再分别从结构与人层面解释。</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>Political Parties <span class="cn">/ 政党</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.3.A, 5.3.B</code> · EK <code>5.3.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述连接机构的功能，并解释政党对选民与政府的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>连接机构（linkage institutions）：政党、利益集团、媒体与选举，把公民偏好传递给政府。</li>
+<li>政党功能：动员与教育选民、提出政纲、提名候选人、组织政府与整合利益。</li>
+<li>政党通过政纲向选民提供政策选择，并通过党团在国会中协调立法。</li>
+<li>政党是连接公民与政府的关键桥梁，是代议民主运作的基础。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政党是首要的连接机构。它承担多重功能：通过候选人提名与竞选动员整合民意，通过政纲把多元诉求打包为可选择的政策方案，通过国会党团协调立法行为，并通过「政党标签」降低选民的信息成本。两党制使政治选择简化，但也使党内多元利益需在同一大帐篷下协商。政党的组织形态包括全国委员会、州与地方委员会，以及国会党团，各自在提名、筹款与立法中发挥作用。</p>
+<p>典型考法是概念应用：给出某政党的活动（如发布政纲、动员志愿者），要求指出其作为连接机构的哪项功能。易混点在于「政党」与「利益集团」的区别——政党以提名候选人、争取执政为目标，利益集团则不直接执政而是影响决策；两者常结盟但功能不同。答题时应明确政党「连接公民与政府」的桥梁角色。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Linkage institutions 连接机构</code></div>
+<div>· <code>Party platform 政党纲领</code></div>
+<div>· <code>Party identification 党派认同</code></div>
+<div>· <code>Nominating function 提名功能</code></div>
+</div>
+<div class="note"><b>要点提示：</b>牢记连接机构四大类：政党、利益集团、媒体、选举；本 Topic 聚焦政党。</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>How and Why Political Parties Change and Adapt <span class="cn">/ 政党如何以及为何改变与适应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.4.A</code> · EK <code>5.4.A.1–5.4.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释政党为何以及如何适应以候选人为中心的竞选模式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>以候选人为中心的竞选（candidate-centered campaigns）：公众关注候选人个人特质而非政党。</li>
+<li>初选与党团会议削弱了党组织对提名的控制，候选人的个人魅力与筹款能力更重要。</li>
+<li>候选人通过个人竞选组织、顾问与媒体直接与选民沟通，政党的中介作用被削弱。</li>
+<li>政党通过加强全国筹款、数据动员与品牌定位来适应这一变化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>20 世纪后期以来，美国选举从「政党主导」转向「候选人中心」。初选取代党魁交易成为提名主流，候选人得以建立独立的竞选班子、筹款网络与媒体策略，直接诉诸选民。这一转变削弱了政党对提名与竞选的控制，也削弱了政党的政治教育功能。政党并非被动衰退，而是通过全国委员会的筹款、选民数据库、微定向动员以及重新强化党派品牌（极化本身也强化了党派认同）来适应。</p>
+<p>典型考法是概念应用：给出候选人绕过党组织、直接通过社交媒体筹款动员的案例，要求解释政党角色的变化及其适应。易混点在于「候选人中心」并不意味着政党无关紧要——政党仍提供 ballot 准入、筹款渠道与选民基础。答题应呈现「削弱」与「适应」双向过程，避免断言政党消亡。Q4 论证文可围绕「政党在当代民主中是否仍重要」展开。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Candidate-centered campaign 候选人中心竞选</code></div>
+<div>· <code>Direct primaries 直接初选</code></div>
+<div>· <code>Party reorganization 政党重组</code></div>
+<div>· <code>Microtargeting 微定向动员</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「提名权从党魁转向选民」作为理解政党变化的主线，并补充政党的适应策略。</div>
+</div></article>
+<article class="topic" id="t5-5-5">
+<header><span class="tno">TOPIC 5.5</span><h3>Third-Party Politics <span class="cn">/ 第三党政治</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.5.A</code> · EK <code>5.5.A.1–5.5.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释结构性障碍如何影响第三党与独立候选人的参选成功。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>美国的两党制由「赢者通吃（winner-take-all）」单一选区制（plurality）结构性维持。</li>
+<li>选票准入规则、辩论资格门槛与筹款劣势构成第三党的额外障碍。</li>
+<li>杜瓦杰定律（Duverger’s law）：单一选区相对多数制倾向产生两党制。</li>
+<li>第三党虽少能赢得选举，却可扮演「议题先锋」角色，推动两大党采纳其主张。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>第三党在美国难以获胜，根源在制度结构而非选民偏好。赢者通吃的单一选区相对多数制意味着第三党即使在某选区获得 20% 选票也拿不到席位，选民因「浪费选票」心理而回归两大党（战略性投票），此即杜瓦杰定律。此外，各州严格的选票准入签名要求、总统辩论的民调门槛与筹款劣势进一步抬高门槛。历史上第三党（如人民党、进步党、自由党）虽鲜少执政，却常提出创新议题（如女性选举权、环境保护），被两大党吸收。</p>
+<p>典型考法是概念应用：给出某第三党候选人得票率与席位不成比例的数据，要求用制度结构解释。易混点在于「比例代表制」与「赢者通吃制」的对比——前者有利于第三党，后者巩固两党制；答题时须明确美国采用后者。Q4 论证文可用「第三党为何难以获胜」论证制度设计对政治参与的塑造。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Winner-take-all 赢者通吃</code></div>
+<div>· <code>Duverger’s law 杜瓦杰定律</code></div>
+<div>· <code>Plurality system 相对多数制</code></div>
+<div>· <code>Ballot access laws 选票准入法</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「赢者通吃＋浪费选票心理＋准入门槛」三条障碍作为解释第三党困境的标准框架。</div>
+</div></article>
+<article class="topic" id="t5-5-6">
+<header><span class="tno">TOPIC 5.6</span><h3>Interest Groups Influencing Policymaking <span class="cn">/ 利益集团对政策制定的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.6.A, 5.6.B</code> · EK <code>5.6.A.1–5.6.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释利益集团影响选举与政策的方式，以及集团类型与资源差异对影响力的作用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>利益集团通过游说、政治行动委员会（PAC）捐款、草根动员、诉讼与舆论塑造影响政策。</li>
+<li>集体行动理论（奥尔森）：集团形成面临「搭便车（free rider）」问题，小集团更易组织。</li>
+<li>资源差异显著：成员众多且资金雄厚的集团（如 AARP）影响力更大。</li>
+<li>利益集团既代表特殊利益，也代表公共利益，类型多样，影响力分布不均。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>利益集团是多元主义民主的重要参与者。其影响手段包括直接游说国会议员与官僚、通过 PAC 与超级 PAC 捐款、组织草根信函与抗议、提起诉讼（如 NAACP 的诉讼策略）以及塑造舆论。曼瑟尔·奥尔森的集体行动理论指出，集团成员越多，个人搭便车动机越强，组织越困难，因此小而集中的利益往往比大而分散的公共利益更易形成有效集团——这为「特殊利益主导」提供了理论解释。</p>
+<p>典型考法是概念应用：给出某集团（如 AARP 或环保组织）的行动案例，要求指出其影响策略并联系资源与类型分析。易混点在于「利益集团」与「政党」的功能区分（前者不影响执政、不提名候选人），以及「特殊利益」与「公共利益」集团的差异（如消费者保护 vs 行业协会）。答题时应具体指出策略与资源，避免笼统断言「金钱主宰政治」。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Interest group 利益集团</code></div>
+<div>· <code>Political Action Committee (PAC)</code></div>
+<div>· <code>Free rider problem 搭便车问题</code></div>
+<div>· <code>Lobbying 游说</code></div>
+</div>
+<div class="note"><b>要点提示：</b>用「策略（游说/捐款/诉讼/动员）+ 资源（成员/资金/组织）+ 类型（特殊/公共）」三维分析利益集团。</div>
+</div></article>
+<article class="topic" id="t5-5-7">
+<header><span class="tno">TOPIC 5.7</span><h3>Groups Influencing Policy Outcomes <span class="cn">/ 影响政策结果的团体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.7.A</code> · EK <code>5.7.A.1–5.7.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释各类政治行动者如何影响公共政策结果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>单一议题团体、意识形态/社会运动与抗议运动以影响社会与政策为目标而形成。</li>
+<li>公民团体、专业组织、行业协会、智库与媒体等多元行动者共同塑造政策议程。</li>
+<li>「议题网络（issue networks）」与「铁三角（iron triangles）」描述政策领域中行动者的互动结构。</li>
+<li>竞争性的利益博弈使政策结果常呈现妥协与渐进的特征。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>政策结果是多元行动者竞争互动的产物。单一议题团体（如枪支权利或选择权组织）围绕特定议题高度动员；意识形态与社会运动（如民权、环保、茶党、黑人的命也是命）以广泛社会变革为目标；专业组织与行业协会提供专业信息与游说；智库塑造政策话语。「铁三角」模型描述国会委员会、官僚机构与利益集团之间的稳定互惠关系，而「议题网络」则描述更松散、开放的互动。</p>
+<p>典型考法是概念应用或论证文：给出某政策领域（如农业补贴、环境规制）的案例，要求指出哪些行动者在施加影响及其互动结构。易混点在于「铁三角」（稳定、封闭、三方互惠）与「议题网络」（松散、开放、多方参与）是两种不同的政策子系统设计，答题时应根据案例的稳定性与开放性判断。Q4 论证文可用多元主义或精英主义框架解释「谁真正影响政策」。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Iron triangles 铁三角</code></div>
+<div>· <code>Issue networks 议题网络</code></div>
+<div>· <code>Single-issue groups 单一议题团体</code></div>
+<div>· <code>Social movements 社会运动</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Q4 论证文常围绕「多元主义 vs 精英主义」；本 Topic 提供丰富的行动者素材。</div>
+</div></article>
+<article class="topic" id="t5-5-8">
+<header><span class="tno">TOPIC 5.8</span><h3>Electing a President <span class="cn">/ 总统选举</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.8.A, 5.8.B</code> · EK <code>5.8.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释美国总统选举的过程与结果，以及选举人团制度对选举的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>总统选举流程：初选与党团会议提名→全国代表大会→普选→选举人团投票→国会清点。</li>
+<li>现任优势（incumbency advantage）：现任总统通常拥有知名度、筹款与执政成绩等优势。</li>
+<li>选举人团（Electoral College）：各州按国会席位分配选举人票，多数州采「赢者通吃」。</li>
+<li>选举人团投票结果可能不同于全国普选票，引发持续改革争论。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>总统选举是「两阶段」过程：先由各州通过初选或党团会议选出党代表并提名候选人，再由全国选民投票，最终由选举人团正式选举总统。选举人票数量等于各州参众两院议员总数，除缅因与内布拉斯加州外，多数州把全部选举人票投给该州普选获胜者。这一制度使候选人聚焦「摇摆州」，并可能出现赢普选输选举人团的情形（如 2000 年、2016 年），引发改革呼声。</p>
+<p>典型考法是定量分析：给出各州选举人票与普选票数据，要求计算或解释两者差异。易混点在于「选举人票」与「普选票」的区别——前者是正式决定总统的机制（538 张，需 270 张胜出），后者是全国选民的直接投票总数；两者可能不一致。答题时须准确使用「270 张选举人票胜出」「赢者通吃分配」等关键事实，并客观呈现改革争论双方。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Electoral College 选举人团</code></div>
+<div>· <code>538 electoral votes / 270 to win</code></div>
+<div>· <code>Winner-take-all allocation 赢者通吃分配</code></div>
+<div>· <code>Swing states 摇摆州</code></div>
+</div>
+<div class="note"><b>要点提示：</b>牢记 538/270 与「赢者通吃」；Q2 定量分析常考普选票与选举人票不一致的计算与解释。</div>
+</div></article>
+<article class="topic" id="t5-5-9">
+<header><span class="tno">TOPIC 5.9</span><h3>Congressional Elections <span class="cn">/ 国会选举</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.9.A</code> · EK <code>5.9.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释影响美国国会选举过程与结果的不同机制。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>国会选举每两年举行：众议员任期 2 年全部改选，参议员任期 6 年错开改选约三分之一。</li>
+<li>现任优势同样显著：知名度、筹款、选区服务与「猪肉桶」项目助力连任。</li>
+<li>提名机制包括初选（初选分开放与封闭）、党团会议（caucus）与提名大会。</li>
+<li>中期选举（总统任期中间）通常执政党丢失席位，受「 Presidential coattails」与选民回溯影响。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>国会选举与总统选举规则迥异。众议员每两年全部改选，反映短期民意波动；参议员任期六年、 staggered 改选，使其更稳定、较少受短期风潮影响。现任优势在国会选举中尤为突出：现任者拥有高额筹款能力、选区服务与知名度，使连任率长期居高不下。提名机制上，开放初选允许所有登记选民参与，封闭初选仅限登记党员，党团会议则为更小众的党内协商形式。</p>
+<p>典型考法是概念应用：给出某次中期选举执政党丢失席位的情境，要求解释原因（如回溯性投票、总统支持度、选区划分）。易混点在于「开放初选」与「封闭初选」的区别——前者任何选民可参与，后者限党员；这一差异影响候选人的意识形态取向（开放初选可能缓和极端化）。答题时应依据情境判断提名机制，并联系现任优势与中期选举规律。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Midterm elections 中期选举</code></div>
+<div>· <code>Incumbency advantage 现任优势</code></div>
+<div>· <code>Open / closed primaries 开放与封闭初选</code></div>
+<div>· <code>Caucuses 党团会议</code></div>
+</div>
+<div class="note"><b>要点提示：</b>区分开放/封闭初选与党团会议；解释中期选举结果时联系回溯性投票与总统支持度。</div>
+</div></article>
+<article class="topic" id="t5-5-10">
+<header><span class="tno">TOPIC 5.10</span><h3>Modern Campaigns <span class="cn">/ 现代竞选</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.10.A</code> · EK <code>5.10.A.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释竞选组织与策略如何影响选举过程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>现代竞选高度依赖专业顾问、民意调查、微定向广告与数据驱动的选民动员。</li>
+<li>竞选成本持续上升，使候选人投入大量时间筹款。</li>
+<li>「竞选的科学化」带来精准动员（get out the vote），也引发对负面广告与民调操纵的批评。</li>
+<li>候选人通过媒体（尤其社交平台）直接与选民沟通，减少了对政党中介的依赖。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现代竞选已专业化：候选人聘请顾问、民意调查专家、媒体顾问与数据团队，通过微定向把不同信息传递给特定选民群体，并以大数据指导资源投放与「动员投票」（GOTV）。其 benefits 包括更高的 voter 触达效率与政策信息传播；drawbacks 则包括成本飙升、对捐赠者的依赖、负面广告泛滥与民调被用作攻击工具。社交媒体的普及使候选人可绕过传统媒体直接动员，但也助长了错误信息传播。</p>
+<p>典型考法是概念应用：给出某竞选使用数据微定向或负面广告的案例，要求评价其对选举过程的影响。易混点在于「专业顾问」与「grassroots 草根动员」并非对立——现代竞选常将专业策略与基层志愿者网络结合。答题应呈现现代竞选的利弊两面，并联系 5.4 候选人中心竞选与 5.11 竞选资金，形成完整分析。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Political consultants 政治顾问</code></div>
+<div>· <code>Microtargeting 微定向</code></div>
+<div>· <code>Get out the vote (GOTV) 动员投票</code></div>
+<div>· <code>Negative advertising 负面广告</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把「专业化/数据驱动」与「成本上升/负面广告」作为现代竞选利弊的两条主线。</div>
+</div></article>
+<article class="topic" id="t5-5-11">
+<header><span class="tno">TOPIC 5.11</span><h3>Campaign Finance <span class="cn">/ 竞选资金</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.11.A</code> · EK <code>5.11.A.1–5.11.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释竞选资金的组织、来源与策略如何影响选举过程，并联系关于金钱与言论自由的争论。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>《联邦竞选法》(FECA, 1971) 与《两党竞选改革法》(BCRA, 2002) 规范捐款限额与披露。</li>
+<li>Buckley v. Valeo (1976)：政治献金属于受第一修正案保护的言论，但可对捐款金额设限。</li>
+<li>Citizens United v. FEC (2010)：裁定企业与工会的独立政治支出受言论自由保护，催生超级 PAC。</li>
+<li>争论焦点：金钱是否等同于言论、是否应限制政治献金以防止腐败或维护政治平等。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>竞选资金是美国政治中「言论自由 vs 政治平等」争论的集中体现。Buckley v. Valeo 承认政治献金具有表达属性，但允许对直接捐给候选人的金额设限以防腐败；Citizens United v. FEC 进一步裁定：企业、工会与个人的「独立支出」（不与候选人协调）不得被限制，因其属于受保护的政治言论。这一判决催生了可无限筹款、匿名支出的「超级 PAC」，引发对「金钱政治」影响的持续争论。</p>
+<p>典型考法是 SCOTUS 比较：比较 Buckley 与 Citizens United 在第一修正案言论条款上的推理差异，或比较两者对「捐款」与「独立支出」的不同处理。易混点在于「直接捐款」与「独立支出」的区别——前者可与候选人协调、受限额约束，后者不得协调、依 Citizens United 不受限额。答题时须准确区分，并客观呈现「限制防腐」与「保护言论」两种立场。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Buckley v. Valeo (1976)</code></div>
+<div>· <code>Citizens United v. FEC (2010)</code></div>
+<div>· <code>Super PAC 超级政治行动委员会</code></div>
+<div>· <code>Bipartisan Campaign Reform Act (2002)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Citizens United 是必读判例；记牢其核心结论「独立支出＝受保护言论」，并联系第一修正案。</div>
+</div></article>
+<article class="topic" id="t5-5-12">
+<header><span class="tno">TOPIC 5.12</span><h3>The Media <span class="cn">/ 媒体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.12.A</code> · EK <code>5.12.A.1–5.12.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释媒体作为连接机构的角色，尤其是议程设置功能。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>媒体是连接机构之一，为公民提供政治信息、调查报道与多元观点。</li>
+<li>议程设置（agenda setting）：媒体通过选择性报道影响公众认为重要的议题。</li>
+<li>传统媒体（电视、报纸、广播）与新媒体（社交媒体）共同塑造政治信息的传播。</li>
+<li>媒体的「看门人（gatekeeper）」角色影响哪些事件与声音进入公共讨论。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>媒体作为连接机构，承担着信息传递、监督政府（「第四权力」）与设置公共议程的功能。议程设置理论指出，媒体未必告诉人们「怎么想」，但能显著影响人们「想什么」——通过决定报道的议题与显著性，媒体塑造公众对重要性的判断。调查性新闻揭露丑闻与政策失误，强化对权力的监督。传统媒体的看门人角色由其编辑与专业规范把关。</p>
+<p>典型考法是概念应用：给出某议题在媒体上的报道强度与公众关注度变化的数据，要求解释议程设置的作用。易混点在于「议程设置」与「宣传/说服」不同——前者影响议题的显著性，后者影响对议题的具体立场；答题时应明确媒体影响的是「关注什么」还是「如何评价」。结合 5.13 可进一步讨论新媒体环境下议程设置的分散化。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Agenda setting 议程设置</code></div>
+<div>· <code>Gatekeeping 看门人</code></div>
+<div>· <code>Investigative journalism 调查性新闻</code></div>
+<div>· <code>Fourth estate 第四权力</code></div>
+</div>
+<div class="note"><b>要点提示：</b>议程设置＝影响「想什么」而非「怎么想」；这是选择题与概念应用的常见区分点。</div>
+</div></article>
+<article class="topic" id="t5-5-13">
+<header><span class="tno">TOPIC 5.13</span><h3>Changing Media <span class="cn">/ 变化的媒体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>5.13.A</code> · EK <code>5.13.A.1–5.13.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释日益多元的媒体与传播渠道如何影响政治制度与行为。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>社交媒体与数字平台降低了信息生产与传播的门槛，使「人人都是传播者」。</li>
+<li>媒体碎片化与「回声室（echo chamber）」「过滤气泡」现象加剧政治极化。</li>
+<li>虚假信息与算法推荐影响公众舆论与选举，平台的内容治理成为争议焦点。</li>
+<li>媒体选择激增多样化信息源，也带来信息质量参差与「后真相」挑战。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>数字时代，媒体生态从少数「看门人」主导转向平台化、去中心化的传播。社交媒体使公民与政治行动者能直接发布与扩散信息，降低参与门槛，也削弱了传统媒体的把关功能。算法推荐依据用户偏好推送内容，易形成「过滤气泡」与「回声室」，使用户更少接触异质观点，加剧政治极化；虚假信息（misinformation）与「后真相」现象对选举与公共讨论构成挑战。</p>
+<p>典型考法是概念应用或论证文：给出某虚假信息传播或算法影响的案例，要求解释媒体变化对政治行为的影响。易混点在于「媒体多元化」的利弊并存——它既扩大参与、提供多样声音，也可能加剧极化与信息失真；答题应呈现两面。Q4 论证文可围绕「新媒体对民主是利是弊」组织，援引媒体作为连接机构、议程设置与极化的具体证据，保持客观中立。</p>
+</div>
+<div class="figure"><b>关键概念与判例 / Key Concepts &amp; Cases</b>
+<div>· <code>Social media 社交媒体</code></div>
+<div>· <code>Echo chamber 回声室</code></div>
+<div>· <code>Filter bubble 过滤气泡</code></div>
+<div>· <code>Misinformation 虚假信息</code></div>
+</div>
+<div class="note"><b>要点提示：</b>把媒体变化与 Unit 4 意识形态、Unit 5 极化结合；论证时呈现「扩大参与」与「加剧分裂」两面。</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>Voting Rights Act of 1965</b></td><td>《投票权法案》</td><td>禁止种族歧视性投票做法的联邦法律，大幅扩大少数族裔投票权。</td></tr>
+<tr><td class="en"><b>Poll tax</b></td><td>人头税</td><td>投票前须缴纳的费用，第二十四修正案禁止其在联邦选举中使用。</td></tr>
+<tr><td class="en"><b>Rational choice voting</b></td><td>理性选择投票</td><td>选民基于成本收益与自身利益决定是否投票及投给谁。</td></tr>
+<tr><td class="en"><b>Retrospective voting</b></td><td>回顾式投票</td><td>依据现任者过去表现进行奖励或惩罚的投票行为。</td></tr>
+<tr><td class="en"><b>Prospective voting</b></td><td>前瞻式投票</td><td>依据对未来政策的预期而投票的行为。</td></tr>
+<tr><td class="en"><b>Voter turnout</b></td><td>投票率</td><td>实际投票人数占合格选民的比例。</td></tr>
+<tr><td class="en"><b>Structural barriers</b></td><td>结构性障碍</td><td>投票时间、登记程序等制度性因素对投票的阻碍。</td></tr>
+<tr><td class="en"><b>Linkage institution</b></td><td>连接机构</td><td>把公民偏好传递给政府的渠道，如政党、利益集团、媒体与选举。</td></tr>
+<tr><td class="en"><b>Political party</b></td><td>政党</td><td>以提名候选人、争取执政为目标的组织，是首要连接机构。</td></tr>
+<tr><td class="en"><b>Candidate-centered campaign</b></td><td>候选人中心竞选</td><td>公众关注候选人个人而非政党的竞选模式。</td></tr>
+<tr><td class="en"><b>Winner-take-all</b></td><td>赢者通吃</td><td>选区或州内获胜者获得全部席位或选举人票的制度。</td></tr>
+<tr><td class="en"><b>Duverger’s law</b></td><td>杜瓦杰定律</td><td>单一选区相对多数制倾向产生两党制的政治学定律。</td></tr>
+<tr><td class="en"><b>Interest group</b></td><td>利益集团</td><td>不直接执政、通过游说等方式影响政策的组织。</td></tr>
+<tr><td class="en"><b>Free rider</b></td><td>搭便车者</td><td>享受集团成果却不参与贡献的个人，是集体行动的障碍。</td></tr>
+<tr><td class="en"><b>Political Action Committee</b></td><td>政治行动委员会</td><td>为候选人或议题筹集并捐助竞选资金的组织。</td></tr>
+<tr><td class="en"><b>Iron triangle</b></td><td>铁三角</td><td>国会委员会、官僚机构与利益集团间的稳定互惠关系。</td></tr>
+<tr><td class="en"><b>Incumbency advantage</b></td><td>现任优势</td><td>现任候选人在知名度、筹款与政绩上的连任优势。</td></tr>
+<tr><td class="en"><b>Electoral College</b></td><td>选举人团</td><td>由各州选举人票正式选举总统的制度，共 538 票、270 票胜出。</td></tr>
+<tr><td class="en"><b>Midterm election</b></td><td>中期选举</td><td>总统任期中间举行的国会选举，执政党常丢失席位。</td></tr>
+<tr><td class="en"><b>Citizens United v. FEC</b></td><td>公民联盟诉联邦选举委员会案</td><td>2010 年判例，裁定独立政治支出受第一修正案保护。</td></tr>
+<tr><td class="en"><b>Agenda setting</b></td><td>议程设置</td><td>媒体通过选择性报道影响公众认为重要议题的能力。</td></tr>
+<tr><td class="en"><b>Echo chamber</b></td><td>回声室</td><td>个体只接触符合自身观点信息的媒介环境，加剧极化。</td></tr>
+<tr><td class="en"><b>Super PAC</b></td><td>超级政治行动委员会</td><td>可无限筹款并支出、不得与候选人协调的组织形式。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. 官方 EK 未逐条中英双列。</strong>「核心知识」与「详解拓展」是依据官方 LO/EK 内容所作的中文教学性归纳与拓展，不是官方逐句翻译；官方 EK 常含 i / ii / iii 子项与大量限定条件，本册未逐条照搬。<br><br>
+<strong>2. 多 LO 的 Topic 仅列主 LO 的 EK 区间。</strong>例如 1.6（1.6.A / 1.6.B）、2.11（2.11.A / 2.11.B）、2.14、2.15、3.1、4.9、4.10、5.1、5.3、5.6、5.8 等，编号栏已列出全部真实 LO，但 EK 区间只摘自主 LO，未合并列出其余 LO 的 EK 编号。<br><br>
+<strong>3. EK 区间为首尾摘录。</strong>编号区间按 PDF 中该 LO 下出现的最小与最大 EK 序号摘录，中间编号可能不连续（官方存在跳过或子项编号），不等同于「该区间内每一条都已覆盖」；单条 EK 以「X.1」形式标注。<br><br>
+<strong>4. Required SCOTUS Cases 完整清单与判决要点未逐条展开。</strong>官方指定必读判例在 exam 栏仅作示例提示，各判例的事实、宪法问题、结论与推理未按 Q3 要求逐案展开；Foundational Documents 原文亦未全文收录。<br><br>
+<strong>5. 样题与评分细则未收录。</strong>CED 附带的样题、Sample Exam Questions 与 Scoring Guidelines 未纳入；四种 FRQ 题型名称与结构已按 Exam Overview 原文录入，但具体评分标准未提供。<br><br>
+<strong>6. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称、判例的中文译名均为便于中文读者理解的通行译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>7. 版本说明。</strong>本册依据 Effective Fall 2026、© 2026、V.1 版 CED 整理；若手头教材基于旧版，请以本 CED 原文为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP U.S. Government and Politics · 依据 College Board《AP® U.S. Government and Politics Course and Exam Description》（Effective Fall 2026，© 2026，V.1）整理</footer>
+</body>
+</html>

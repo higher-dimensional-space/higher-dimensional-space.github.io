@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 研究逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Research · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Research<br>Course and Exam Description》（V.1）整理<br>共 5 大 Big Idea · 19 个主题 · 42 个官方 LO · AP Capstone 研究课程</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">评分构成与能力框架</a><a href="#practice">推理过程与可迁移技能</a></div>
+<div class="grp"><a href="#u1"><b>Big Idea 1</b> 提问与探索</a>
+<a class="sub" href="#t1-1-1">1.1 个人兴趣与智识好奇</a>
+<a class="sub" href="#t1-1-2">1.2 质疑既有观点与联系已有知识</a>
+<a class="sub" href="#t1-1-3">1.3 资源与信息的组织和管理</a>
+<a class="sub" href="#t1-1-4">1.4 信息来源的相关性与可信度</a>
+<a class="sub" href="#t1-1-5">1.5 多元探究路径与方法的目的对齐</a>
+</div>
+<div class="grp"><a href="#u2"><b>Big Idea 2</b> 理解与分析</a>
+<a class="sub" href="#t2-2-1">2.1 作者通过作品表达观点与论证</a>
+<a class="sub" href="#t2-2-2">2.2 作者选择证据以构建论证</a>
+<a class="sub" href="#t2-2-3">2.3 论证的意涵与后果</a>
+</div>
+<div class="grp"><a href="#u3"><b>Big Idea 3</b> 评估多元视角</a>
+<a class="sub" href="#t3-3-1">3.1 多元视角导致竞争性论证</a>
+<a class="sub" href="#t3-3-2">3.2 论证并非一律平等</a>
+</div>
+<div class="grp"><a href="#u4"><b>Big Idea 4</b> 综合观点</a>
+<a class="sub" href="#t4-4-1">4.1 学术成果传达视角与有效推理</a>
+<a class="sub" href="#t4-4-2">4.2 运用证据构建有力论证</a>
+<a class="sub" href="#t4-4-3">4.3 准确且合乎伦理地归属知识与观点</a>
+<a class="sub" href="#t4-4-4">4.4 通过创新形成自己的视角</a>
+<a class="sub" href="#t4-4-5">4.5 论证、选择与方案及其后果</a>
+</div>
+<div class="grp"><a href="#u5"><b>Big Idea 5</b> 团队协作、转化与传达</a>
+<a class="sub" href="#t5-5-1">5.1 呈现方式如何影响论证的理解</a>
+<a class="sub" href="#t5-5-2">5.2 团队借助多元视角与技能</a>
+<a class="sub" href="#t5-5-3">5.3 反思促进学习与自我觉察</a>
+<a class="sub" href="#t5-5-4">5.4 学者在更大共同体中展示作品</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Research（AP 研究）</strong>是 College Board <strong>AP Capstone</strong> 项目的第二门课程（AP Seminar 为其先修课），面向已完成或正在完成 AP Seminar 的学生。与多数 AP 科目不同，AP Research <strong>没有传统 Unit/Topic 编号，也没有选择题（MCQ）考试</strong>：学生用整整一年设计、规划并实施一项个人兴趣领域的深入研究，最终以贯穿全年的 <strong>Through-Course Performance Task（课程内表现性任务）</strong>结业。<br><br>
+官方框架由「<strong>5 大 Big Idea + 42 个 Learning Objective（LO）+ 4 项 Reasoning Process</strong>」构成。五大 Big Idea 依次为 Question and Explore（提问与探索）、Understand and Analyze（理解与分析）、Evaluate Multiple Perspectives（评估多元视角）、Synthesize Ideas（综合观点）、Team, Transform, and Transmit（团队协作、转化与传达）。每个 Big Idea 下设若干主题（本册按 19 个 x.y 主题编排），主题以 Enduring Understanding（EU，持久理解）统摄，再由具体 LO 与 Essential Knowledge（EK，必备知识）落实。请注意：Big Idea 是跨主题、螺旋式重现的观念框架，官方并未给各 Big Idea 标注数字权重，故本册权重栏统一记为「—」。<br><br>
+结业任务包含两个部分，共同计入最终 AP 分数：<strong>Academic Paper（学术报告，4,000–5,000 词）</strong>由 College Board 评分，占 <strong>75%</strong>；<strong>Presentation and Oral Defense（展示与口头答辩，15–20 分钟展示加三位评审三到四个提问）</strong>由教师评分，占 <strong>25%</strong>。学术报告须包含引言与文献综述、方法/过程/路径、结果/产品/发现、讨论/分析/评价、结论与未来方向、参考文献等要素（摘要不计入正文且不被评分），并面向「受过教育但非本专业的读者」撰写。全年还须维护过程与反思档案（process and reflection portfolio）。<br><br>
+四项 <strong>Reasoning Processes</strong> 贯穿全部 LO：Situating（情境化，察觉自身与他人视角的语境与偏见）、Choosing（选择，有意识、有目的并权衡取舍）、Defending（论证，解释并辩护自己的选择、逻辑与结论）、Connecting（联系，看到概念、学科与文化之间的交叉）。本册按 5 大 Big Idea、19 个主题逐条展开：给出补全后的官方英文主题名与中文译名、真实 LO 编号、中文核心知识、两段详解拓展、关键方法与实践要点，并在每单元末附核心术语中英对照。<strong>阅读建议：</strong>先读导读与评分构成建立骨架，再读每单元导语与主题总览表，最后逐主题精读「核心知识」与「详解拓展」，术语表可用于考前速查。所有中文详解均为在官方框架基础上的教学性拓展，LO 编号与英文原名以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、评分构成与能力框架</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考核方式 / Assessment</td><td>AP Research <strong>没有选择题（MCQ）考试</strong>。学生通过一项贯穿全年的 <strong>Through-Course Performance Task（课程内表现性任务）</strong>接受评估，该任务占最终 AP 分数的 <strong>100%</strong>，由两个截然不同但共同计分的组成部分构成。</td></tr>
+<tr><td>Performance Task 构成</td><td>两部分合计 100%：<strong>Academic Paper（学术报告）——75%</strong>，由 College Board 评分；<strong>Presentation and Oral Defense（展示与口头答辩）——25%</strong>，由教师评分。官方建议两部分于 4 月 15 日前后完成，学生提交截止为 4 月 30 日 23:59（美东时间）。</td></tr>
+<tr><td>Academic Paper · 学术报告</td><td><strong>4,000–5,000 词</strong>（在适用时附带表演、展览或产品）。正文须含：Introduction and Literature Review（引言与文献综述，交代研究问题、综述前人并指出知识缺口）、Method/Process/Approach（方法及其正当性论证）、Results/Product/Findings（结果与证据）、Discussion/Analysis/Evaluation（意义、局限与回扣研究问题）、Conclusion and Future Directions（结论与未来方向）、Bibliography（参考文献）。摘要若收录不计入正文且不被评分；须面向受过教育但非专业的读者撰写。</td></tr>
+<tr><td>Presentation and Oral Defense · 展示与答辩</td><td><strong>15–20 分钟</strong>展示，随后由 <strong>三位评审</strong>提出 <strong>三到四个</strong>问题。学生须口头陈述研究问题/项目目标、方法/过程与结论，并为研究设计、取径与发现辩护。教师须将答辩视频保留至少一个学年，以备 College Board 抽查评分质量；只有 Academic Paper 上传至 AP Digital Portfolio。</td></tr>
+<tr><td>学术诚信与研究伦理</td><td>须遵守 AP Capstone <strong>Policy on Plagiarism and Falsification（抄袭与伪造政策）</strong>；抄袭或伪造数据会导致相应任务记零分，严重时影响整个 AP 成绩。涉及人类受试者的研究须经 <strong>IRB（机构审查委员会）</strong>审批，落实知情同意、匿名与最小风险原则；引用他人的工具、数据与知识产权须遵守版权规定。</td></tr>
+<tr><td>4 项 Reasoning Processes</td><td><strong>Situating</strong>（情境化：察觉自身与他人视角的语境，认识偏见会导致假设）· <strong>Choosing</strong>（选择：有意识、有目的地取舍，认识选择有预期与非预期后果）· <strong>Defending</strong>（论证：解释并辩护个人选择、逻辑、推理线索与结论）· <strong>Connecting</strong>（联系：看到概念、学科与文化内部及彼此之间的交叉）。四项嵌入全部 LO 与可迁移技能之中。</td></tr>
+<tr><td>5 大 Big Ideas</td><td>① Question and Explore（提问与探索）② Understand and Analyze（理解与分析）③ Evaluate Multiple Perspectives（评估多元视角）④ Synthesize Ideas（综合观点）⑤ Team, Transform, and Transmit（团队协作、转化与传达）。五大 Big Idea 贯穿全年研究，呈螺旋式重现，官方未标注数字权重。</td></tr>
+<tr><td>与 AP Seminar 的关系</td><td><strong>AP Seminar 是先修课</strong>（AP Research 为 Capstone 第二门课）。完成 Seminar 及其全部评估组件，是学生掌握成功所需技能的前提。Seminar 培养批判性思维、多视角评估、来源可信度判断与论证构建；Research 则在此基础上深入学习研究方法、恪守研究伦理、生成与分析证据，形成更全面、由自己辩护的结论。</td></tr>
+<tr><td>成绩等级与证书 / Scoring</td><td>AP <strong>1–5 分制</strong>。学生在 AP Seminar 与 AP Research 均达 <strong>3 分或以上</strong>，再在另外四门自选 AP 考试中达 3 分或以上，可获 <strong>AP Capstone Diploma</strong>；若仅 Seminar 与 Research 达 3 分而未满足四门附加考试，则获 AP Seminar and Research Certificate。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">AP Research 评分构成 / Assessment Components</h3>
+<div class="tbl-scroll"><table><thead><tr><th>Big Idea</th><th>英文名称</th><th>中文名称</th><th>官方权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Big Idea 1</td><td class="en">Question and Explore</td><td><b>提问与探索</b></td><td>—</td><td>—</td></tr>
+<tr><td>Big Idea 2</td><td class="en">Understand and Analyze</td><td><b>理解与分析</b></td><td>—</td><td>—</td></tr>
+<tr><td>Big Idea 3</td><td class="en">Evaluate Multiple Perspectives</td><td><b>评估多元视角</b></td><td>—</td><td>—</td></tr>
+<tr><td>Big Idea 4</td><td class="en">Synthesize Ideas</td><td><b>综合观点</b></td><td>—</td><td>—</td></tr>
+<tr><td>Big Idea 5</td><td class="en">Team, Transform, and Transmit</td><td><b>团队协作、转化与传达</b></td><td>—</td><td>—</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、推理过程与可迁移技能 / Reasoning Processes and Transferable Skills</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>情境化</b></td><td class="en">Situating</td><td>察觉自身与他人视角所处的语境，意识到个人偏见会导致未经检验的假设；把观点放回其时间、目的与文化背景中理解，避免脱离语境的简单化解读。</td></tr>
+<tr><td><b>选择</b></td><td class="en">Choosing</td><td>在研究问题、方法、证据与方案间做出有意识、有目的的选择，并清醒认识每个选择都带有预期与非预期的后果；为取舍提供理由而非随意决定。</td></tr>
+<tr><td><b>论证</b></td><td class="en">Defending</td><td>解释并辩护个人的选择、逻辑、推理线索与结论；用证据与推理而非情绪回应质疑，在 Academic Paper 与 Oral Defense 中让自己的主张站得住脚。</td></tr>
+<tr><td><b>联系</b></td><td class="en">Connecting</td><td>看到概念、学科与文化内部及彼此之间的交叉点；把研究发现连接到更大的学术对话与现实议题，在多元视角间建立关联。</td></tr>
+<tr><td><b>产出学术成果</b></td><td class="en">Produce Scholarly Work</td><td>Establish Argument（确立论证）与 Select and Use Evidence（选择并使用证据）：形成有理有据的论证，评估发现的意义，并策略性地选用证据有效支撑主张。</td></tr>
+<tr><td><b>运用研究实践</b></td><td class="en">Employ Research Practices</td><td>Research Design（研究设计）：收窄探究焦点，识别并采用对齐、伦理且可行的研究路径或方法，以达成研究问题/项目目标。</td></tr>
+<tr><td><b>分析来源与证据</b></td><td class="en">Analyze Sources and Evidence</td><td>Understand and Analyze Argument（理解与分析论证）与 Evaluate Sources and Evidence（评估来源与证据）：解读证据以厘清已知，评判来源的可信度、相关性与意义，并把选择置于探究过程之中。</td></tr>
+<tr><td><b>理解语境与视角</b></td><td class="en">Understand Context and Perspective</td><td>理解并分析研究课题的语境，把研究目的与意义置于更广的领域或学科之中加以情境化（contextualizing），从而厘清视角如何塑造理解。</td></tr>
+<tr><td><b>沟通</b></td><td class="en">Communicate</td><td>Engage Audience（吸引受众）、Apply Conventions（运用规范）与 Reflect（反思）：选择并一贯运用恰当的写作与引用规范及有效的书面/口头沟通技巧，考虑受众、语境与目的以传达并辩护结论；识别探究中的挑战、成功与洞见。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐 Big Idea 逐主题详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">BIG IDEA 1 · —</span>
+<h2>Question and Explore<span class="cn">提问与探索</span></h2>
+<p class="unit-meta">建议课时 — · 官方权重 — · 共 5 个主题</p>
+<p class="unit-intro">本 Big Idea 聚焦研究旅程的起点：从好奇心与兴趣出发，把模糊的关注点转化为一个聚焦、可行、有学术价值的研究问题。它对应 AP Capstone 四项推理过程中的「情境化（Situating）」与「选择（Choosing）」——学生须意识到自身视角中的偏见与假设，并有意识、有目的地确定研究主题与问题。1.1 从个人兴趣与智识好奇出发；1.2 强调调动已有知识；1.3 讲信息资源的组织与管理；1.4 评估信息来源的相关性与可信度；1.5 讨论研究方法的对齐、项目管理与研究伦理（含 IRB）。本单元为后续理解、分析、综合与展示奠基，是贯穿全年 Performance Task 立项阶段的骨架。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本 Big Idea 主题总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方主题（EU）</th><th>中文</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Personal Interest and Intellectual Curiosity</td><td>个人兴趣与智识好奇</td><td><code>1.1A, 1.1B, 1.1C, 1.1D, 1.1E</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Questioning Existing Ideas and Connecting to Prior Knowledge</td><td>质疑既有观点与联系已有知识</td><td><code>1.2A</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Organizing and Managing Resources and Information</td><td>资源与信息的组织和管理</td><td><code>1.3A</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Relevance and Credibility of Information Sources</td><td>信息来源的相关性与可信度</td><td><code>1.4A</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Multiple Ways to Investigate; Methods Aligned with Purpose</td><td>多元探究路径与方法的目的对齐</td><td><code>1.5A, 1.5B, 1.5C, 1.5D</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">主题 1.1</span><h3>Personal Interest and Intellectual Curiosity <span class="cn">/ 个人兴趣与智识好奇</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.1A, 1.1B, 1.1C, 1.1D, 1.1E</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明个人兴趣与智识好奇如何驱动并聚焦一项探究，学会把模糊的关注点转化为可研究的问题。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>探究始于对复杂议题或问题的个人兴趣与智识好奇，兴趣与惊奇是提出好问题的源泉。</li>
+<li>研究问题往往需多次修订，以确保其范围与可行性（时间、资源、渠道）相匹配。</li>
+<li>「探索、解释、创造」是学术探究的三种基本目的，决定研究问题的取向。</li>
+<li>一个好的研究问题应体现议题的复杂性，并容许得出意想不到的结论、创新或解决方案。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>Research 的立项阶段强调把「我感兴趣」转化为「我能够并且值得研究」。官方 EU 指出，探究始于个人兴趣与智识好奇，但一个经得起检验的选题不是凭感觉确定的：学生先要界定兴趣的边界，识别其中某个具体的问题或议题及其来龙去脉，再把它置于更大的语境中加以情境化。例如把宽泛的兴趣收窄为可回答的具体问句。这一收窄过程正是 LO 1.1A 所要求的情境化并识别复杂性——好问题要能容纳多元甚至相互矛盾的视角，而不是一个用「是或否」就能回答的浅层问题。</p>
+<p>在 Academic Paper 的引言部分，学生需要清楚交代选题的来由、研究目的与意义（LO 1.1D）：你的研究是在验证、挑战还是拓展某个既有观点？这一目的陈述是后续文献综述与论证的锚点。实操上，建议用「问题树」或概念图把宽泛主题层层分解，再用可行、有趣、新颖、伦理、相关之类的标准反复筛选。易混点：把「感兴趣的领域」当成「研究问题」。在 Oral Defense 中，评审常追问「为什么这个问题值得研究」「你的问题是如何演变至今的」，能讲清从兴趣到聚焦的修订轨迹（LO 1.1E），是体现自主性与反思能力的关键。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>研究问题的窄化与聚焦：从宽泛主题到可回答问题</code></div>
+<div>· <code>情境化：把问题置于更大语境并识别复杂性</code></div>
+<div>· <code>目的陈述：探索 / 解释 / 创造三类研究目的</code></div>
+<div>· <code>问题修订：范围与可行性的反复校准</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">主题 1.2</span><h3>Questioning Existing Ideas and Connecting to Prior Knowledge <span class="cn">/ 质疑既有观点与联系已有知识</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.2A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明如何调动、质疑并重组已有知识以加深对概念或议题的理解。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>理解不仅来自收集新信息，也来自经验、外部来源、文化背景与既有假设的共同作用。</li>
+<li>头脑风暴、概念图、预写作、空间探索与起草等策略有助于把想法可视化、组织并连接起来。</li>
+<li>探究要么印证、要么挑战学习者原有的理解、假设、信念或知识。</li>
+<li>调动已有知识不是照搬结论，而是用已知去发现未知，形成新的问题意识。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 1.2A 聚焦「检索、质疑、组织并运用有关某一主题的已有知识」。研究不是从零开始的白纸：在正式查文献之前，学生先要盘点自己已经知道什么、这些信息从何而来、其中哪些是未经检验的假设。通过头脑风暴、概念图或自由写作，把零散的先备知识外化，能帮助发现知识空白与看似矛盾之处，而这些空白往往正是研究问题的雏形。官方文档强调，理解来自经验、外部来源、文化语境与假设等多重因素的交互，因此「我知道的」未必等于「真实的」。</p>
+<p>这一阶段的关键动作是「用已知发现未知」并主动质疑：把已有观点当作待检验的假设，而非定论。例如学生若持有「社交媒体必然损害注意力」的预设，就应有意识地去寻找反例或相互矛盾的文献，而不是只找支持自己的证据。在 Academic Paper 的文献综述里，这种对既有理解的质疑体现为识别知识缺口。在 Oral Defense 中，评委常问「你的先前假设是什么，研究后如何改变」，精确回答能展示反思性与学术成长。易混点：把文献综述写成「别人说了什么」的罗列，而忽略了自己理解的演变。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>激活先备知识：头脑风暴 / 概念图 / 预写作</code></div>
+<div>· <code>识别并检验既有假设</code></div>
+<div>· <code>从已知到未知：发现知识空白并转化为问题</code></div>
+<div>· <code>反思性记录：用过程档案追踪理解的变化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">主题 1.3</span><h3>Organizing and Managing Resources and Information <span class="cn">/ 资源与信息的组织和管理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.3A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>学会用有效策略检索、管理并筛选信息资源，提升研究的效率与可信度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>用于解决问题的信息既可能来自二手来源（文章、研究、分析报告），也可能来自一手来源（原始文本、实物文化、亲自采集的数据）。</li>
+<li>EBSCO、ProQuest、JSTOR、Google Scholar 等在线数据库与图书馆负责编目和收录二手及部分一手来源。</li>
+<li>高级检索、布尔逻辑与关键词能按日期、同行评审状态、出版物类型等条件缩小与聚焦检索。</li>
+<li>文献管理工具（如 EndNote、参考文献生成器、WorldCat）与调查分析软件（如 SurveyMonkey、SPSS）可提升效率。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 1.3A 要求「用有效策略获取与管理信息」。研究能力的核心之一是检索策略：把研究问题拆解为关键词，用布尔逻辑（AND / OR / NOT）组合，再利用数据库的限定条件（年份、学科、同行评审、文献类型）层层过滤。顺藤摸瓜式地查阅已有文献的参考文献，以及追踪引用它的后续研究，是快速进入一个领域的高效方法。官方还提醒，社交媒体可以作为信息来源，但必须清醒认识其局限（缺乏审核、易失真），以维护研究的可信度。</p>
+<p>在实操层面，学生需要为文献建立可检索的管理体系：用 Zotero、EndNote 等工具统一导入、打标签、做注释，并自动生成参考文献，既避免遗漏，也降低抄袭风险。对于实证类研究，SurveyMonkey 等问卷工具与 SPSS 等统计软件可用于采集与分析数据。在 Academic Paper 里，信息组织能力体现为文献综述的系统性与参考文献的规范性；在 Oral Defense 中，评审可能追问「你如何确定这些来源足够且相关」。易混点：把「搜到的最多」当成「搜得最好」——真正的关键是来源与问题的相关性、权威性与时效性，而非数量。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>检索策略：关键词拆解 + 布尔逻辑 + 限定条件过滤</code></div>
+<div>· <code>引文追踪：顺查参考文献与逆查后续引用</code></div>
+<div>· <code>文献管理：工具建库 / 标注 / 自动生成参考文献</code></div>
+<div>· <code>来源类型辨识：一手来源与二手来源及各自局限</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">主题 1.4</span><h3>Relevance and Credibility of Information Sources <span class="cn">/ 信息来源的相关性与可信度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.4A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>依据使用情境评估信息来源与数据的相关性和可信度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>信息来源的相关性与可信度决定了研究结论的可推广性与可靠性。</li>
+<li>证据的可信度取决于所用来源与数据是否相关、可靠（及时且权威）。</li>
+<li>判断可信度需考察作者、出版者、网站所有者或赞助方的声誉与资历，理解其视角与研究方法，并关注他人如何回应其工作。</li>
+<li>有关个体行为、态度与偏好的数据，其准确性取决于受访者或观察者的诚实、记忆与可靠性，以及采集工具的设计。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 1.4A 强调「评估信息来源与数据相对于探究的相关性和可信度」。可信度不是来源的绝对属性，而取决于使用情境：同一份民意调查在探讨「公众态度趋势」时可能有价值，但若用来推断个体行为就未必可靠。判断一份学术来源是否可信，要看它是否经过同行评审——即研究已由学科专家审阅并认可；也要考察作者的资历、机构的声誉、出版方的立场，以及学界对该成果的回应与引用情况。</p>
+<p>对于一手数据，学生还要评估测量工具本身的效度与信度：问卷题目是否带有诱导性？样本是否具有代表性？受访者的自报数据是否受记忆偏差或社会期许偏差影响？在 Academic Paper 的方法与讨论部分，应主动交代这些局限，这正是 LO 2.2C 与 4.5A 所看重的「承认局限性」。在 Oral Defense 中，评委常针对「你凭什么相信这个数据」发问，能用来源可信度的维度从容作答，是 Defending 推理过程的具体体现。易混点：把「看起来专业」等同于「可信」——设计精良的网页也可能充满偏见，须用统一标准逐一核验。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>可信度评估：作者资历 / 出版方声誉 / 同行评审状态</code></div>
+<div>· <code>相关性判断：来源是否直接服务于研究问题</code></div>
+<div>· <code>数据质量：效度 / 信度 / 样本代表性</code></div>
+<div>· <code>局限说明：在讨论部分诚实交代来源与方法的边界</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">主题 1.5</span><h3>Multiple Ways to Investigate; Methods Aligned with Purpose <span class="cn">/ 多元探究路径与方法的目的对齐</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>1.5A, 1.5B, 1.5C, 1.5D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解探究方法的多样性，能选择与设计对齐研究目的的方法，并恪守研究伦理。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>问题的提出、情境化与框定方式决定了所需信息的类型与适合的采集方法。</li>
+<li>研究方法包括定性、定量或混合方法，也可采用艺术创作过程（生成、构思、测试、打磨审美路径）。</li>
+<li>抽样须说明理由并认识其推论局限；可用描述性或推断性统计呈现与分析数据，或通过编码识别主题、用三角互证印证结论。</li>
+<li>研究涉及人类与动物受试时受法律与伦理准则约束，须经机构审查委员会（IRB）批准，并遵守版权与知识产权规定。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 1.5A 与 1.5B 是本单元的方法论核心：「方法必须与研究目的对齐」。定性方法（开放式问卷、访谈、观察笔记、文本解读）擅长回答「为什么」「如何」，挖掘意义与主题；定量方法（精确测量、建模、结构化与经验证的测量工具）擅长回答「多少」「是否相关」，用统计检验模式；混合方法则把二者结合，用三角互证相互印证。选方法的判据不是「哪种更高级」，而是「哪种最能回答我的问题」。学生还需说明抽样理由（为什么选这些参与者或材料）并承认由此带来的推论局限。</p>
+<p>LO 1.5C 与 1.5D 把视角从方法转向研究者的责任：长期的年度项目必然遭遇挫折，需要设定目标、管理时间、在保持自主的同时善于请教专家；更重要的是恪守伦理。涉及人类受试者的研究须通过 IRB 审查，落实知情同意、匿名与最小风险原则；引用他人工具、数据或知识产权须遵守版权规定。在 Academic Paper 的方法部分，学生要为所选方法提供正当性论证；在 Oral Defense 中，评委常追问「为什么不用另一种方法」「你如何保护受试者」。能清晰回答这些，才体现 Choosing 与 Defending 的成熟。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>方法对齐：定性 / 定量 / 混合方法的选择依据</code></div>
+<div>· <code>抽样与推论局限：说明样本来源与可推广边界</code></div>
+<div>· <code>数据分析：编码找主题 + 描述/推断统计 + 三角互证</code></div>
+<div>· <code>研究伦理：IRB 审批 / 知情同意 / 版权与知识产权</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Big Idea 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>inquiry</b></td><td>探究</td><td>围绕问题主动搜集、分析信息并形成理解的递归过程，是研究旅程的起点。</td></tr>
+<tr><td class="en"><b>research question</b></td><td>研究问题</td><td>界定研究焦点、指引资料搜集与论证的核心问句，须兼顾范围与可行性。</td></tr>
+<tr><td class="en"><b>intellectual curiosity</b></td><td>智识好奇</td><td>驱动学生提出问题、深入探索的求知欲，是选题的重要源泉。</td></tr>
+<tr><td class="en"><b>narrowing / focus</b></td><td>窄化与聚焦</td><td>把宽泛的兴趣收束为具体、可研究问题的过程。</td></tr>
+<tr><td class="en"><b>scope and feasibility</b></td><td>范围与可行性</td><td>衡量问题大小是否合适、时间与资源是否允许的标准。</td></tr>
+<tr><td class="en"><b>prior knowledge</b></td><td>先备知识</td><td>研究前已掌握的知识与假设，可被质疑、重组并用来发现未知。</td></tr>
+<tr><td class="en"><b>primary source</b></td><td>一手来源</td><td>直接证据，如原始文本、实物、访谈、问卷、实验与观察数据。</td></tr>
+<tr><td class="en"><b>secondary source</b></td><td>二手来源</td><td>对一手资料的整理、分析与解读，如学术论文、综述与报告。</td></tr>
+<tr><td class="en"><b>Boolean logic</b></td><td>布尔逻辑</td><td>用 AND / OR / NOT 等操作符组合关键词以精确检索数据库的方法。</td></tr>
+<tr><td class="en"><b>peer review</b></td><td>同行评审</td><td>研究经学科专家审阅认可的质量把关机制，是判断可信度的重要依据。</td></tr>
+<tr><td class="en"><b>credibility</b></td><td>可信度</td><td>来源与数据值得信赖的程度，取决于相关性、权威性、时效与方法。</td></tr>
+<tr><td class="en"><b>IRB (Institutional Review Board)</b></td><td>机构审查委员会</td><td>审查涉及人类受试者研究的伦理委员会，负责审批与保护参与者。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">BIG IDEA 2 · —</span>
+<h2>Understand and Analyze<span class="cn">理解与分析</span></h2>
+<p class="unit-meta">建议课时 — · 官方权重 — · 共 3 个主题</p>
+<p class="unit-intro">本 Big Idea 从「读懂」走向「看透」：学生先要准确理解作者的观点、论证或艺术作品，再剖析其推理线索、证据选择与立场，进而判断论证的有效性。它主要对应推理过程中的「情境化（Situating）」——把作者的主张放回其时间、目的与语境中去理解，避免脱离语境的简单化解读。2.1 讲批判性阅读与概括；2.2 分析推理线索、证据的相关性与可信度以及论证的有效性；2.3 讨论论证的意涵与后果。这一单元的能力直接服务于 Academic Paper 的文献综述——只有先真正读懂并评析他人，才能在下一 Big Idea 中负责任地使用证据、形成自己的观点。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本 Big Idea 主题总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方主题（EU）</th><th>中文</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Authors Express Ideas, Perspectives, and Arguments</td><td>作者通过作品表达观点与论证</td><td><code>2.1A, 2.1B</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Authors Choose Evidence to Shape Arguments</td><td>作者选择证据以构建论证</td><td><code>2.2A, 2.2B, 2.2C, 2.2D</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Arguments Have Implications and Consequences</td><td>论证的意涵与后果</td><td><code>2.3A, 2.3B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">主题 2.1</span><h3>Authors Express Ideas, Perspectives, and Arguments <span class="cn">/ 作者通过作品表达观点与论证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.1A, 2.1B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用批判性阅读策略理解文本主旨，并准确概括作者的观点与意图。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>批判性阅读要求细读以识别主旨、语气、假设、语境、视角、推理线索与所用证据。</li>
+<li>预读与定序策略包括略读、寻读、重读与提问；建构意义策略包括批注、笔记、标注与朗读。</li>
+<li>视角通过书面、口头、视觉或表演文本传达，包含作者对主题的态度与语气，并通过论证表达。</li>
+<li>概括须避免有问题的以偏概全与过度简化，准确呈现主旨（常在论点、主张、结论或通篇隐含处）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 2.1A 要求「运用恰当的阅读策略、为特定目的进行批判性阅读」。理解是评价的前提：在拆解一篇文献之前，先要读懂它到底主张什么。主动读者会用一套策略——预览标题与摘要、略读抓框架、寻读定位关键词、重读难点、边读边提问——来提高效率；再用批注、笔记、标注与朗读来建构意义。批判性阅读尤其要捕捉文本中的「假设」：作者视为理所当然、却未明说的前提，往往决定了论证的走向。</p>
+<p>LO 2.1B 强调「概括并解释文本主旨或意图，同时避免有缺陷的概括与过度简化」。好的概括不是逐句缩写，而是提炼作者的核心主张及其推理脉络，同时保留原文的限定、语气与语境。易混点：把「作者说了什么」与「我同意什么」混为一谈。对于艺术作品，还要分析其语境、主题、结构、风格与审美，因为艺术作品同样传达视角。在 Academic Paper 的文献综述中，这种准确概括能力表现为对每一来源的公允呈现；在 Oral Defense 中，评委可能要求你「用一句话概括某作者的核心论点」，练好这一基本功非常关键。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>批判性阅读：略读 / 寻读 / 批注 / 提问</code></div>
+<div>· <code>识别假设、语气、语境与视角</code></div>
+<div>· <code>准确概括：避免以偏概全与过度简化</code></div>
+<div>· <code>多模态文本：书面 / 口头 / 视觉 / 表演文本的解读</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">主题 2.2</span><h3>Authors Choose Evidence to Shape Arguments <span class="cn">/ 作者选择证据以构建论证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.2A, 2.2B, 2.2C, 2.2D</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析推理线索与证据，评估证据的相关性、可信度以及论证的有效性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>推理线索由一个或多个经证据支撑的主张构成，其组织服从论证目的（因果、定义、提出方案等）。</li>
+<li>归纳推理由具体观察推出趋势与结论；演绎推理由一般事实或概括推出更具体的结论。</li>
+<li>证据有不同程度的有效性，作者会策略性地选用证据，也可能借语言、权威、限定词或谬误来影响读者。</li>
+<li>当作者承认局限、反对观点与自身偏见时，论证才更可信；有效性指推理线索与结论之间的逻辑一致。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>这组 LO 是分析能力的核心。LO 2.2A 要「解释并分析论证的逻辑与推理线索」：先找出主张，再看用什么理由和证据支撑，检查它们是否按目的组织成一条清晰的推理路径。归纳与演绎是两种基本推理方式——归纳从具体数据中发现模式并概括，演绎从一般前提推出具体结论。LO 2.2D 进一步要求评价他人的研究或艺术作品，看其目的、目标与方法是否内在一致、彼此对齐。</p>
+<p>LO 2.2B 与 2.2C 聚焦证据与有效性：证据的相关性与可信度须放在语境中判断，作者可能通过措辞、权威、强调或逻辑谬误来操控读者。论证「有效」意味着推理线索与结论之间存在逻辑对齐，且证据与结论相匹配；结论总是情境化的，需要被确认、限定或驳斥。一个常见弱点是作者不承认自己结论的局限、相反观点或自身偏见——这正是可信度受损的根源。在 Academic Paper 中，学生既要这样审视别人，也要用它打磨自己的论证；在 Oral Defense 中，评委正是按这套标准检验你的推理是否站得住。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>推理线索拆解：主张 到 理由 到 证据 到 结论</code></div>
+<div>· <code>归纳与演绎：从数据到结论的两种路径</code></div>
+<div>· <code>证据评估：相关性 / 可信度 / 语境 / 潜在谬误</code></div>
+<div>· <code>有效性检验：逻辑对齐 + 承认局限与反例</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">主题 2.3</span><h3>Arguments Have Implications and Consequences <span class="cn">/ 论证的意涵与后果</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>2.3A, 2.3B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>审视论证的意涵与后果，并评估其可能带来的解决方案或现实影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>论证的意涵与后果可能是有意的，也可能是无意的。</li>
+<li>把论证与更广泛的议题相联系，需考察作者主张的意涵。</li>
+<li>论证之所以重要、具有现实影响，是因为它能影响行为——如呼吁行动或提示合理的下一步。</li>
+<li>评价潜在的解决方案或结论，要判断其在多大程度上回应了论证所提出的问题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 2.3A 与 2.3B 把分析从「文本内部」推向「现实世界」。一个论证不只是纸上的主张，它会产生意涵与后果：接受某个主张，可能意味着改变政策、调整行为或重新理解某个现象。这些后果既可能是作者有意为之（如倡议某种行动），也可能是无意的（如强化某种刻板印象）。分析时要养成追问「所以呢」的习惯：如果这个论证成立，接下来会怎样？它牵连到哪些更大的议题？</p>
+<p>在 Academic Paper 的讨论部分，学生要把研究发现回扣到最初的研究问题，并说明其意涵、局限与未来方向——这正是 2.3 能力的直接运用。评价一个提出的解决方案时，要判断它是否真正回应了问题、是否有可行的实施路径。易混点：把「后果」等同于「结论」——结论是论证的终点，后果是论证被接受之后在世界中的连锁影响。在 Oral Defense 中，评委常问「如果你的研究被采纳，会带来什么改变」，能清楚区分预期与意外的后果，是 Connecting 推理过程（看到跨情境联系）的成熟表现。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>意涵与后果：主张成立后的连锁影响</code></div>
+<div>· <code>追问「所以呢」：把论证连接到更大议题</code></div>
+<div>· <code>预期后果与意外后果的区分</code></div>
+<div>· <code>讨论部分：回扣研究问题 + 局限 + 未来方向</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Big Idea 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>critical reading</b></td><td>批判性阅读</td><td>为特定目的细读文本，识别主旨、语气、假设、语境与证据的阅读方式。</td></tr>
+<tr><td class="en"><b>assumption</b></td><td>假设</td><td>作者或读者视为理所当然、却未明说的前提，常影响论证走向。</td></tr>
+<tr><td class="en"><b>line of reasoning</b></td><td>推理线索</td><td>由主张、理由与证据串联而成的、引导读者走向结论的逻辑路径。</td></tr>
+<tr><td class="en"><b>claim</b></td><td>主张</td><td>论证中需要被证据支持的具体断言或命题。</td></tr>
+<tr><td class="en"><b>evidence</b></td><td>证据</td><td>用来支撑主张的事实、数据、观察、预测、类比或意见等材料。</td></tr>
+<tr><td class="en"><b>inductive reasoning</b></td><td>归纳推理</td><td>由具体观察或数据点出发，识别趋势、概括并得出结论的推理。</td></tr>
+<tr><td class="en"><b>deductive reasoning</b></td><td>演绎推理</td><td>由一般事实或概括出发，推出更具体结论的推理。</td></tr>
+<tr><td class="en"><b>validity</b></td><td>有效性</td><td>推理线索与结论之间逻辑一致、证据与结论相匹配的程度。</td></tr>
+<tr><td class="en"><b>qualifier</b></td><td>限定词</td><td>限制主张可成立范围的词语，承认局限以提升可信度。</td></tr>
+<tr><td class="en"><b>counterargument</b></td><td>反论证</td><td>承认并回应相反观点的论证方式，如让步、驳斥与反驳。</td></tr>
+<tr><td class="en"><b>implications</b></td><td>意涵</td><td>论证成立后在更广议题上的含义与连锁影响。</td></tr>
+<tr><td class="en"><b>oversimplification</b></td><td>过度简化</td><td>忽略复杂性而以偏概全的倾向，是会损害论证可信度的常见错误。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">BIG IDEA 3 · —</span>
+<h2>Evaluate Multiple Perspectives<span class="cn">评估多元视角</span></h2>
+<p class="unit-meta">建议课时 — · 官方权重 — · 共 2 个主题</p>
+<p class="unit-intro">本 Big Idea 要求学生把单一论证放回「学术对话」中加以比较：同一个议题往往存在支持、反对、竞争或互补的多种视角，理解复杂性正来自于对这些差异的辨识与权衡。它集中体现推理过程中的「情境化（Situating）」与「选择（Choosing）」——学生须察觉视角背后的偏见与假设，并在多元主张间做出有理由的取舍。3.1 讲识别、比较并解释多元视角；3.2 讲评估相互竞争甚至对立的论证，并把自身观点定位于更大的对话之中。这一单元直接为 Academic Paper 文献综述的多视角综合与 Oral Defense 中回应质疑做铺垫。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本 Big Idea 主题总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方主题（EU）</th><th>中文</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Different Perspectives Lead to Competing Arguments</td><td>多元视角导致竞争性论证</td><td><code>3.1A</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Not All Arguments Are Equal</td><td>论证并非一律平等</td><td><code>3.2A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">主题 3.1</span><h3>Different Perspectives Lead to Competing Arguments <span class="cn">/ 多元视角导致竞争性论证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.1A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别、比较并解释关于某一议题的多元视角，理解复杂性的来源。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>个人视角受其背景（经历、文化、教育）、假设、世界观以及外部来源的影响。</li>
+<li>视角并不总是对立的，也可能是赞同的、互补的或竞争的。</li>
+<li>某些观点或视角是模糊或界定不清的，识别与解释的过程未必得出确定答案。</li>
+<li>比较多元视角有助于把议题的复杂性呈现出来，而非简化为单一叙事。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 3.1A 要求「识别、比较并解释关于某一议题的多元视角或论证」。理解复杂议题的关键，是承认同一个问题可以有多种同样合理却彼此不同的看法。视角的形成受个人背景、文化、教育与世界观塑造，也受外部信息来源影响。因此学术研究要主动搜集相互竞争、甚至矛盾的视角，而不是只挑与自己立场一致的材料。比较时可按维度整理：各视角的核心主张是什么？依据何种证据？背后的假设与价值是什么？彼此是竞争、互补还是赞同？</p>
+<p>一个重要提醒来自官方 EK：有些视角本身是模糊或界定不清的，辨析的过程未必得出一个确定答案——这恰恰是学术诚信的体现，不要为了「好看的结论」而强行抹平歧义。在 Academic Paper 的文献综述里，学生应把不同研究者的立场并列呈现，指出他们的分歧点与共识点，并据此定位自己的研究缺口。在 Oral Defense 中，评委常问「还有哪些其他解释」「你怎么看反对意见」，能公允呈现并解释多元视角，是 Situating 与 Connecting 两个推理过程的直接体现。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>多元视角搜集：主动纳入竞争与矛盾观点</code></div>
+<div>· <code>比较维度：主张 / 证据 / 假设 / 价值</code></div>
+<div>· <code>视角关系：竞争 / 互补 / 赞同 / 模糊</code></div>
+<div>· <code>文献综述中的多视角综合与缺口定位</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">主题 3.2</span><h3>Not All Arguments Are Equal <span class="cn">/ 论证并非一律平等</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>3.2A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>评估替代性、对立或竞争性论证，并把自身论证定位于更大的对话中。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>批判性思考者意识到有些论证会诉诸情感、核心价值、个人偏见与假设以及逻辑。</li>
+<li>评估多元视角时，必须考虑自身偏见与假设如何影响判断。</li>
+<li>有些论证比其他论证更可信、更有效，评估它们能把自身论证置于更大的对话中。</li>
+<li>评估应基于证据质量、推理强度与对局限的反省，而非立场亲疏。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 3.2A 要求「评估替代性、对立或竞争性的视角或论证，考虑其意涵与局限」。面对众多视角，研究者不能停留在「都言之有理」的相对主义，而要做出有依据的评判。有些论证诉诸情感、核心价值或个人偏见，逻辑未必严密；有些则证据扎实、推理清晰。评估时要反问：这个主张的依据是什么？推理是否成立？它承认了哪些局限？同时要警惕自身的确认偏误——我们天生更愿意接受符合自己立场的说法。</p>
+<p>这一评估的直接成果，是把「自己的论证」定位于更大的学术对话之中：先说明别人说了什么、各自强弱如何，再清晰说明自己的研究如何在此基础上推进——是填补缺口、挑战旧说还是提供新证据。在 Academic Paper 中，这体现为文献综述结尾的研究空白陈述与引言中的研究意义；在 Oral Defense 中，评委可能呈现一个对立观点要求你回应，能用证据与逻辑而非情绪作答，正是 Defending 推理过程的体现。易混点：把「评估」误作「驳斥」——好的评估是公允权衡后再有理有据地取舍，而不是预先否定异见。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>论证质量评估：证据 / 逻辑 / 局限 / 偏见识别</code></div>
+<div>· <code>警惕确认偏误与诉诸情感的论证</code></div>
+<div>· <code>把自身论证定位于学术对话：缺口与定位</code></div>
+<div>· <code>公允权衡：评估不等于简单驳斥</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Big Idea 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>perspective</b></td><td>视角</td><td>受个人背景、假设与世界观影响看待问题的方式。</td></tr>
+<tr><td class="en"><b>multiple perspectives</b></td><td>多元视角</td><td>围绕同一议题的多种可能支持、反对、竞争或互补的观点。</td></tr>
+<tr><td class="en"><b>competing arguments</b></td><td>竞争性论证</td><td>针对同一问题提出彼此冲突主张的论证。</td></tr>
+<tr><td class="en"><b>bias</b></td><td>偏见</td><td>影响判断的倾向或成见，识别自身偏见是公平评估的前提。</td></tr>
+<tr><td class="en"><b>confirmation bias</b></td><td>确认偏误</td><td>倾向于接受符合自己既有立场信息的认知偏差。</td></tr>
+<tr><td class="en"><b>scholarly conversation</b></td><td>学术对话</td><td>众多研究者围绕议题持续发表、回应与辩论所构成的整体。</td></tr>
+<tr><td class="en"><b>ambiguity</b></td><td>模糊性</td><td>观点或视角界定不清、难以得出确定答案的状态。</td></tr>
+<tr><td class="en"><b>evaluate</b></td><td>评估</td><td>依据证据质量、推理强度与局限对论证做出有依据的权衡。</td></tr>
+<tr><td class="en"><b>relevance</b></td><td>相关性</td><td>来源或证据与当前研究问题关联的紧密程度。</td></tr>
+<tr><td class="en"><b>worldview</b></td><td>世界观</td><td>个体理解世界的基本框架，深刻塑造其视角与假设。</td></tr>
+<tr><td class="en"><b>limitations</b></td><td>局限</td><td>研究在范围、方法或推论上的边界，诚实交代可提升可信度。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">BIG IDEA 4 · —</span>
+<h2>Synthesize Ideas<span class="cn">综合观点</span></h2>
+<p class="unit-meta">建议课时 — · 官方权重 — · 共 5 个主题</p>
+<p class="unit-intro">本 Big Idea 是研究从「读别人」转向「做自己」的转折点：在充分搜集与评估信息之后，学生要把累积的知识、生成的证据与新见解综合起来，形成属于自己的、有创意的结论，并负责任地归属他人成果。它对应推理过程中的「选择（Choosing）」与「论证（Defending）」——在权衡各种可能后提出自己的主张，并为之辩护。4.1 构建推理严密的论证并选择学科路径；4.2 用证据支撑主张；4.3 强调准确合规的引用与学术诚信；4.4 鼓励创新与综合；4.5 权衡方案的利弊与意涵。这一单元直接决定 Academic Paper 的论证质量与学术规范。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本 Big Idea 主题总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方主题（EU）</th><th>中文</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Scholarly Works Convey Perspectives and Effective Reasoning</td><td>学术成果传达视角与有效推理</td><td><code>4.1A, 4.1B</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Engaging with Evidence to Develop a Compelling Argument</td><td>运用证据构建有力论证</td><td><code>4.2A, 4.2B</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Attributing Knowledge and Ideas Accurately and Ethically</td><td>准确且合乎伦理地归属知识与观点</td><td><code>4.3A</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Forming One's Own Perspective through Innovation</td><td>通过创新形成自己的视角</td><td><code>4.4A</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">Arguments, Choices, Solutions and Their Consequences</td><td>论证、选择与方案及其后果</td><td><code>4.5A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">主题 4.1</span><h3>Scholarly Works Convey Perspectives and Effective Reasoning <span class="cn">/ 学术成果传达视角与有效推理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.1A, 4.1B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>构建推理严密的论证，并为学术成果选择并贯彻恰当的学科或跨学科路径。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>有效论证用理由与证据传达视角、观点或某种版本的真实，论点与结论须明确或隐含其中。</li>
+<li>限定词限制主张可成立的范围，承认局限能减少以偏概全、增强可信度。</li>
+<li>推理线索是引导读者经由理由走向结论的清晰逻辑路径，可按目的（因果、评价、定义、方案）组织。</li>
+<li>各学科有自身的认识、提问与交流方式及其术语体系，学科可交叉融合以产生新理解。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 4.1A 要求「在考虑议题复杂性的前提下形成推理严密的论证」。从「评估他人」到「构建自己的论证」，关键是搭好论证骨架：一个清晰的论点、若干有证据支撑的主张与理由、承认反例与局限的限定词，以及一条把这些部件串成逻辑路径的推理线索。限定词（如「在多数情况下」「可能」「倾向于」）看似削弱语气，实则通过避免过度概括来提升可信度。论证组织方式须服从目的——是要说明因果、做出评价、界定概念还是提出解决方案。</p>
+<p>LO 4.1B 要求「选择并一贯地运用恰当的学科或跨学科路径来形成学术论证或审美理据」。不同学科有不同的认识方式与术语体系：心理学实验、文学文本细读、社会调查各有其规范。学生要辨认自己课题所归属学科的研究传统，采用相应的方法并准确使用其术语；跨学科研究则要有意识地融合两种以上学科视角。在 Academic Paper 中，论证的严密性与学科适用性正是 College Board 评分的核心维度；在 Oral Defense 中，评委常追问「你为什么选这个学科路径」，能阐明选择理由，是 Choosing 推理过程的体现。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>论证骨架：论点 + 主张 + 理由 + 证据 + 限定词</code></div>
+<div>· <code>推理线索按目的组织：因果 / 评价 / 定义 / 方案</code></div>
+<div>· <code>学科路径选择：认识方式与术语体系</code></div>
+<div>· <code>跨学科融合：结合多种视角产生新理解</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">主题 4.2</span><h3>Engaging with Evidence to Develop a Compelling Argument <span class="cn">/ 运用证据构建有力论证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.2A, 4.2B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释、使用并综合定性与定量证据，用有洞察力的评论把证据与主张连接起来。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>证据可来自印刷与非印刷来源、专家，或实地采集的数据（访谈、问卷、观察）。</li>
+<li>有力的证据须充分、准确、相关、及时且可信，足以支撑结论。</li>
+<li>证据依语境、目的与受众策略性选取，可用来与权威对齐、界定概念、澄清陈述或强化观点。</li>
+<li>评论通过解释、推断、识别模式与说明关系，把证据与主张连接起来。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 4.2A 要求「解释、使用并综合来自各种视角与来源（一手/二手、印刷/非印刷）的定性和/或定量证据」。证据是论证的基石，但「有证据」不等于「有力的证据」：它必须充分、准确、相关、及时且可信。学生要能说明每一条证据的来源与采集方式，并把来自不同视角的证据综合起来，而不是简单堆砌。战略性选择意味着依据语境、目的与受众决定呈现哪些证据——为权威背书、界定概念、举例说明或限定某个观点。</p>
+<p>LO 4.2B 聚焦「提供有洞察力且切中要害的评论，把证据与主张连接起来」。这是许多学生最薄弱的一环：列出证据之后，必须用评论解释它「如何」以及「为何」支持主张——识别其中的模式、描述趋势、说明比较/因果/相关关系。没有评论的证据只是「陈列」，评委无从看到你的推理。在 Academic Paper 的结果与讨论部分，每一条关键证据后面都应有这样的分析；在 Oral Defense 中，评委常问「这条数据怎样支持你的结论」，能即时给出清晰的评论，是 Defending 推理过程的直接检验。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>证据质量：充分 / 准确 / 相关 / 及时 / 可信</code></div>
+<div>· <code>证据综合：跨来源与视角的定性定量整合</code></div>
+<div>· <code>评论：解释证据如何支撑主张</code></div>
+<div>· <code>策略性呈现：依受众与目的选择证据</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">主题 4.3</span><h3>Attributing Knowledge and Ideas Accurately and Ethically <span class="cn">/ 准确且合乎伦理地归属知识与观点</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.3A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握准确、合规的引用规范，理解并避免抄袭与不当挪用。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>准确且合乎伦理的归属能提升研究者自身的可信度。</li>
+<li>抄袭是把他人的观点或文字当作自己的来呈现，属严重违规，须通过充分准确的标注来避免。</li>
+<li>引用与转述的材料须按风格手册妥当归属；直接引用是用原话，转述是用自己的话重述观点。</li>
+<li>不同学科使用特定引用风格（APA、MLA、Chicago、AMA 等）；艺术中的挪用涉及法律与伦理问题。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 4.3A 要求「用恰当的引用风格准确且合乎伦理地归属知识与观点」。学术诚信是研究活动的底线。抄袭不只是逐字照搬，还包括未标注地转述他人的观点、借用他人的数据或研究工具、甚至自我抄袭。避免抄袭的方法是「充分且准确地标注」：凡是借鉴来的观点、数据、图像、措辞，都要交代来源。直接引用用引号并标页码，转述则要用自己的语言重新组织并同样标注。不同学科有不同风格（APA、MLA、Chicago、AMA），选对并一贯使用是关键。</p>
+<p>AP Capstone 另有专门的抄袭与伪造政策：抄袭或伪造数据会导致相应任务被记零分，严重时影响整个 AP 成绩。对于艺术作品，视觉/音频采样、戏仿、编舞等挪用行为同样涉及版权与伦理，须署名。实操上，建议从研究一开始就用文献管理工具记录每条来源，写作时随引随注，避免最后补注时的遗漏。在 Academic Paper 中，参考文献的完整与正文引用的规范直接关乎可信度；在 Oral Defense 中，评委可能追问「这个想法来自哪里」，养成如实归属的习惯，才能守住学术诚信。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>引用规范：直接引用与转述 + 风格手册（APA/MLA 等）</code></div>
+<div>· <code>避免抄袭：充分准确标注 + 随引随注</code></div>
+<div>· <code>AP Capstone 抄袭与伪造政策：后果与红线</code></div>
+<div>· <code>艺术挪用：采样 / 戏仿 / 编舞的版权与署名</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">主题 4.4</span><h3>Forming One's Own Perspective through Innovation <span class="cn">/ 通过创新形成自己的视角</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.4A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>通过创新性思维综合既有知识与自生证据，拓展观点并形成新理解。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>形成自己的视角与新理解，涉及创新思维以及对既有知识与个人生成证据的综合。</li>
+<li>创新性的方案与论证会识别并挑战假设，承认内容的重要性，想象并探索替代方案。</li>
+<li>反思性怀疑是创新心态的重要组成。</li>
+<li>研究要在他人基础上「增添」新东西，而非简单重复，从而形成独特而有创造力的学术声音。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 4.4A 要求「拓展某个观点、问题、过程或产品以创新或创造新的理解」。Synthesize Ideas 的顶点不是复述别人，而是在他人基础上做出自己的贡献。创新不一定是惊天动地的发明，更多时候是：挑战一个被默认的假设、把两个原本无关的概念连起来、用新方法看老问题，或诚实地承认「现有解释在这里失效」。官方特别强调反思性怀疑——对包括自己预设在内的各种主张保持有依据的怀疑，是创新的心理前提。</p>
+<p>在实操上，学生应在文献综述的「缺口」处明确自己的切入：别人的研究留下了什么问题？我的自生证据（访谈、实验、调查、创作过程）能补充什么？Academic Paper 的结论部分要清楚说明「我的研究推进了什么」——是提出新解释、提供新证据还是开辟新问题。在 Oral Defense 中，评委常问「你的研究与前人相比新在哪里」，能具体指出创新点并说明其依据，是 Connecting 与 Defending 推理过程的综合体现。易混点：把「换个说法」当成「创新」——真正的创新须有实质性的视角、方法或证据贡献。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>创新路径：挑战假设 / 跨概念连接 / 新视角看老问题</code></div>
+<div>· <code>反思性怀疑</code></div>
+<div>· <code>自生证据：用一手数据或创作过程支撑新理解</code></div>
+<div>· <code>在结论中清楚陈述研究的新贡献</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">主题 4.5</span><h3>Arguments, Choices, Solutions and Their Consequences <span class="cn">/ 论证、选择与方案及其后果</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>4.5A</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>基于证据提出方案与结论，权衡各选项的利弊、局限与意涵。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>论证、选择与方案会带来有意和无意的机遇与后果。</li>
+<li>提出方案或做选择时，应在具体语境中把各选项的优缺点与目标相对照地权衡。</li>
+<li>结论与方案须基于证据，并充分考虑局限与意涵。</li>
+<li>对后果的权衡既要看到预期收益，也要评估潜在副作用与未预期影响。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 4.5A 要求「基于证据、考虑局限与意涵，提供解决方案、结论和/或对问题的回应」。研究的收束不是给出一个绝对答案，而是在证据基础上做出有节制的判断。学生要列出可选方案，逐一权衡其优缺点，并把它们与目标放在同一语境中对照：哪个方案最可行？代价是什么？有哪些局限？这种做法本质上是 Choosing 推理过程——承认任何选择都有预期与非预期的后果。</p>
+<p>在 Academic Paper 的结论与未来方向部分，学生应基于证据提出自己的结论或解决方案，同时诚实说明其适用边界与可能的意外后果。比如一项关于校园政策的建议研究，除了预期收益，还要评估实施成本、可能的反弹或对新群体的影响。在 Oral Defense 中，评委可能要求你比较两种方案的优劣或回应「如果这样做会不会有副作用」，能用证据和权衡框架作答，是 Choosing 与 Defending 的综合体现。易混点：把「提出方案」当成「宣布唯一正确答案」——成熟的研究结论承认条件性与局限性。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>方案权衡：优缺点对照 + 目标对齐</code></div>
+<div>· <code>基于证据的结论 + 局限与意涵说明</code></div>
+<div>· <code>预期后果与意外后果的评估</code></div>
+<div>· <code>条件性结论：避免绝对化表述</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Big Idea 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>synthesis</b></td><td>综合</td><td>把来自多来源的知识与证据整合，形成新理解或新论证的过程。</td></tr>
+<tr><td class="en"><b>thesis</b></td><td>论点</td><td>概括论证核心主张的陈述，是整篇学术报告的锚点。</td></tr>
+<tr><td class="en"><b>warrant</b></td><td>正当理由</td><td>连接证据与主张的隐含原则或逻辑桥梁。</td></tr>
+<tr><td class="en"><b>commentary</b></td><td>评论</td><td>解释证据如何以及为何支撑主张的分析性文字。</td></tr>
+<tr><td class="en"><b>qualitative data</b></td><td>定性数据</td><td>以文字、图像、观察等形式呈现、强调意义的资料。</td></tr>
+<tr><td class="en"><b>quantitative data</b></td><td>定量数据</td><td>以数值形式呈现、可用统计分析的资料。</td></tr>
+<tr><td class="en"><b>triangulation</b></td><td>三角互证</td><td>用多种方法或来源相互印证以验证结论、提升可信度。</td></tr>
+<tr><td class="en"><b>plagiarism</b></td><td>抄袭</td><td>把他人观点或文字当作自己呈现的严重学术不端行为。</td></tr>
+<tr><td class="en"><b>falsification</b></td><td>伪造</td><td>捏造或篡改数据/结果的学术不端，与抄袭同属红线。</td></tr>
+<tr><td class="en"><b>attribution</b></td><td>归属</td><td>注明观点、数据与材料的来源，是学术诚信的核心动作。</td></tr>
+<tr><td class="en"><b>citation style</b></td><td>引用风格</td><td>规范引用与参考文献格式的体系，如 APA、MLA、Chicago、AMA。</td></tr>
+<tr><td class="en"><b>innovation</b></td><td>创新</td><td>通过挑战假设、连接概念或提供新证据来创造新理解。</td></tr>
+<tr><td class="en"><b>reflective skepticism</b></td><td>反思性怀疑</td><td>对包括自身预设在内的主张保持有依据的怀疑心态。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">BIG IDEA 5 · —</span>
+<h2>Team, Transform, and Transmit<span class="cn">团队协作、转化与传达</span></h2>
+<p class="unit-meta">建议课时 — · 官方权重 — · 共 4 个主题</p>
+<p class="unit-intro">本 Big Idea 关注研究成果的「落地」与研究者自身的成长：如何把论证清晰地传达给特定受众、如何在团队与学术共同体中协作并借力反馈、如何通过反思促进学习与自我成长。它集中体现推理过程中的「论证（Defending）」与「联系（Connecting）」——为自己的选择辩护，并在受众、语境与传播介质之间建立联系。5.1 讲面向受众的规划、写作规范与展示技巧；5.2 讲团队协作；5.3 讲反思；5.4 讲同行评审与学术共同体。这一单元直接对应 Presentation and Oral Defense（25%）与全年过程与反思档案。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本 Big Idea 主题总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方主题（EU）</th><th>中文</th><th>官方 LO</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">How Presentation Affects Interpretation of an Argument</td><td>呈现方式如何影响论证的理解</td><td><code>5.1A, 5.1B, 5.1C, 5.1D, 5.1E, 5.1F</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Teams Draw on Diverse Perspectives and Skills</td><td>团队借助多元视角与技能</td><td><code>5.2A, 5.2B</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Reflection Increases Learning and Self-Awareness</td><td>反思促进学习与自我觉察</td><td><code>5.3A, 5.3B, 5.3C</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Scholars Perform and Present within a Larger Community</td><td>学者在更大共同体中展示作品</td><td><code>5.4A, 5.4B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">主题 5.1</span><h3>How Presentation Affects Interpretation of an Argument <span class="cn">/ 呈现方式如何影响论证的理解</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.1A, 5.1B, 5.1C, 5.1D, 5.1E, 5.1F</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>规划并产出连贯的学术报告，遵循写作规范，运用恰当的媒介与表达技巧，并为研究选择辩护。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>学术报告须包含引言与文献综述、方法/过程、结果/发现、讨论/分析、结论与未来方向、参考文献等要素。</li>
+<li>连贯性来自各要素与观点的逻辑流畅衔接，过渡语帮助读者在要素间移动。</li>
+<li>准确的措辞、句式变化、语法与拼写能减少混乱、提升可信度；数据可用信息图、图表等呈现。</li>
+<li>应依语境、目的与受众选择恰当的媒介与语言，用音量、语速、眼神、动作等表达技巧吸引受众，并为研究选择清晰辩护。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>这组 LO 是 Academic Paper 与 Presentation 的直接操作指南。LO 5.1A[R] 明确学术报告的六大要素：引言与文献综述（交代背景、框定研究问题、综述前人工作并指出缺口）、方法（解释并论证所选方法）、结果（呈现发现）、讨论（解释意义、回扣问题、说明局限）、结论与未来方向（反思过程、指出后续步骤）、参考文献（按学科风格完整列出）。连贯性靠过渡与逻辑衔接实现。LO 5.1B 要求遵循语法、用法、文体与拼写规范——这些细节直接影响可信度。</p>
+<p>LO 5.1C 至 5.1F 转向传达与答辩：依语境与受众选媒介（论文、海报、口头展示、纪录片、研究报告等），用信息图与图表辅助理解；为不同受众调整语言，对非专业听众避免使用学科黑话；用音量、语速、动作、眼神等表达技巧吸引听众；最终在 Oral Defense 中清晰、一贯而坚定地为研究选择与成品辩护，并认真回应评审的批评与提问。展示总计 15–20 分钟，随后由三位评审提问三到四个。易混点：把答辩当成「背稿」——真正的答辩是对提问做出有依据的即时回应。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>学术报告六要素：引言/文献综述 方法 结果 讨论 结论 参考文献</code></div>
+<div>· <code>连贯性与过渡：让观点逻辑流畅</code></div>
+<div>· <code>表达技巧：音量 / 语速 / 眼神 / 动作 + 视觉辅助</code></div>
+<div>· <code>口头答辩：为选择辩护 + 回应评审提问</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">主题 5.2</span><h3>Teams Draw on Diverse Perspectives and Skills <span class="cn">/ 团队借助多元视角与技能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.2A, 5.2B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明如何为协作贡献个人力量并营造建设性团队氛围，解决冲突、促成全员参与。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>向团队清楚地传达自己的优势与挑战，能让个人贡献更有效。</li>
+<li>团队围绕任务而建，低风险的团队建设活动与模拟能提升绩效。</li>
+<li>理解社会文化视角、才华与技能的多样性，团队才能发挥最佳水平。</li>
+<li>有效的人际沟通、共识建立、冲突解决与协商，以及在线协作工具的运用，都是高效团队的要素。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 5.2A 与 5.2B 聚焦团队协作：虽然 AP Research 的个人研究是独立完成的，但课程中的团队活动、同伴互评与专家顾问网络都需要协作能力。学生要先了解并传达自己的优势与挑战，才能在团队中找准角色。高效的团队围绕明确任务组建，通过低风险的破冰与模拟逐步磨合；要尊重社会文化背景、才能与技能的差异，把多样性转化为资源而非摩擦。</p>
+<p>在冲突处理上，有效的团队依靠人际沟通、共识建立、协商与冲突解决，而非回避或压制分歧；在线协作工具的使用也被官方明确列为要素。在 Academic Paper 的致谢或反思部分，学生可说明专家顾问与同伴的贡献；在 Presentation 中，若以团队形式呈现，则要考虑分工与衔接。易混点：把「团队协作」等同于「分工了事」——高质量的协作要求真正的观点碰撞与相互建设。这一单元的能力也呼应推理过程中的 Connecting：在多元角色与视角间建立联系。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>自我认知：向团队传达优势与挑战</code></div>
+<div>· <code>团队建设：低风险活动 / 围绕任务组建</code></div>
+<div>· <code>冲突解决：沟通 / 共识 / 协商</code></div>
+<div>· <code>在线协作工具的运用</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">主题 5.3</span><h3>Reflection Increases Learning and Self-Awareness <span class="cn">/ 反思促进学习与自我觉察</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.3A, 5.3B, 5.3C</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>通过反思与修订促进学习、自我觉察与个人成长，并思考研究的更大意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>反思是探究中持续且递归的过程，常带来理解的改变；可采用日志、自我提问、绘图与引导式沉思等策略。</li>
+<li>学习需要「思考与再思考、设想与修订、写作与重写」的迭代过程。</li>
+<li>反思应关注协作经历对群体与个人贡献的影响，以及行动与假设是否有助于任务达成。</li>
+<li>反思性学者会探索研究的未来方向，并承认研究对自身与他人理解、乃至学者身份的转变性影响。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 5.3A 至 5.3C 把反思确立为贯穿全年的核心习惯。官方把反思描述为「持续且递归」的过程：研究不是线性推进，而是不断回头修正问题、方法与理解。具体策略包括研究日志、自我提问、绘图与引导式沉思。学习发生在「思考与再思考、设想与修订、写作与重写」的迭代中——这也解释了为什么 Academic Paper 需要多轮修改。学生还要对所选方法、采集与分析过程背后的理由保持自觉。</p>
+<p>反思不仅针对个人的写作与思维，也针对协作经历：要诚实评估自己的行动与假设是帮助还是阻碍了团队任务的达成。更高层次上，反思性学者会思考研究的未来方向，并承认这项探究如何转变了自己的理解、身份与作为学者的自我认知。在全年过程与反思档案中，学生记录反馈、存储成果、写下洞见；在 Oral Defense 中，评委常问「回头看你会怎么做」「研究如何改变了你」。能给出具体而真诚的反思，是成熟研究者的标志。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>反思策略：研究日志 / 自我提问 / 引导式沉思</code></div>
+<div>· <code>迭代过程：思考与再思考 / 设想与修订 / 写作与重写</code></div>
+<div>· <code>协作反思：行动与假设对团队的影响</code></div>
+<div>· <code>走向未来：研究的意义、局限与自我成长</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">主题 5.4</span><h3>Scholars Perform and Present within a Larger Community <span class="cn">/ 学者在更大共同体中展示作品</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 LO / LEARNING OBJECTIVE</span>LO <code>5.4A, 5.4B</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>通过同行评审给予并接收建设性反馈，在学术共同体的互动中精进研究与作品。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Enduring Understanding</h4>
+<ul class="tight">
+<li>同行评审应基于与作品阶段相适应、明确界定的准则与标准。</li>
+<li>给予同伴建设性、切中阶段的反馈，是学术共同体的重要责任。</li>
+<li>接收并认真考虑他人对自己作品的回应，是提升批判眼光与作品质量的有效途径。</li>
+<li>积极参与并主动寻求反馈的学者共同体，能更有效地产出、呈现与表演成果。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LO 5.4A 与 5.4B 把研究放入「更大的学术共同体」：学者通过同行评审给予和接收反馈。有效的同行评审不是随意的「喜欢/不喜欢」，而是依据明确界定的准则——且这些准则要与项目所处阶段相适应：草稿阶段重结构与论点，定稿阶段重措辞与规范。学生既要学会给出具体、可操作且友善的建设性反馈，也要学会接收反馈、批判性地取舍，并据此修订。</p>
+<p>这一能力直接服务于 Academic Paper 的多轮打磨：从 proposal 到初稿、从同伴反馈到专家顾问意见，每一次修改都在提升作品的严谨度。官方强调，主动寻求并提供反馈的共同体，其成员能更有地产出与呈现成果。在 Oral Defense 的准备中，模拟答辩与同伴提问能帮助发现论证的薄弱环节。易混点：把同行评审当成「互相打分」——它的真正价值在于通过视角交换来强化批判眼光与作品本身，呼应推理过程中的 Connecting 与 Defending。</p>
+</div>
+<div class="figure"><b>关键方法与实践 / Key Methods &amp; Practices</b>
+<div>· <code>同行评审准则：明确标准 + 匹配项目阶段</code></div>
+<div>· <code>给予反馈：具体 / 可操作 / 建设性</code></div>
+<div>· <code>接收反馈：批判性取舍 + 据此修订</code></div>
+<div>· <code>学术共同体：主动寻求与提供反馈</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Big Idea 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>presentation</b></td><td>展示</td><td>向受众口头传达研究问题、方法与结论的环节，总计 15–20 分钟。</td></tr>
+<tr><td class="en"><b>oral defense</b></td><td>口头答辩</td><td>由三位评审提问三到四个，学生当场为研究设计与结论辩护的环节。</td></tr>
+<tr><td class="en"><b>academic paper</b></td><td>学术报告</td><td>4,000–5,000 词、由 College Board 评分、占最终分数 75% 的核心成果。</td></tr>
+<tr><td class="en"><b>performance task</b></td><td>表现性任务</td><td>贯穿课程、计入最终 AP 分数的真实任务，此处指学术报告加展示与答辩。</td></tr>
+<tr><td class="en"><b>coherence</b></td><td>连贯性</td><td>论证各要素与观点逻辑流畅衔接、过渡自然的品质。</td></tr>
+<tr><td class="en"><b>delivery</b></td><td>表达技巧</td><td>音量、语速、动作、眼神等口头与肢体表达手段，用于吸引受众。</td></tr>
+<tr><td class="en"><b>audience</b></td><td>受众</td><td>论证所面向的读者或听众，须据其调整语言与媒介。</td></tr>
+<tr><td class="en"><b>peer review</b></td><td>同行评审</td><td>同伴依据准则相互提供建设性反馈的过程。</td></tr>
+<tr><td class="en"><b>reflection</b></td><td>反思</td><td>对自身思维、写作与成长持续回顾、以促进学习与自我觉察的过程。</td></tr>
+<tr><td class="en"><b>process and reflection portfolio</b></td><td>过程与反思档案</td><td>全年记录反馈、存储成果并写下洞见的档案，体现学习轨迹。</td></tr>
+<tr><td class="en"><b>transferable skills</b></td><td>可迁移技能</td><td>课程结束后仍能应用于新情境的高层理解、知识与技能。</td></tr>
+<tr><td class="en"><b>collaboration</b></td><td>协作</td><td>借助团队成员、专家与教师的多元优势共同完成复杂任务。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方《AP Research Course and Exam Description》（V.1）的框架组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. 主题英文名为依据官方 EU 首句补全或概括。</strong>research_units_meta.json 中多数主题的英文字段仅为官方 Enduring Understanding 的开头残句（如「Personal interest and」「Authors choose evidence」），本册据 research.txt 中 EU 原文补全文意，或概括为准确的英文主题名；若与官方措辞有出入，请以 CED 原文为准。<br><br>
+<strong>2. 5 大 Big Idea 无官方数字权重。</strong>AP Research 没有选择题考试，官方未给各 Big Idea 标注百分比权重；本册「官方权重」与「建议课时」栏统一记为「—」。最终分数仅由 Performance Task 的两个组成部分决定：Academic Paper 75%、Presentation and Oral Defense 25%。<br><br>
+<strong>3. Performance Task 详细评分细则与评分表未逐条收录。</strong>Academic Paper 与 Presentation and Oral Defense 的 Scoring Guidelines / rubric 各维度与分值描述未逐条照搬；本册仅按官方 Assessment Overview 表格录入组成部分、评分方式与权重，以及学术报告的必备要素清单。<br><br>
+<strong>4. 官方可迁移技能完整矩阵未全文双列。</strong>Reasoning Processes（Situating / Choosing / Defending / Connecting）与 5 项 Transferable Skills（Produce Scholarly Work / Employ Research Practices / Analyze Sources and Evidence / Understand Context and Perspective / Communicate）的交叉矩阵及其 Proficiencies 代码（ESA、SUE、RED、UAA、ESE、UAC、ENA、APC、REF）仅作归纳性介绍，未逐格双列全文。<br><br>
+<strong>5. 样题与示范文本未收录。</strong>CED 附录中的 Sample Performance Tasks、学生范例、Inquiry Proposal Form 模板、Oral Defense Questions 示例及评分样例未纳入本册。<br><br>
+<strong>6. EK 未逐条双列。</strong>「核心知识」与「详解拓展」是依据官方 LO 与 Essential Knowledge 内容所作的中文教学性归纳，并非官方逐句翻译；官方 EK 常含多个子项与限定条件，本册未逐条照搬，故「ek」栏统一留空。<br><br>
+<strong>7. 中文译名为教学性译法。</strong>所有 Big Idea、主题与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>8. 版本与来源说明。</strong>本册依据用户提供的《AP Research Course and Exam Description》（© 2024，V.1）整理；未包含官方教师用书、历年真题与评分员培训材料。具体截止日期（如 4 月 30 日提交、5 月 10 日教师确认）以当年度官方日历为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Research · 依据 College Board《AP® Research Course and Exam Description》（V.1）整理</footer>
+</body>
+</html>

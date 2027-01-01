@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 生物公式与核心概念详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Biology · 2026 考试公式表逐条详解与核心术语中英对照</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Biology Equations and Formulas / 2026 Exam Reference Information》（© 2025 College Board，共 3 页）整理<br>6 个板块 · 23 个公式条目 · 考试随卷发放的参考信息表</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">公式表使用说明</a><a href="#practice">公式运用能力</a></div>
+<div class="grp"><a href="#u1"><b>板块 1</b> 统计分析与概率</a>
+<a class="sub" href="#t1-1-1">1.1 样本平均值</a>
+<a class="sub" href="#t1-1-2">1.2 样本标准差</a>
+<a class="sub" href="#t1-1-3">1.3 均值标准误</a>
+<a class="sub" href="#t1-1-4">1.4 卡方检验</a>
+<a class="sub" href="#t1-1-5">1.5 卡方临界值表与自由度</a>
+<a class="sub" href="#t1-1-6">1.6 众数、中位数、平均值与极差</a>
+</div>
+<div class="grp"><a href="#u2"><b>板块 2</b> 概率定律与哈代–温伯格方程</a>
+<a class="sub" href="#t2-2-1">2.1 概率定律（互斥与独立）</a>
+<a class="sub" href="#t2-2-2">2.2 哈代–温伯格方程</a>
+</div>
+<div class="grp"><a href="#u3"><b>板块 3</b> 速率与增长</a>
+<a class="sub" href="#t3-3-1">3.1 变化率</a>
+<a class="sub" href="#t3-3-2">3.2 种群增长（出生–死亡）</a>
+<a class="sub" href="#t3-3-3">3.3 指数增长</a>
+<a class="sub" href="#t3-3-4">3.4 逻辑斯谛增长</a>
+<a class="sub" href="#t3-3-5">3.5 辛普森多样性指数</a>
+</div>
+<div class="grp"><a href="#u4"><b>板块 4</b> 水势</a>
+<a class="sub" href="#t4-4-1">4.1 水势及其分解</a>
+<a class="sub" href="#t4-4-2">4.2 溶液的溶质势</a>
+</div>
+<div class="grp"><a href="#u5"><b>板块 5</b> 表面积与体积</a>
+<a class="sub" href="#t5-5-1">5.1 球体</a>
+<a class="sub" href="#t5-5-2">5.2 长方体</a>
+<a class="sub" href="#t5-5-3">5.3 圆柱体</a>
+<a class="sub" href="#t5-5-4">5.4 立方体</a>
+</div>
+<div class="grp"><a href="#u6"><b>板块 6</b> 符号、公制前缀与常数</a>
+<a class="sub" href="#t6-6-1">6.1 统计量符号</a>
+<a class="sub" href="#t6-6-2">6.2 公制前缀</a>
+<a class="sub" href="#t6-6-3">6.3 增长与水势符号</a>
+<a class="sub" href="#t6-6-4">6.4 表面积与体积符号</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 公式表速览与使用说明</h2>
+<div class="card">
+<b>重要范围说明：</b>本次提供的附件是 <strong>《AP® Biology Equations and Formulas / 2026 Exam Reference Information》</strong>，即考试时<strong>随卷发放给考生的公式与常数参考表</strong>（共 3 页，© 2025 College Board），<strong>不是</strong>完整的《AP Biology Course and Exam Description》（CED）。因此本手册<strong>不提供</strong> AP Biology 的官方 8 个单元、Topic 编号、Learning Objectives 或 Essential Knowledge 的逐章详解——那些内容必须依据完整 CED，本手册不以公式表臆造课程框架。<br><br>
+本手册做的是另一件同样有用的事：把这份 3 页公式表<strong>逐条拆开讲透</strong>。每个条目给出官方英文名称、中文译名、公式在表中的位置与所属栏目、官方公式原式、每个符号的含义与单位、适用条件、生物学背景、典型计算与常见错误。全部公式已对照 PDF 原页图像逐条抄录核对（含卡方临界值表 16 个数值、公制前缀 9 档、四类几何体的表面积与体积共 8 个公式）。<br><br>
+公式表按官方栏目分为六大板块：<strong>Statistical Analysis and Probability</strong>（统计分析与概率）、<strong>Laws of Probability / Hardy–Weinberg</strong>（概率定律与哈代–温伯格）、<strong>Rate and Growth</strong>（速率与增长）、<strong>Water Potential</strong>（水势）、<strong>Surface Area and Volume</strong>（表面积与体积）、以及散落各页的<strong>符号与公制前缀</strong>。为沿用「逐章详解」系列的阅读体例，本文把它们组织为 6 个「板块」、23 个「公式条目」，但请注意：<strong>板块编号与条目编号是本手册自编的导读编号，不是 College Board 官方 Unit/Topic 编号</strong>。<br><br>
+<b>原表使用规则（PDF 原文）：</b>“You may use any blank space in this booklet for scratch work during the exam. Proctors should collect this reference information at the conclusion of the exam.” —— 考生可在空白处演算，考试结束时由监考人员收回。
+</div>
+<h2 class="sec" id="exam">二、公式表性质与使用说明</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>文件性质 / Document</td><td>《AP Biology Equations and Formulas / 2026 Exam Reference Information》，考试随卷发放的参考信息表，共 3 页（封面＋2 页公式），© 2025 College Board。</td></tr>
+<tr><td>首页提示 / Note</td><td>可在 booklet 任意空白处演算（scratch work）；考试结束时监考人员收回本表。此为该 PDF 原文可验证信息。</td></tr>
+<tr><td>第 1 页栏目</td><td>Statistical Analysis and Probability（Mean、Standard Deviation、Standard Error of the Mean、Chi-Square、Chi-Square Table）；Laws of Probability；Hardy–Weinberg Equations；右侧符号定义与 Metric Prefixes；下方 Mode / Median / Mean / Range 四条文字定义。</td></tr>
+<tr><td>第 2 页栏目</td><td>Rate and Growth（Rate、Population Growth、Exponential Growth、Logistic Growth、Simpson's Diversity Index）；Water Potential（含 Ψs = −iCRT）；Surface Area and Volume（球、长方体、圆柱、立方体共 8 个公式）及右侧符号定义。</td></tr>
+<tr><td>表中给出的常数</td><td>压力常数 <code>R = 0.0831 liter bars/mole K</code>；蔗糖的电离常数 <code>i = 1.0</code>（蔗糖在水中不电离）；开尔文温度 <code>T = °C + 273</code>。</td></tr>
+<tr><td>表中未给出 / Not in Sheet</td><td>未给出 AP Biology 的单元结构、概念清单、实验方法细则、考试时间与题量；也未给出标准差以外的置信区间公式、t 检验等。本手册不从该 PDF 推断这些内容。</td></tr>
+<tr><td>考试结构 / Exam Format</td><td><strong>本 PDF 不含考试结构信息</strong>。AP Biology 的题量、时长与分值以 College Board 官方 CED / AP Central 公布为准；为避免臆造，本手册不填写具体数字。</td></tr>
+<tr><td>与其他四册的关系</td><td>同批交付的物理 C 力学、物理 C 电磁学、物理 1、化学四册依据完整 CED，含官方 Unit/Topic/LO/EK 与考试权重；本册因源文件性质不同，体例保持视觉一致而内容范围更窄，已在「范围说明与缺口」中逐项标记。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">公式表板块划分 / Sections of the Reference Sheet</h3>
+<div class="tbl-scroll"><table><thead><tr><th>板块 Section</th><th>官方栏目 (EN)</th><th>中文名称</th><th>覆盖内容</th><th>公式表位置</th></tr></thead><tbody>
+<tr><td>板块 1</td><td class="en">Statistical Analysis and Probability</td><td><b>统计分析与概率</b></td><td>6 个统计量与检验公式</td><td>第 1 页左上栏</td></tr>
+<tr><td>板块 2</td><td class="en">Laws of Probability and Hardy–Weinberg Equations</td><td><b>概率定律与哈代–温伯格方程</b></td><td>2 条概率定律 + 2 个群体遗传方程</td><td>第 1 页左下栏</td></tr>
+<tr><td>板块 3</td><td class="en">Rate and Growth</td><td><b>速率与增长</b></td><td>5 个增长与多样性公式</td><td>第 2 页左上栏</td></tr>
+<tr><td>板块 4</td><td class="en">Water Potential</td><td><b>水势</b></td><td>2 个水势公式 + 常数与符号定义</td><td>第 2 页右上栏</td></tr>
+<tr><td>板块 5</td><td class="en">Surface Area and Volume</td><td><b>表面积与体积</b></td><td>4 类几何体共 8 个公式</td><td>第 2 页下半栏</td></tr>
+<tr><td>板块 6</td><td class="en">Symbols, Metric Prefixes and Constants</td><td><b>符号、公制前缀与常数</b></td><td>4 组符号体系与 9 档前缀</td><td>第 1–2 页右侧栏</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、公式运用能力 / How These Formulas Are Used</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>能力（中）</th><th>Capability (EN)</th><th>在公式表中的体现</th></tr></thead><tbody>
+<tr><td><b>选择与代入公式</b></td><td class="en">Selecting and Applying a Formula</td><td>由题目情境判断该用 χ² 检验、Hardy–Weinberg、水势还是表面积/体积公式；确认符号含义与单位后代入。</td></tr>
+<tr><td><b>统计检验与显著性判断</b></td><td class="en">Statistical Tests and Significance</td><td>由观测值 o 与期望值 e 计算 χ²，按自由度查临界值表，在 p = 0.05 或 p = 0.01 水平判断是否拒绝原假设。</td></tr>
+<tr><td><b>单位换算与数量级</b></td><td class="en">Units and Metric Prefixes</td><td>使用公制前缀（giga 到 pico，10⁹ 到 10⁻¹²）在升、米、摩尔、克之间换算；温度由 °C 转为 K。</td></tr>
+<tr><td><b>用模型解释生物现象</b></td><td class="en">Using Models to Explain Phenomena</td><td>把指数/逻辑斯谛增长、水势、表面积体积比等数学模型与种群、渗透、细胞大小限制等生物学机制对应起来。</td></tr>
+<tr><td><b>定量比较与估算</b></td><td class="en">Quantitative Comparison and Estimation</td><td>比较不同形状或尺寸的表面积、体积与 SA/V，估算种群增长速率与多样性指数，并对结果作合理性判断。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐板块逐公式详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">SECTION 1 · 6 个统计量与检验公式</span>
+<h2>Statistical Analysis and Probability<span class="cn">统计分析与概率</span></h2>
+<p class="unit-meta">公式表位置 第 1 页左上栏 · 官方栏目 6 个统计量与检验公式 · 共 6 个条目</p>
+<p class="unit-intro">本板块是 AP Biology 实验与数据分析题的定量核心：描述一组数据的集中趋势与离散程度（平均值、标准差、标准误），再用卡方检验判断观测结果与理论期望的偏离是否显著。官方表格同时给出卡方临界值表与自由度的定义，以及 Mode / Median / Mean / Range 四条文字定义。理解「标准差描述数据分散、标准误描述均值的不确定性」是这一板块最关键的分野。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Mean</td><td>样本平均值</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Standard Deviation</td><td>样本标准差</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Standard Error of the Mean</td><td>均值标准误</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Chi-Square</td><td>卡方检验</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Chi-Square Table and Degrees of Freedom</td><td>卡方临界值表与自由度</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Mode, Median, Mean, Range</td><td>众数、中位数、平均值与极差</td><td><code>p.1</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">公式 1.1</span><h3>Mean <span class="cn">/ 样本平均值</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由一组样本观测值求算术平均，作为集中趋势的度量，并作为标准差与标准误计算的基准。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>x̄ = (1/n) Σᵢ₌₁ⁿ xᵢ</code>，即所有数据点之和除以样本量。</li>
+<li>表内符号定义：<code>x̄</code> = sample mean（样本平均值）；<code>n</code> = sample size（样本量）。</li>
+<li>表下方文字定义：<code>Mean = sum of all data points divided by number of data points</code>。</li>
+<li>平均值受极端值（离群点）影响大，偏态分布时应结合中位数解读。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>在 AP Biology 中，平均值几乎从不单独出现：它先用于计算标准差（每个数据点与 x̄ 的偏差），再由标准差导出标准误。实验题常给两组数据（如对照组与处理组的植株高度），要求先分别求 x̄ 与 s，再判断差异，因此务必保留足够有效数字、不要提前四舍五入。</p>
+<p>注意 x̄ 是<strong>样本</strong>统计量，用于估计总体均值；官方表中把 s 明确定义为「the sample-based estimate of the standard deviation of the population」，即样本标准差是对总体标准差的估计，这一措辞在解释误差棒（error bar）时经常会用到。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>x̄ = (1/n) Σᵢ₌₁ⁿ xᵢ</code></div>
+<div>· <code>Mean = sum of all data points / number of data points</code></div>
+</div>
+<div class="note"><b>要点提示：</b>Σ（sigma）在表中定义为 “sum of all”，即对其后各项求和；求和上下标 i = 1 到 n。</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">公式 1.2</span><h3>Standard Deviation <span class="cn">/ 样本标准差</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>量化一组数据围绕样本平均值的离散程度，用于绘制误差棒与比较组间变异。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>s = √[ Σ(xᵢ − x̄)² / (n − 1) ]</code>。</li>
+<li>分母用 <code>n − 1</code>（贝塞尔校正），因为用的是样本平均值 x̄ 而非总体真值。</li>
+<li>表内符号：<code>s</code> = sample standard deviation，即总体标准差的样本估计值。</li>
+<li>先求各偏差、平方、求和、除以 n−1、最后开平方；s 与原始数据同单位。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>平方的作用有三：消除正负抵消、放大较大偏差、使结果可导且便于后续统计推导。s 越大说明数据越分散、实验重复性越差；s 接近 0 说明各次测量高度一致。</p>
+<p>常见错误：把分母写成 n（那是总体标准差的表述）、忘记开平方、或把偏差平方和直接当作方差。AP 答题中若画误差棒，需说明用的是 ±s 还是 ±SE（见 1.3），两者含义不同不可混用。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>s = √[ Σ(xᵢ − x̄)² / (n − 1) ]</code></div>
+</div>
+<div class="note"><b>要点提示：</b>官方表中 s 的完整措辞为 “sample standard deviation (i.e., the sample-based estimate of the standard deviation of the population)”。</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">公式 1.3</span><h3>Standard Error of the Mean <span class="cn">/ 均值标准误</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>衡量样本平均值对总体均值估计的不确定度，随样本量增大而减小。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>SE_x̄ = s / √n</code>。</li>
+<li>SE 描述的是<strong>平均值</strong>的波动，不是单个数据点的波动；恒有 SE ≤ s。</li>
+<li>样本量 n 增大到 4 倍，SE 减半，这解释了重复实验能提高结论可靠度。</li>
+<li>常用于误差棒与「均值 ± 2 SE」的近似 95% 置信区间判断。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>区分 s 与 SE 是本板块最高频的考点：s 回答「数据有多散」，SE 回答「我们对平均值有多确定」。若题目问「两组均值是否有显著差异」，看 SE 误差棒是否重叠更贴切；若问「哪组数据更一致」，则看 s。</p>
+<p>实验设计题常要求说明「增加样本量 n」的效果：由 SE = s/√n 可直接推出标准误下降、误差棒变窄、统计结论更稳健，但 s 本身（反映真实生物变异）不会因 n 增大而系统性变小。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>SE_x̄ = s / √n</code></div>
+<div>· <code>近似 95% 区间：x̄ ± 2 SE（本手册补充，非官方表内公式）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">公式 1.4</span><h3>Chi-Square <span class="cn">/ 卡方检验</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>检验观测频数与理论期望频数的偏离是否超出随机波动可解释的范围。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>χ² = Σ (o − e)² / e</code>，对所有类别求和。</li>
+<li>表内符号：<code>o</code> = observed results（观测结果）；<code>e</code> = expected results（期望结果）；<code>Σ</code> = sum of all。</li>
+<li>每项先求偏差、平方、再除以期望值 e（标准化，使各类别可比）；χ² 恒非负。</li>
+<li>χ² 越大表示观测与期望偏离越大；须与临界值表比较才能下结论。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>遗传学中最典型：孟德尔 3:1 或 9:3:3:1 分离比是否为真。做法是先由总数与理论比例算出各类 e，代入求 χ²，再用自由度查表；若计算值小于 p = 0.05 的临界值，则<strong>不能拒绝</strong>原假设（观察偏差可由随机抽样解释），注意这与「证明假设成立」措辞不同。</p>
+<p>使用条件：数据必须是<strong>频数/计数</strong>而非百分比或连续测量值；各类别期望频数不宜过小；类别互斥且穷尽。常见错误是用百分比代入 o、把 (o−e) 未平方直接求和、或忘记对每个类别分别除以 e。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>χ² = Σ (o − e)² / e</code></div>
+</div>
+<div class="note"><b>要点提示：</b>官方表中公式写作 χ² = Σ (o−e)²/e；卡方检验为拟合优度检验（goodness-of-fit），原假设通常是「观测符合理论比例」。</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">公式 1.5</span><h3>Chi-Square Table and Degrees of Freedom <span class="cn">/ 卡方临界值表与自由度</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>按自由度查 p = 0.05 与 p = 0.01 的临界值，作出统计显著性判断。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方定义：<code>Degrees of freedom are equal to the number of distinct possible outcomes minus one</code>，即 df = 类别数 − 1。</li>
+<li>p = 0.05 行（df 1–8）：3.84、5.99、7.81、9.49、11.07、12.59、14.07、15.51。</li>
+<li>p = 0.01 行（df 1–8）：6.63、9.21、11.34、13.28、15.09、16.81、18.48、20.09。</li>
+<li>判定：χ² 计算值大于某行临界值 ⇒ 在该显著性水平拒绝原假设。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>自由度为何要减一？因为各类别频数之和固定为样本总数，知道其中 k−1 类后最后一类被唯一确定，故独立信息只有 k−1 条。例如三种表型（df = 2）时查 p = 0.05 列得临界值 5.99。</p>
+<p>答题规范：需写明 df、查得的临界值、比较结果、以及用生物学语言表述的结论（如「观察值与 9:3:3:1 期望的偏差不显著，数据符合独立分配」）。表中只给 df 1–8 与两个 p 水平，超出范围需查完整统计表——本手册不 extrapolate。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>df = (number of distinct possible outcomes) − 1</code></div>
+<div>· <code>p=0.05: 3.84 / 5.99 / 7.81 / 9.49 / 11.07 / 12.59 / 14.07 / 15.51（df 1–8）</code></div>
+<div>· <code>p=0.01: 6.63 / 9.21 / 11.34 / 13.28 / 15.09 / 16.81 / 18.48 / 20.09（df 1–8）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">公式 1.6</span><h3>Mode, Median, Mean, Range <span class="cn">/ 众数、中位数、平均值与极差</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Statistical Analysis and Probability（下方文字定义）</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>按官方四条文字定义描述数据的集中趋势与跨度，判断是否存在偏态或离群值。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li><code>Mode = value that occurs most frequently in a data set</code>（众数：出现最频繁的值）。</li>
+<li><code>Median = middle value that separates the greater and lesser halves of a data set</code>（中位数：把数据分为较大与较小两半的中间值）。</li>
+<li><code>Mean = sum of all data points divided by number of data points</code>（平均值：总和除以个数，与 1.1 一致）。</li>
+<li><code>Range = value obtained by subtracting the smallest observation (sample minimum) from the greatest (sample maximum)</code>（极差：最大值减最小值）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>这四条是官方表中<strong>唯一以纯文字给出、没有数学式</strong>的定义，正因为它们最基础。中位数对离群值稳健，平均值会被引向长尾；若平均值明显大于中位数，提示右偏分布，生物学上可能是少数个体异常高大或测量污染。</p>
+<p>极差只用了两个端点，对离群点极为敏感，因此官方另给标准差 s（1.2）作为更稳健的离散度度量。实验题若要求「描述数据分布」，最好同时给出中心（mean/median）与散布（s/range），并说明样本量 n。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>Mode = 出现最频繁的值</code></div>
+<div>· <code>Median = 排序后的中间值</code></div>
+<div>· <code>Range = sample maximum − sample minimum</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>sample mean</b></td><td>样本平均值</td><td>x̄ = (1/n)Σxᵢ，集中趋势的度量。</td></tr>
+<tr><td class="en"><b>sample size</b></td><td>样本量</td><td>n，观测值个数；决定 SE 与 df。</td></tr>
+<tr><td class="en"><b>standard deviation</b></td><td>标准差</td><td>s = √[Σ(xᵢ−x̄)²/(n−1)]，数据离散程度。</td></tr>
+<tr><td class="en"><b>standard error of the mean</b></td><td>均值标准误</td><td>SE = s/√n，平均值的不确定度。</td></tr>
+<tr><td class="en"><b>chi-square</b></td><td>卡方</td><td>χ² = Σ(o−e)²/e，拟合优度检验统计量。</td></tr>
+<tr><td class="en"><b>observed results</b></td><td>观测结果</td><td>o，实验实际计数。</td></tr>
+<tr><td class="en"><b>expected results</b></td><td>期望结果</td><td>e，按理论比例算出的计数。</td></tr>
+<tr><td class="en"><b>degrees of freedom</b></td><td>自由度</td><td>不同可能结果数减一；用于查卡方表。</td></tr>
+<tr><td class="en"><b>p value</b></td><td>p 值 / 显著性水平</td><td>表中给出 0.05 与 0.01 两档临界值。</td></tr>
+<tr><td class="en"><b>null hypothesis</b></td><td>原假设</td><td>观测与期望无显著偏离；χ² 小于临界值时不能拒绝。</td></tr>
+<tr><td class="en"><b>mode / median / range</b></td><td>众数／中位数／极差</td><td>官方以文字定义的三项描述统计量。</td></tr>
+<tr><td class="en"><b>sum of all</b></td><td>求和</td><td>Σ，表中对 Σ 的官方文字定义。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">SECTION 2 · 2 条概率定律 + 2 个群体遗传方程</span>
+<h2>Laws of Probability and Hardy–Weinberg Equations<span class="cn">概率定律与哈代–温伯格方程</span></h2>
+<p class="unit-meta">公式表位置 第 1 页左下栏 · 官方栏目 2 条概率定律 + 2 个群体遗传方程 · 共 2 个条目</p>
+<p class="unit-intro">本板块由两部分组成，共同支撑 AP Biology 的遗传概率计算：一是互斥事件与独立事件的概率加法/乘法法则（用于杂交后代、系谱与多事件组合），二是哈代–温伯格平衡（用于由等位基因频率推算基因型频率、判断种群是否进化）。官方把两者并列放在第 1 页左下栏，是考试中最高频的定量工具之一。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Laws of Probability</td><td>概率定律（互斥与独立）</td><td><code>p.1</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Hardy–Weinberg Equations</td><td>哈代–温伯格方程</td><td><code>p.1</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">公式 2.1</span><h3>Laws of Probability <span class="cn">/ 概率定律（互斥与独立）</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Laws of Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>按事件关系选择加法或乘法法则，计算组合事件的概率。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方：<code>If A and B are mutually exclusive, then: P(A or B) = P(A) + P(B)</code>（互斥事件用加法）。</li>
+<li>官方：<code>If A and B are independent, then: P(A and B) = P(A) × P(B)</code>（独立事件用乘法）。</li>
+<li>互斥指两事件不能同时发生；独立指一事件发生不影响另一事件的概率。</li>
+<li>两者不可混淆：互斥事件（若概率均非零）必然不独立。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>遗传学典型用法：抛硬币式的两次独立受精、两对独立分配基因的联合基因型概率用乘法（如 Aa × Aa 后代为 aa 的概率 1/4，两独立位点同时为隐性则 1/4 × 1/4 = 1/16）；而「后代为 AA 或 Aa」这类互斥结果用加法（1/4 + 1/2 = 3/4）。</p>
+<p>常见错误：对不互斥的事件直接相加（会重复计算交集），或对不独立的事件直接相乘（如连锁基因、不放回抽样）。判断是否独立应先看生物学机制——是否位于不同染色体、是否随机结合、是否无放回。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>互斥：P(A or B) = P(A) + P(B)</code></div>
+<div>· <code>独立：P(A and B) = P(A) × P(B)</code></div>
+</div>
+<div class="note"><b>要点提示：</b>官方原文中的 “P( B)” 与 “P( A)” 括号内空格为排版，不影响含义。</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">公式 2.2</span><h3>Hardy–Weinberg Equations <span class="cn">/ 哈代–温伯格方程</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1</code> · 栏目 <code>Hardy–Weinberg Equations</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由等位基因频率推算基因型频率，或由隐性表型频率反推携带者比例，并判断种群是否处于平衡。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方两式：<code>p² + 2pq + q² = 1</code> 与 <code>p + q = 1</code>。</li>
+<li>表内定义：<code>p</code> = frequency of allele 1 in a population；<code>q</code> = frequency of allele 2 in a population。</li>
+<li>三项依次对应纯合子 1（p²）、杂合子（2pq）、纯合子 2（q²）的频率；这是 (p+q)² 的展开。</li>
+<li>平衡成立需满足：无选择、无突变、无迁移、随机交配、种群足够大。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>最常考的解题路径：题目给隐性表型（aa）频率，即 q²；开平方得 q，由 p = 1 − q 得 p，再算携带者 2pq 与显性纯合 p²。例如隐性表型占 9% ⇒ q = 0.3、p = 0.7、2pq = 0.42。注意：不能把隐性表型频率直接当作 q。</p>
+<p>若观测基因型频率与 p²:2pq:q² 显著不符，可用 1.4 的卡方检验判断偏离是否显著，进而推断是否存在自然选择、非随机交配、迁移或遗传漂变——这正是把板块 1 与板块 2 串起来的经典 FRQ 结构。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>p² + 2pq + q² = 1</code></div>
+<div>· <code>p + q = 1</code></div>
+<div>· <code>由隐性表型频率 f 出发：q = √f，p = 1 − q，携带者 = 2pq</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>mutually exclusive events</b></td><td>互斥事件</td><td>不能同时发生；P(A or B) = P(A)+P(B)。</td></tr>
+<tr><td class="en"><b>independent events</b></td><td>独立事件</td><td>互不影响；P(A and B) = P(A)×P(B)。</td></tr>
+<tr><td class="en"><b>probability</b></td><td>概率</td><td>事件发生可能性，取值 0 到 1。</td></tr>
+<tr><td class="en"><b>Hardy–Weinberg equilibrium</b></td><td>哈代–温伯格平衡</td><td>等位基因频率代代不变的理想状态。</td></tr>
+<tr><td class="en"><b>allele frequency</b></td><td>等位基因频率</td><td>p 与 q，某等位基因在基因库中的占比。</td></tr>
+<tr><td class="en"><b>genotype frequency</b></td><td>基因型频率</td><td>p²、2pq、q²，三种基因型的占比。</td></tr>
+<tr><td class="en"><b>heterozygote / carrier</b></td><td>杂合子／携带者</td><td>频率 2pq，表型正常但携带隐性等位基因。</td></tr>
+<tr><td class="en"><b>population</b></td><td>种群</td><td>同一区域同种个体集合，公式中 p、q 的定义域。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">SECTION 3 · 5 个增长与多样性公式</span>
+<h2>Rate and Growth<span class="cn">速率与增长</span></h2>
+<p class="unit-meta">公式表位置 第 2 页左上栏 · 官方栏目 5 个增长与多样性公式 · 共 5 个条目</p>
+<p class="unit-intro">本板块用微分式描述生态学中的「变化」：从最一般的 dY/dt，到种群的出生–死亡平衡（dN/dt = B − D）、无限制的指数增长、受环境容纳量 K 限制的逻辑斯谛增长，以及衡量群落物种多样性的辛普森指数。官方同时给出 dY、dt、dN、B、D、N、K、r_max、n 等符号的文字定义与 Simpson 指数的两个计数含义。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Rate</td><td>变化率</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Population Growth</td><td>种群增长（出生–死亡）</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Exponential Growth</td><td>指数增长</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Logistic Growth</td><td>逻辑斯谛增长</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Simpson's Diversity Index</td><td>辛普森多样性指数</td><td><code>p.2</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">公式 3.1</span><h3>Rate <span class="cn">/ 变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Rate and Growth</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>用 dY/dt 表示某量随时间的变化速率，作为后续增长模型的基本记号。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>dY/dt</code>；这是本板块所有增长公式的通用骨架。</li>
+<li>表内定义：<code>dY</code> = amount of change（变化量）；<code>dt</code> = change in time（时间变化量）。</li>
+<li>dY/dt 为正表示该量增加，为负表示减少，为零表示处于稳态。</li>
+<li>其余四个公式都是把 dY 具体化为 dN（种群数量变化）后的特例。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把 dY/dt 理解为「瞬时斜率」即可：在 Y–t 图上，曲线越陡变化越快。实验题常给出增长曲线要求判断何处速率最大（指数增长在 N 最大处、逻辑斯谛在 N = K/2 处），这类判断不必求导，看图斜率即可。</p>
+<p>注意官方表中这一条<strong>没有等号</strong>，只写了 dY/dt 与两个符号定义；它本身不是待计算的公式，而是记号约定。本手册不额外引入官方未给出的微分方程解法，避免超出公式表范围。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>dY/dt</code></div>
+<div>· <code>dY = amount of change，dt = change in time</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">公式 3.2</span><h3>Population Growth <span class="cn">/ 种群增长（出生–死亡）</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Rate and Growth</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>用出生率与死亡率之差表示种群数量的净变化。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>dN/dt = B − D</code>。</li>
+<li>表内定义：<code>dN</code> = change in population size（种群数量变化）；<code>B</code> = birth rate（出生率）；<code>D</code> = death rate（死亡率）。</li>
+<li>B 大于 D 时种群增长，B 等于 D 时数量稳定（零增长），B 小于 D 时衰退。</li>
+<li>这是最朴素的「收支表」模型，不含资源限制，也不区分密度效应。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>B 与 D 在表中是「率」而非绝对个数，因此单位应为个体数/时间。若考虑迁入 I 与迁出 E，完整收支为 dN/dt = (B + I) − (D + E)，但<strong>官方公式表未给出 I、E 项</strong>，本手册仅作为概念提示，不写入官方公式框。</p>
+<p>该式是后续两个增长模型的基础：指数增长把 B − D 写成与 N 成正比的 r_max N；逻辑斯谛再乘上环境阻力的修正因子 (K − N)/K。三者构成由简到繁的模型链。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>dN/dt = B − D</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">公式 3.3</span><h3>Exponential Growth <span class="cn">/ 指数增长</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Rate and Growth</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>描述资源无限、人均增长率恒定条件下的种群爆发式增长。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>dN/dt = r_max N</code>。</li>
+<li>表内定义：<code>N</code> = population size（种群大小）；<code>r_max</code> = maximum per capita growth rate of population（种群最大人均增长率）。</li>
+<li>增长速率与现有个体数 N 成正比 ⇒ 越多个体、增长越快，曲线呈 J 形。</li>
+<li>K（carrying capacity，环境容纳量）在本栏右侧与 r_max 一同列出，但只用于 3.4 的逻辑斯谛模型。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>指数增长对应理想条件：空间与食物充足、无天敌、无疾病，常见于实验室细菌早期培养、入侵物种刚进入新环境、或灾后种群恢复初期。其关键性质是<strong>翻倍时间恒定</strong>，N 越大绝对增量越大。</p>
+<p>现实种群不可能长期指数增长，因为资源有限；当 N 接近 K 时增长必然放缓，这就引出逻辑斯谛模型。FRQ 常给一条 S 形曲线要求指出「哪一段近似指数增长」（早期低密度段）与「何时增长速率最大」（N = K/2）。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>dN/dt = r_max N</code></div>
+<div>· <code>K = carrying capacity（环境容纳量，用于 3.4）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">公式 3.4</span><h3>Logistic Growth <span class="cn">/ 逻辑斯谛增长</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Rate and Growth</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>在指数增长上加入环境容纳量限制，描述 S 形增长与增长速率的最大值。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>dN/dt = r_max N ( (K − N)/K )</code>。</li>
+<li>修正因子 <code>(K − N)/K</code> 在 N 远小于 K 时接近 1（退化为指数增长），在 N = K 时为 0（增长停止）。</li>
+<li>N 超过 K 时因子为负，种群回落；曲线呈 S 形并渐近趋于 K。</li>
+<li>表内 K = carrying capacity；r_max 定义见 3.3；N = population size。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把修正因子看作「剩余资源比例」最直观：可用资源随 N 增大而线性减少。乘积 <code>N·(K−N)/K</code> 是关于 N 的开口向下抛物线，在 N = K/2 处取最大，因此<strong>种群增长速率在 K/2 时最大</strong>——这是生态学与 FRQ 的高频结论，也是渔业最大可持续产量的理论依据。</p>
+<p>与指数增长的关键差别：逻辑斯谛有人均增长率随密度下降的密度制约（density dependence），源于食物、空间、疾病、捕食等生物与非生物因素。答题时应能指出具体限制因子，而不只写「资源有限」。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>dN/dt = r_max N ((K − N)/K)</code></div>
+<div>· <code>增长速率最大处 N = K/2（本手册由官方公式推导，非表中另列）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">公式 3.5</span><h3>Simpson's Diversity Index <span class="cn">/ 辛普森多样性指数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Rate and Growth</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>用一个 0 到 1 的数值综合衡量群落的物种丰富度与均匀度。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>Diversity Index = 1 − Σ (n/N)²</code>，对所有物种求和。</li>
+<li>表内定义：<code>n</code> = total number of organisms of a particular species（某一物种的个体总数）；<code>N</code> = total number of organisms of all species（所有物种的个体总数）。</li>
+<li>Σ 对每一物种取 (n/N)² 后求和；n/N 即该物种在群落中的相对多度。</li>
+<li>指数越接近 1 表示多样性越高（物种多且分布均匀）；只有一个物种时指数为 0。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>为什么用 1 − Σ(n/N)²？Σ(n/N)² 是「随机抽取两个个体属于同一物种」的概率（辛普森优势度），用 1 减去它就得到「属于不同物种」的概率，即多样性。因此该指数同时受物种数（丰富度）与各物种相对多度（均匀度）影响。</p>
+<p>计算示例：两个群落各有 100 个个体，甲为 25/25/25/25 四物种 ⇒ Σ = 4×(0.25)² = 0.25，指数 0.75；乙为 97/1/1/1 ⇒ Σ ≈ 0.9412，指数约 0.059。物种数相同但均匀度差异被清晰刻画。常见错误是忘记对每个 n/N 平方、或把 n 与 N 弄反。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>Diversity Index = 1 − Σ(n/N)²</code></div>
+<div>· <code>n = 某物种个体数，N = 所有物种个体总数</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>rate</b></td><td>变化率</td><td>dY/dt，某量随时间的瞬时变化。</td></tr>
+<tr><td class="en"><b>population size</b></td><td>种群大小</td><td>N，个体总数。</td></tr>
+<tr><td class="en"><b>birth rate / death rate</b></td><td>出生率／死亡率</td><td>B 与 D，单位时间内的出生/死亡个体数。</td></tr>
+<tr><td class="en"><b>carrying capacity</b></td><td>环境容纳量</td><td>K，环境可长期维持的最大种群大小。</td></tr>
+<tr><td class="en"><b>maximum per capita growth rate</b></td><td>最大人均增长率</td><td>r_max，理想条件下的人均增长能力。</td></tr>
+<tr><td class="en"><b>exponential growth</b></td><td>指数增长</td><td>dN/dt = r_max N，J 形、无限制增长。</td></tr>
+<tr><td class="en"><b>logistic growth</b></td><td>逻辑斯谛增长</td><td>含 (K−N)/K 修正的 S 形增长。</td></tr>
+<tr><td class="en"><b>density dependence</b></td><td>密度制约</td><td>人均增长率随密度上升而下降的机制。</td></tr>
+<tr><td class="en"><b>Simpson's Diversity Index</b></td><td>辛普森多样性指数</td><td>1 − Σ(n/N)²，综合丰富度与均匀度。</td></tr>
+<tr><td class="en"><b>species richness / evenness</b></td><td>物种丰富度／均匀度</td><td>物种数目与各物种个体分布的均衡程度。</td></tr>
+<tr><td class="en"><b>relative abundance</b></td><td>相对多度</td><td>n/N，某物种个体数占总数之比。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">SECTION 4 · 2 个水势公式 + 常数与符号定义</span>
+<h2>Water Potential<span class="cn">水势</span></h2>
+<p class="unit-meta">公式表位置 第 2 页右上栏 · 官方栏目 2 个水势公式 + 常数与符号定义 · 共 2 个条目</p>
+<p class="unit-intro">水势（Ψ）是预测水分跨膜移动方向的统一量：水总是从水势高处流向水势低处。官方给出 Ψ = Ψ_p + Ψ_s 的分解、溶质势公式 Ψ_s = −iCRT，以及一条关键的定性结论：敞口容器中压力势为零，故水势等于溶质势。表中还明确列出 i、C、R、T 的定义与数值，是渗透作用与植物水分关系计算题的全部依据。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Water Potential (Ψ)</td><td>水势及其分解</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">The Solute Potential of a Solution</td><td>溶液的溶质势</td><td><code>p.2</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">公式 4.1</span><h3>Water Potential (Ψ) <span class="cn">/ 水势及其分解</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Water Potential</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>把水势分解为压力势与溶质势，并用其判断水分净移动方向。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>Ψ = Ψ_p + Ψ_s</code>。</li>
+<li>表内定义：<code>Ψ_p</code> = pressure potential（压力势）；<code>Ψ_s</code> = solute potential（溶质势）。</li>
+<li>官方定性结论：<em>The water potential will be equal to the solute potential of a solution in an open container because the pressure potential of the solution in an open container is zero.</em>（敞口容器中 Ψ_p = 0，故 Ψ = Ψ_s。）</li>
+<li>纯水在常压敞口下 Ψ = 0；加入溶质后 Ψ_s 为负，故溶液水势为负值。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>压力势可正可负：植物细胞因细胞壁产生膨压（正），木质部蒸腾牵引下可为负（张力）。溶质势恒为负或零（见 4.2）。因此比较两区域水势时，必须把两项都算上，不能只看浓度。</p>
+<p>典型判断：把细胞放入高浓度（更负 Ψ）溶液，水外流、质壁分离；放入纯水（Ψ = 0），水内流、细胞膨胀直至膨压把 Ψ 提升到与外部相等而达动态平衡。FRQ 常要求写出「水从较高 Ψ 流向较低 Ψ」并给出数值比较。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>Ψ = Ψ_p + Ψ_s</code></div>
+<div>· <code>敞口容器：Ψ_p = 0 ⇒ Ψ = Ψ_s</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">公式 4.2</span><h3>The Solute Potential of a Solution <span class="cn">/ 溶液的溶质势</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Water Potential</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>用 Ψ_s = −iCRT 由浓度与温度计算溶质势，并解释各因子的作用方向。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方写法 <code>Ψ_s = −iCRT</code>；负号表示溶质使水势降低。</li>
+<li><code>i</code> = ionization constant（电离常数）；官方注明 <em>i = 1.0 for sucrose because sucrose does not ionize in water</em>（蔗糖不电离，i = 1.0）。</li>
+<li><code>C</code> = molar concentration（摩尔浓度）；<code>R</code> = pressure constant，官方给出 <code>R = 0.0831 liter bars/mole K</code>；<code>T</code> = temperature in Kelvin (<code>°C + 273</code>)。</li>
+<li>浓度 C 越大、温度 T 越高、电离粒子数 i 越多，Ψ_s 越负。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>电离常数 i 反映一个化学式单位在水中解离出的粒子数：蔗糖不解离故 i = 1；NaCl 理想完全解离约 i = 2（官方表只给了蔗糖的 1.0，其他物质的 i 需由题目给出，本手册不代为推断）。C 必须用摩尔浓度（mol/L），T 必须换算为开尔文，R 的单位是 liter·bar/(mol·K)，因此算出的 Ψ_s 单位为 bars。</p>
+<p>计算示例（0.1 M 蔗糖，20 °C）：T = 293 K，Ψ_s = −(1.0)(0.1)(0.0831)(293) ≈ −2.43 bars；若置于敞口容器，Ψ = Ψ_s ≈ −2.43 bars。常见错误：忘记把 °C 转 K、把 C 当质量浓度、漏掉负号、或把 R 用成 0.0821（那是 atm 单位下的气体常数）。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>Ψ_s = −iCRT</code></div>
+<div>· <code>R = 0.0831 liter bars/mole K</code></div>
+<div>· <code>T = °C + 273</code></div>
+<div>· <code>i = 1.0 for sucrose</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>water potential</b></td><td>水势</td><td>Ψ，水分移动方向的决定量；水由高 Ψ 流向低 Ψ。</td></tr>
+<tr><td class="en"><b>pressure potential</b></td><td>压力势</td><td>Ψ_p，由压力/膨压贡献，可正可负；敞口容器为零。</td></tr>
+<tr><td class="en"><b>solute potential</b></td><td>溶质势</td><td>Ψ_s = −iCRT，由溶质贡献，恒非正。</td></tr>
+<tr><td class="en"><b>ionization constant</b></td><td>电离常数</td><td>i，蔗糖为 1.0（不电离）。</td></tr>
+<tr><td class="en"><b>molar concentration</b></td><td>摩尔浓度</td><td>C，单位 mol/L。</td></tr>
+<tr><td class="en"><b>pressure constant</b></td><td>压力常数</td><td>R = 0.0831 liter bars/mole K。</td></tr>
+<tr><td class="en"><b>Kelvin temperature</b></td><td>开尔文温度</td><td>T = °C + 273。</td></tr>
+<tr><td class="en"><b>bars</b></td><td>巴</td><td>官方公式算出水势的压力单位。</td></tr>
+<tr><td class="en"><b>osmosis</b></td><td>渗透作用</td><td>水经选择透过性膜由高水势向低水势的净移动。</td></tr>
+<tr><td class="en"><b>turgor pressure</b></td><td>膨压</td><td>植物细胞内容物对细胞壁的压力，贡献正 Ψ_p。</td></tr>
+<tr><td class="en"><b>plasmolysis</b></td><td>质壁分离</td><td>细胞失水后原生质体与细胞壁分离。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">SECTION 5 · 4 类几何体共 8 个公式</span>
+<h2>Surface Area and Volume<span class="cn">表面积与体积</span></h2>
+<p class="unit-meta">公式表位置 第 2 页下半栏 · 官方栏目 4 类几何体共 8 个公式 · 共 4 个条目</p>
+<p class="unit-intro">本板块给出四类几何体的表面积与体积公式各一个（球、长方体、圆柱、立方体），右侧统一列出 r、l、h、w、s、SA、V 的符号定义。它是「细胞大小受限」「表面积与体积比随尺寸增大而下降」「器官形态与交换效率」等生物学论证题的定量基础：公式本身是几何，考的是把几何结论翻译为生物学解释。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">Sphere</td><td>球体</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Rectangular Solid</td><td>长方体</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">Cylinder</td><td>圆柱体</td><td><code>p.2</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Cube</td><td>立方体</td><td><code>p.2</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">公式 5.1</span><h3>Sphere <span class="cn">/ 球体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Surface Area and Volume</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由半径计算球形细胞或结构体的表面积与体积。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方：<code>SA = 4πr²</code>（Surface Area of a Sphere）。</li>
+<li>官方：<code>V = (4/3)πr³</code>（Volume of a Sphere）。</li>
+<li>表内符号：<code>r</code> = radius（半径）；<code>SA</code> = surface area（表面积）；<code>V</code> = volume（体积）。</li>
+<li>表面积随 r² 增长、体积随 r³ 增长，故 SA/V = 3/r 随半径增大而减小。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把细胞近似为球体时，半径加倍：表面积变 4 倍、体积变 8 倍、SA/V 减半。由于物质交换（扩散、渗透、气体交换）速率受表面积限制，而代谢需求大致随体积（细胞量）增长，SA/V 下降意味着大细胞难以靠单纯扩散满足需求——这是细胞不能无限长大的经典定量论证。</p>
+<p>生物学对策：细胞保持小尺寸、形成扁平或细长形态、出现微绒毛/内膜折叠（增大 SA 而不显著增大 V）、或发展循环与运输系统。FRQ 若给两组不同半径的细胞，先用 4πr² 与 (4/3)πr³ 算出 SA/V 再作比较，比只写「小的更有效」更能得分。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>SA = 4πr²</code></div>
+<div>· <code>V = (4/3)πr³</code></div>
+<div>· <code>SA/V = 3/r（本手册由官方两式推导）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">公式 5.2</span><h3>Rectangular Solid <span class="cn">/ 长方体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Surface Area and Volume</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由长、宽、高计算长方体形结构（如叶片、培养盒、组织块）的表面积与体积。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方：<code>SA = 2lh + 2lw + 2wh</code>。</li>
+<li>官方：<code>V = lwh</code>。</li>
+<li>表内符号：<code>l</code> = length（长）；<code>h</code> = height（高）；<code>w</code> = width（宽）。</li>
+<li>六个面成对出现，故表面积是 2(lh + lw + wh)。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>扁平化是生物界提高 SA/V 的常见策略：把 l、w 保持较大而令 h 很小，体积 lwh 随 h 线性缩小，但上下两面 2lw 几乎不变，因此 SA/V 显著上升。叶片薄而宽、扁形动物（涡虫）靠体表扩散即为此理。</p>
+<p>计算时注意 l、h、w 单位须一致，表面积单位为平方单位、体积为立方单位。若题目给的是立方体（各边相等），可直接用 5.4 的 SA = 6s²、V = s³ 校验：令 l = w = h = s，则 2s²+2s²+2s² = 6s²、V = s³，两式自洽。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>SA = 2lh + 2lw + 2wh</code></div>
+<div>· <code>V = lwh</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">公式 5.3</span><h3>Cylinder <span class="cn">/ 圆柱体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Surface Area and Volume</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由半径与高计算圆柱形结构（如茎、血管、肠道、细菌杆状体）的表面积与体积。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方：<code>SA = 2πrh + 2πr²</code>。</li>
+<li>官方：<code>V = πr²h</code>。</li>
+<li>侧面积 2πrh 加上下两个圆面 2πr²；r 与 h 定义见 5.1 / 5.2。</li>
+<li>当 h 远大于 r 时侧面积主导，SA/V ≈ 2/r，与长度几乎无关。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>细长化（增大 h、减小 r）能在体积受限时显著增加表面积：根毛、小肠绒毛、神经轴突、真菌菌丝都是同一几何逻辑。若把圆柱拉长为原来的 2 倍同时把半径缩小以保持体积不变，表面积仍会增加——可用 V = πr²h 与 SA = 2πrh + 2πr² 定量验证。</p>
+<p>常见错误：漏掉两个底面只算侧面积 2πrh（除非题目明确说「不含两端」，如开放管道），或把 2πr² 写成 πr²。官方表中公式明确包含 2πr²，务必照抄。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>SA = 2πrh + 2πr²</code></div>
+<div>· <code>V = πr²h</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">公式 5.4</span><h3>Cube <span class="cn">/ 立方体</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2</code> · 栏目 <code>Surface Area and Volume</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>由边长计算立方体模型的表面积与体积，用于 SA/V 的定量比较题。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方：<code>SA = 6s²</code>。</li>
+<li>官方：<code>V = s³</code>。</li>
+<li>表内符号：<code>s</code> = length of one side of a cube（立方体一条边的长度）。</li>
+<li>SA/V = 6/s，边长加倍则比值减半。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>立方体是讲解「尺寸效应」最干净的模型：边长 1、2、3 单位时 SA/V 依次为 6、3、2。FRQ 常给一组不同边长的立方体「细胞」，要求计算并绘制 SA/V 随 s 的变化、解释为何大细胞扩散效率下降、并预测哪一组在扩散实验中变色/升温比例更高。</p>
+<p>注意别把 s 与 5.1 的球半径 r 混淆：s 是边长，不是半径；若把立方体内切球混用会得错误比值。答题时先写公式、再代数、最后用「交换面积相对代谢需求不足」这一生物学语言收束。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>SA = 6s²</code></div>
+<div>· <code>V = s³</code></div>
+<div>· <code>SA/V = 6/s（本手册由官方两式推导）</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>surface area</b></td><td>表面积</td><td>SA，与外界接触/交换的总面积。</td></tr>
+<tr><td class="en"><b>volume</b></td><td>体积</td><td>V， occupied space，代谢需求的大致量度。</td></tr>
+<tr><td class="en"><b>radius</b></td><td>半径</td><td>r，球体或圆柱底面半径。</td></tr>
+<tr><td class="en"><b>length / height / width</b></td><td>长／高／宽</td><td>l、h、w，长方体三维度。</td></tr>
+<tr><td class="en"><b>side of a cube</b></td><td>立方体边长</td><td>s。</td></tr>
+<tr><td class="en"><b>surface area-to-volume ratio</b></td><td>表面积与体积比</td><td>SA/V，决定扩散交换效率的关键量。</td></tr>
+<tr><td class="en"><b>diffusion</b></td><td>扩散</td><td>依赖表面积的物质被动运输方式。</td></tr>
+<tr><td class="en"><b>sphere / rectangular solid / cylinder / cube</b></td><td>球体／长方体／圆柱／立方体</td><td>官方表给出的四类几何模型。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u6">
+<div class="unit-head"><span class="unit-tag">SECTION 6 · 4 组符号体系与 9 档前缀</span>
+<h2>Symbols, Metric Prefixes and Constants<span class="cn">符号、公制前缀与常数</span></h2>
+<p class="unit-meta">公式表位置 第 1–2 页右侧栏 · 官方栏目 4 组符号体系与 9 档前缀 · 共 4 个条目</p>
+<p class="unit-intro">官方表格在各页右侧与公式旁分散给出了全部符号定义与单位前缀。本板块把它们集中成可速查的四组：统计量符号、公制前缀、增长与水势符号、表面积与体积符号。单位换算是实验题最易失分之处——把 mm、µm、mL、L 统一到同一量级后再代入公式，是几乎所有定量题的第一步。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本板块条目总览 / Items at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>条目</th><th>官方英文名称</th><th>中文名称</th><th>官方栏目</th></tr></thead><tbody>
+<tr><td><a href="#t6-6-1">6.1</a></td><td class="en">Statistical Symbols</td><td>统计量符号</td><td><code>p.1 右栏</code></td></tr>
+<tr><td><a href="#t6-6-2">6.2</a></td><td class="en">Metric Prefixes</td><td>公制前缀</td><td><code>p.1 右下</code></td></tr>
+<tr><td><a href="#t6-6-3">6.3</a></td><td class="en">Growth and Water Potential Symbols</td><td>增长与水势符号</td><td><code>p.2 各栏</code></td></tr>
+<tr><td><a href="#t6-6-4">6.4</a></td><td class="en">Surface and Volume Symbols</td><td>表面积与体积符号</td><td><code>p.2 右下</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t6-6-1">
+<header><span class="tno">公式 6.1</span><h3>Statistical Symbols <span class="cn">/ 统计量符号</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1 右栏</code> · 栏目 <code>Statistical Analysis and Probability</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>辨认官方符号表中的统计量记号，避免把样本量与求和等混淆。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li><code>x̄</code> = sample mean（样本平均值）；<code>n</code> = sample size（样本量）。</li>
+<li><code>s</code> = sample standard deviation (i.e., the sample-based estimate of the standard deviation of the population)。</li>
+<li><code>o</code> = observed results；<code>e</code> = expected results；<code>Σ</code> = sum of all。</li>
+<li><code>Degrees of freedom are equal to the number of distinct possible outcomes minus one.</code></li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>这组符号的定义全部来自官方表第 1 页右侧，是最权威的答题依据。特别注意 s 的括号说明：它是<strong>对总体标准差的样本估计</strong>，因此分母用 n−1（见 1.2）；而 SE_x̄ 是由 s 与 n 导出的另一个量（见 1.3）。</p>
+<p>Σ 的官方文字定义是 “sum of all”，在 χ² 与 Simpson 指数中含义相同但被求和的对象不同：前者对 (o−e)²/e 求和、后者对 (n/N)² 求和。读题时先确认 Σ 的作用范围，是避免代错公式的关键。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>x̄, n, s, o, e, Σ, df</code></div>
+</div>
+<div class="note"><b>要点提示：</b>官方表中 “sample-based estimate of the standard deviation of the population” 是 s 的完整定义措辞。</div>
+</div></article>
+<article class="topic" id="t6-6-2">
+<header><span class="tno">公式 6.2</span><h3>Metric Prefixes <span class="cn">/ 公制前缀</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.1 右下</code> · 栏目 <code>Metric Prefixes</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>按官方表格在 10⁹ 到 10⁻¹² 之间换算单位，统一数量级后再计算。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>官方表格三列：Factor（倍数）、Prefix（前缀）、Symbol（符号），共 9 档。</li>
+<li><code>10⁹ giga G</code>；<code>10⁶ mega M</code>；<code>10³ kilo k</code>。</li>
+<li><code>10⁻¹ deci d</code>；<code>10⁻² centi c</code>；<code>10⁻³ milli m</code>。</li>
+<li><code>10⁻⁶ micro µ</code>；<code>10⁻⁹ nano n</code>；<code>10⁻¹² pico p</code>。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>生物学中最常用的是 milli（mL、mm、mg）、micro（µm、µL、µg）、nano（nm）与 kilo（kg、kb）；centi 常见于 cm，deci 较少用。换算时先写出 1 前缀单位 = 10^k 基本单位，再代入：例如 1 mL = 10⁻³ L、1 µm = 10⁻⁶ m、1 µL = 10⁻³ mL。</p>
+<p>易错点：µ（micro）与 m（milli）相差 10³ 倍，体积/浓度换算时三次方会放大误差；把 mm³ 换成 mL 需经过 (10⁻³ m)³ = 10⁻⁹ m³ = 10⁻³ mL 这样的链式推导。建议在任何计算前先把所有量化为同一基本单位。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>10⁹ G / 10⁶ M / 10³ k / 10⁻¹ d / 10⁻² c / 10⁻³ m / 10⁻⁶ µ / 10⁻⁹ n / 10⁻¹² p</code></div>
+</div>
+<div class="note"><b>要点提示：</b>官方表中前缀按 Factor 递减排列，符号大小写敏感：M（mega）与 m（milli）不可混用。</div>
+</div></article>
+<article class="topic" id="t6-6-3">
+<header><span class="tno">公式 6.3</span><h3>Growth and Water Potential Symbols <span class="cn">/ 增长与水势符号</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2 各栏</code> · 栏目 <code>Rate and Growth / Water Potential</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>辨认增长模型与水势公式中的全部符号及其单位。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li>增长：<code>dY</code> = amount of change；<code>dt</code> = change in time；<code>dN</code> = change in population size；<code>B</code> = birth rate；<code>D</code> = death rate。</li>
+<li><code>N</code> = population size；<code>K</code> = carrying capacity；<code>r_max</code> = maximum per capita growth rate of population。</li>
+<li>Simpson：<code>n</code> = total number of organisms of a particular species；<code>N</code> = total number of organisms of all species。</li>
+<li>水势：<code>Ψ_p</code> = pressure potential；<code>Ψ_s</code> = solute potential；<code>i</code>、<code>C</code>、<code>R</code>、<code>T</code> 定义见 4.2。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>注意同一个字母在不同栏目含义不同：板块 1 的 <code>n</code> 是样本量，板块 3 的 <code>n</code> 是某物种个体数，而 <code>N</code> 在增长模型中是种群大小、在 Simpson 中是所有物种个体总数。读题时先定位公式所属栏目，再锁定符号定义，是避免串用的唯一可靠办法。</p>
+<p>同样地，<code>D</code> 在种群增长中是 death rate，在别处可能代表多样性指数；官方表把它们分栏列出，正是提示「符号含义由上下文决定」。答题时若引用公式，最好顺手写一句符号说明，既清晰也能避免扣分。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>dY, dt, dN, B, D, N, K, r_max, n, Ψ, Ψ_p, Ψ_s, i, C, R, T</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-4">
+<header><span class="tno">公式 6.4</span><h3>Surface and Volume Symbols <span class="cn">/ 表面积与体积符号</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方出处 / SOURCE</span>位置 <code>p.2 右下</code> · 栏目 <code>Surface Area and Volume</code></div>
+<div><span class="kLab">公式用途 / WHAT IT DOES</span>辨认几何公式中的长度类符号与输出量符号，保证单位一致。</div>
+</div>
+<div class="blk"><h4 class="lo">公式与要点 / Formula &amp; Key Points</h4>
+<ul class="tight">
+<li><code>r</code> = radius；<code>l</code> = length；<code>h</code> = height；<code>w</code> = width。</li>
+<li><code>s</code> = length of one side of a cube（立方体一条边的长度）。</li>
+<li><code>SA</code> = surface area（表面积）；<code>V</code> = volume（体积）。</li>
+<li>长度量用同一单位；SA 用平方单位、V 用立方单位。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>这组定义位于官方第 2 页右下方，被四类几何体共用。做题时先列出已知量对应哪个字母，再挑公式：给半径就找球或圆柱，给长宽高就找长方体，给单一 s 就用立方体。</p>
+<p>若题目要求比较不同形状的交换效率，务必把结果化为<strong>比值</strong>（SA/V）而不是只报绝对表面积——因为大物体表面积天然更大，只有比值才能反映单位体积的交换能力。这是把几何公式真正用成生物学证据的关键一步。</p>
+</div>
+<div class="figure"><b>官方公式 / Official Formula</b>
+<div>· <code>r, l, h, w, s, SA, V</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">板块 6 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>symbol</b></td><td>符号</td><td>官方表中每个字母都有明确文字定义。</td></tr>
+<tr><td class="en"><b>metric prefix</b></td><td>公制前缀</td><td>giga 到 pico 共 9 档，倍数 10⁹ 到 10⁻¹²。</td></tr>
+<tr><td class="en"><b>factor</b></td><td>倍数</td><td>前缀对应的 10 的幂。</td></tr>
+<tr><td class="en"><b>sample-based estimate</b></td><td>样本估计值</td><td>官方对 s 的限定措辞。</td></tr>
+<tr><td class="en"><b>observed / expected</b></td><td>观测／期望</td><td>o 与 e，卡方检验的两组频数。</td></tr>
+<tr><td class="en"><b>carrying capacity</b></td><td>环境容纳量</td><td>K，逻辑斯谛增长的上限。</td></tr>
+<tr><td class="en"><b>ionization constant</b></td><td>电离常数</td><td>i，蔗糖为 1.0。</td></tr>
+<tr><td class="en"><b>pressure constant</b></td><td>压力常数</td><td>R = 0.0831 liter bars/mole K。</td></tr>
+<tr><td class="en"><b>unit conversion</b></td><td>单位换算</td><td>代入公式前统一数量级的必要步骤。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+<b>最重要的一条：</b>本次附件是《AP Biology Equations and Formulas / 2026 Exam Reference Information》（3 页公式表），<strong>不是完整《AP Biology Course and Exam Description》（CED）</strong>。因此本手册的范围被严格限定在这份公式表内，与同批交付的四册（物理 C 力学、物理 C 电磁学、物理 1、化学，均依据完整 CED）不同。<br><br>
+<b>主动标记的缺口（供审查）：</b><br><br>
+
+<br>· <b>不含 AP Biology 课程框架：</b>官方 AP Biology CED 的 8 个 Unit、逐 Topic 的 LO/EK、Big Ideas、Science Practices 与单元考试权重<strong>全部未覆盖</strong>；本手册不据公式表臆造课程编号或权重。6 个「板块」与 23 个「公式条目」是本手册为便于阅读自编的导读编号，非 College Board 官方 Unit/Topic 编号。
+<br>· <b>考试结构未填写：</b>公式表 PDF 中没有题量、时长、分值或计算器政策，本手册不推断具体数字；如需该信息请查官方 CED 或 AP Central。
+<br>· <b>公式表外的生物学概念未系统展开：</b>如细胞呼吸、光合作用、遗传的分子基础、进化、生态等主题，只在与公式相关的「详解拓展」中作必要背景说明，未做逐章讲授。
+<br>· <b>公式以原页图像为准：</b>因 PDF 中公式为图形对象、文本层缺失，全部公式与数值（含卡方表 16 个临界值、9 档公制前缀、8 个几何公式）均对照渲染后的页面图像逐条抄录；本手册以线性文本重排（如 <code>√</code>、<code>Σ</code>、上标），与官方分式排版不同但数学等价。
+<br>· <b>官方未给出的量未外推：</b>例如非蔗糖物质的电离常数 i、df 大于 8 的卡方临界值、置信区间公式、迁入迁出项 I/E 等，均只作概念提示而未写入官方公式框。
+<br>· <b>中文译名为教学性译法：</b>官方 CED 与公式表无中文版，所有中文名称与术语译名为便于中文读者理解的约定译法，请以英文原名为准。
+<br>· <b>「公式运用能力」表为归纳：</b>第 3 节五项能力是本手册对公式表用法的归纳，<strong>不是</strong>官方 AP Biology Science Practices 的列表；官方 Science Practices 需查完整 CED。
+
+<b>如需补齐：</b>请提供《AP Biology Course and Exam Description》PDF，即可按同批四册的完整体例另生成《AP生物逐章详解.html》（含官方 8 单元、Topic 编号、LO/EK、权重与术语表）。本文件保留不动，后续修订另存 <code>…v2.html</code>。<br><br>
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Biology · 依据 College Board《AP® Biology Equations and Formulas / 2026 Exam Reference Information》（© 2025 College Board，共 3 页）整理</footer>
+</body>
+</html>

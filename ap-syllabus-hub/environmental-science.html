@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 环境科学逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Environmental Science · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Environmental Science<br>Course and Exam Description》（© 2026，V.1）整理<br>共 9 个单元 · 99 个 Topic · 4 大 Big Idea · 环境科学与可持续发展</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 生物界：生态系统</a>
+<a class="sub" href="#t1-1-1">1.1 生态系统导论</a>
+<a class="sub" href="#t1-1-2">1.2 陆地生物群系</a>
+<a class="sub" href="#t1-1-3">1.3 水生生物群系</a>
+<a class="sub" href="#t1-1-4">1.4 碳循环</a>
+<a class="sub" href="#t1-1-5">1.5 氮循环</a>
+<a class="sub" href="#t1-1-6">1.6 磷循环</a>
+<a class="sub" href="#t1-1-7">1.7 水文（水）循环</a>
+<a class="sub" href="#t1-1-8">1.8 初级生产力</a>
+<a class="sub" href="#t1-1-9">1.9 营养级</a>
+<a class="sub" href="#t1-1-10">1.10 能量流动与 10% 定律</a>
+<a class="sub" href="#t1-1-11">1.11 食物链与食物网</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 生物界：生物多样性</a>
+<a class="sub" href="#t2-2-1">2.1 生物多样性导论</a>
+<a class="sub" href="#t2-2-2">2.2 生态系统服务</a>
+<a class="sub" href="#t2-2-3">2.3 岛屿生物地理学</a>
+<a class="sub" href="#t2-2-4">2.4 生态耐受性</a>
+<a class="sub" href="#t2-2-5">2.5 生态系统的自然扰动</a>
+<a class="sub" href="#t2-2-6">2.6 适应</a>
+<a class="sub" href="#t2-2-7">2.7 生态演替</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 种群</a>
+<a class="sub" href="#t3-3-1">3.1 广食性与狭食性物种</a>
+<a class="sub" href="#t3-3-2">3.2 K 选择与 r 选择物种</a>
+<a class="sub" href="#t3-3-3">3.3 存活曲线</a>
+<a class="sub" href="#t3-3-4">3.4 环境容纳量</a>
+<a class="sub" href="#t3-3-5">3.5 种群增长与资源可利用性</a>
+<a class="sub" href="#t3-3-6">3.6 年龄结构图</a>
+<a class="sub" href="#t3-3-7">3.7 总和生育率</a>
+<a class="sub" href="#t3-3-8">3.8 人类种群动态</a>
+<a class="sub" href="#t3-3-9">3.9 人口转型</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 地球系统与资源</a>
+<a class="sub" href="#t4-4-1">4.1 板块构造</a>
+<a class="sub" href="#t4-4-2">4.2 土壤形成与侵蚀</a>
+<a class="sub" href="#t4-4-3">4.3 土壤组成与性质</a>
+<a class="sub" href="#t4-4-4">4.4 地球大气</a>
+<a class="sub" href="#t4-4-5">4.5 全球风带</a>
+<a class="sub" href="#t4-4-6">4.6 流域</a>
+<a class="sub" href="#t4-4-7">4.7 太阳辐射与地球季节</a>
+<a class="sub" href="#t4-4-8">4.8 地球地理与气候</a>
+<a class="sub" href="#t4-4-9">4.9 厄尔尼诺与拉尼娜</a>
+</div>
+<div class="grp"><a href="#u5"><b>Unit 5</b> 土地与水资源利用</a>
+<a class="sub" href="#t5-5-1">5.1 公地悲剧</a>
+<a class="sub" href="#t5-5-2">5.2 皆伐</a>
+<a class="sub" href="#t5-5-3">5.3 绿色革命</a>
+<a class="sub" href="#t5-5-4">5.4 农业实践的影响</a>
+<a class="sub" href="#t5-5-5">5.5 灌溉方法</a>
+<a class="sub" href="#t5-5-6">5.6 害虫防治方法</a>
+<a class="sub" href="#t5-5-7">5.7 肉类生产方式</a>
+<a class="sub" href="#t5-5-8">5.8 过度捕捞的影响</a>
+<a class="sub" href="#t5-5-9">5.9 采矿的影响</a>
+<a class="sub" href="#t5-5-10">5.10 城市化的影响</a>
+<a class="sub" href="#t5-5-11">5.11 生态足迹</a>
+<a class="sub" href="#t5-5-12">5.12 可持续性导论</a>
+<a class="sub" href="#t5-5-13">5.13 减少城市径流的方法</a>
+<a class="sub" href="#t5-5-14">5.14 综合害虫管理</a>
+<a class="sub" href="#t5-5-15">5.15 可持续农业</a>
+<a class="sub" href="#t5-5-16">5.16 水产养殖</a>
+<a class="sub" href="#t5-5-17">5.17 可持续林业</a>
+</div>
+<div class="grp"><a href="#u6"><b>Unit 6</b> 能源资源与消耗</a>
+<a class="sub" href="#t6-6-1">6.1 可再生与不可再生资源</a>
+<a class="sub" href="#t6-6-2">6.2 全球能源消费</a>
+<a class="sub" href="#t6-6-3">6.3 燃料类型与用途</a>
+<a class="sub" href="#t6-6-4">6.4 自然能源资源的分布</a>
+<a class="sub" href="#t6-6-5">6.5 化石燃料</a>
+<a class="sub" href="#t6-6-6">6.6 核能</a>
+<a class="sub" href="#t6-6-7">6.7 生物质能</a>
+<a class="sub" href="#t6-6-8">6.8 太阳能</a>
+<a class="sub" href="#t6-6-9">6.9 水力发电</a>
+<a class="sub" href="#t6-6-10">6.10 地热能</a>
+<a class="sub" href="#t6-6-11">6.11 氢燃料电池</a>
+<a class="sub" href="#t6-6-12">6.12 风能</a>
+<a class="sub" href="#t6-6-13">6.13 能源节约</a>
+</div>
+<div class="grp"><a href="#u7"><b>Unit 7</b> 大气污染</a>
+<a class="sub" href="#t7-7-1">7.1 大气污染导论</a>
+<a class="sub" href="#t7-7-2">7.2 光化学烟雾</a>
+<a class="sub" href="#t7-7-3">7.3 逆温</a>
+<a class="sub" href="#t7-7-4">7.4 大气一氧化碳与颗粒物</a>
+<a class="sub" href="#t7-7-5">7.5 室内空气污染物</a>
+<a class="sub" href="#t7-7-6">7.6 减少大气污染</a>
+<a class="sub" href="#t7-7-7">7.7 酸雨</a>
+<a class="sub" href="#t7-7-8">7.8 噪声污染</a>
+</div>
+<div class="grp"><a href="#u8"><b>Unit 8</b> 水体与土壤污染</a>
+<a class="sub" href="#t8-8-1">8.1 污染来源</a>
+<a class="sub" href="#t8-8-2">8.2 人类对生态系统的影响</a>
+<a class="sub" href="#t8-8-3">8.3 内分泌干扰物</a>
+<a class="sub" href="#t8-8-4">8.4 人类对湿地与红树林的影响</a>
+<a class="sub" href="#t8-8-5">8.5 富营养化</a>
+<a class="sub" href="#t8-8-6">8.6 热污染</a>
+<a class="sub" href="#t8-8-7">8.7 持久性有机污染物</a>
+<a class="sub" href="#t8-8-8">8.8 生物累积与生物放大</a>
+<a class="sub" href="#t8-8-9">8.9 固体废弃物处置</a>
+<a class="sub" href="#t8-8-10">8.10 废弃物减量方法</a>
+<a class="sub" href="#t8-8-11">8.11 污水处理</a>
+<a class="sub" href="#t8-8-12">8.12 半数致死剂量（LD50）</a>
+<a class="sub" href="#t8-8-13">8.13 剂量—反应曲线</a>
+<a class="sub" href="#t8-8-14">8.14 污染与人类健康</a>
+<a class="sub" href="#t8-8-15">8.15 病原体与传染病</a>
+</div>
+<div class="grp"><a href="#u9"><b>Unit 9</b> 全球变化</a>
+<a class="sub" href="#t9-9-1">9.1 平流层臭氧消耗</a>
+<a class="sub" href="#t9-9-2">9.2 减少臭氧消耗</a>
+<a class="sub" href="#t9-9-3">9.3 温室效应</a>
+<a class="sub" href="#t9-9-4">9.4 温室气体增加</a>
+<a class="sub" href="#t9-9-5">9.5 全球气候变化</a>
+<a class="sub" href="#t9-9-6">9.6 海洋变暖</a>
+<a class="sub" href="#t9-9-7">9.7 海洋酸化</a>
+<a class="sub" href="#t9-9-8">9.8 入侵物种</a>
+<a class="sub" href="#t9-9-9">9.9 濒危物种</a>
+<a class="sub" href="#t9-9-10">9.10 人类对生物多样性的影响</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Environmental Science（AP 环境科学）</strong>是 College Board 开设的大学先修环境科学课程，相当于美国大学一学期的<strong>环境科学导论（Introduction to Environmental Science）</strong>。它是一门典型的跨学科课程，把生物学、化学、地质学、气象学、土壤科学与社会科学整合到同一个框架下，围绕八大主题展开：生态系统、生物多样性、种群动态、地球系统与资源、土地与水资源利用、能源资源与消耗、大气污染、水体与土壤污染，以及全球变化。<br><br>
+课程的官方骨架由三部分组成：<strong>4 大 Big Idea</strong>（Energy Transfer 能量传递 ENG、Interactions Between Earth Systems 地球系统间相互作用 ERT、Interactions Between Different Species and the Environment 不同物种与环境的相互作用 EIN、Sustainability 可持续性 STB）、<strong>7 项 Science Practice</strong>（概念解释、视觉表征、文本分析、科学实验、数据分析、数学方法、环境解决方案）与贯穿始终的 <strong>LO（学习目标）／EK（必备知识）</strong>。Big Idea 并非按单元割裂，而是像螺旋一样在 9 个单元中反复出现，同一观念在不同情境中层层加深。<br><br>
+<strong>考试结构：</strong>全场 <strong>2 小时 40 分钟</strong>。Section I 为 80 道选择题，90 分钟，占 60%；Section II 为 3 道自由反应题（FRQ），70 分钟，占 40%，三题固定为 Question 1 Design an investigation（设计调查）、Question 2 Analyze and interpret quantitative data（分析并解释定量数据）、Question 3 Analyze an environmental problem doing calculations（分析环境问题并作计算、提出方案），各 10 分。两部分均允许使用四则、科学或图形计算器。成绩采用 1–5 分制。<br><br>
+<strong>体例与阅读建议：</strong>本册按官方 9 个单元、99 个 Topic 逐条展开，每单元含导语与 Topic 总览表，每个 Topic 给出官方英文标题、所属 Big Idea、中文学习目标、核心知识要点、两段详解拓展、关键概念与关系，单元末附中英对照术语表。建议先读导读与「各单元官方考试权重」建立骨架，再逐 Topic 精读；重点把握「物质循环与能量流动」两条主线，并熟练 10% 定律、NPP＝GPP−R、指数／逻辑斯蒂增长、半衰期、pH、LD50、生态足迹等定量关系。FRQ 三题型须专门演练，答题时紧扣「主张—证据—推理」链条。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td><strong>2 小时 40 分钟</strong>，分为选择题（Section I）与自由反应题（Section II）两部分。官方原文：The exam is 2 hours and 40 minutes long and includes 80 multiple-choice questions and 3 free-response questions。</td></tr>
+<tr><td>Section I · 选择题（Multiple-Choice）</td><td><strong>80 道单项选择题，90 分钟，占总分 60%</strong>。考查概念理解、图表解释、定量计算与环境情境分析，题目常以数据、地图、实验场景或简短文字材料呈现。</td></tr>
+<tr><td>Section II · 自由反应题（Free-Response）</td><td><strong>3 道 FRQ，70 分钟，占总分 40%</strong>，每题 10 分。官方固定题型依次为：<strong>Question 1 Design an investigation</strong>（设计调查，10 分）、<strong>Question 2 Analyze and interpret quantitative data</strong>（分析并解释定量数据，10 分）、<strong>Question 3 Analyze an environmental problem doing calculations</strong>（分析环境问题并作计算、提出解决方案，10 分）。</td></tr>
+<tr><td>计算器 / Calculator</td><td>两部分<strong>均允许使用</strong>四则运算、科学或图形计算器（官方原文：a four-function, scientific, or graphing calculator is allowed on both sections of the exam）。数值结果仍须配合单位、推导与合理性说明。</td></tr>
+<tr><td>4 大 Big Ideas / Big Ideas</td><td><strong>ENG</strong> Energy Transfer（能量传递）· <strong>ERT</strong> Interactions Between Earth Systems（地球系统间相互作用）· <strong>EIN</strong> Interactions Between Different Species and the Environment（不同物种与环境的相互作用）· <strong>STB</strong> Sustainability（可持续性）。四大观念在 9 个单元中螺旋式反复出现。</td></tr>
+<tr><td>7 项科学实践 / Science Practices</td><td>Concept Explanation（概念解释）· Visual Representations（视觉表征）· Text Analysis（文本分析）· Scientific Experiments（科学实验）· Data Analysis（数据分析）· Mathematical Routines（数学方法）· Environmental Solutions（环境解决方案）。每道考题同时对齐一项科学实践与一个学习目标。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td><strong>AP 1–5 分制</strong>；5 分通常对应约 60% 以上的卷面加权得分（每年切线略有浮动），多数大学对 4/5 分授予学分。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">The Living World: Ecosystems</td><td><b>生物界：生态系统</b></td><td>6–8%</td><td>~12 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">The Living World: Biodiversity</td><td><b>生物界：生物多样性</b></td><td>6–8%</td><td>~10 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Populations</td><td><b>种群</b></td><td>10–15%</td><td>~14 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Earth Systems and Resources</td><td><b>地球系统与资源</b></td><td>10–15%</td><td>~14 课时</td></tr>
+<tr><td>Unit 5</td><td class="en">Land and Water Use</td><td><b>土地与水资源利用</b></td><td>10–15%</td><td>~18 课时</td></tr>
+<tr><td>Unit 6</td><td class="en">Energy Resources and Consumption</td><td><b>能源资源与消耗</b></td><td>10–15%</td><td>~16 课时</td></tr>
+<tr><td>Unit 7</td><td class="en">Atmospheric Pollution</td><td><b>大气污染</b></td><td>7–10%</td><td>~10 课时</td></tr>
+<tr><td>Unit 8</td><td class="en">Aquatic and Terrestrial Pollution</td><td><b>水体与土壤污染</b></td><td>7–10%</td><td>~14 课时</td></tr>
+<tr><td>Unit 9</td><td class="en">Global Change</td><td><b>全球变化</b></td><td>15–20%</td><td>~16 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>概念解释</b></td><td class="en">Concept Explanation</td><td>解释以文字呈现的环境概念、过程与模型：描述术语的特征与组成、对概念分类、说明过程如何发生，在此基础上预测环境变化的影响并论证预测。</td></tr>
+<tr><td><b>视觉表征</b></td><td class="en">Visual Representations</td><td>分析环境情境的视觉表征：读取并解释图表、地图、示意图与模型中的关系，能在文字描述与图形表征之间相互转换，并指出图表的局限性。</td></tr>
+<tr><td><b>文本分析</b></td><td class="en">Text Analysis</td><td>分析环境信息来源：阅读科学文本与数据资料，区分事实与观点，识别作者的论断与支撑证据，评估信息的可靠性、相关性与潜在偏差。</td></tr>
+<tr><td><b>科学实验</b></td><td class="en">Scientific Experiments</td><td>分析检验环境假设的研究设计：识别自变量、因变量与控制变量，判断对照与重复是否充分，解释结果是否支持假设，并指出研究局限与改进方向。</td></tr>
+<tr><td><b>数据分析</b></td><td class="en">Data Analysis</td><td>分析与解释定量数据：从表格与图中提取信息，计算百分比、变化率与统计量，识别趋势、相关与异常值，并用数据支持或反驳某一论断。</td></tr>
+<tr><td><b>数学方法</b></td><td class="en">Mathematical Routines</td><td>应用定量方法解决环境问题：选择恰当公式与单位，进行单位换算与量纲分析，计算能量、种群、剂量、浓度等指标，并判断数量级与结果的合理性。</td></tr>
+<tr><td><b>环境解决方案</b></td><td class="en">Environmental Solutions</td><td>提出并论证环境问题的解决方案：权衡环境、经济与社会三重成本，比较不同方案的优劣，用证据支持所选方案，并诚实说明其局限与权衡取舍。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 6–8%</span>
+<h2>The Living World: Ecosystems<span class="cn">生物界：生态系统</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 6–8% · 共 11 个 Topic</p>
+<p class="unit-intro">本单元搭建生态学框架：先界定生态系统的组成与边界，再辨析陆地与水生生物群系的分布规律；随后讲清碳、氮、磷、水四大循环的主要库、通量与人类干扰，最后以初级生产力、营养级、10% 能量传递定律及食物网收束。两条主线是「物质在生物库与非生物库之间循环往复」与「能量自太阳进入、沿营养级单向流动并逐级耗散」。Big Idea 以前七节 ERT（地球系统间相互作用）、后四节 ENG（能量传递）为主。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Introduction to Ecosystems</td><td>生态系统导论</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Terrestrial Biomes</td><td>陆地生物群系</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Aquatic Biomes</td><td>水生生物群系</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">The Carbon Cycle</td><td>碳循环</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">The Nitrogen Cycle</td><td>氮循环</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">The Phosphorus Cycle</td><td>磷循环</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">The Hydrologic (Water) Cycle</td><td>水文（水）循环</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t1-1-8">1.8</a></td><td class="en">Primary Productivity</td><td>初级生产力</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t1-1-9">1.9</a></td><td class="en">Trophic Levels</td><td>营养级</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t1-1-10">1.10</a></td><td class="en">Energy Flow and the 10% Rule</td><td>能量流动与 10% 定律</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t1-1-11">1.11</a></td><td class="en">Food Chains and Food Webs</td><td>食物链与食物网</td><td><code>ENG</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Introduction to Ecosystems <span class="cn">/ 生态系统导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定生态系统的组成与边界，区分生物组分与非生物组分，理解能量流动与物质循环两条主线。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生态系统由生物群落（biotic）与非生物环境（abiotic）构成，二者通过能量流动与物质循环紧密耦合。</li>
+<li>能量以太阳辐射形式进入，经生产者固定为化学能后沿营养级单向传递，并因呼吸作用以热的形式逐级耗散，不能循环利用。</li>
+<li>碳、氮、磷、水等物质在大气、水体、土壤与生物体等「库（reservoir）」之间迁移，可被反复利用，故称生物地球化学循环。</li>
+<li>系统边界可大可小（一滴水、一片森林乃至生物圈），边界决定需要追踪的输入、输出与内部通量。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>理解生态系统的关键是区分能量与物质的不同命运。能量遵循热力学定律：太阳光被生产者固定后，每经过一个营养级都因呼吸与热耗散而损失大半，因此能量必须持续输入且不能循环。物质则不同，元素在生物库与非生物库之间往复迁移，可被多代生物反复使用。FRQ 常要求画系统示意图并标注输入、输出与内部通量，务必区分「库容」是存量、「通量」是单位时间的转移速率，二者单位不同。</p>
+<p>疾病、火灾、外来种入侵等扰动会改变库容与通量：森林火灾把储存在生物质中的碳快速转移到大气库，短期内使净初级生产力下降，但灰烬释放的磷又促进后续演替。分析此类情境应先列出相关的库与通量箭头，再判断哪一环节被增强或削弱，最后推导对系统稳定性的影响。易混点是把「生态系统」与「群落」等同：群落只含生物，生态系统还必须包含非生物环境及其相互作用。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>能量单向流动：太阳 → 生产者 → 消费者 → 分解者 → 热</code></div>
+<div>· <code>物质循环：生物库 ⇌ 非生物库（碳、氮、磷、水）</code></div>
+<div>· <code>库容（存量）与通量（单位时间转移量）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Terrestrial Biomes <span class="cn">/ 陆地生物群系</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>依据温度、降水与纬度解释陆地生物群系的分布格局，识别主要群系的气候特征与适应特征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>陆地生物群系主要由年均温与年降水量决定，纬度、海拔、洋流与地形通过改写水热条件间接控制分布。</li>
+<li>从赤道到极地依次为热带雨林、热带草原、亚热带沙漠、温带草原、温带落叶林、北方针叶林（泰加林）与苔原。</li>
+<li>热带雨林全年高温多雨、分层明显、养分多储于生物量中；沙漠降水稀少、植被稀疏，生物多具节水适应。</li>
+<li>海拔升高在局地上重现纬度地带性，山麓到山顶的植被序列近似从低纬到高纬的序列。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>判断群系的快速方法是先看温度带、再看降水量与季节分配。热带雨林年降水通常大于 2000 mm 且全年分配均匀，养分循环极快但土壤贫瘠，养分主要锁在活生物量中；一旦砍伐，养分迅速淋失、恢复极慢。热带草原有明显干湿季，火与大型食草动物维持草本优势。沙漠年降水不足 250 mm，植物以深根、肉质茎与夜间开气孔等方式节水。</p>
+<p>易混点是「生物群系（biome）」与「生态系统」「生物地理区」的尺度差异：群系是跨大陆、以优势植被类型划分的大尺度单元，同一群系内可含多个生态系统。FRQ 常给出某地月均温与月降水数据，要求判断群系并解释植被适应，答题须紧扣「限制因子」——最稀缺的资源（水或热）决定群落结构，并说明生物的具体适应如何缓解这一限制。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>纬度地带性：低纬高温多雨 → 高纬低温少雨</code></div>
+<div>· <code>年降水量：雨林大于 2000 mm；草原 250–1000 mm；沙漠不足 250 mm</code></div>
+<div>· <code>海拔垂直地带性近似纬度水平地带性</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Aquatic Biomes <span class="cn">/ 水生生物群系</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较淡水与海洋生物群系的主要分区，解释光照、温度、盐度与营养盐对水生生物分布的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>水生群系分淡水（湖泊、河流、湿地）与海洋（河口、浅海、外洋、深海）两大类，盐度是首要区分变量。</li>
+<li>湖泊按光照与温度垂直分层：表水层、温跃层与深水层，季节更替引起湖水翻转（turnover）。</li>
+<li>海洋从近岸到外洋营养盐递减，上升流把深层营养盐带到表层，形成高生产力渔场。</li>
+<li>湿地与河口处于淡水与海水交汇处，盐度梯度大、营养盐丰富，是重要的育幼场与净化系统。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>淡水湖泊的生产力常受磷限制：磷输入增加会引发富营养化与藻华，藻类死亡分解消耗深层溶解氧，导致鱼类死亡。温跃层阻碍上下层混合，夏季表层溶氧充足而深层易缺氧；秋冬表层降温、密度增大后发生翻转，把氧带入深层并把营养盐带回表层。FRQ 常给出湖泊各深度的溶解氧与温度剖面，要求判断分层状态并预测翻转时间。</p>
+<p>海洋中阳光只能穿透上层约 200 m，光合作用仅限真光层；深层生物依赖上层沉降的有机碎屑。沿岸上升流区因营养盐上涌而成为世界级渔场，厄尔尼诺会削弱上升流使鱼类减产。易混点是「富营养化」与「自然老化」：前者由人为营养盐输入加速，后者是湖泊自然演替的缓慢过程。答题要明确限制因子并给出完整因果链。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>真光层深度约 200 m（光照随深度指数衰减）</code></div>
+<div>· <code>温跃层阻碍垂直混合 → 深层易缺氧</code></div>
+<div>· <code>上升流 → 营养盐上涌 → 高生产力</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>The Carbon Cycle <span class="cn">/ 碳循环</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描绘碳循环的主要库与通量，解释光合作用、呼吸、分解、燃烧与人类活动对碳平衡的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>碳的主要库包括大气二氧化碳、海洋溶解无机碳、生物体有机碳、土壤有机质与化石燃料沉积。</li>
+<li>光合作用把大气二氧化碳固定为有机物，呼吸与分解把有机碳氧化回二氧化碳，构成快速生物碳循环。</li>
+<li>海洋通过溶解泵与生物泵吸收二氧化碳，冷水溶解更多二氧化碳；化石燃料燃烧与毁林把地质封存的碳快速释放。</li>
+<li>人类活动显著增大了化石碳的通量，使大气二氧化碳浓度从工业革命前约 280 ppm 升至现今逾 420 ppm。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>碳循环可分快速与慢速两条路径：快速循环在大气—植物—土壤—海洋表层之间完成，时间尺度为年至千年；慢速循环涉及岩石风化、沉积与板块俯冲，时间尺度为万年至百万年。光合作用与呼吸在生态系统中大体平衡，净初级生产力代表扣除植物自身呼吸后可供消费者与分解者利用的有机碳。FRQ 常要求根据碳通量数据判断某生态系统是碳汇还是碳源，答题须比较输入与输出通量。</p>
+<p>人类燃烧化石燃料、生产水泥与毁林，把原本封存于地质库与生物库中的碳在百年尺度内注入大气，远超海洋与陆地生态系统的吸收能力，导致二氧化碳累积并增强温室效应。易混点是「碳汇」与「碳源」：净吸收大于释放为碳汇，反之为碳源；森林在生长旺盛期是碳汇，遭遇大火或虫害时可能转为碳源。答题要注意时间尺度与系统边界。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>光合作用：6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</code></div>
+<div>· <code>大气 CO₂：工业革命前约 280 ppm → 现今逾 420 ppm</code></div>
+<div>· <code>碳汇＝吸收通量大于释放通量；碳源反之</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>The Nitrogen Cycle <span class="cn">/ 氮循环</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明氮循环的关键转化步骤与微生物作用，解释固氮、硝化、反硝化及人类施肥的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>大气 N₂ 约占空气 78%，但多数生物不能直接利用，必须经固氮转化为氨或铵根等活性氮。</li>
+<li>生物固氮由根瘤菌等完成，工业固氮与闪电也固定氮；硝化细菌把铵根依次氧化为亚硝酸根与硝酸根。</li>
+<li>反硝化细菌在缺氧条件下把硝酸根还原为 N₂ 返回大气，完成循环；植物主要吸收硝酸根与铵根。</li>
+<li>过量施肥导致硝酸盐淋溶进入水体，引发富营养化与饮用水硝酸盐超标。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>氮循环的每个转化步骤都由特定微生物催化，并受氧气条件控制：固氮酶对氧极其敏感，根瘤菌靠豆科植物提供的低氧环境保护它；硝化作用需好氧条件，由亚硝化菌与硝化菌分两步完成；反硝化则在缺氧的土壤或沉积物中进行，把硝酸盐还原为 N₂ 或氧化亚氮。FRQ 常给出土壤含氧量与硝酸盐浓度，要求解释反硝化为何在水淹土壤中更强。</p>
+<p>人类活动已使全球活性氮通量翻倍以上：化肥、豆科作物轮作与化石燃料燃烧释放的氮氧化物显著增加了活性氮。硝酸盐因带负电、不易被土壤胶体吸附，极易随水下渗淋溶，污染地下水并刺激藻类爆发。易混点是「氨化作用」与「固氮作用」：前者把有机氮分解为铵根，后者把 N₂ 转化为活性氮，方向恰好相反。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>N₂ → NH₃／NH₄⁺（固氮）→ NO₂⁻ → NO₃⁻（硝化）→ N₂（反硝化）</code></div>
+<div>· <code>大气约 78% 为 N₂；关键三步：固氮、硝化、反硝化</code></div>
+<div>· <code>硝酸盐带负电、易淋溶 → 富营养化与地下水污染</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>The Phosphorus Cycle <span class="cn">/ 磷循环</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述磷循环以岩石风化为主要来源的特征，解释磷的限速作用与人类开采的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>磷没有重要的气态阶段，主要储存在磷酸盐岩石与沉积物中，经风化释放磷酸根进入土壤和水体。</li>
+<li>植物吸收磷酸盐并沿食物链传递，生物遗体分解释放磷酸盐回到土壤；部分随径流进入海洋并沉积。</li>
+<li>磷常是淡水生态系统的限制因子，也是 DNA、ATP 与骨骼的关键成分。</li>
+<li>开采磷矿制造化肥、洗涤剂与污水排放大幅增加了进入水体的磷负荷，加速富营养化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>与碳、氮不同，磷循环是典型的「沉积型循环」：没有显著的大气库，磷从岩石风化释放后单向地从陆地流向海洋，最终以沉积岩形式封存，需经地质抬升才能重返陆地，时间尺度以百万年计。因此土壤有效磷往往稀缺，植物演化出菌根共生等策略来提高吸收。FRQ 常要求对比碳、氮、磷三循环的异同，答题要点是「有无气态阶段」与「循环速度」。</p>
+<p>磷是淡水湖泊最常见的限制因子，少量磷输入即可刺激藻类爆发，因此清洁剂禁磷与污水除磷是治理富营养化的关键措施。易混点是把「磷限制」与「氮限制」混用：一般淡水系统多受磷限制，海洋与部分河口常受氮限制。答题应根据题目给出的营养盐浓度与氮磷比判断限制因子，而不是一概而论。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>PO₄³⁻ 为主要可利用形态；无重要气态库</code></div>
+<div>· <code>沉积型循环：岩石风化 → 土壤 → 水体 → 海底沉积</code></div>
+<div>· <code>氮磷比可辅助判断限制因子（淡水多磷限制）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>The Hydrologic (Water) Cycle <span class="cn">/ 水文（水）循环</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明水循环的主要过程与水库，解释蒸发、降水、径流、下渗与人类取用的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>水循环由蒸发、蒸腾、凝结、降水、径流、下渗与地下水补给构成，太阳辐射与重力是主要驱动力。</li>
+<li>海洋是最大的水库，储存约 97% 的地球水；淡水仅约 2.5%，其中大部分封存于冰川与地下水。</li>
+<li>水循环在太阳辐射驱动下不断再分配淡水，使陆地获得可再生的降水补给；人类抽取地下水与修建水库改变了自然通量。</li>
+<li>不透水地表（城市）减少下渗、增大地表径流，易造成城市内涝与河流脉冲式洪水。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>水循环的连接作用使它成为其他生物地球化学循环的载体：降雨驱动侵蚀与养分淋溶，径流把陆地营养盐与污染物输送到河口，蒸发则决定盐分浓缩。全球水量在长时段内收支平衡，但区域与季节分配极不均匀。FRQ 常给出城市化前后的水文过程线，要求比较洪峰流量与到达时间；不透水面增加会使洪峰更高、更陡、更早。</p>
+<p>人类通过筑坝、跨流域调水、灌溉与抽取深层化石地下水（不可再生）深刻改变水循环，过度抽取地下水会导致地面沉降与海水入侵。易混点是「可再生」与「可持续」：降水使水资源总体可再生，但若抽取速率超过补给速率，局部含水层仍会被耗尽。答题应明确空间与时间尺度，避免把全球总量平衡误用到局地。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>全球水分布：海洋约 97%；淡水约 2.5%（多为冰川与地下水）</code></div>
+<div>· <code>城市化 → 下渗减少、径流增加、洪峰提前</code></div>
+<div>· <code>抽取速率大于补给速率 → 含水层耗竭</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-8">
+<header><span class="tno">TOPIC 1.8</span><h3>Primary Productivity <span class="cn">/ 初级生产力</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分总初级生产力与净初级生产力，解释限制因子并估算 NPP。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>GPP（总初级生产力）是生产者通过光合作用固定的总能量或有机碳总量。</li>
+<li>NPP（净初级生产力）等于 GPP 减去植物自身呼吸消耗 R，是可供消费者与分解者利用的部分。</li>
+<li>陆地 NPP 主要受温度、水分与光照限制；海洋 NPP 主要受光照与营养盐（氮、磷、铁）限制。</li>
+<li>单位常用克碳每平方米每年或千卡每平方米每年；热带雨林与珊瑚礁 NPP 高，沙漠与外洋低。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>NPP 是生态系统能量金字塔的底座，决定食物链可支撑的营养级数目。测得 GPP 与呼吸消耗后即可由 NPP＝GPP−R 求出净生产量；若题目给出的是净生态系统生产力还需扣除异养呼吸。FRQ 常给出某生态系统的 GPP 与呼吸量，要求计算 NPP 并判断能否维持某一消费者种群。</p>
+<p>限制因子遵循李比希最小因子定律：生产力由最稀缺的资源决定，而非总量最丰富的资源。热带雨林水热充足但土壤贫瘠，养分快速循环使生产力维持高位；外洋虽光照充足却因缺氮、缺磷甚至缺铁而生产力低下，上升流区则因营养盐补给而成为高产区。易混点是「生产力」与「生产效率」：前者是单位面积单位时间的产量，后者是转化比率。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>NPP = GPP − R（R 为植物呼吸消耗）</code></div>
+<div>· <code>单位：g C·m⁻²·yr⁻¹ 或 kcal·m⁻²·yr⁻¹</code></div>
+<div>· <code>限制因子：陆地多为水与温度；海洋多为营养盐与光</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-9">
+<header><span class="tno">TOPIC 1.9</span><h3>Trophic Levels <span class="cn">/ 营养级</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别营养级的划分，解释能量在营养级间传递时的损失与生态效率。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>营养级按能量来源划分：生产者为第一营养级，初级消费者第二，次级消费者第三，以此类推。</li>
+<li>能量沿营养级向上传递时，因呼吸散热、未同化与未利用而大量损失，通常只有约 10% 进入下一营养级。</li>
+<li>食物链长度受能量限制，一般为 4–5 个营养级；顶级捕食者数量稀少、易受干扰。</li>
+<li>营养级位置越高，污染物浓度通常越高（生物放大），与能量传递方向相反。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>能量在营养级间的损失有三条途径：各营养级生物的呼吸以热形式耗散；部分有机物未被摄取（如骨骼、木质部）；摄取后未被同化而随粪便排出。因此生态效率通常只有 5%–20%，平均约 10%。FRQ 常要求根据生产者固定的能量逐级推算顶级捕食者可获得的能量，并据此判断某栖息地能否支撑给定数量的捕食者。</p>
+<p>由此产生两个重要推论：能量金字塔必然正立，不可能倒置；而生物量金字塔与某些水生生态系统的数量金字塔可能倒置（如浮游植物现存量小但周转快）。易混点是把 10% 定律理解为精确常数——它只是经验平均值。答题应说明能量单向流动、逐级递减，因此生态系统需要持续的能量输入。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>营养级：生产者 → 初级消费者 → 次级消费者 → 三级消费者</code></div>
+<div>· <code>10% 定律：约 10% 能量进入下一营养级（范围 5%–20%）</code></div>
+<div>· <code>能量金字塔恒正立；生物量与数量金字塔可倒置</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-10">
+<header><span class="tno">TOPIC 1.10</span><h3>Energy Flow and the 10% Rule <span class="cn">/ 能量流动与 10% 定律</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 10% 定律进行能量传递的定量计算，并解释能量逐级递减的成因与后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>10% 定律指出相邻营养级间约 10% 的能量被固定到下一营养级，其余以热、排泄物或未利用有机物散失。</li>
+<li>可用公式 Eₙ = E₁ × 0.1 的 (n−1) 次方估算第 n 营养级可获得的能量。</li>
+<li>能量传递效率限制了食物链长度与顶层消费者的种群规模。</li>
+<li>该定律是解释「素食比肉食能养活更多人」及「大型捕食者稀少」的核心工具。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>定量题的一般解法：先确定起点营养级的总能量（常用 NPP 或生产者固定的能量），再按每级乘以 0.1 逐级推算。例如生产者固定 10000 kcal，则初级消费者约 1000 kcal、次级约 100 kcal、三级约 10 kcal。若题目给出效率范围 5%–20%，应分别用上下限计算并说明结果的区间。FRQ 常要求画能量金字塔并标注各级数值，进而解释为何顶端营养级个体数少。</p>
+<p>深层原因是热力学第二定律：每次能量转化都伴随熵增与热耗散，能量品质下降且不可回收。易混点是把 10% 理解为恰好 10%，或把能量损失全部归因为呼吸——未摄食与未同化同样重要。另一常见错误是把能量金字塔与生物量金字塔混淆。答题务必写明「约」「经验平均」，并说明能量单向流动、逐级递减。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>Eₙ = E₁ × 0.1^(n−1)</code></div>
+<div>· <code>示例：10000 → 1000 → 100 → 10 kcal</code></div>
+<div>· <code>能量单向流动、逐级递减；效率约 5%–20%，均值约 10%</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-11">
+<header><span class="tno">TOPIC 1.11</span><h3>Food Chains and Food Webs <span class="cn">/ 食物链与食物网</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较食物链与食物网，分析物种增减在网络中的级联效应与生态系统稳定性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>食物链是线性的摄食关系序列；食物网由多条相互交叉的食物链组成，更真实地反映生态系统。</li>
+<li>食物网越复杂，替代食物来源越多，系统抵抗干扰的稳定性通常越高。</li>
+<li>关键种（keystone species）的影响远超其生物量占比，移除后可能引发营养级联（trophic cascade）。</li>
+<li>外来种入侵或顶级捕食者消失会改变网络结构，造成某些种群暴发而另一些锐减。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分析食物网题的通用步骤：先标出所有生产者，再逐级识别消费者与捕食关系，最后判断某物种减少时谁直接受影响、谁间接受影响。营养级联是高频考点：海獭捕食海胆、海胆啃食海藻，海獭减少会使海胆暴发、海藻林退化。FRQ 常给出简化食物网图，要求预测某物种数量变化的两条直接后果与一条间接后果。</p>
+<p>食物网复杂度与稳定性的关系并非绝对：适度复杂提供功能冗余，但过强的连接也可能加速扰动传播。易混点是「关键种」与「优势种」：优势种生物量大、数量多；关键种影响大但生物量可能很小。答题应避免绝对化表述，说明是「通常更稳定」并给出机制——替代路径使能量流动不至于因单一物种消失而中断。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>食物链＝单一摄食路径；食物网＝多条链交织</code></div>
+<div>· <code>关键种移除 → 营养级联 → 群落结构剧变</code></div>
+<div>· <code>复杂度上升 → 替代食物来源增多 → 抵抗力稳定性通常上升</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>ecosystem</b></td><td>生态系统</td><td>生物群落与非生物环境通过能量流动和物质循环构成的统一整体。</td></tr>
+<tr><td class="en"><b>biotic / abiotic</b></td><td>生物／非生物组分</td><td>生物组分指活的生物及其残体；非生物组分指光、温度、水、土壤与养分等。</td></tr>
+<tr><td class="en"><b>producer</b></td><td>生产者</td><td>通过光合作用或化能合成把无机物制造成有机物的自养生物，构成第一营养级。</td></tr>
+<tr><td class="en"><b>consumer</b></td><td>消费者</td><td>通过摄食其他生物获取能量的异养生物，按食性分初级、次级等。</td></tr>
+<tr><td class="en"><b>decomposer</b></td><td>分解者</td><td>把有机物分解为无机物的细菌与真菌，使物质循环得以闭合。</td></tr>
+<tr><td class="en"><b>reservoir / flux</b></td><td>库与通量</td><td>库是物质储存处（存量）；通量是单位时间内的转移量（速率）。</td></tr>
+<tr><td class="en"><b>biome</b></td><td>生物群系</td><td>按优势植被与气候划分的大尺度生态单元，如热带雨林、苔原。</td></tr>
+<tr><td class="en"><b>eutrophication</b></td><td>富营养化</td><td>水体营养盐过量输入导致藻华、缺氧与鱼类死亡的过程。</td></tr>
+<tr><td class="en"><b>gross primary productivity</b></td><td>总初级生产力</td><td>生产者固定的总能量或有机碳总量，记为 GPP。</td></tr>
+<tr><td class="en"><b>net primary productivity</b></td><td>净初级生产力</td><td>NPP＝GPP−R，扣除植物呼吸后可被消费者利用的部分。</td></tr>
+<tr><td class="en"><b>trophic level</b></td><td>营养级</td><td>生物在能量传递序列中的位置，生产者为第一级。</td></tr>
+<tr><td class="en"><b>10% rule</b></td><td>10% 定律</td><td>相邻营养级间约 10% 能量向上传递的经验规律，范围约 5%–20%。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 6–8%</span>
+<h2>The Living World: Biodiversity<span class="cn">生物界：生物多样性</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 6–8% · 共 7 个 Topic</p>
+<p class="unit-intro">本单元从生态系统转向生物多样性的价值、维持机制与丧失原因。先界定遗传、物种与生态系统三个层次的多样性，再讨论供给、调节、文化与支持四类生态系统服务；随后用岛屿生物地理学、生态耐受性、自然扰动、适应与演替等原理解释物种分布与群落变化。核心问题是「为何有些地区物种丰富而另一些贫乏」以及「多样性如何提升生态系统稳定性」。7 个 Topic 的 Big Idea 均归属 ERT（地球系统间相互作用）。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Introduction to Biodiversity</td><td>生物多样性导论</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Ecosystem Services</td><td>生态系统服务</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Island Biogeography</td><td>岛屿生物地理学</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Ecological Tolerance</td><td>生态耐受性</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">Natural Disruptions to Ecosystems</td><td>生态系统的自然扰动</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Adaptations</td><td>适应</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Ecological Succession</td><td>生态演替</td><td><code>ERT</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Introduction to Biodiversity <span class="cn">/ 生物多样性导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定生物多样性的三个层次，说明物种丰富度与均匀度的含义及其生态与人类价值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生物多样性含三个层次：遗传多样性、物种多样性与生态系统多样性。</li>
+<li>物种丰富度是物种数目，均匀度是各物种个体分布的均衡程度；两者共同决定多样性高低。</li>
+<li>高多样性通常提高生产力、抗扰动能力与恢复力，并提供基因资源等价值。</li>
+<li>当前物种灭绝速率远高于背景速率，主要由栖息地丧失、过度开发、污染、外来种与气候变化驱动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>衡量多样性不能只看物种数：两个群落各有 10 种，但一个由一种占 95% 个体，另一个各类均匀，后者多样性更高。FRQ 常给出样方物种清单与个体数，要求计算丰富度、比较均匀度并推断哪个群落更稳定。遗传多样性是物种适应环境变化的基础，较低遗传多样性使种群更易被单一病原体摧毁，农业单一栽培即为典型风险。</p>
+<p>生物多样性的价值分直接价值（食物、药物、工业原料）、间接价值（授粉、净化、固碳等生态系统服务）与存在价值。五大灭绝驱动因素中栖息地丧失影响最大。易混点是「濒危」与「易危」的等级差异，以及「灭绝」与「局部灭绝」的区别。答题应把多样性层次与具体价值对应，避免空泛论述。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>三个层次：遗传多样性、物种多样性、生态系统多样性</code></div>
+<div>· <code>多样性＝丰富度（物种数）＋均匀度（分布均衡度）</code></div>
+<div>· <code>五大灭绝驱动：栖息地丧失、过度开发、污染、外来种、气候变化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Ecosystem Services <span class="cn">/ 生态系统服务</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分生态系统服务的四类功能，并举例说明其经济与生存价值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>供给服务提供食物、淡水、木材、药物与遗传资源。</li>
+<li>调节服务包括气候调节、水质净化、授粉、防洪与病虫害控制。</li>
+<li>文化服务提供休闲、审美、精神与教育价值；支持服务是其他服务的基础，如土壤形成、养分循环与光合作用。</li>
+<li>生态系统服务多为公共物品，市场常低估其价值，导致过度开发与退化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>四类服务的区分是高频考点：支持服务是基础过程，供给、调节、文化服务直接惠及人类。例如湿地既净化水质（调节），又提供鱼类与芦苇（供给），还是鸟类栖息地（支持）与观鸟场所（文化）。FRQ 常要求针对某生态系统列出各类服务各一例，并解释若其退化将如何影响人类福祉。</p>
+<p>经济价值评估常尝试给生态系统服务定价以便纳入决策，但存在伦理争议。易混点是把「服务」与「功能」混用：功能是生态过程本身，服务是人类获得的惠益。答题要明确受益对象是人类，并说明服务丧失的连锁后果——例如授粉者减少会同时降低作物产量与野生植物繁殖成功率。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>四类：供给、调节、文化、支持</code></div>
+<div>· <code>支持服务是其他三类服务的基础</code></div>
+<div>· <code>公共物品属性 → 市场失灵 → 需要政策干预</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Island Biogeography <span class="cn">/ 岛屿生物地理学</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用岛屿生物地理学理论解释面积与隔离程度对物种丰富度的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>岛屿物种数由迁入率与灭绝率的平衡决定；迁入率随隔离度增加而下降。</li>
+<li>面积越大，生境多样性越高、种群越大，灭绝率越低，故物种数越多。</li>
+<li>近而大的岛物种最多，远而小的岛最少；距离效应与面积效应共同作用。</li>
+<li>该理论也适用于生境岛屿，如城市绿地、破碎化森林斑块与山顶。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>麦克阿瑟与威尔逊的平衡理论给出四条推论：大岛比小岛物种多（面积效应），近岛比远岛物种多（距离效应），远岛物种周转率较高，小岛灭绝率较高。迁入—灭绝曲线交点给出平衡物种数。FRQ 常给出两岛面积与离岸距离，要求判断哪岛物种更多并解释机制，或比较两个国家公园的保护价值。</p>
+<p>在破碎化生境中，小斑块种群小、近交风险高、局部灭绝概率大，但可通过廊道提升连通性、降低有效隔离度。易混点是「物种周转率」与「灭绝率」：周转指群落组成随时间替换，即使物种总数不变也可能发生。答题应把面积效应与距离效应分开论述，并指出保护上「大而连通优于小而孤立」。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>物种数平衡：迁入率＝灭绝率</code></div>
+<div>· <code>面积效应：面积上升 → 生境多样、种群增大 → 灭绝率下降</code></div>
+<div>· <code>距离效应：隔离度上升 → 迁入率下降；廊道可降低有效隔离</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Ecological Tolerance <span class="cn">/ 生态耐受性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释生态幅与耐受性定律，说明限制因子如何决定物种的分布与丰度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>谢尔福德耐受性定律：物种对每个环境因子都有耐受范围，超出上下限即无法生存繁殖。</li>
+<li>生态幅宽的物种（广适性）分布广，窄的（狭适性）分布窄且对环境变化敏感。</li>
+<li>限制因子是接近或超出耐受界限、从而制约生物生存的关键环境因子。</li>
+<li>温度、水分、盐度、酸碱度、光照与营养盐常是主要限制因子；耐受范围存在最适区与胁迫区。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>耐受性曲线呈钟形：在最适区个体性能最高，向两侧进入胁迫区后生长与繁殖下降，越过致死界限则死亡。同一物种不同生活史阶段的耐受范围可能不同，幼体常比成体更敏感。FRQ 常给出某物种在不同温度或盐度下的存活率数据，要求确定最适范围与耐受界限，并预测环境变化后分布区的移动方向。</p>
+<p>耐受性原理可解释物种的地理边界：例如珊瑚生长水温通常需保持在约 18–30 摄氏度，超出即白化；鳟鱼需低温高溶氧水体。易混点是「耐受上限」与「最适值」：存活不等于繁衍良好，分布边界常由繁殖成功率而非成体存活决定。答题应区分生理耐受与实际分布——竞争、捕食等生物因素会进一步压缩实际生态位。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>谢尔福德耐受性定律：存在耐受下限与上限</code></div>
+<div>· <code>钟形响应曲线：最适区 → 胁迫区 → 致死区</code></div>
+<div>· <code>限制因子＝最接近耐受界限的环境因子</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>Natural Disruptions to Ecosystems <span class="cn">/ 生态系统的自然扰动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较火灾、洪水、干旱、火山与风暴等自然扰动的效应，解释扰动频率与恢复力的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>自然扰动包括火灾、洪水、飓风、干旱、火山喷发、地震与病虫害暴发。</li>
+<li>中度扰动假说认为中等频率与强度的扰动可维持较高多样性，阻止单一物种竞争排除。</li>
+<li>恢复力是扰动后恢复到原有结构与功能的能力，与多样性、种子库与连通性有关。</li>
+<li>扰动效应取决于类型、强度、频率、持续时间与发生时程；人为活动常改变自然扰动制度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>火灾是许多陆地生态系统的自然组成部分：适度火烧清除枯落物、释放养分、促进耐火植物更新，某些松树球果需高温才能开裂。但过频火灾会耗尽种子库、使土壤退化。洪水带来养分也带来侵蚀与缺氧。FRQ 常给出某地区几十年的火灾间隔数据，要求判断扰动制度是否偏离自然范围，并预测群落组成变化。</p>
+<p>中度扰动假说指出：扰动太少时竞争排斥使少数优势种垄断；太频繁时多数物种无法完成生活史；中等水平使多样性最高。易混点是「抵抗力」与「恢复力」：前者是受扰动时保持原状的能力，后者是扰动后恢复的速度与程度。答题要明确两者区别，并用多样性与功能冗余解释恢复力。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>中度扰动假说：中等扰动强度／频率 → 多样性最高</code></div>
+<div>· <code>抵抗力＝抗变化能力；恢复力＝变化后恢复能力</code></div>
+<div>· <code>扰动制度＝类型＋强度＋频率＋时程</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Adaptations <span class="cn">/ 适应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别形态、生理与行为适应，解释适应如何帮助生物应对非生物与生物压力。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>适应是使生物更适应其环境的遗传性特征，分形态、生理与行为三类。</li>
+<li>旱生植物适应包括深根、肉质茎、蜡质角质层、气孔下陷与 CAM 光合作用；寒冷适应包括落叶、休眠与抗冻蛋白。</li>
+<li>捕食与竞争驱动防御适应：保护色、警戒色、拟态、毒素与机械防御。</li>
+<li>适应是自然选择长期作用的结果，针对当前环境，并非为未来预设计。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>仙人掌的叶退化为刺以减少蒸腾、茎储水并进行 CAM 光合作用（夜间开气孔固碳、白天关闭以节水）；北极动物具有厚脂肪层与较小体表面积体积比以保温。这些例子说明形态与生理适应常协同作用。FRQ 常给出某生物的某项特征，要求判断属于哪类适应，并解释该特征如何提高适合度。</p>
+<p>生物间协同进化产生精巧适应：兰花形态与特定传粉者匹配，捕食者与猎物间形成军备竞赛。易混点是「适应」与「驯化（acclimation）」：适应是跨世代的遗传改变，驯化是个体一生中的生理调节，不遗传给后代。答题要说明自然选择作用于可遗传变异，并避免目的论表述。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>三类适应：形态、生理、行为</code></div>
+<div>· <code>CAM：夜间固碳、白天关气孔 → 节水</code></div>
+<div>· <code>适应＝可遗传；驯化＝个体可逆调节，不遗传</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Ecological Succession <span class="cn">/ 生态演替</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分原生与次生演替，描述演替阶段的群落变化并解释其驱动机制。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>原生演替始于无土壤的裸地（火山熔岩、冰川退却地），次生演替始于土壤保留的受扰地（火烧迹地、弃耕地）。</li>
+<li>演替序列通常为先锋物种（地衣、苔藓）→ 草本 → 灌木 → 乔木 → 成熟群落。</li>
+<li>先锋物种耐受极端条件、生长快、繁殖力强，能改良土壤、为后续物种创造条件。</li>
+<li>次生演替因土壤与种子库尚存而远快于原生演替；群落结构趋于复杂，净生产量先升后稳。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>演替机制包括促进、抑制与耐受三种模型：先锋物种改善环境促进后来者；或先占者抑制其他物种直到自身死亡；或后来者耐受条件而逐步取代。FRQ 常给出弃耕农田多年后的物种组成数据，要求判断演替类型、预测趋势并解释物种更替原因。答题时应把促进、抑制、耐受三种机制与具体物种更替对应，FRQ 常要求分析弃耕地或火烧迹地的演替序列并预测趋势。</p>
+<p>演替并非总是走向单一的顶极群落：火灾、放牧等干扰可使群落维持在某个阶段，形成偏途顶极。易混点是原生与次生的判断标准——关键是有无土壤，而非有无生物。答题应说明次生演替更快的原因：土壤结构、养分与种子库已存在，且周围有种源。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>原生演替：无土壤起点；次生演替：有土壤起点</code></div>
+<div>· <code>先锋物种 → 草本 → 灌木 → 森林（一般序列）</code></div>
+<div>· <code>次生演替更快：土壤、养分、种子库保留</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>biodiversity</b></td><td>生物多样性</td><td>遗传、物种与生态系统三个层次的多样性总和。</td></tr>
+<tr><td class="en"><b>species richness</b></td><td>物种丰富度</td><td>某区域或群落中物种的数目，不考虑各物种个体数。</td></tr>
+<tr><td class="en"><b>evenness</b></td><td>均匀度</td><td>各物种个体数分布的均衡程度，与丰富度共同决定多样性。</td></tr>
+<tr><td class="en"><b>ecosystem services</b></td><td>生态系统服务</td><td>人类从生态系统获得的惠益，分供给、调节、文化、支持四类。</td></tr>
+<tr><td class="en"><b>provisioning service</b></td><td>供给服务</td><td>提供食物、淡水、木材、药物等物质产品。</td></tr>
+<tr><td class="en"><b>regulating service</b></td><td>调节服务</td><td>气候调节、水质净化、授粉、防洪等过程性惠益。</td></tr>
+<tr><td class="en"><b>island biogeography</b></td><td>岛屿生物地理学</td><td>用迁入率与灭绝率平衡解释面积、隔离度与物种数的理论。</td></tr>
+<tr><td class="en"><b>ecological tolerance</b></td><td>生态耐受性</td><td>物种对某环境因子可耐受的范围，超出即无法生存。</td></tr>
+<tr><td class="en"><b>limiting factor</b></td><td>限制因子</td><td>最接近或超出耐受界限、制约生物分布与丰度的环境因子。</td></tr>
+<tr><td class="en"><b>keystone species</b></td><td>关键种</td><td>影响远超其生物量占比的物种，移除后引发群落剧变。</td></tr>
+<tr><td class="en"><b>ecological succession</b></td><td>生态演替</td><td>群落组成随时间有规律变化的过程，分原生与次生演替。</td></tr>
+<tr><td class="en"><b>pioneer species</b></td><td>先锋物种</td><td>演替早期定居、耐受恶劣条件并改良环境的物种，如地衣、苔藓。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 10–15%</span>
+<h2>Populations<span class="cn">种群</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 10–15% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元把视角从群落转向种群：先区分广食性与狭食性、r 选择与 K 选择的生活史策略，再用存活曲线、环境容纳量与指数／逻辑斯蒂增长模型刻画种群数量动态；后半单元进入人口学，借年龄结构图、总和生育率、人口转型模型分析人类种群的增长动力与区域差异。核心定量工具是 dN/dt＝rN 与 dN/dt＝rN(1−N/K)。Big Idea 由前五节的 ERT 与后四节的 EIN 共同构成。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Generalist and Specialist Species</td><td>广食性与狭食性物种</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">K-Selected r-Selected Species</td><td>K 选择与 r 选择物种</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Survivorship Curves</td><td>存活曲线</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Carrying Capacity</td><td>环境容纳量</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Population Growth and Resource Availability</td><td>种群增长与资源可利用性</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">Age Structure Diagrams</td><td>年龄结构图</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">Total Fertility Rate</td><td>总和生育率</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">Human Population Dynamics</td><td>人类种群动态</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t3-3-9">3.9</a></td><td class="en">Demographic Transition</td><td>人口转型</td><td><code>EIN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Generalist and Specialist Species <span class="cn">/ 广食性与狭食性物种</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较广食性与狭食性物种的生态位宽度，解释其对环境变化的敏感性差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>广食性物种食谱宽、耐受范围广，能在多种生境生存，分布通常较广。</li>
+<li>狭食性物种依赖特定食物或生境，生态位窄，对环境变化高度敏感。</li>
+<li>大熊猫（专食竹子）、考拉（仅食桉树）是狭食性典型；浣熊、老鼠是广食性典型。</li>
+<li>环境稳定时狭食性物种可通过特化降低竞争；环境剧变时广食性物种更具恢复力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>生态位宽度决定物种面对扰动的脆弱性：狭食性物种一旦专一食物或宿主消失便无替代资源，局部灭绝风险高。FRQ 常给出气候变化前后两种物种的种群数据，要求判断哪类更敏感并解释原因，或根据食性清单判断物种类别。FRQ 常给出气候变化前后两种物种的种群数据，要求依据生态位宽度判断哪一类更敏感并解释原因。</p>
+<p>特化也带来优势：在稳定环境中狭食性物种利用资源更精细、种间竞争较弱。易混点是「广食性」与「外来种」：许多入侵种是广食性，但广食性不等于入侵性，是否成灾还取决于繁殖力、天敌缺失与生境适宜度。答题应把生态位宽度与耐受性、资源可利用性联系起来。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>广食性：食谱宽、生态位宽、分布广</code></div>
+<div>· <code>狭食性：依赖特定资源、敏感、易灭绝</code></div>
+<div>· <code>环境变化下：广食性通常更具恢复力</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>K-Selected r-Selected Species <span class="cn">/ K 选择与 r 选择物种</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较 r 选择与 K 选择的生活史策略，解释其在不同环境中的适应性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>r 选择物种生活在不稳定环境，发育快、成熟早、繁殖力高、亲代抚育少、寿命短。</li>
+<li>K 选择物种生活在接近环境容纳量的稳定环境，发育慢、后代少、亲代投入高、寿命长。</li>
+<li>r 选择者种群数量常剧烈波动，K 选择者数量较稳定、接近 K 值。</li>
+<li>典型 r 选择者如细菌、昆虫、杂草；K 选择者如大象、鲸、人类、灵长类。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>r/K 选择理论把生活史性状与环境稳定性联系起来：在经常受扰动、资源波动大的环境中，快速繁殖、大量产卵更能抓住短暂机会；在稳定、竞争激烈的环境中，提高后代质量与竞争力更有利。FRQ 常给出某生物的繁殖与存活数据，要求判断其策略并预测在环境变化下的种群趋势。</p>
+<p>易混点是 r 选择与 K 选择的命名和逻辑斯蒂方程中 r（内禀增长率）、K（环境容纳量）的对应：r 选择者最大化 r，K 选择者在接近 K 的竞争中胜出。现实物种多处于连续谱中间而非绝对二分。答题要说明这是生活史权衡（繁殖数量与后代质量的取舍），避免把体型大简单等同于 K 选择。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>r 选择：高 r、多后代、少抚育、短寿命、波动大</code></div>
+<div>· <code>K 选择：接近 K、少后代、高亲代投入、长寿命、稳定</code></div>
+<div>· <code>生活史权衡：后代数量与后代质量此消彼长</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Survivorship Curves <span class="cn">/ 存活曲线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别三种存活曲线类型，解释其反映的死亡风险分布与生活史含义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>Ⅰ 型曲线：幼年死亡率低、老年死亡率高，多见于 K 选择的大型哺乳动物（含人类）。</li>
+<li>Ⅱ 型曲线：各年龄段死亡率大致恒定，见于许多鸟类、啮齿类与部分无脊椎动物。</li>
+<li>Ⅲ 型曲线：幼年死亡率极高、存活者寿命较长，见于 r 选择的鱼类、昆虫与许多植物。</li>
+<li>存活曲线以存活个体数的对数对年龄作图，反映种群死亡模式与亲代投入策略。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>曲线类型与 r/K 策略高度相关：Ⅰ 型对应高亲代抚育，大部分后代能活到成年；Ⅲ 型对应大量产卵但缺乏抚育，靠数量补偿高幼体死亡。FRQ 常给出存活数据表或曲线图，要求判断类型、推断亲代投入水平，并据此判断属于 r 还是 K 选择。</p>
+<p>易混点是坐标轴：纵轴通常是对数尺度的存活个体数（或存活比例），横轴是年龄或时间；对数尺度使Ⅲ型曲线早期急剧下降。另一易错点是把存活曲线与年龄结构图混淆——前者追踪同批个体随时间的存活，后者是某时刻各年龄组的比例。答题应紧扣死亡风险随年龄的变化模式。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>Ⅰ 型：晚期死亡集中（K 选择）</code></div>
+<div>· <code>Ⅱ 型：各年龄死亡率恒定</code></div>
+<div>· <code>Ⅲ 型：幼年死亡极高（r 选择）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Carrying Capacity <span class="cn">/ 环境容纳量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义环境容纳量 K，解释限制因素如何使种群增长趋于稳定。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>环境容纳量 K 是某环境在长期内可维持的最大种群数量，由资源与空间等限制因素决定。</li>
+<li>当 N 小于 K 时种群趋于增长，N 接近 K 时增长放缓，N 超过 K 时因资源不足而下降。</li>
+<li>K 值可随环境变化（如气候、食物、栖息地面积）而升高或降低。</li>
+<li>K 选择物种的种群通常围绕 K 值小幅波动，密度制约因素起主要调节作用。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>K 值并非固定常数，而是特定环境条件下的动态平衡值。密度制约因素（食物、空间、疾病、寄生、竞争）的作用强度随种群密度上升而增强，使增长在接近 K 时放缓；非密度制约因素（火灾、洪水、极端气温）则与密度无关。FRQ 常给出种群数量随时间数据，要求估计 K 值、判断增长阶段，并解释围绕 K 波动的原因。</p>
+<p>在逻辑斯蒂模型中，(1−N/K) 是未利用资源的比例：N 很小时近似指数增长，N 接近 K 时增长趋零。易混点是「K 值」与「最大持续产量」：对渔业等资源，最大持续产量常出现在 N 约等于 K/2 处，而非 K 处。答题应说明超过 K 会导致资源耗竭与种群崩溃，并强调 K 随环境而变。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>K＝环境可长期维持的最大种群数量</code></div>
+<div>· <code>N 小于 K → 增长；N 约等于 K → 稳定；N 大于 K → 下降</code></div>
+<div>· <code>最大持续产量常出现在 N≈K/2</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Population Growth and Resource Availability <span class="cn">/ 种群增长与资源可利用性</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用指数与逻辑斯蒂模型描述种群增长，解释资源限制与种群波动。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>指数增长：dN/dt＝rN，N(t)＝N₀e^(rt)，发生在资源无限的理想条件下，呈 J 形曲线。</li>
+<li>逻辑斯蒂增长：dN/dt＝rN(1−N/K)，呈 S 形曲线，反映资源有限条件下的增长。</li>
+<li>指数增长阶段增长速率随 N 增大而加快；逻辑斯蒂增长在 N＝K/2 时增长速率最大。</li>
+<li>种群还可能因环境波动、时滞与过度补偿而出现周期性振荡甚至崩溃。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>两模型的根本区别在于是否含资源限制项 (1−N/K)。指数增长假设 r 恒定且资源无限，短期可描述入侵种暴发或细菌繁殖，长期不可持续；逻辑斯蒂增长加入密度制约使种群趋于 K。FRQ 常给出种群时间序列，要求判断增长类型、计算 r 或 K，并预测未来趋势。</p>
+<p>现实种群常偏离理想模型：时滞效应使种群越过 K 后回落形成振荡；Allee 效应使低密度种群因难以找到配偶而增长率为负。易混点是「增长率 r」与「增长速率 dN/dt」：r 是个体的瞬时增长率常数，dN/dt 是整个种群的绝对增量，随 N 变化。答题应区分两者并说明 J 形与 S 形的生态含义。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>指数增长：dN/dt＝rN；N(t)＝N₀e^(rt)（J 形）</code></div>
+<div>· <code>逻辑斯蒂增长：dN/dt＝rN(1−N/K)（S 形）</code></div>
+<div>· <code>逻辑斯蒂在 N＝K/2 时增长速率最大</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>Age Structure Diagrams <span class="cn">/ 年龄结构图</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解读年龄结构图（人口金字塔），判断种群增长趋势并解释其成因。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>年龄结构图按性别与年龄组展示人口比例，常分预生殖期、生殖期与后生殖期。</li>
+<li>扩张型（底宽顶窄）表示年轻人口多、种群快速增长；稳定型近似钟形；收缩型（底窄）表示老龄化、种群下降。</li>
+<li>年龄结构可预测未来人口趋势，但受生育率、死亡率与迁移影响。</li>
+<li>发展中国家多为扩张型，发达国家多为稳定或收缩型。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>读图关键是看底部宽度：0–14 岁人口占比高意味着未来进入生殖期的人数多，即使当前生育率下降，人口仍会因人口惯性继续增长数十年。FRQ 常给出两个国家的年龄结构图，要求比较增长趋势、解释差异，并推断对资源需求与社会保障的压力。</p>
+<p>易混点是年龄结构图与存活曲线：前者是某时刻的横截面，后者追踪同批人随时间的存活。另一易错点是把扩张型简单等同于高收入——高收入国家常因低生育率而呈收缩型。答题应结合总和生育率与人口转型阶段综合分析，并说明人口惯性。此外须说明人口惯性如何放大年龄结构的影响，并在 FRQ 中结合生育率与死亡率数据综合判断趋势。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>扩张型：底宽 → 快速增长；稳定型：钟形；收缩型：底窄 → 下降</code></div>
+<div>· <code>三个年龄组：预生殖（0–14）、生殖（15–49）、后生殖（65 岁以上）</code></div>
+<div>· <code>人口惯性：年轻人口多 → 即使生育率降，人口仍继续增长</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>Total Fertility Rate <span class="cn">/ 总和生育率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义总和生育率 TFR，解释其与人口更替水平及人口增长的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>总和生育率 TFR 是女性一生平均生育的子女数，按当前年龄别生育率计算。</li>
+<li>更替水平 TFR 约为 2.1（考虑死亡与性别比），高于此人口趋于增长，低于此趋于下降。</li>
+<li>TFR 显著高于更替水平见于许多发展中国家，低于更替水平见于多数发达国家。</li>
+<li>TFR 受教育（尤其女性教育）、避孕可及性、城市化、儿童死亡率与文化因素影响。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>TFR 是预测人口长期趋势的核心指标，比粗出生率更能反映生育水平，因为它不受年龄结构影响。FRQ 常给出某国 TFR 随时间变化数据与人口总量，要求判断人口趋势、解释 TFR 下降原因，并讨论社会经济影响。考试常结合人口金字塔与总和生育率数据，要求判断人口趋势并解释更替水平的阈值含义。</p>
+<p>易混点是 TFR 与粗出生率：后者是每千人年出生数，受年龄结构影响大；TFR 是每位女性的终生生育数。另一易错点是把更替水平记为 2.0 而非 2.1——2.1 是为补偿女孩死亡与性别比略偏男而设。答题要说明 TFR 高于或低于更替水平的人口学后果及时间滞后。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>TFR＝女性一生平均生育子女数</code></div>
+<div>· <code>更替水平 TFR≈2.1；大于 2.1 增长，小于 2.1 下降</code></div>
+<div>· <code>影响因素：女性教育、避孕可及性、城市化、儿童死亡率</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>Human Population Dynamics <span class="cn">/ 人类种群动态</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人类人口增长的历史模式、区域差异及其资源环境后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人类人口在工业革命前增长缓慢，此后随医疗、农业与卫生改善而急剧上升。</li>
+<li>人口增长等于出生数减死亡数加净迁移；区域差异由生育率、死亡率与迁移共同决定。</li>
+<li>快速人口增长加大对食物、水、能源与土地的压力，并加剧污染与栖息地丧失。</li>
+<li>人口老龄化与低生育率在发达国家带来劳动力短缺与社会保障压力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球人口从 19 世纪初的约 10 亿增至现今逾 80 亿，增长曲线呈典型指数形，但增速已放缓。不同区域处于人口转型的不同阶段：撒哈拉以南非洲增长最快，东亚与欧洲多已进入低增长或负增长。FRQ 常给出人口与资源消耗数据，要求计算人均指标、判断增长阶段并讨论环境后果。</p>
+<p>人口对环境影响并非简单线性：影响取决于人口规模、人均消费与技术水平（IPAT 思路）。高收入国家人口增长慢但人均生态足迹大，低收入国家反之。易混点是把人口增长率下降与人口总量下降混为一谈——增长率下降只意味着增速放缓，只要增长率仍为正，总量继续上升。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>人口变化＝出生−死亡＋净迁移</code></div>
+<div>· <code>全球人口：约 10 亿（1800 年）→ 逾 80 亿（现今）</code></div>
+<div>· <code>IPAT：环境影响＝人口×富裕度×技术</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-9">
+<header><span class="tno">TOPIC 3.9</span><h3>Demographic Transition <span class="cn">/ 人口转型</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述人口转型模型的四个阶段，解释出生率与死亡率变化的顺序及其社会经济根源。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>阶段一：高出生率、高死亡率，人口增长缓慢且波动大（工业化前）。</li>
+<li>阶段二：死亡率因医疗与卫生改善率先下降，出生率仍高，人口快速增长。</li>
+<li>阶段三：出生率随城市化、女性教育与避孕普及而下降，增长放缓。</li>
+<li>阶段四：低出生率、低死亡率，人口稳定或下降；有学者提出阶段五（负增长）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人口转型的关键顺序是死亡率先降、出生率后降，二者时间差造成阶段二的人口爆炸。该模型基于欧洲经验，用于解释发展中国家的发展轨迹，但各国转型速度差异很大。FRQ 常给出某国出生率与死亡率随时间曲线，要求划分阶段、解释转折原因并预测未来人口规模。</p>
+<p>易混点是阶段二与阶段三的判断：阶段二死亡率已降而出生率仍高，自然增长率最大；阶段三出生率下降、增长率回落。另一易错点是把人口转型视为必然同步于经济增长——文化、政策与战争、疫情都会改变轨迹。答题应结合具体数据与背景说明各阶段特征。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>阶段一：高出生＋高死亡＝低增长</code></div>
+<div>· <code>阶段二：死亡率先降 → 人口快速增长</code></div>
+<div>· <code>阶段三：出生率下降 → 增长放缓；阶段四：低出生＋低死亡＝稳定或下降</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>population</b></td><td>种群</td><td>同一区域内同种个体的集合，是种群生态学的基本单位。</td></tr>
+<tr><td class="en"><b>generalist species</b></td><td>广食性物种</td><td>食谱宽、生态位宽、能在多种生境生存的物种。</td></tr>
+<tr><td class="en"><b>specialist species</b></td><td>狭食性物种</td><td>依赖特定食物或生境、生态位窄、对环境变化敏感的物种。</td></tr>
+<tr><td class="en"><b>r-selected species</b></td><td>r 选择物种</td><td>在不稳定环境中快速繁殖、后代多而抚育少、寿命短的策略。</td></tr>
+<tr><td class="en"><b>K-selected species</b></td><td>K 选择物种</td><td>在稳定环境中后代少、亲代投入高、寿命长、种群接近 K 的策略。</td></tr>
+<tr><td class="en"><b>survivorship curve</b></td><td>存活曲线</td><td>描述同批个体随年龄存活比例的曲线，分Ⅰ、Ⅱ、Ⅲ型。</td></tr>
+<tr><td class="en"><b>carrying capacity</b></td><td>环境容纳量</td><td>环境可长期维持的最大种群数量，记为 K。</td></tr>
+<tr><td class="en"><b>exponential growth</b></td><td>指数增长</td><td>dN/dt＝rN，资源无限条件下的 J 形增长。</td></tr>
+<tr><td class="en"><b>logistic growth</b></td><td>逻辑斯蒂增长</td><td>dN/dt＝rN(1−N/K)，资源有限条件下的 S 形增长。</td></tr>
+<tr><td class="en"><b>age structure diagram</b></td><td>年龄结构图</td><td>按年龄组与性别展示人口比例的图，可预测增长趋势。</td></tr>
+<tr><td class="en"><b>total fertility rate</b></td><td>总和生育率</td><td>女性一生平均生育子女数，更替水平约 2.1。</td></tr>
+<tr><td class="en"><b>demographic transition</b></td><td>人口转型</td><td>社会由高出生高死亡向低出生低死亡转变的四阶段模型。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 10–15%</span>
+<h2>Earth Systems and Resources<span class="cn">地球系统与资源</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 10–15% · 共 9 个 Topic</p>
+<p class="unit-intro">本单元把视角扩展到地球物理系统：从板块构造与土壤形成／性质出发，讲清大气分层与全球风带、流域与水文过程，再以太阳辐射、季节成因、海陆分布对气候的塑造以及厄尔尼诺／拉尼娜收束。核心机制是「太阳辐射在地表的不均匀分布驱动大气与海洋环流，进而决定气候、土壤与水资源」。Big Idea 以前六节的 ERT（地球系统间相互作用）为主，太阳辐射、地理气候与 ENSO 三节归入 ENG（能量传递）。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Plate Tectonics</td><td>板块构造</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Soil Formation and Erosion</td><td>土壤形成与侵蚀</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Soil Composition and Properties</td><td>土壤组成与性质</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Earth’s Atmosphere</td><td>地球大气</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">Global Wind Patterns</td><td>全球风带</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-6">4.6</a></td><td class="en">Watersheds</td><td>流域</td><td><code>ERT</code></td></tr>
+<tr><td><a href="#t4-4-7">4.7</a></td><td class="en">Solar Radiation and Earth’s Seasons</td><td>太阳辐射与地球季节</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t4-4-8">4.8</a></td><td class="en">Earth’s Geography and Climate</td><td>地球地理与气候</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t4-4-9">4.9</a></td><td class="en">El Niño and La Niña</td><td>厄尔尼诺与拉尼娜</td><td><code>ENG</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Plate Tectonics <span class="cn">/ 板块构造</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述板块构造的机制与证据，解释板块边界类型及其与地震、火山和山脉形成的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>岩石圈由若干大板块与小板块组成，漂浮在软流圈之上，由地幔对流驱动缓慢移动（每年数厘米）。</li>
+<li>离散边界（如大西洋中脊）板块分离，岩浆上涌形成新洋壳；汇聚边界形成俯冲带、海沟、火山弧与褶皱山脉。</li>
+<li>转换边界（如圣安德烈亚斯断层）板块水平错动，产生浅源地震。</li>
+<li>大陆漂移说由古生物、岩层、冰川痕迹与海底磁条带等证据支持；海底扩张与俯冲共同实现岩石圈循环。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>板块运动速度约每年 1–10 cm，与指甲生长相当，但在百万年尺度上足以重排大陆。汇聚边界中密度较大的海洋板块俯冲到大陆板块之下，形成海沟与火山弧（如安第斯山）；两个大陆板块碰撞则形成高大褶皱山脉（如喜马拉雅山）。FRQ 常给出某地区地震深度分布与火山位置，要求判断边界类型并解释机制。</p>
+<p>易混点是「震级」与「烈度」：震级是释放能量的量度（对数尺度），烈度是某地受影响程度。另一易错点是把板块边界与热点混淆——夏威夷群岛位于板块内部的热点之上，并非边界。答题应把地幔对流、板块运动与地质现象连成因果链，并说明俯冲带为何产生深源地震。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>板块速度约 1–10 cm/年，由地幔对流驱动</code></div>
+<div>· <code>三类边界：离散（生长）、汇聚（消亡）、转换（错动）</code></div>
+<div>· <code>海底扩张与俯冲共同实现岩石圈循环</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Soil Formation and Erosion <span class="cn">/ 土壤形成与侵蚀</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释土壤形成的五大成土因素与主要过程，说明侵蚀的原因与防治。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>土壤由母质、气候、生物、地形与时间五大因素共同作用形成，是缓慢的可再生资源。</li>
+<li>成土过程包括风化（物理、化学、生物）、有机质积累、淋溶、淀积与剖面层次分化。</li>
+<li>水蚀与风蚀是主要侵蚀形式；坡度大、植被少、降水强与土壤裸露会加剧侵蚀。</li>
+<li>保护措施包括等高耕作、梯田、覆盖作物、免耕与保留地表残茬。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>土壤常需数百年至数千年才能形成数厘米，而侵蚀可在几十年内将其带走，因此常被视为不可再生资源。物理风化（冻融、温差）破碎岩石，化学风化（水解、溶解、氧化）改变矿物，生物风化（根系、地衣）加速分解。FRQ 常给出不同植被覆盖下的土壤流失数据，要求比较侵蚀速率并解释植被的作用机制。</p>
+<p>水蚀过程包括溅蚀、片蚀、细沟侵蚀与沟蚀；黄土高原与坡耕地是典型。耕翻与去除植被使土壤失去保护，径流携带表土离开。易混点是「风化」与「侵蚀」：风化是原位分解，侵蚀是搬运。答题应说明植被通过根系固土、冠层截留雨滴、增加下渗来减少侵蚀，并列举具体保护措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>成土五因素：母质、气候、生物、地形、时间</code></div>
+<div>· <code>风化（原位分解）与侵蚀（搬运）不同</code></div>
+<div>· <code>等高耕作、梯田、免耕、覆盖作物 → 减少水土流失</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Soil Composition and Properties <span class="cn">/ 土壤组成与性质</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述土壤的组成与剖面层次，解释质地、结构与酸碱度对植物生长的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>典型土壤由约 45% 矿物质、5% 有机质、25% 水与 25% 空气组成。</li>
+<li>剖面层次自表向下为 O（有机层）、A（表土）、B（心土）、C（母质）与 R（基岩）。</li>
+<li>质地按砂、粉砂、黏土比例划分；壤土兼具排水与保水保肥能力，最适宜耕作。</li>
+<li>土壤酸碱度影响养分有效性，多数作物适宜微酸性至中性（约 6–7）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>黏粒带负电、比表面积大，能吸附养分离子（阳离子交换量高），但过多则排水不良；砂粒排水快但保肥差。有机质改善团粒结构、提高保水保肥与生物活性。FRQ 常给出土壤质地三角图或酸碱度数据，要求判断土壤类型、养分保持能力，并提出改良措施（如施石灰提高酸性土壤 pH）。</p>
+<p>pH 每变化 1 个单位，氢离子浓度变化 10 倍（pH＝−log[H⁺]）。强酸条件下铝、锰毒害风险上升且磷被固定；碱性条件下铁、锌等微量元素有效性下降。易混点是「土壤酸度」与「酸雨」：酸雨是外源输入，土壤酸化还可由施肥、淋溶与有机物分解引起。答题应把 pH 与养分有效性、作物生长联系起来。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>土壤组成：约 45% 矿物＋5% 有机质＋25% 水＋25% 空气</code></div>
+<div>· <code>剖面层次：O → A → B → C → R</code></div>
+<div>· <code>pH = −log[H⁺]；pH 每变 1，[H⁺] 变 10 倍</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Earth’s Atmosphere <span class="cn">/ 地球大气</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述大气的垂直分层与各层温度特征，解释对流层与平流层的主要过程。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>大气按温度垂直梯度分为对流层、平流层、中间层、热层与外逸层。</li>
+<li>对流层集中约 80% 大气质量与几乎全部水汽，天气现象发生于此，温度随高度上升而降低。</li>
+<li>平流层含臭氧层，吸收紫外线使温度随高度上升而升高，大气稳定、利于长途飞行。</li>
+<li>对流层顶是两层的分界，其高度随纬度与季节变化（赤道约 17 km，极地约 8 km）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对流层温度直减率约每升高 1 km 下降 6.5 摄氏度，源于地面是主要热源、空气通过对流与辐射传热。平流层因臭氧吸收紫外线而出现逆温，抑制垂直混合，使污染物与气溶胶可长期停留。FRQ 常给出大气温度随高度曲线，要求识别分层、解释温度趋势成因，或判断某污染物会停留在哪一层。</p>
+<p>易混点是平流层「臭氧层」与「对流层臭氧」：平流层臭氧吸收紫外线、有益；对流层臭氧是光化学烟雾成分、有害。另一易错点是把温室效应与臭氧层破坏混为一谈——二者机制与高度不同。答题应明确各层的温度梯度、主要成分与环境意义，并说明为何天气只发生在对流层。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>分层：对流层 → 平流层 → 中间层 → 热层 → 外逸层</code></div>
+<div>· <code>对流层温度直减率约 6.5 摄氏度/km</code></div>
+<div>· <code>平流层臭氧吸收紫外线 → 温度随高度上升</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">TOPIC 4.5</span><h3>Global Wind Patterns <span class="cn">/ 全球风带</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释三圈环流与科里奥利效应如何形成全球风带和气压带。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>赤道低压带、副热带高压带、副极地低压带与极地高压带交替分布，由三圈环流（哈得来、费雷尔、极地环流）维持。</li>
+<li>科里奥利效应使北半球运动物体向右偏、南半球向左偏，赤道处为零、两极最强。</li>
+<li>信风、西风带与极地东风构成全球行星风系，近地面风带与高空气流方向相反。</li>
+<li>气压带与风带随太阳直射点季节移动，形成季风与干湿季交替。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>哈得来环流中赤道空气受热上升、向极地在高空流动，约 30 度纬度冷却下沉形成副热带高压与干燥带，沙漠多分布于此。科里奥利效应源于地球自转，只改变方向不改变速度；它使信风在北半球成为东北信风、南半球成为东南信风。FRQ 常给出某纬度气压与风向数据，要求判断所属环流圈并解释成因。</p>
+<p>易混点是风带「命名」指风的来向：西风带自西向东吹。另一易错点是把科里奥利效应与摩擦力混为一谈——前者改变方向，后者减小速度。答题应把不均匀加热、气压梯度、三圈环流与偏转串联成因果链，并说明气压带季节移动如何造成地中海气候的夏季干燥、冬季多雨。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>三圈环流：哈得来（0–30 度）、费雷尔（30–60 度）、极地（60–90 度）</code></div>
+<div>· <code>科里奥利效应：北半球右偏、南半球左偏，赤道为零</code></div>
+<div>· <code>行星风系：信风、西风、极地东风</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-6">
+<header><span class="tno">TOPIC 4.6</span><h3>Watersheds <span class="cn">/ 流域</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ERT</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义流域，解释地形与土地利用如何影响径流、下渗和水质。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>流域是降水汇入同一河流或水体的集水区域，由分水岭界定。</li>
+<li>流域水量平衡：降水＝径流＋蒸散＋下渗（加储量变化）。</li>
+<li>坡度、土壤渗透性、植被覆盖与不透水面积决定径流量与洪峰时间。</li>
+<li>上游活动（伐木、农业、城市化）通过径流影响下游水质与水量，流域是综合管理的基本单元。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>流域是连接陆地与水体的一环：降水落到地表后，一部分下渗补给地下水，一部分以地表径流汇入河道。城市化把可渗透地表替换为道路与屋顶，下渗减少、径流系数上升，洪峰更高更陡。FRQ 常给出流域土地利用构成比例与径流数据，要求计算径流比例、比较洪水风险并提出管理措施。</p>
+<p>易混点是「流域」与「含水层」：前者是地表集水区，后者是地下储水岩层。另一易错点是忽略地下水与地表水的交换——枯水期地下水补给河流，丰水期河流补给地下水。答题应把地形、土地利用、下渗、径流与水质连成整体，并说明上游污染为何影响下游。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>水量平衡：降水＝径流＋蒸散＋下渗</code></div>
+<div>· <code>不透水面上升 → 径流系数上升、洪峰提前</code></div>
+<div>· <code>流域是地表集水区；含水层是地下储水体</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-7">
+<header><span class="tno">TOPIC 4.7</span><h3>Solar Radiation and Earth’s Seasons <span class="cn">/ 太阳辐射与地球季节</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释太阳辐射在地球表面的纬度分布与季节变化的成因。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>太阳辐射是地球气候系统的根本能量来源，地表接收量随纬度、季节与地球轨道变化。</li>
+<li>地轴约 23.5 度倾斜是季节形成的主因；太阳直射点在南北回归线之间移动。</li>
+<li>入射角越小（高纬、冬季），单位面积获得的能量越少，穿过大气路径越长、削弱越多。</li>
+<li>地球轨道偏心率、地轴倾角与岁差（米兰科维奇循环）影响长期气候波动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>季节并非由日地距离决定：北半球冬季时地球反而接近近日点。真正原因是地轴倾斜导致太阳高度角与日照时长的季节变化。赤道附近入射角大、能量集中，高纬入射角小、能量分散，形成纬度温度梯度并驱动大气与海洋环流。FRQ 常给出某地各月正午太阳高度与日照时数，要求判断季节并解释温度变化。</p>
+<p>易混点是把季节归因于日地距离，这是最经典的迷思概念。另一易错点是把米兰科维奇循环视为短期天气成因——它作用于万年至十万年尺度，是冰期旋回的重要驱动。答题应明确能量收支的空间不均是气候系统原动力，并说明入射角、大气路径长度与反照率的作用。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>地轴倾角约 23.5 度 → 太阳直射点在回归线间移动</code></div>
+<div>· <code>入射角越小 → 单位面积获能越少、大气削弱越强</code></div>
+<div>· <code>米兰科维奇循环：偏心率、倾角、岁差（万年尺度）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-8">
+<header><span class="tno">TOPIC 4.8</span><h3>Earth’s Geography and Climate <span class="cn">/ 地球地理与气候</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释纬度、海拔、海陆位置、洋流与地形对区域气候的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>纬度决定太阳辐射总量，是气候分异的首要因素；海拔升高使气温降低、降水形式改变。</li>
+<li>海陆热力性质差异造成沿海气候温和、内陆温差大，形成海洋性与大陆性气候之别。</li>
+<li>暖流增温增湿、寒流降温减湿；洋流显著改变沿岸气候（如西欧受北大西洋暖流影响）。</li>
+<li>地形雨形成迎风坡多雨、背风坡雨影区干旱；山脉走向塑造区域降水格局。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>柯本气候分类按温度与降水组合把全球气候划分为热带、干旱、温带、寒带与高地等类型，是判断生物群系的基础。海拔每升高约 1000 m 气温下降约 6 摄氏度，因此低纬高山可出现类似极地的植被。FRQ 常给出某地气温降水图与地理位置，要求判断气候类型、解释成因并推断可能的生物群系。</p>
+<p>易混点是「天气」与「气候」：天气是短时大气状态，气候是长期平均与变率。另一易错点是单一归因——某地气候常由多因素叠加，如秘鲁沿岸干旱同时受寒流、副热带高压与安第斯山雨影影响。答题应逐条列出纬度、海拔、海陆、洋流、地形因素，并说明各自如何影响温度与降水。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>纬度、海拔、海陆位置、洋流、地形共同塑造气候</code></div>
+<div>· <code>海拔每升 1000 m，气温约降 6 摄氏度</code></div>
+<div>· <code>暖流增温增湿；寒流降温减湿；迎风坡多雨、背风坡雨影</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-9">
+<header><span class="tno">TOPIC 4.9</span><h3>El Niño and La Niña <span class="cn">/ 厄尔尼诺与拉尼娜</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述厄尔尼诺与拉尼娜的形成机制及其对全球气候与生态的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>厄尔尼诺与拉尼娜是赤道太平洋海温的周期性异常，分别属于 ENSO 的暖、冷相位。</li>
+<li>正常年份信风把暖水向西堆积、东太平洋冷水上涌；厄尔尼诺时信风减弱、暖水东移、上升流受抑。</li>
+<li>拉尼娜时信风增强、东太平洋更冷、上升流更强，效应与厄尔尼诺大致相反。</li>
+<li>厄尔尼诺常导致南美西岸暴雨、东南亚与澳洲干旱，并影响渔场、农业与疾病传播。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>ENSO 通过沃克环流与海气耦合自我强化：正常状态东太平洋冷、西太平洋暖，沃克环流沿赤道东西向闭合；厄尔尼诺时暖水东移削弱东西温差，沃克环流减弱并进一步抑制上升流，秘鲁沿岸鳀鱼因此减产。FRQ 常给出海温距平图，要求判断相位并解释对某地区降水或渔获的影响。</p>
+<p>易混点是两种相位效应方向：厄尔尼诺暖东太平洋、削弱上升流；拉尼娜冷东太平洋、增强上升流。另一易错点是把 ENSO 与全球变暖混为一谈——ENSO 是年际自然变率，全球变暖是长期趋势。答题应把信风、暖水位置、上升流、海温与生态经济后果串成因果链。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>ENSO 暖相位＝厄尔尼诺；冷相位＝拉尼娜</code></div>
+<div>· <code>厄尔尼诺：信风减弱 → 暖水东移 → 上升流受抑 → 渔获下降</code></div>
+<div>· <code>周期约 2–7 年，影响全球降水与温度格局</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>plate tectonics</b></td><td>板块构造</td><td>岩石圈板块在地幔对流驱动下缓慢移动，形成地震、火山与山脉。</td></tr>
+<tr><td class="en"><b>divergent boundary</b></td><td>离散边界</td><td>板块相互分离的边界，岩浆上涌形成新洋壳。</td></tr>
+<tr><td class="en"><b>convergent boundary</b></td><td>汇聚边界</td><td>板块相互靠近的边界，形成俯冲带、火山弧或碰撞山脉。</td></tr>
+<tr><td class="en"><b>weathering</b></td><td>风化</td><td>岩石在原位被物理、化学或生物作用分解的过程。</td></tr>
+<tr><td class="en"><b>erosion</b></td><td>侵蚀</td><td>风或水把风化产物搬运离开原地的过程。</td></tr>
+<tr><td class="en"><b>soil horizon</b></td><td>土壤层次</td><td>土壤剖面中性质不同的水平层，如 O、A、B、C、R 层。</td></tr>
+<tr><td class="en"><b>troposphere</b></td><td>对流层</td><td>大气最低层，含大部分水汽与空气质量，天气现象发生于此。</td></tr>
+<tr><td class="en"><b>stratosphere</b></td><td>平流层</td><td>对流层之上的大气层，含臭氧层，温度随高度升高。</td></tr>
+<tr><td class="en"><b>Coriolis effect</b></td><td>科里奥利效应</td><td>地球自转使运动物体在北半球右偏、南半球左偏的视效应。</td></tr>
+<tr><td class="en"><b>watershed</b></td><td>流域</td><td>降水汇入同一水体的集水区域，由分水岭界定。</td></tr>
+<tr><td class="en"><b>rain shadow</b></td><td>雨影区</td><td>山脉背风坡因气流下沉增温而降水稀少的干旱区域。</td></tr>
+<tr><td class="en"><b>El Niño</b></td><td>厄尔尼诺</td><td>赤道东太平洋海温异常偏暖的 ENSO 相位，削弱上升流并改变全球气候。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u5">
+<div class="unit-head"><span class="unit-tag">UNIT 5 · 10–15%</span>
+<h2>Land and Water Use<span class="cn">土地与水资源利用</span></h2>
+<p class="unit-meta">建议课时 ~18 课时 · 官方选择题权重 10–15% · 共 17 个 Topic</p>
+<p class="unit-intro">本单元聚焦人类获取利用土地、水与生物资源，以及由此产生的环境代价与可持续对策。前半讨论公地悲剧、皆伐、绿色革命、农业影响、灌溉、病虫害控制、肉类生产、过度捕捞、采矿与城市化的负面效应，并用生态足迹量化人类需求；后半转向可持续性，介绍城市径流治理、综合害虫管理、可持续农业、水产养殖与可持续林业。Big Idea 由前 11 节 EIN（物种与环境的相互作用）与后 6 节 STB（可持续性）组成。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t5-5-1">5.1</a></td><td class="en">The Tragedy of the Commons</td><td>公地悲剧</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-2">5.2</a></td><td class="en">Clearcutting</td><td>皆伐</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-3">5.3</a></td><td class="en">The Green Revolution</td><td>绿色革命</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-4">5.4</a></td><td class="en">Impact of Agricultural Practices</td><td>农业实践的影响</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-5">5.5</a></td><td class="en">Irrigation Methods</td><td>灌溉方法</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-6">5.6</a></td><td class="en">Pest Control Methods</td><td>害虫防治方法</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-7">5.7</a></td><td class="en">Meat Production Methods</td><td>肉类生产方式</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-8">5.8</a></td><td class="en">Impacts of Overfishing</td><td>过度捕捞的影响</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-9">5.9</a></td><td class="en">Impacts of Mining</td><td>采矿的影响</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-10">5.10</a></td><td class="en">Impacts of Urbanization</td><td>城市化的影响</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-11">5.11</a></td><td class="en">Ecological Footprints</td><td>生态足迹</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t5-5-12">5.12</a></td><td class="en">Introduction to Sustainability</td><td>可持续性导论</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t5-5-13">5.13</a></td><td class="en">Methods to Reduce Urban Runoff</td><td>减少城市径流的方法</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t5-5-14">5.14</a></td><td class="en">Integrated Pest Management</td><td>综合害虫管理</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t5-5-15">5.15</a></td><td class="en">Sustainable Agriculture</td><td>可持续农业</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t5-5-16">5.16</a></td><td class="en">Aquaculture</td><td>水产养殖</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t5-5-17">5.17</a></td><td class="en">Sustainable Forestry</td><td>可持续林业</td><td><code>STB</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t5-5-1">
+<header><span class="tno">TOPIC 5.1</span><h3>The Tragedy of the Commons <span class="cn">/ 公地悲剧</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用公地悲剧模型解释共享资源的过度使用，并提出治理途径。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>公地悲剧指个体追求自身利益最大化，导致共享资源被过度利用而集体受损。</li>
+<li>典型例子包括过度捕捞的公海渔场、过度放牧的公共牧场与污染的共同水体。</li>
+<li>根源是资源排他性弱、使用者不承担全部成本，个人收益大于个人分摊的损害。</li>
+<li>治理途径包括明晰产权、政府管制（配额与许可证）、社区共同管理与社会规范。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>哈定提出的思想实验是：每位牧民增加一头牛可获得全部收益，而过度放牧的代价由全体分摊，因此理性个体仍选择增畜，最终草场退化。FRQ 常给出某共享渔场的捕捞量与种群数据，要求解释为何个体理性导致集体非理性，并提出至少两种管理措施。</p>
+<p>公地悲剧并非不可避免：奥斯特罗姆的研究表明，使用者通过自主组织、制定规则与相互监督可有效管理公共资源。易混点是「公地悲剧」与「外部性」：前者强调共享资源的搭便车与过度使用，后者是成本外溢给他人的一般现象。答题应明确产权、激励与成本分摊的关系。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>个人收益大于个人分摊成本 → 过度使用</code></div>
+<div>· <code>案例：公海渔业、公共牧场、共享水体</code></div>
+<div>· <code>治理：产权明晰、配额管制、社区共管</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-2">
+<header><span class="tno">TOPIC 5.2</span><h3>Clearcutting <span class="cn">/ 皆伐</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析皆伐的生态影响，并比较其与择伐等替代方式的取舍。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>皆伐是在一定区域内砍伐全部树木的采伐方式，短期经济效率高、便于机械作业与更新阳性树种。</li>
+<li>生态影响包括栖息地丧失、生物多样性下降、土壤侵蚀加剧、养分淋溶与水土流失。</li>
+<li>皆伐移除冠层截留与根系固土，使径流与洪峰增大，并可能改变局地小气候与水文。</li>
+<li>替代方式如择伐、渐伐与保留树木经营可减少生态破坏，但成本较高。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>皆伐后地表失去植被保护，雨滴直接击打土壤、径流冲刷表土，导致溪流泥沙含量上升、水生栖息地淤积。相比择伐，皆伐短期木材产量大、成本低，但对生态系统扰动剧烈。FRQ 常给出皆伐流域与未伐流域的径流与泥沙数据，要求比较差异并解释机制。</p>
+<p>易混点是「皆伐」与「毁林」：皆伐是采伐方式，若及时更新可恢复森林；毁林是森林永久转为非林地（如农田、城市）。答题应说明皆伐的负面影响主要通过冠层、根系与枯落物的丧失实现，并指出在坡度大、生态敏感区应限制皆伐。答题时还应比较皆伐与择伐在土壤侵蚀、径流和栖息地方面的差异，并用数据支持结论。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>皆伐＝区域内全部砍伐；择伐＝选择性砍伐</code></div>
+<div>· <code>冠层与根系丧失 → 径流、侵蚀、泥沙上升</code></div>
+<div>· <code>皆伐不等于毁林：前者可更新，后者永久转用</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-3">
+<header><span class="tno">TOPIC 5.3</span><h3>The Green Revolution <span class="cn">/ 绿色革命</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>评价绿色革命对粮食产量与环境的双重影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>绿色革命指 20 世纪中期以提高作物产量为目标的农业技术革新，核心是高产品种、化肥、农药与灌溉。</li>
+<li>显著提高了小麦、水稻等主粮产量，缓解了发展中国家的饥饿问题。</li>
+<li>环境代价包括化肥与农药污染、水资源消耗、土壤退化、生物多样性下降与对投入品的依赖。</li>
+<li>诺曼·博洛格因培育高产小麦获诺贝尔和平奖，其经验强调因地制宜与农民培训。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>绿色革命通过矮秆高产品种配合化肥与灌溉，使作物把更多光合产物分配到籽粒而非茎秆，并支持多熟种植，单位面积产量大幅提升。FRQ 常给出某国绿色革命前后产量与化肥用量数据，要求计算单产变化、评价成效并指出环境副作用。评估时应既列出产量增加的证据，也指出化肥、水耗与分配不均等代价，体现辩证分析。</p>
+<p>易混点是把绿色革命等同于单纯多施肥——它是一整套品种、投入品、水利与推广服务的系统。另一争议是效益分配不均，小农因无力购买投入品而落后。答题应辩证评价：既承认产量贡献，也指出污染、水耗与社会不平等等代价。FRQ 常要求由单产变化推算环境影响，并解释绿色革命为何伴随农药抗性与水体污染。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>核心：高产品种＋化肥＋农药＋灌溉</code></div>
+<div>· <code>矮秆品种 → 收获指数提高 → 单产上升</code></div>
+<div>· <code>代价：污染、水耗、土壤退化、多样性下降</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-4">
+<header><span class="tno">TOPIC 5.4</span><h3>Impact of Agricultural Practices <span class="cn">/ 农业实践的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析耕作、施肥、农药与单一种植对土壤、水和生物多样性的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>传统翻耕会破坏土壤结构、加速有机质分解与侵蚀；免耕少耕可保水保土。</li>
+<li>过量施肥导致氮磷径流与富营养化，氮肥还可能释放氧化亚氮（强温室气体）。</li>
+<li>单一种植降低遗传与物种多样性，增加对病虫害的脆弱性。</li>
+<li>农业是最大的淡水使用者与重要的面源污染源，并造成栖息地丧失与土壤退化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农业影响具有面源特征：污染物来自广阔农田而非单一排污口，治理难度大。翻耕使土壤有机碳暴露并快速矿化，既损失肥力又释放二氧化碳；免耕配合残茬覆盖可减少侵蚀、增加土壤有机碳。FRQ 常给出农田径流硝酸盐浓度数据，要求判断污染来源、解释富营养化并提出最佳管理措施。</p>
+<p>易混点是「点源污染」与「面源污染」：前者来自明确排污口（如工厂），后者来自分散源（如农田、城市径流）。答题应逐项分析耕作方式、投入品与种植结构的影响，并把淋溶、径流、侵蚀与温室气体排放机制说清楚。还应说明最佳管理措施如缓冲带、精准施肥如何削减面源污染，并在 FRQ 中比较其成本与效果。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>翻耕 → 有机质矿化、侵蚀加剧；免耕 → 保水保土</code></div>
+<div>· <code>氮磷径流 → 富营养化；氧化亚氮 → 温室效应</code></div>
+<div>· <code>单一种植 → 多样性下降、病虫害风险上升</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-5">
+<header><span class="tno">TOPIC 5.5</span><h3>Irrigation Methods <span class="cn">/ 灌溉方法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较漫灌、喷灌与滴灌的效率，解释灌溉的盐碱化与水资源问题。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>漫灌（沟灌、畦灌）成本低但效率低，大量水因蒸发与深层渗漏损失。</li>
+<li>喷灌效率中等，受风与蒸发影响；滴灌把水直接送到根部，效率最高且减少蒸发与杂草。</li>
+<li>灌溉不当导致土壤盐碱化：水分蒸发后盐分在表层积聚，降低土壤生产力。</li>
+<li>全球约 70% 的淡水用于农业灌溉，提高灌溉效率是缓解水压力的重要途径。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>灌溉效率常用送达根区的水量除以引水量衡量：漫灌约 50%–60%，喷灌约 70%–80%，滴灌可达 90% 以上。滴灌还能精准施肥（水肥一体化），减少养分淋失。FRQ 常给出某农场不同灌溉方式的水量与产量数据，要求计算水分利用效率、比较优劣并解释盐碱化风险。</p>
+<p>易混点是「灌溉效率」与「作物水分生产率」：前者是工程输配水效率，后者是单位耗水产出的生物量或产量。盐碱化在干旱半干旱区尤为突出，需通过排水、淡水淋洗与耐盐作物治理。答题应把灌溉方式、水资源利用、盐分平衡与产量联系起来。答题可结合水量平衡解释盐分上移，并比较漫灌、喷灌、滴灌在效率与投入成本上的权衡。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>效率：漫灌约 50%–60%，喷灌约 70%–80%，滴灌约 90% 以上</code></div>
+<div>· <code>滴灌：水直接送达根区，减少蒸发与淋失</code></div>
+<div>· <code>灌溉不当 → 蒸发积盐 → 土壤盐碱化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-6">
+<header><span class="tno">TOPIC 5.6</span><h3>Pest Control Methods <span class="cn">/ 害虫防治方法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较化学、生物与栽培防治方法，解释农药的环境与健康风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>化学防治见效快、广谱，但易导致农药残留、抗药性、非靶标生物伤害与生物放大。</li>
+<li>生物防治利用天敌、寄生者、病原体或信息素，特异性强、环境友好但见效慢。</li>
+<li>栽培防治包括轮作、间作、选用抗病品种与调整播期，通过生态手段降低害虫发生。</li>
+<li>综合害虫管理把多种方法结合，以经济阈值为决策依据，优先低风险手段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>农药广泛使用带来外部成本：DDT 等持久性农药可在脂肪中积累并沿食物链放大，使猛禽蛋壳变薄、繁殖失败；害虫抗药性源于自然选择，使药效逐年下降。FRQ 常给出某害虫种群在施药后的变化数据，要求解释抗药性进化并提出替代防治方案。</p>
+<p>易混点是「生物防治」与「生物农药」：前者利用活体天敌，后者使用微生物或其代谢产物。另一易错点是把 IPM 理解为完全不用农药——必要时仍可使用选择性农药。答题应说明防治方法的权衡：速效性、特异性、成本与环境风险。FRQ 常要求根据抗药性数据解释自然选择过程，并设计结合天敌与轮作的替代防治方案。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>化学防治：速效广谱，风险为残留、抗药性、非靶标伤害</code></div>
+<div>· <code>生物防治：天敌、寄生者、病原体、信息素</code></div>
+<div>· <code>IPM：以经济阈值为依据，多种方法组合</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-7">
+<header><span class="tno">TOPIC 5.7</span><h3>Meat Production Methods <span class="cn">/ 肉类生产方式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较集约与放牧牲畜系统的资源消耗与环境代价。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>畜牧业占用大量土地、水与饲料，并产生甲烷（反刍动物肠道发酵）与氧化亚氮等温室气体。</li>
+<li>集约化饲养单位产品效率高、占地少，但动物福利、抗生素使用与粪污集中问题突出。</li>
+<li>放牧系统可利用非耕地，但过度放牧导致植被退化、土壤压实与荒漠化。</li>
+<li>由于能量沿营养级逐级损耗，生产 1 kg 肉类通常需数公斤谷物饲料，素食足迹显著更小。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>能量传递的低效使肉食成本远高于素食：饲料中的能量仅约 10% 转化为动物体组织，其余以热与排泄物散失。因此同等人口下，以植物性食物为主可养活更多人、占用更少土地。FRQ 常给出某国人均肉类消费与饲料进口数据，要求计算土地或碳足迹并比较不同饮食结构的影响。</p>
+<p>易混点是甲烷与二氧化碳的增温潜势：甲烷单位质量增温效应远高于二氧化碳但寿命较短。另一易错点是把所有畜牧业影响一概而论——放牧与舍饲、反刍与非反刍动物的排放差异很大。答题应结合 10% 定律解释营养级与资源消耗的关系。还应把甲烷的增温潜势与牲畜数量联系起来，并在 FRQ 中比较不同饮食结构的土地需求。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>10% 定律 → 1 kg 肉需数公斤饲料</code></div>
+<div>· <code>反刍动物肠道发酵 → 甲烷；粪污 → 氧化亚氮与水体污染</code></div>
+<div>· <code>集约饲养效率高但福利与抗生素问题突出</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-8">
+<header><span class="tno">TOPIC 5.8</span><h3>Impacts of Overfishing <span class="cn">/ 过度捕捞的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释过度捕捞的成因、生态后果与管理措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>过度捕捞指捕捞量超过种群自然补充能力，导致鱼类资源衰退甚至崩溃。</li>
+<li>成因包括船队过剩、补贴、渔具效率高、缺乏产权与管理（公地悲剧）。</li>
+<li>生态后果包括目标种群崩溃、食物网改变、副渔获物（海鸟、海龟、鲨鱼）死亡与底层栖息地破坏。</li>
+<li>管理措施包括捕捞配额、禁渔期、海洋保护区、网目尺寸限制与可持续水产养殖。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经典案例是纽芬兰鳕鱼渔场在 1992 年崩溃，原因是长期高捕捞强度忽视种群补充，导致数万人失业；底层拖网还破坏海底珊瑚与海草床。FRQ 常给出某鱼种种群数量与捕捞量时间序列，要求判断是否过度捕捞、解释崩溃原因并提出恢复措施。</p>
+<p>易混点是最大持续产量（MSY）与环境容纳量：MSY 通常在种群约 K/2 处取得，但基于不确定估计的 MSY 管理曾导致过度捕捞。另一易错点是「副渔获物」——非目标物种被误捕。答题应把公地悲剧、种群动态与生态系统效应结合，并说明预防性管理的必要性。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>捕捞量大于补充量 → 种群崩溃（如纽芬兰鳕鱼）</code></div>
+<div>· <code>副渔获物与底层拖网 → 非目标物种与栖息地受损</code></div>
+<div>· <code>管理：配额、禁渔期、海洋保护区、网目尺寸</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-9">
+<header><span class="tno">TOPIC 5.9</span><h3>Impacts of Mining <span class="cn">/ 采矿的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析采矿对土地、水、空气与生物的影响，并说明复垦措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>采矿包括地表露天开采与地下井工开采，前者直接破坏地表植被与地形。</li>
+<li>酸性矿山排水是主要水污染问题：硫化矿物暴露后氧化产生硫酸并溶出重金属污染水体。</li>
+<li>采矿还造成栖息地丧失、水土流失、粉尘与重金属污染以及尾矿库安全风险。</li>
+<li>复垦措施包括回填、覆土、植被恢复与长期水质监测。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>酸性矿山排水的机制是：黄铁矿等硫化物在空气、水与微生物作用下氧化生成硫酸与铁离子，使水体 pH 降至 3 以下并溶出铅、汞、镉等重金属，对水生生物毒害强烈。FRQ 常给出矿区下游水体 pH 与重金属浓度数据，要求判断污染类型、解释成因并提出治理方案（如石灰中和、人工湿地）。</p>
+<p>易混点是「酸性矿山排水」与「酸雨」：前者源于矿山硫化矿物氧化，后者源于大气硫氧化物与氮氧化物。答题应把采矿方式、暴露矿物、化学反应与生态后果连成因果链，并说明复垦与水质恢复的长期性。答题还应提出石灰中和、人工湿地等治理措施，并说明复垦后长期监测水质与植被的必要性。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>硫化矿物氧化 → 硫酸＋重金属 → 酸性矿山排水</code></div>
+<div>· <code>露天开采 → 地表破坏、栖息地丧失、粉尘</code></div>
+<div>· <code>复垦：回填、覆土、植被恢复、水质监测</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-10">
+<header><span class="tno">TOPIC 5.10</span><h3>Impacts of Urbanization <span class="cn">/ 城市化的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析城市化对水文、气候、生物多样性与污染的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市化把自然地表替换为不透水面，减少下渗、增加径流与洪涝风险，并减少地下水补给。</li>
+<li>城市热岛效应使市区温度高于郊区，源于深色表面吸热、人为排热与植被减少。</li>
+<li>城市化导致栖息地破碎化与生物多样性下降，同时产生污水、垃圾与大气污染集中问题。</li>
+<li>城市扩张占用农田与生态空间，增加对远距离资源与生态足迹的依赖。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>不透水面使降雨迅速汇入排水系统，洪峰提前且流量增大，还把油污、重金属与垃圾带入水体，形成城市面源污染。热岛强度在夜间与冬季更明显，可加剧热浪健康风险与能耗。FRQ 常给出城市化前后径流系数与气温数据，要求计算径流增量、解释热岛成因并提出缓解措施。</p>
+<p>易混点是「热岛效应」与「全球变暖」：前者是局地城市与郊区的温差，后者是全球长期升温。答题应把地表性质改变、能量平衡与水文过程联系起来，并说明绿地、透水铺装与雨水花园等基于自然的解决方案。FRQ 常要求计算径流系数变化、解释热岛能量平衡，并评估绿地与透水铺装等缓解措施的效益。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>不透水面上升 → 下渗减少、径流增加、洪峰提前</code></div>
+<div>· <code>城市热岛：深色表面＋人为排热＋植被少</code></div>
+<div>· <code>缓解：绿地、透水铺装、雨水花园、屋顶绿化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-11">
+<header><span class="tno">TOPIC 5.11</span><h3>Ecological Footprints <span class="cn">/ 生态足迹</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义生态足迹与生物承载力，解释生态赤字和可持续性判断。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生态足迹衡量维持某人口消费与吸纳废弃物所需的土地与水域面积，常以全球公顷计。</li>
+<li>生物承载力是某区域生态系统可提供的资源与吸纳废物的能力。</li>
+<li>当生态足迹大于生物承载力时出现生态赤字，意味着不可持续；反之有生态盈余。</li>
+<li>足迹构成包括耕地、草地、林地、渔业用地、建设用地与碳足迹，碳足迹通常占比最大。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>生态足迹把多样化消费折算为统一的面积单位，便于比较不同国家与生活方式的可持续性。高收入国家人均足迹往往数倍于低收入国家；若全球都按高收入水平消费，将需要多个地球。FRQ 常给出某国人均足迹与生物承载力数据，要求计算赤字或盈余、比较国家差异并提出缩小足迹的措施。</p>
+<p>易混点是「生态足迹」与「碳足迹」：碳足迹只计温室气体排放对应的面积，是生态足迹中最大的组成但非全部。另一易错点是把足迹大小简单等同于人口规模——人均消费水平与技术效率同样关键。答题应说明足迹核算的组成与可持续判断标准。答题应说明碳足迹占比最大的原因，并提出提高能效、改变饮食与通勤方式等缩小足迹的行动。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>生态足迹大于生物承载力 → 生态赤字（不可持续）</code></div>
+<div>· <code>单位：全球公顷（gha）</code></div>
+<div>· <code>组成：耕地、草地、林地、渔业、建设用地、碳足迹</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-12">
+<header><span class="tno">TOPIC 5.12</span><h3>Introduction to Sustainability <span class="cn">/ 可持续性导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>界定可持续发展的含义与三重底线，说明其原则与评估工具。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>可持续发展指满足当代需求而不损害后代满足其需求的能力（布伦特兰报告定义）。</li>
+<li>三重底线强调环境、经济与社会的平衡，三者不可偏废。</li>
+<li>原则包括代际公平、代内公平、预防原则与污染者付费。</li>
+<li>评估工具包括生态足迹、生命周期评估与三重底线核算。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>可持续发展的经典定义来自 1987 年《我们共同的未来》，强调发展与保护的统一而非对立。实践关键是如何权衡短期经济利益与长期生态健康，以及如何公平分配成本与收益。FRQ 常给出某开发项目在环境、经济、社会三方面的资料，要求用三重底线分析其可持续性并提出改进建议。</p>
+<p>易混点是「可持续发展」与「生态保护」：前者允许在承载范围内的利用，后者侧重保护本身。另一易错点是把可持续视为绝对状态——它是在特定时空与技术条件下的动态目标。答题应明确三重底线与公平原则，并用具体指标衡量。FRQ 常给出开发项目资料，要求用三重底线权衡环境、经济与社会目标，并提出兼顾公平的方案。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>布伦特兰定义：满足当代需求不损害后代</code></div>
+<div>· <code>三重底线：环境＋经济＋社会</code></div>
+<div>· <code>代际公平、预防原则、污染者付费</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-13">
+<header><span class="tno">TOPIC 5.13</span><h3>Methods to Reduce Urban Runoff <span class="cn">/ 减少城市径流的方法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明城市径流污染的来源，并列举源头与末端控制措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市径流携带油污、重金属、农药、垃圾与泥沙，是重要的面源污染。</li>
+<li>源头控制包括减少不透水面、透水铺装、雨水花园与绿色屋顶，增加下渗与滞蓄。</li>
+<li>末端控制包括沉淀池、调蓄池、人工湿地与雨水截流处理。</li>
+<li>低影响开发与海绵城市理念强调模仿自然水文过程。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>雨水花园通过植物、土壤与填料层滞蓄和净化径流，既削减洪峰又补给地下水；透水铺装允许雨水下渗，减少地表径流。FRQ 常给出某城市不透水面比例与径流污染浓度，要求计算径流量、选择控制措施并解释净化机制（沉淀、过滤、吸附、生物降解）。</p>
+<p>易混点是「源头控制」与「末端治理」：前者在污染产生地减少径流与污染，后者在汇流后处理。答题应说明不同措施的适用尺度与效率，并指出组合措施通常优于单一措施。FRQ 常要求计算径流量削减比例，比较源头与末端措施的成本，并解释植物与填料层的净化机制。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>源头：透水铺装、雨水花园、绿色屋顶 → 增加下渗</code></div>
+<div>· <code>末端：沉淀池、调蓄池、人工湿地 → 净化与滞蓄</code></div>
+<div>· <code>低影响开发（LID）模仿自然水文</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-14">
+<header><span class="tno">TOPIC 5.14</span><h3>Integrated Pest Management <span class="cn">/ 综合害虫管理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明 IPM 的决策流程与防治手段，评价其可持续性优势。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>IPM 是以生态学为基础的综合防治策略，目标是把害虫控制在经济危害水平以下而非彻底消灭。</li>
+<li>流程包括监测与识别、设定经济阈值、优先采用农业与生物防治、必要时选择性用药。</li>
+<li>手段包括轮作、抗性品种、天敌释放、信息素诱捕、性不育技术与选择性农药。</li>
+<li>IPM 减少农药使用、降低抗药性与非靶标伤害，兼顾经济与环境效益。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>经济阈值是防治决策的关键：当害虫密度预计将超过经济损害水平时才采取措施，避免预防性滥用农药。监测与准确识别害虫是前提，因为许多昆虫并非害虫。FRQ 常给出害虫密度与防治成本、作物损失数据，要求判断是否达到阈值、选择防治方法并说明理由。</p>
+<p>易混点是「IPM」与「有机农业」：IPM 允许必要时使用选择性农药，有机农业禁用合成农药。答题应强调 IPM 是决策流程而非单一技术，优势在于减少化学品依赖、延缓抗药性并保护有益生物。答题应说明监测与识别是防治前提，并比较生物防治与选择性农药在速效性和特异性上的差异。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>经济阈值：害虫密度达经济损害水平才防治</code></div>
+<div>· <code>优先顺序：农业／生物防治 → 选择性农药</code></div>
+<div>· <code>优势：减药、延缓抗药性、保护非靶标生物</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-15">
+<header><span class="tno">TOPIC 5.15</span><h3>Sustainable Agriculture <span class="cn">/ 可持续农业</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>列举可持续农业的实践，解释其如何兼顾产量、资源与生态健康。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>可持续农业旨在长期维持生产力与生态健康，减少外部投入与环境污染。</li>
+<li>实践包括轮作、间作、免耕、覆盖作物、精准施肥、综合害虫管理与节水灌溉。</li>
+<li>保护性农业强调少耕、永久覆盖与作物多样性，可提升土壤有机碳与水分保持。</li>
+<li>精准农业利用遥感、传感器与变量施肥，按需投入、减少浪费与污染。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>免耕配合覆盖作物可显著减少土壤侵蚀、增加有机质与水分入渗，并固持大气二氧化碳；轮作与间作打破病虫害循环、改善养分平衡。精准农业通过土壤与作物监测实现按需施肥灌溉，提高资源利用效率。FRQ 常给出常规与可持续农场的土壤有机质、径流与产量数据，要求比较并解释差异机制。</p>
+<p>易混点是「可持续农业」与「有机农业」：后者是认证标准、禁止合成投入品；前者更强调系统绩效，可能使用精准管理的合成投入。答题应把具体实践与土壤健康、水利用、生物多样性、污染减少等结果对应。FRQ 常要求比较常规与可持续农场的土壤有机碳、径流和产量数据，并解释免耕与覆盖的固碳机制。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>保护性农业：少耕＋覆盖＋多样性 → 固碳保水</code></div>
+<div>· <code>轮作／间作 → 打破病虫害循环、平衡养分</code></div>
+<div>· <code>精准农业：遥感＋传感器 → 按需投入、减少浪费</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-16">
+<header><span class="tno">TOPIC 5.16</span><h3>Aquaculture <span class="cn">/ 水产养殖</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析水产养殖的效益与环境风险，并说明可持续养殖实践。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>水产养殖是在受控水体中养殖鱼、虾、贝与藻类，可补充野生渔业供给。</li>
+<li>效益包括提供蛋白质与就业、缓解野生种群压力；风险包括水体污染、疾病传播、逃逸个体与栖息地破坏（如红树林改虾塘）。</li>
+<li>海水网箱养殖可能产生富营养化与药物残留；贝藻养殖可净化水质、固碳。</li>
+<li>可持续实践包括循环水养殖系统、多营养层级综合养殖与认证管理。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>高密度网箱养殖的残饵与粪便富含氮磷，可导致局部富营养化与缺氧；抗生素与杀虫剂残留影响非目标生物。相比之下，滤食性贝类与大型藻类可吸收营养盐，综合养殖把鱼类、贝类与藻类搭配，使一者的废弃物成为另一者的资源。FRQ 常给出养殖场周边水质数据，要求判断污染来源并提出可持续改进。</p>
+<p>易混点是「水产养殖」与「捕捞渔业」：前者是养殖、后者捕捞野生种群；养殖并非必然可持续，取决于密度、饲料与废物管理。答题应辩证分析效益与风险，并说明闭环系统与综合养殖如何降低环境影响。答题应指出养殖并非必然可持续，需综合饲料来源、养殖密度与废物管理，并提出闭环系统改进。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>风险：残饵粪便 → 富营养化；药物残留；栖息地破坏</code></div>
+<div>· <code>贝藻养殖 → 净化水质、固碳</code></div>
+<div>· <code>可持续：循环水系统、多营养层级综合养殖（IMTA）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t5-5-17">
+<header><span class="tno">TOPIC 5.17</span><h3>Sustainable Forestry <span class="cn">/ 可持续林业</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较森林经营方式，说明可持续林业的原则与认证体系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>可持续林业在满足木材需求的同时维持森林的生态、社会与经济功能。</li>
+<li>经营方式从皆伐转向择伐、渐伐与保留树木经营，减少土壤扰动与栖息地破碎化。</li>
+<li>原则包括保持森林覆盖率、保护生物多样性、维护土壤与水源、尊重社区权益。</li>
+<li>森林认证（如 FSC）通过标准与标签引导消费者选择可持续林产品。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>择伐只采伐部分成熟树木，保留冠层与种源，使森林生态功能得以延续，但经营成本与作业难度高于皆伐。可持续林业强调水文、土壤与生物多样性的长期维护，而非短期木材最大化。FRQ 常给出某林地经营方案与生态指标，要求比较皆伐与择伐的影响并论证何者更可持续。</p>
+<p>易混点是「可持续林业」与「植树造林」：后者只是种树，前者是系统经营体系；单一树种人工林即便种了树，生物多样性与稳定性也可能很低。答题应说明经营方式、生态功能与社会经济三方面的平衡，并提到认证与消费者选择的作用。FRQ 常要求对比皆伐与择伐的生态指标，论证可持续经营如何在木材产出与生态功能间取得平衡。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>择伐／渐伐 → 保留冠层与种源，减少扰动</code></div>
+<div>· <code>原则：覆盖率＋多样性＋土壤水源＋社区权益</code></div>
+<div>· <code>森林认证（FSC）引导可持续消费</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 5 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>tragedy of the commons</b></td><td>公地悲剧</td><td>个体追求私利导致共享资源被过度使用、集体受损的现象。</td></tr>
+<tr><td class="en"><b>clear-cutting</b></td><td>皆伐</td><td>在特定区域砍伐全部树木的采伐方式，经济高效但生态扰动大。</td></tr>
+<tr><td class="en"><b>Green Revolution</b></td><td>绿色革命</td><td>以高产品种、化肥、农药和灌溉大幅提高粮食产量的技术革新。</td></tr>
+<tr><td class="en"><b>nonpoint source pollution</b></td><td>面源污染</td><td>来自分散源而非单一排污口的污染，如农田径流与城市径流。</td></tr>
+<tr><td class="en"><b>irrigation efficiency</b></td><td>灌溉效率</td><td>送达作物根区的水量占总引水量的比例，滴灌最高。</td></tr>
+<tr><td class="en"><b>salinization</b></td><td>盐碱化</td><td>灌溉区因蒸发使盐分在土壤表层积聚、肥力下降的过程。</td></tr>
+<tr><td class="en"><b>integrated pest management</b></td><td>综合害虫管理</td><td>以经济阈值为依据、综合多种低风险手段的害虫防治策略。</td></tr>
+<tr><td class="en"><b>overfishing</b></td><td>过度捕捞</td><td>捕捞量超过种群补充能力导致资源衰退甚至崩溃。</td></tr>
+<tr><td class="en"><b>acid mine drainage</b></td><td>酸性矿山排水</td><td>硫化矿物氧化产生硫酸并溶出重金属造成的酸性污染。</td></tr>
+<tr><td class="en"><b>urban heat island</b></td><td>城市热岛</td><td>城市气温高于周边郊区的现象，源于地表性质与人为排热。</td></tr>
+<tr><td class="en"><b>ecological footprint</b></td><td>生态足迹</td><td>维持某人口消费与吸纳废弃物所需的土地水域面积。</td></tr>
+<tr><td class="en"><b>sustainability</b></td><td>可持续性</td><td>满足当代需求而不损害后代满足其需求能力的发展状态。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u6">
+<div class="unit-head"><span class="unit-tag">UNIT 6 · 10–15%</span>
+<h2>Energy Resources and Consumption<span class="cn">能源资源与消耗</span></h2>
+<p class="unit-meta">建议课时 ~16 课时 · 官方选择题权重 10–15% · 共 13 个 Topic</p>
+<p class="unit-intro">本单元转向支撑人类社会的能量系统：先区分可再生与不可再生资源，审视全球能源消费格局与化石燃料、核能的利弊，再逐一评估生物质、太阳能、水电、地热、氢燃料电池与风能等替代能源的原理与约束，最后以节能与能效收束。贯穿主线是能量守恒与转化效率：任何能源都不是零成本，需从能量回报、碳排放、土地利用与环境外部性综合评估。13 个 Topic 的 Big Idea 均归属 ENG（能量传递）。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t6-6-1">6.1</a></td><td class="en">Renewable and Nonrenewable Resources</td><td>可再生与不可再生资源</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-2">6.2</a></td><td class="en">Global Energy Consumption</td><td>全球能源消费</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-3">6.3</a></td><td class="en">Fuel Types and Uses</td><td>燃料类型与用途</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-4">6.4</a></td><td class="en">Distribution of Natural Energy Resources</td><td>自然能源资源的分布</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-5">6.5</a></td><td class="en">Fossil Fuels</td><td>化石燃料</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-6">6.6</a></td><td class="en">Nuclear Power</td><td>核能</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-7">6.7</a></td><td class="en">Energy from Biomass</td><td>生物质能</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-8">6.8</a></td><td class="en">Solar Energy</td><td>太阳能</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-9">6.9</a></td><td class="en">Hydroelectric Power</td><td>水力发电</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-10">6.10</a></td><td class="en">Geothermal Energy</td><td>地热能</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-11">6.11</a></td><td class="en">Hydrogen Fuel Cell</td><td>氢燃料电池</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-12">6.12</a></td><td class="en">Wind Energy</td><td>风能</td><td><code>ENG</code></td></tr>
+<tr><td><a href="#t6-6-13">6.13</a></td><td class="en">Energy Conservation</td><td>能源节约</td><td><code>ENG</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t6-6-1">
+<header><span class="tno">TOPIC 6.1</span><h3>Renewable and Nonrenewable Resources <span class="cn">/ 可再生与不可再生资源</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分可再生与不可再生能源，解释能量回报率与资源可持续性的差异。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>不可再生能源（煤、石油、天然气、核燃料）形成周期以百万年计，开采速度远超补给。</li>
+<li>可再生能源（太阳、风、水、地热、生物质）在人类时间尺度内可自然补充，但受间歇性与能量密度限制。</li>
+<li>能量回报率是获取的能量与投入能量之比，过低则难以维持社会运转。</li>
+<li>能源选择需综合能量密度、稳定性、碳排放、成本与环境外部性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>化石燃料能量密度高、易储存运输，但不可再生且燃烧排放二氧化碳与污染物。可再生能源通常能量密度低、间歇性强（如日照与风力波动），需要储能与电网调峰配合。FRQ 常给出某能源的能量回报率、能量密度与碳排放数据，要求比较优劣并论证能源结构转型的可行性。</p>
+<p>易混点是「可再生」与「可持续」：可再生指资源可补充，但若开发速率超过再生速率或造成重大生态破坏，仍不可持续（如过度砍伐生物质）。答题应说明时间尺度、能量回报与外部性，避免把可再生等同于无环境影响。FRQ 常要求依据能量密度、碳强度与间歇性比较不同能源，并论证能源转型的可行性与代价。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>不可再生：煤、石油、天然气、铀（形成以百万年计）</code></div>
+<div>· <code>可再生：太阳、风、水、地热、生物质</code></div>
+<div>· <code>EROI＝产出能量／投入能量；过低难以维持</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-2">
+<header><span class="tno">TOPIC 6.2</span><h3>Global Energy Consumption <span class="cn">/ 全球能源消费</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述全球能源消费的结构、区域差异与增长趋势，解释其驱动因素。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球化石燃料仍占一次能源消费主体，煤炭在电力与工业中占比最高。</li>
+<li>能源消费与经济发展、人口和工业化高度相关，高收入国家人均能耗远高于低收入国家。</li>
+<li>发展中国家能源需求增长最快，能源安全与可获得性是重要议题。</li>
+<li>提高能效与发展可再生能源是降低碳排放与减少进口依赖的关键路径。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>全球能源消费在过去一个世纪快速增长，主要由人口增长与人均能耗上升共同推动。虽然可再生能源装机增长迅速，但化石燃料在一次能源中占比仍最高，煤炭因发电与钢铁生产需求而用量巨大。FRQ 常给出某国能源消费构成与碳排放数据，要求计算化石燃料占比、比较人均能耗并提出减排策略。</p>
+<p>易混点是「一次能源」与「终端能源」：前者是未经转换的能源（如原煤、原油），后者是加工后送达用户的（如电力、汽油）。答题应结合能源结构、能效与碳排放强度分析趋势，并说明经济发展与能源脱钩的可能性。答题应计算化石燃料占比与人均能耗，并说明能效提升与能源脱钩对降低碳排放的作用。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>化石燃料仍占一次能源主体；煤炭在发电中占比高</code></div>
+<div>· <code>人均能耗：高收入国家远高于低收入国家</code></div>
+<div>· <code>一次能源（原煤、原油）与终端能源（电力、汽油）不同</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-3">
+<header><span class="tno">TOPIC 6.3</span><h3>Fuel Types and Uses <span class="cn">/ 燃料类型与用途</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较煤、石油、天然气等燃料的性质、用途与环境影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>煤是固体化石燃料，储量丰富、能量密度中等，燃烧产生大量二氧化碳、二氧化硫与颗粒物。</li>
+<li>石油是液体燃料，主要用于交通与化工，能量密度高、易运输，但排放氮氧化物与一氧化碳。</li>
+<li>天然气主要成分为甲烷，燃烧较清洁、碳排放低于煤与石油，但开采运输中的甲烷泄漏是强温室效应来源。</li>
+<li>燃料选择取决于用途、能量密度、成本、可得性与排放特征。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三种化石燃料的碳氢比不同：煤含碳最高、单位能量碳排放最大；天然气含氢比例高，燃烧生成更多水、更少二氧化碳，故被视为过渡燃料。但甲烷本身增温潜势约为二氧化碳的数十倍，泄漏会抵消其清洁优势。FRQ 常给出不同燃料单位能量碳排放与污染物数据，要求比较并选择减排方案。</p>
+<p>易混点是「燃烧清洁性」与「全生命周期排放」：天然气燃烧较清洁，但开采、压缩与输送的甲烷泄漏使全生命周期排放上升。答题应把燃料性质、用途、排放与温室效应强度联系起来。FRQ 常要求比较全生命周期排放，解释为何天然气被视为过渡燃料却仍有甲烷泄漏风险。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>碳排放强度：煤大于石油大于天然气</code></div>
+<div>· <code>天然气主要成分甲烷；泄漏增温潜势远高于二氧化碳</code></div>
+<div>· <code>燃料选择取决于能量密度、用途、成本与排放</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-4">
+<header><span class="tno">TOPIC 6.4</span><h3>Distribution of Natural Energy Resources <span class="cn">/ 自然能源资源的分布</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释能源资源地理分布的不均匀性及其地缘经济与环境后果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>化石燃料与矿产能源在地理上高度集中，分布由地质历史决定，与消费地常不重合。</li>
+<li>中东、俄罗斯与北美等地区拥有大量石油天然气储量；煤炭分布较广但优质煤集中。</li>
+<li>可再生能源分布受自然条件制约：高日照地区适宜太阳能，多风与山口适宜风电，板块边界适宜地热。</li>
+<li>资源分布不均导致进口依赖、价格波动、地缘冲突与运输排放。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>能源资源地理错配驱动全球贸易与地缘政治：石油输出国组织通过产量影响价格，进口国面临供应安全与价格波动风险。运输（油轮、管道、液化天然气船）本身消耗能源并带来泄漏风险。FRQ 常给出某国能源进口依赖度与资源分布图，要求分析脆弱性并提出多元化与本地可再生能源方案。</p>
+<p>易混点是「资源储量」与「可采储量」：储量是地质总量，可采储量是在当前技术与经济条件下可经济开采的部分，会随技术进步变化。答题应把地质分布、经济成本、地缘政治与环境后果串联。答题应分析进口依赖带来的供应安全与价格波动风险，并提出多元化与本地可再生能源的对策。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>化石燃料地理集中 → 进口依赖与地缘风险</code></div>
+<div>· <code>可再生能源分布受日照、风力、地热梯度制约</code></div>
+<div>· <code>储量不等于可采储量；后者随技术与价格变化</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-5">
+<header><span class="tno">TOPIC 6.5</span><h3>Fossil Fuels <span class="cn">/ 化石燃料</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明化石燃料的形成、开采与燃烧过程及其环境影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>化石燃料由古代生物遗体在缺氧、高温高压条件下经数百万年形成，包括煤、石油与天然气。</li>
+<li>开采方式包括露天与井工采煤、陆地与海上钻井及水力压裂，各有环境风险。</li>
+<li>燃烧释放二氧化碳、二氧化硫、氮氧化物、一氧化碳与颗粒物，导致温室效应、酸雨与健康问题。</li>
+<li>化石燃料是目前全球一次能源与电力生产的主力，也是气候变化的主要驱动。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>煤由古代植物在沼泽中埋藏形成，石油与天然气主要来自海洋浮游生物有机质经热成熟生成烃类。水力压裂通过高压液体压裂岩层释放油气，但可能污染地下水并诱发地震。FRQ 常给出某地区化石燃料开发与水质数据，要求识别污染途径、解释酸雨或温室效应机制并提出减缓措施。</p>
+<p>易混点是「化石燃料形成」与「碳循环」：燃烧把地质封存的碳快速释放到大气，打破快速碳循环平衡。答题应说明形成时间尺度、开采与燃烧的环境影响，并指出向低碳能源转型的必要性。FRQ 常要求识别酸雨或温室气体排放的成因，比较不同燃料的污染特征并提出减缓措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>形成：有机质＋缺氧＋高温高压＋数百万年</code></div>
+<div>· <code>燃烧产物：二氧化碳、二氧化硫、氮氧化物、一氧化碳、颗粒物</code></div>
+<div>· <code>压裂开采 → 地下水污染与诱发地震风险</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-6">
+<header><span class="tno">TOPIC 6.6</span><h3>Nuclear Power <span class="cn">/ 核能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释核裂变发电的原理与核燃料循环，评价其利弊与风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>核电站利用铀-235等可裂变核素裂变释放的热能产生蒸汽驱动汽轮机发电。</li>
+<li>优点包括能量密度极高、运行期几乎不排放二氧化碳与空气污染物、供电稳定可作基荷。</li>
+<li>风险包括放射性废物长期处置、核事故（如切尔诺贝利、福岛）、铀矿开采影响与核扩散。</li>
+<li>核聚变尚处研究阶段，尚未实现商业化发电。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>单个核燃料棒释放的能量远超同等质量化石燃料，因此核电站燃料运输量小、占地相对较少，且不受日照风力波动影响。但高放废物需安全隔离数万年，深地质处置库选址争议大；事故虽罕见却后果严重。FRQ 常给出核电与煤电全生命周期碳排放与土地占用数据，要求比较并论证核电在低碳转型中的角色。</p>
+<p>易混点是「核裂变」与「核聚变」：裂变是重核分裂、当前商用；聚变是轻核结合、尚在实验阶段。另一易错点是把核能与可再生能源混为一谈——铀是不可再生资源。答题应权衡低碳、稳定与废物、事故、成本之间的关系。答题应权衡核能的低碳稳定优势与核废料、事故风险，并用全生命周期数据支持论证。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>裂变：铀-235 吸收中子 → 裂变碎片＋能量＋中子（链式反应）</code></div>
+<div>· <code>优点：高能量密度、低碳、稳定基荷</code></div>
+<div>· <code>风险：核废料、事故、铀矿影响、核扩散</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-7">
+<header><span class="tno">TOPIC 6.7</span><h3>Energy from Biomass <span class="cn">/ 生物质能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释生物质能的原理与碳中性争议，分析其环境利弊。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生物质能来自燃烧或转化有机物质（木材、农作物残渣、藻类、粪肥）释放的化学能。</li>
+<li>理论上燃烧释放的二氧化碳可被植物生长重新吸收，故视为碳中性，但前提是可持续种植与更新。</li>
+<li>形式包括直接燃烧、沼气（厌氧消化产生甲烷）、生物乙醇与生物柴油。</li>
+<li>风险包括毁林、与粮争地、单一种植导致多样性下降与不完全燃烧产生颗粒物。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>沼气工程利用厌氧微生物把有机废弃物转化为以甲烷为主的气体，既处理废物又提供能源，残渣还可作肥料。生物乙醇由玉米或甘蔗发酵制得，但与粮食作物竞争土地和水资源，可能间接导致毁林。FRQ 常给出生物质全生命周期碳排放数据，要求判断其是否真正碳中性并提出可持续条件。</p>
+<p>易混点是碳中性的前提：只有在不毁林、不增加化肥与加工能耗且植被再生的条件下，生物质才接近碳中性。答题应说明碳循环时间尺度——若燃烧速率超过再生速率，仍会净增大气二氧化碳。FRQ 常要求判断生物质是否真正碳中性，比较不同原料的土地需求与全生命周期排放。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>理论碳中性：燃烧释放二氧化碳＝生长吸收二氧化碳（需可持续）</code></div>
+<div>· <code>形式：直接燃烧、沼气、乙醇、生物柴油</code></div>
+<div>· <code>风险：毁林、与粮争地、颗粒物污染</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-8">
+<header><span class="tno">TOPIC 6.8</span><h3>Solar Energy <span class="cn">/ 太阳能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释光伏发电与聚光太阳能的原理，分析其效率与约束。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>太阳能来自太阳辐射，可通过光伏电池直接转为电能，或聚光集热产生蒸汽发电。</li>
+<li>光伏利用半导体 p-n 结把光子能量转为直流电；聚光太阳能用镜子聚焦阳光加热工质。</li>
+<li>优点是资源丰富、运行无排放、可扩展；缺点是间歇性、能量密度低、受昼夜天气与纬度影响。</li>
+<li>配套储能与智能电网可缓解间歇性；大规模地面电站涉及土地占用与材料消耗。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>到达地表的太阳辐射在晴天正午约 1000 W/m²，但受昼夜、季节、云量与纬度制约，且光伏组件效率通常在 15%–25%。聚光太阳能可配储热实现数小时连续发电，但需直射光与较大土地。FRQ 常给出某地日照时数与组件效率，要求估算发电量、比较光伏与聚光的适用性并讨论储能需求。</p>
+<p>易混点是「太阳能」与「化石燃料能量」的最终来源：化石燃料能量也是远古储存的太阳能，但太阳能指当下直接利用的辐射。答题应说明能量转换链、效率与间歇性，并指出储能与电网调度对高比例可再生能源的必要性。答题应估算发电量并讨论储能的必要性，比较光伏与聚光太阳能在不同气候条件下的适用性。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>光伏：p-n 结把光子转为直流电（效率约 15%–25%）</code></div>
+<div>· <code>聚光太阳能：镜面聚焦＋储热</code></div>
+<div>· <code>约束：间歇性、能量密度低、昼夜与天气影响</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-9">
+<header><span class="tno">TOPIC 6.9</span><h3>Hydroelectric Power <span class="cn">/ 水力发电</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释水电的能量转换原理，评价其优缺点与生态影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>水电利用水位落差使水流推动涡轮发电，本质是把重力势能转为电能，转换效率高（可达约 90%）。</li>
+<li>优点包括技术成熟、运行成本低、可调峰、无燃料燃烧排放。</li>
+<li>缺点包括大坝淹没土地与栖息地、阻断鱼类洄游、改变下游水文与泥沙输送、库区淤积与疾病风险。</li>
+<li>大型水坝与小型径流式水电的环境代价差异显著。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>水电输出取决于流量与水头（落差），可用 P＝ηρgQh 估算，其中 Q 为流量、h 为水头。大型水库可调节季节径流、提供防洪与灌溉，但淹没河谷、迁移居民并改变生态系统；径流式电站对水文改变较小但发电稳定性差。FRQ 常给出水电站流量与落差数据，要求计算发电功率并分析大坝的生态社会影响。</p>
+<p>易混点是「水电」与「潮汐能」：后者利用潮汐涨落、属海洋能。答题应把能量转换、效率与生态社会代价结合，并指出水电虽可再生，但若淹没森林，水库有机质分解会释放甲烷。FRQ 常要求由流量与水头计算发电功率，并评估大坝对洄游鱼类、泥沙与社区的综合影响。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>P≈ηρgQh（ρ 为水密度，Q 为流量，h 为水头）</code></div>
+<div>· <code>转换效率可达约 90%；可调度、低运行成本</code></div>
+<div>· <code>生态代价：淹没、阻断洄游、泥沙淤积、库区甲烷</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-10">
+<header><span class="tno">TOPIC 6.10</span><h3>Geothermal Energy <span class="cn">/ 地热能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释地热能的来源与利用方式，分析其适用条件与风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>地热能来自地球内部放射性衰变与残余热量，板块边界与热点地区地热梯度高。</li>
+<li>利用方式包括地热发电（干蒸汽、闪蒸、双工质循环）与直接利用（供暖、温室、水产养殖、温泉）。</li>
+<li>优点是稳定可靠、不受天气影响、占地小、运行排放低。</li>
+<li>局限包括地域性强、钻井成本高、可能带出硫化氢与重金属，以及过度开采导致储层压力下降。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>地热发电通过把地下热水或蒸汽引到地表驱动涡轮；双工质循环可用较低温度的地热流体，扩大适用范围。冰岛等国利用地热供暖与发电，因位于板块边界而资源丰富。FRQ 常给出某地地热梯度与流体温度，要求判断是否适合发电、选择技术路线并分析环境影响。</p>
+<p>易混点是「地热能」与「太阳能」：地热来自地球内部，太阳辐射来自外部，二者来源不同但都属可再生。答题应说明地热梯度、利用方式与地域限制，并提到回灌注水可维持储层压力、减少污染。答题应说明地热的地域限制与回灌的必要性，并比较发电与直接供暖两种利用方式的效率。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>来源：地球内部放射性衰变＋残余热；板块边界最丰富</code></div>
+<div>· <code>利用：发电（干蒸汽／闪蒸／双工质）与直接供暖</code></div>
+<div>· <code>风险：硫化氢与重金属、储层压力下降 → 需回灌</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-11">
+<header><span class="tno">TOPIC 6.11</span><h3>Hydrogen Fuel Cell <span class="cn">/ 氢燃料电池</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明氢燃料电池的工作原理与氢的来源分类，评价其环境效益与挑战。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>燃料电池通过氢气与氧气在电极上发生电化学反应直接发电，产物为水与热，效率高于内燃机。</li>
+<li>按氢来源分灰氢（化石燃料制取）、蓝氢（配合碳捕集）与绿氢（可再生电力电解水）。</li>
+<li>优点是零尾气排放、可连续供能、适合交通与储能；挑战包括制取能耗、储存运输困难与基础设施不足。</li>
+<li>只有使用低碳电力制氢，全生命周期才真正低碳。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>质子交换膜燃料电池中，氢在阳极分解为质子与电子，质子穿过膜到达阴极与氧结合生成水，电子经外电路形成电流。若氢气由煤或天然气制取且未捕集碳，全生命周期排放可能高于直接燃烧化石燃料。FRQ 常给出不同制氢方式碳排放数据，要求比较灰氢、蓝氢与绿氢的碳强度并判断哪条路线可持续。</p>
+<p>易混点是「燃料电池」与「蓄电池」：前者是能量转换装置、需持续供燃料，后者是储能装置、需充电。答题应说明电化学原理、氢来源分类与全生命周期排放，避免把零尾气等同于零排放。FRQ 常要求比较灰氢、蓝氢与绿氢的碳强度，并说明零尾气并不等于零排放的全生命周期视角。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>阳极：氢气 → 氢离子＋电子；阴极：氧＋氢离子＋电子 → 水</code></div>
+<div>· <code>氢分类：灰氢／蓝氢／绿氢（可再生电解水）</code></div>
+<div>· <code>零尾气不等于零排放；取决于制氢电力来源</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-12">
+<header><span class="tno">TOPIC 6.12</span><h3>Wind Energy <span class="cn">/ 风能</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释风电的原理与类型，分析其效率、间歇性与环境影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>风力机把风的动能转为机械能再转为电能，输出功率与风速立方成正比。</li>
+<li>分陆上与海上风电；海上风速更高更稳定但建设维护成本更高。</li>
+<li>优点是运行无排放、能量回报率高、土地可兼容农牧业；缺点是间歇性、视觉与噪声影响、对鸟类与蝙蝠的伤害。</li>
+<li>风电需配合电网调度与储能，选址要避开重要迁徙通道。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>风功率密度与风速三次方相关，因此风速略增即可显著提升发电量；但风力机存在贝茨极限，最多只能提取约 59% 的风能。现代大型风机通过加高塔筒、增大叶片捕获更强的高空风能。FRQ 常给出某地风速分布与风机参数，要求估算发电量、比较陆上与海上风电并评估对鸟类的潜在影响。</p>
+<p>易混点是风能与太阳能的间歇性：两者都波动，但风电在夜间与冬季往往更强，可与光伏形成互补。答题应说明功率与风速的立方关系、贝茨极限、选址生态影响及电网整合需求。答题应说明风速立方关系与贝茨极限，并评估选址对鸟类迁徙和局地景观的影响及电网整合需求。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>风功率与风速立方成正比（P 与 v³ 成正比）</code></div>
+<div>· <code>贝茨极限：最多提取约 59% 风能</code></div>
+<div>· <code>海上风电更稳定但成本高；需评估鸟类迁徙影响</code></div>
+</div>
+</div></article>
+<article class="topic" id="t6-6-13">
+<header><span class="tno">TOPIC 6.13</span><h3>Energy Conservation <span class="cn">/ 能源节约</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>ENG</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分节能与能效，说明提高能源效率的措施与回弹效应。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>节能指减少能源使用量；能效指用更少能源完成同样工作。</li>
+<li>建筑保温、高效电器、LED 照明、公共交通与热电联产可显著提高能效。</li>
+<li>提高能效通常是最具成本效益的减排手段，同时降低能源账单与进口依赖。</li>
+<li>回弹效应指能效提升后使用成本下降，导致消费量部分回升，抵消部分节能效果。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>热电联产同时回收发电余热用于供暖或工业过程，使燃料利用率从约 35% 提升到 80% 左右。建筑通过保温、密封与高效暖通系统大幅降低供暖制冷能耗。FRQ 常给出某措施前后单位产品能耗与总产量数据，要求计算节能量与能效提升，并讨论回弹效应可能削弱预期减排。</p>
+<p>易混点是「能效」与「节能」：能效提高不必然导致总能耗下降——若服务需求增长足够快，总能耗仍可能上升。答题应结合具体措施、单位能耗与总量变化分析，并说明能效标准与碳定价等政策如何引导行为。FRQ 常要求计算单位能耗下降幅度与节能量，并讨论回弹效应如何削弱预期的减排效果。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>节能＝少用能源；能效＝同样工作用更少能源</code></div>
+<div>· <code>热电联产（CHP）使燃料利用率升至约 80%</code></div>
+<div>· <code>回弹效应：能效提升 → 使用成本下降 → 消费部分回升</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 6 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>renewable resource</b></td><td>可再生资源</td><td>在人类时间尺度内可自然补充的资源，如太阳能、风能。</td></tr>
+<tr><td class="en"><b>nonrenewable resource</b></td><td>不可再生资源</td><td>形成周期远超消耗速度的资源，如煤、石油、铀。</td></tr>
+<tr><td class="en"><b>energy return on investment</b></td><td>能量回报率</td><td>获取能量与投入能量之比，记为 EROI。</td></tr>
+<tr><td class="en"><b>fossil fuel</b></td><td>化石燃料</td><td>由古代有机质经长期地质作用形成的煤、石油、天然气。</td></tr>
+<tr><td class="en"><b>hydraulic fracturing</b></td><td>水力压裂</td><td>用高压液体压裂岩层开采油气的技术，有地下水污染风险。</td></tr>
+<tr><td class="en"><b>nuclear fission</b></td><td>核裂变</td><td>重核吸收中子后分裂并释放能量与中子的过程。</td></tr>
+<tr><td class="en"><b>biomass energy</b></td><td>生物质能</td><td>燃烧或转化有机物释放的化学能，理论上可碳中性。</td></tr>
+<tr><td class="en"><b>photovoltaic cell</b></td><td>光伏电池</td><td>利用半导体 p-n 结把光能直接转为电能的装置。</td></tr>
+<tr><td class="en"><b>hydroelectric power</b></td><td>水力发电</td><td>利用水位落差推动涡轮发电，转换效率高。</td></tr>
+<tr><td class="en"><b>geothermal energy</b></td><td>地热能</td><td>利用地球内部热量发电或供暖，集中于板块边界。</td></tr>
+<tr><td class="en"><b>fuel cell</b></td><td>燃料电池</td><td>通过电化学反应把氢与氧直接转为电能、热和水的装置。</td></tr>
+<tr><td class="en"><b>energy efficiency</b></td><td>能源效率</td><td>用更少能源完成同样工作或产出，是最具成本效益的减排途径。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u7">
+<div class="unit-head"><span class="unit-tag">UNIT 7 · 7–10%</span>
+<h2>Atmospheric Pollution<span class="cn">大气污染</span></h2>
+<p class="unit-meta">建议课时 ~10 课时 · 官方选择题权重 7–10% · 共 8 个 Topic</p>
+<p class="unit-intro">本单元系统梳理大气污染的来源、化学机制与控制对策。从一次与二次污染物、标准污染物入手，讲清光化学烟雾与热逆温的形成条件，辨析一氧化碳与颗粒物的来源与健康效应，讨论室内污染物与噪声污染，最后归纳源头与末端减排技术以及酸雨的成因与治理。核心是把「排放源—大气化学—气象条件—健康生态效应—控制措施」连成完整因果链。Big Idea 均归属 STB（可持续性）。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t7-7-1">7.1</a></td><td class="en">Introduction to Air Pollution</td><td>大气污染导论</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-2">7.2</a></td><td class="en">Photochemical Smog</td><td>光化学烟雾</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-3">7.3</a></td><td class="en">Thermal Inversion</td><td>逆温</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-4">7.4</a></td><td class="en">Atmospheric CO Particulates</td><td>大气一氧化碳与颗粒物</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-5">7.5</a></td><td class="en">Indoor Air Pollutants</td><td>室内空气污染物</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-6">7.6</a></td><td class="en">Reduction of Air Pollutants</td><td>减少大气污染</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-7">7.7</a></td><td class="en">Acid Rain</td><td>酸雨</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t7-7-8">7.8</a></td><td class="en">Noise Pollution</td><td>噪声污染</td><td><code>STB</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t7-7-1">
+<header><span class="tno">TOPIC 7.1</span><h3>Introduction to Air Pollution <span class="cn">/ 大气污染导论</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分一次与二次污染物，识别主要大气污染物及其来源与健康效应。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一次污染物直接排放（如二氧化硫、一氧化碳、氮氧化物、颗粒物）；二次污染物在大气中经反应生成（如臭氧、硝酸、硫酸）。</li>
+<li>美国 EPA 六项标准污染物为一氧化碳、铅、二氧化氮、臭氧、颗粒物与二氧化硫。</li>
+<li>主要人为来源包括化石燃料燃烧、交通、工业过程、农业与生物质燃烧。</li>
+<li>健康效应从呼吸道刺激到哮喘、心血管疾病与过早死亡，颗粒物和臭氧危害尤甚。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>污染物浓度取决于排放量、气象条件（风、稳定度、降水）与地形。光化学反应把氮氧化物与挥发性有机物转化为臭氧与二次气溶胶，使城市雾霾复杂化。FRQ 常给出某城市污染物浓度与气象数据，要求区分一次与二次污染物、判断污染最严重的条件并提出控制建议。</p>
+<p>易混点是一次与二次的划分依据：看是否经过大气化学转化，而非来源是否人为。另一易错点是把二氧化碳当作标准大气污染物——它是温室气体，通常不列入标准污染物清单。答题应把排放源、化学转化、气象条件与健康效应连成链条。FRQ 常给出污染物浓度与气象数据，要求区分一次和二次污染物并判断最易积累污染的条件。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>一次污染物：直接排放；二次污染物：大气反应生成</code></div>
+<div>· <code>六项标准污染物：CO、Pb、NO₂、O₃、PM、SO₂</code></div>
+<div>· <code>浓度取决于排放、气象与地形</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-2">
+<header><span class="tno">TOPIC 7.2</span><h3>Photochemical Smog <span class="cn">/ 光化学烟雾</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释光化学烟雾的形成机制与影响因素，说明其危害与控制思路。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>光化学烟雾由氮氧化物与挥发性有机物在阳光（紫外线）作用下发生一系列反应生成。</li>
+<li>关键产物包括臭氧、过氧乙酰硝酸酯（PAN）与醛类，具有强氧化性与刺激性。</li>
+<li>形成条件为强日照、高温、低风速与逆温；夏季午后浓度通常最高。</li>
+<li>控制重点是减少氮氧化物与挥发性有机物排放（如催化转化器、油品挥发控制）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>机制链条是：二氧化氮在紫外线下光解为一氧化氮与氧原子，氧原子与氧气结合生成臭氧；一氧化氮又被过氧自由基氧化回二氧化氮，使臭氧持续累积。挥发性有机物提供自由基推动循环。FRQ 常给出城市臭氧浓度日变化曲线，要求解释为何午后达峰、为何冬季较低。</p>
+<p>易混点是「光化学烟雾」与「伦敦型烟雾」：前者氧化性、阳光驱动，后者是燃煤二氧化硫与颗粒物在湿冷条件下形成的还原性烟雾。答题应说明反应物、阳光、产物与气象条件，并指出协同控制氮氧化物与挥发性有机物的重要性。答题应写出光解与自由基循环的关键步骤，并解释为何控制氮氧化物与挥发性有机物需协同。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>反应物：氮氧化物＋挥发性有机物＋紫外线</code></div>
+<div>· <code>产物：臭氧、PAN、醛类（强氧化性）</code></div>
+<div>· <code>峰值在晴朗高温午后；控制氮氧化物与挥发性有机物</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-3">
+<header><span class="tno">TOPIC 7.3</span><h3>Thermal Inversion <span class="cn">/ 逆温</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释逆温的形成与消散，说明其对污染物累积的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>正常情况对流层温度随高度升高而降低，利于垂直混合；逆温时温度随高度升高而升高，大气稳定。</li>
+<li>辐射逆温常见于晴朗无风夜间，地面辐射降温使近地层空气更冷；地形逆温见于山谷夜间冷空气下沉。</li>
+<li>逆温层像盖子抑制垂直对流，使污染物被困在近地层，浓度急剧升高。</li>
+<li>逆温常伴随静风，日出后地面升温、逆温消散，污染物才扩散。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>逆温与地形叠加会显著加重污染：洛杉矶盆地三面环山，海风带来湿空气与污染物，夜间辐射逆温与山坡冷空气下沉共同形成深厚逆温层，使光化学烟雾长期滞留。FRQ 常给出气温垂直廓线，要求识别逆温层高度、判断是否利于扩散，并预测一天中浓度变化。</p>
+<p>易混点是「逆温」与「温度直减率」：逆温是温度随高度升高，与正常直减相反。另一易错点是把逆温等同于无风——逆温是稳定度问题，风是水平输送，二者独立但常同时出现。答题应把稳定度、混合层高度与污染物浓度联系起来。FRQ 常要求依据温度廓线识别逆温层，判断混合层高度，并预测日出后污染物浓度的变化。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>正常：温度随高度降低；逆温：温度随高度升高</code></div>
+<div>· <code>辐射逆温：晴朗无风夜间；地形逆温：山谷冷空气下沉</code></div>
+<div>· <code>逆温抑制垂直混合 → 近地污染物累积</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-4">
+<header><span class="tno">TOPIC 7.4</span><h3>Atmospheric CO Particulates <span class="cn">/ 大气一氧化碳与颗粒物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明一氧化碳与颗粒物的来源、健康效应及控制措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一氧化碳来自不完全燃烧（机动车、燃煤、生物质），与血红蛋白结合能力远强于氧，降低血液携氧能力。</li>
+<li>颗粒物按空气动力学直径分类，PM10 可进入呼吸道，PM2.5 可深入肺泡并进入血液。</li>
+<li>细颗粒物来源包括燃烧、二次气溶胶与扬尘，可携带重金属与多环芳烃，危害心肺健康。</li>
+<li>控制措施包括催化转化器、静电除尘、袋式过滤、燃料清洁化与扬尘管理。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>PM2.5 因粒径小、比表面积大，可吸附有毒物质并深入肺部，是导致哮喘、肺癌与心血管疾病的重要风险因子；室内燃烧（生物质炉灶）也是重要来源。FRQ 常给出某地 PM2.5 浓度与来源解析数据，要求识别主要来源、解释健康风险并提出控制技术。</p>
+<p>易混点是「PM10」与「PM2.5」：前者可被鼻腔部分阻挡，后者可深入肺泡。另一易错点是把一氧化碳与二氧化碳混为一谈——前者有毒、后者主要是温室气体。答题应把粒径、来源、暴露途径与健康效应对应。答题应把粒径、来源与健康效应对应，并比较催化转化、静电除尘等控制技术的适用对象。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>一氧化碳与血红蛋白结合力远强于氧 → 组织缺氧</code></div>
+<div>· <code>PM2.5 粒径小于 2.5 微米，可深入肺泡与血液</code></div>
+<div>· <code>控制：催化转化、静电除尘、袋式过滤、清洁燃料</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-5">
+<header><span class="tno">TOPIC 7.5</span><h3>Indoor Air Pollutants <span class="cn">/ 室内空气污染物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别主要室内空气污染物及其来源与健康风险，说明防控方法。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>室内污染物包括氡、甲醛、一氧化碳、臭氧、颗粒物、挥发性有机物、石棉与生物气溶胶（霉菌、尘螨）。</li>
+<li>氡是放射性气体，来自土壤与岩石，可经地基进入室内，是肺癌重要诱因。</li>
+<li>甲醛来自胶合板、家具与装修材料；石棉来自老旧保温材料，可致石棉肺与肺癌。</li>
+<li>防控包括通风、源头替代、密封与检测（如氡检测）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>现代人大部分时间在室内，室内浓度常高于室外；通风不足会累积燃烧产物与挥发性有机物。氡无色无味，需专门检测，其衰变产物附着在颗粒物上被吸入后照射肺组织。FRQ 常给出某住宅检测数据，要求识别污染物、解释暴露途径并提出防控措施。</p>
+<p>易混点是「室内空气质量」与「室外大气污染」：两者来源与治理不同，室内还受建材与行为影响。另一易错点是把甲醛与二氧化碳混为一谈。答题应把污染源、暴露途径、健康效应与控制措施一一对应。FRQ 常给出住宅检测数据，要求识别污染物、说明暴露途径，并提出通风与源头替代等防控措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>氡：放射性气体，来自土壤岩石 → 肺癌风险</code></div>
+<div>· <code>甲醛与石棉：来自建材与保温材料</code></div>
+<div>· <code>防控：通风、源头替代、检测（氡检测）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-6">
+<header><span class="tno">TOPIC 7.6</span><h3>Reduction of Air Pollutants <span class="cn">/ 减少大气污染</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>列举减少大气污染的技术与政策，比较源头控制与末端治理。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>源头控制包括改用清洁燃料、提高能效、过程密闭与原料替代。</li>
+<li>末端治理包括洗涤器（脱硫）、选择性催化还原（脱硝）、静电除尘、袋式过滤与催化转化器。</li>
+<li>政策工具包括排放标准、排污交易（总量控制与配额交易）、碳税与排放许可证。</li>
+<li>酸雨计划通过二氧化硫配额交易以较低成本实现大幅减排，是市场化工具的经典案例。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>洗涤器用石灰浆吸收二氧化硫生成石膏；催化转化器把一氧化碳、氮氧化物和碳氢化合物转化为二氧化碳、氮气和水。排污交易设定总量上限并允许企业交易配额，以最低社会成本达成目标。FRQ 常给出某政策的排放变化与成本数据，要求评价效果并比较命令控制与市场工具。</p>
+<p>易混点是「源头控制」与「末端治理」：前者避免污染产生，后者在排放前处理。答题应说明各技术针对的污染物、去除效率与成本，并指出组合策略通常优于单一手段。FRQ 常要求比较命令控制与排污交易的成本和效果，并说明洗涤器、催化转化器各自针对的污染物。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>末端治理：洗涤器脱硫、催化还原脱硝、除尘过滤、催化转化</code></div>
+<div>· <code>源头控制：清洁燃料、能效提升、原料替代</code></div>
+<div>· <code>排污交易：总量上限＋配额交易 → 低成本减排</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-7">
+<header><span class="tno">TOPIC 7.7</span><h3>Acid Rain <span class="cn">/ 酸雨</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释酸雨的形成机制、生态影响与治理措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>酸雨指 pH 小于 5.6 的降水，主要由二氧化硫与氮氧化物在大气中氧化为硫酸与硝酸所致。</li>
+<li>二氧化硫主要来自燃煤电厂，氮氧化物来自机动车与电厂，可输送数百公里后沉降。</li>
+<li>影响包括土壤与水体酸化、铝离子溶出毒害鱼类与植物、森林退化、建筑材料腐蚀。</li>
+<li>治理包括燃料脱硫、烟气洗涤、低氮燃烧技术与机动车催化转化。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>二氧化硫在大气中经气相或液相氧化生成硫酸，随雨沉降形成酸雨；氮氧化物生成硝酸。酸雨使湖泊 pH 下降、铝从土壤中溶出损伤鱼鳃，森林因养分淋失与铝毒害而衰退。FRQ 常给出某地降水 pH 与土壤数据，要求判断酸雨影响、解释化学机制并提出治理方案。</p>
+<p>易混点之一是酸雨与正常雨水：正常雨水因溶解二氧化碳 pH 约 5.6，低于此才称酸雨；另一易错点是把它与酸性矿山排水混淆。答题应把排放源、大气氧化、沉降、生态效应与治理串联。答题应写出二氧化硫与氮氧化物转化为酸的化学链，并说明酸雨跨区域输送与治理的国际合作。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>酸雨：pH 小于 5.6；正常雨水约 5.6</code></div>
+<div>· <code>二氧化硫 → 硫酸；氮氧化物 → 硝酸</code></div>
+<div>· <code>影响：土壤水体酸化、铝毒害、森林退化、材料腐蚀</code></div>
+</div>
+</div></article>
+<article class="topic" id="t7-7-8">
+<header><span class="tno">TOPIC 7.8</span><h3>Noise Pollution <span class="cn">/ 噪声污染</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明噪声污染的来源、度量与健康效应，列举控制措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>噪声污染指干扰人类与动物健康的有害声音，来源包括交通、工业、建筑与娱乐活动。</li>
+<li>声强以分贝（dB）度量，为对数尺度；每增加 10 dB，声强约增为 10 倍。</li>
+<li>长期暴露可导致听力损伤、睡眠障碍、高血压与学习能力下降，并干扰动物通讯与繁殖。</li>
+<li>控制措施包括声屏障、低噪声设备、限速、隔音窗与城市规划分区隔离。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>分贝是对数单位，因此 80 dB 与 70 dB 的声强相差 10 倍而非 10%。持续暴露于 85 dB 以上可造成不可逆听力损伤；噪声还通过应激反应影响心血管系统。FRQ 常给出某区域昼夜噪声监测数据，要求判断是否超标、解释健康风险并提出控制措施。</p>
+<p>易混点是「分贝」与「声强」：分贝是声强的对数表示，不能直接相加。答题应说明噪声来源、度量方式、健康与生态效应及工程与规划控制手段。FRQ 常要求把分贝换算为声强倍数，解释噪声对听力、睡眠与动物通讯的健康生态效应，并提出声屏障、低噪声设备与分区规划等控制措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>分贝为对数尺度：每增 10 dB，声强约 10 倍</code></div>
+<div>· <code>长期暴露大于 85 dB → 不可逆听力损伤</code></div>
+<div>· <code>控制：声屏障、低噪声设备、限速、分区规划</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 7 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>primary pollutant</b></td><td>一次污染物</td><td>直接排放到大气中的污染物，如一氧化碳、二氧化硫。</td></tr>
+<tr><td class="en"><b>secondary pollutant</b></td><td>二次污染物</td><td>在大气中经化学反应生成的污染物，如臭氧、硝酸。</td></tr>
+<tr><td class="en"><b>criteria air pollutants</b></td><td>标准大气污染物</td><td>EPA 管制的六种常见污染物：CO、Pb、NO₂、O₃、PM、SO₂。</td></tr>
+<tr><td class="en"><b>photochemical smog</b></td><td>光化学烟雾</td><td>氮氧化物与挥发性有机物在阳光下反应形成的氧化性烟雾。</td></tr>
+<tr><td class="en"><b>thermal inversion</b></td><td>逆温</td><td>气温随高度升高的稳定层结，抑制垂直混合、加剧污染。</td></tr>
+<tr><td class="en"><b>particulate matter</b></td><td>颗粒物</td><td>悬浮在空气中的固态或液态微粒，PM2.5 可深入肺泡。</td></tr>
+<tr><td class="en"><b>radon</b></td><td>氡</td><td>来自土壤岩石的放射性气体，室内累积可致肺癌。</td></tr>
+<tr><td class="en"><b>scrubber</b></td><td>洗涤器</td><td>用液体吸收去除烟气中二氧化硫等污染物的设备。</td></tr>
+<tr><td class="en"><b>acid rain</b></td><td>酸雨</td><td>pH 小于 5.6 的降水，由硫氧化物与氮氧化物形成。</td></tr>
+<tr><td class="en"><b>cap and trade</b></td><td>排污交易</td><td>设定排放总量上限并允许配额交易的市场化减排工具。</td></tr>
+<tr><td class="en"><b>decibel</b></td><td>分贝</td><td>声强的对数单位，每增加 10 分贝声强约增 10 倍。</td></tr>
+<tr><td class="en"><b>volatile organic compound</b></td><td>挥发性有机物</td><td>易挥发的碳氢化合物，是光化学烟雾的重要前体物。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u8">
+<div class="unit-head"><span class="unit-tag">UNIT 8 · 7–10%</span>
+<h2>Aquatic and Terrestrial Pollution<span class="cn">水体与土壤污染</span></h2>
+<p class="unit-meta">建议课时 ~14 课时 · 官方选择题权重 7–10% · 共 15 个 Topic</p>
+<p class="unit-intro">本单元聚焦水体与土壤污染及环境健康：从污染来源与点源／面源之分出发，讲清内分泌干扰物、湿地与红树林受损、富营养化、热污染、持久性有机污染物以及生物累积与生物放大；随后讨论固体废弃物处置、减量方法与污水处理；最后以剂量—反应关系（LD50、剂量反应曲线）、污染与健康以及病原体与传染病收束。Big Idea 以前 11 节的 STB（可持续性）为主，末四节涉及物种与环境的相互作用归入 EIN。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t8-8-1">8.1</a></td><td class="en">Sources of Pollution</td><td>污染来源</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-2">8.2</a></td><td class="en">Human Impacts on Ecosystems</td><td>人类对生态系统的影响</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-3">8.3</a></td><td class="en">Endocrine Disruptors</td><td>内分泌干扰物</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-4">8.4</a></td><td class="en">Human Impacts on Wetlands and Mangroves</td><td>人类对湿地与红树林的影响</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-5">8.5</a></td><td class="en">Eutrophication</td><td>富营养化</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-6">8.6</a></td><td class="en">Thermal Pollution</td><td>热污染</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-7">8.7</a></td><td class="en">Persistent Organic Pollutants (POPs)</td><td>持久性有机污染物</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-8">8.8</a></td><td class="en">Bioaccumulation and Biomagnification</td><td>生物累积与生物放大</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-9">8.9</a></td><td class="en">Solid Waste Disposal</td><td>固体废弃物处置</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-10">8.10</a></td><td class="en">Waste Reduction Methods</td><td>废弃物减量方法</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-11">8.11</a></td><td class="en">Sewage Treatment</td><td>污水处理</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t8-8-12">8.12</a></td><td class="en">Lethal Dose 50% (LD</td><td>半数致死剂量（LD50）</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t8-8-13">8.13</a></td><td class="en">Dose Response Curve</td><td>剂量—反应曲线</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t8-8-14">8.14</a></td><td class="en">Pollution and Human Health</td><td>污染与人类健康</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t8-8-15">8.15</a></td><td class="en">Pathogens and Infectious Diseases</td><td>病原体与传染病</td><td><code>EIN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t8-8-1">
+<header><span class="tno">TOPIC 8.1</span><h3>Sources of Pollution <span class="cn">/ 污染来源</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分点源与面源污染，识别主要水体和土壤污染源及其迁移途径。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>点源污染来自明确、集中的排污口（如工厂、污水处理厂），易监测与管制。</li>
+<li>面源污染来自分散源（农田径流、城市雨水、大气沉降），治理难度大。</li>
+<li>主要污染物包括营养盐、病原体、重金属、农药、石油、热与固体废弃物。</li>
+<li>污染物可通过地表径流、下渗、大气沉降与食物链迁移，最终进入水体与土壤。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>点源与面源的区分是治理策略的基础：点源可通过排放标准与许可证控制，面源需通过最佳管理措施与土地利用规划削减。FRQ 常给出某流域的污染物清单与分布，要求判断来源类型、追踪迁移途径并提出控制方案。答题需明确污染源是排放主体或过程，污染物是具体物质，并追踪其经径流、下渗与大气沉降的迁移路径。</p>
+<p>易混点是「污染源」与「污染物」：源是排放主体或过程，污染物是具体物质。答题应把来源、污染物、迁移途径与受体连成完整链条，并说明为何面源污染更难治理。FRQ 常给出流域污染物分布，要求判断点源或面源、说明迁移途径，并比较两类污染的治理难度与措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>点源：明确排污口；面源：分散源、难管制</code></div>
+<div>· <code>污染物：营养盐、病原体、重金属、农药、热</code></div>
+<div>· <code>迁移：径流、下渗、沉降、食物链</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-2">
+<header><span class="tno">TOPIC 8.2</span><h3>Human Impacts on Ecosystems <span class="cn">/ 人类对生态系统的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析人类活动对生态系统结构与功能的直接与间接影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人类活动通过栖息地改造、污染、资源过度开发与物种引入改变生态系统。</li>
+<li>影响包括生物栖息地丧失与破碎化、生物多样性下降、物质循环改变与外来种入侵。</li>
+<li>生态系统服务随之退化，如水质净化、授粉与气候调节能力下降。</li>
+<li>影响常具有累积性、滞后性与跨区域传递特征。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>人类活动往往同时施加多种压力：上游伐木增加径流与泥沙，农业施肥带来营养盐，城市排放带来有机物与病原体，共同导致下游水体缺氧与生态退化。FRQ 常给出某区域多项人类活动与生态指标数据，要求识别主要影响、解释协同作用并提出综合管理建议。</p>
+<p>易混点是「直接影响」与「间接影响」：伐木直接移除植被，间接引起土壤侵蚀与水温升高。答题应区分直接与间接、局部与跨区域效应，并说明累积与阈值效应。FRQ 常给出多项人类活动与生态指标数据，要求识别累积性与阈值效应，区分直接与间接影响，并提出跨区域综合管理建议与合作机制。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>压力源：栖息地改造、污染、过度开发、外来种</code></div>
+<div>· <code>后果：多样性下降、服务退化、循环改变</code></div>
+<div>· <code>特征：累积性、滞后性、跨区域传递</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-3">
+<header><span class="tno">TOPIC 8.3</span><h3>Endocrine Disruptors <span class="cn">/ 内分泌干扰物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释内分泌干扰物的作用机制、来源与生态健康风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>内分泌干扰物是能干扰生物激素系统的外源性物质，可模拟、阻断或改变激素信号。</li>
+<li>常见物质包括双酚 A、邻苯二甲酸酯、多氯联苯、农药与某些药物。</li>
+<li>来源包括塑料、食品包装、洗涤剂、农药与医药废水，可在环境中持久存在。</li>
+<li>效应包括生殖发育异常、性别比例失衡、甲状腺功能紊乱与癌症风险上升。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>内分泌干扰物在低剂量下也可能产生显著效应，且效应常具非线性与发育阶段特异性：胚胎期暴露可造成不可逆的生殖系统改变。经典案例是有机氯农药导致猛禽蛋壳变薄与鱼类雌雄同体。FRQ 常给出某污染物暴露与生物指标数据，要求判断是否为内分泌干扰物并解释机制。</p>
+<p>易混点是「内分泌干扰物」与「一般毒物」：前者通过激素信号通路起作用、低剂量即可有效应，后者常有剂量阈值。答题应说明模拟或阻断机制、暴露途径与生态后果。FRQ 常要求依据暴露与生物指标判断是否内分泌干扰，解释低剂量非线性效应与发育期不可逆后果。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>机制：模拟、阻断或改变激素信号</code></div>
+<div>· <code>常见：双酚 A、邻苯二甲酸酯、多氯联苯、部分农药</code></div>
+<div>· <code>低剂量可有效应；发育期暴露后果不可逆</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-4">
+<header><span class="tno">TOPIC 8.4</span><h3>Human Impacts on Wetlands and Mangroves <span class="cn">/ 人类对湿地与红树林的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明湿地与红树林的生态功能，分析人类活动造成的退化及恢复措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>湿地与红树林提供水质净化、防洪蓄洪、固碳、育幼场与海岸防护等生态系统服务。</li>
+<li>主要威胁包括围垦造田、城市建设、水产养殖（如虾塘）、污染与上游水文改变。</li>
+<li>红树林被清除使海岸失去风暴潮屏障，加剧侵蚀与灾害损失。</li>
+<li>恢复措施包括退耕还湿、恢复水文连通、种植红树林与建立保护区。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>湿地通过沉淀、植物吸收与微生物转化去除营养盐与污染物，被称为「地球之肾」；红树林根系拦截泥沙、削弱波浪能量，是重要的海岸防护屏障。FRQ 常给出某湿地面积变化与水质数据，要求分析退化原因、服务功能损失并提出恢复方案。FRQ 常给出湿地面积与水质数据，要求列出至少三项服务功能并解释退化对防洪与生物多样性的影响。</p>
+<p>易混点是「湿地」与「开阔水体」：湿地是浅水与陆地的过渡带、常有水生植物；开阔水体不具备相同功能。答题应把生态服务、威胁活动、退化机制与恢复措施对应。答题应说明水文连通对湿地恢复的关键作用，并比较退耕还湿、红树林种植等措施的适用条件与成效。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>服务：净化水质、蓄洪、固碳、育幼、海岸防护</code></div>
+<div>· <code>威胁：围垦、城市开发、养殖、污染、水文改变</code></div>
+<div>· <code>恢复：退耕还湿、恢复水文、红树林种植</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-5">
+<header><span class="tno">TOPIC 8.5</span><h3>Eutrophication <span class="cn">/ 富营养化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释富营养化的过程、成因与生态后果，列举防治措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>富营养化指水体营养盐（多为磷或氮）过量输入，刺激藻类与水生植物过度繁殖。</li>
+<li>来源包括化肥径流、污水排放、洗涤剂与畜禽粪便。</li>
+<li>藻华遮挡阳光、藻类死亡分解消耗溶解氧，导致水体缺氧与鱼类死亡，并可能产生藻毒素。</li>
+<li>防治包括控制营养盐输入、污水除磷脱氮、缓冲带与生态修复。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>淡水湖泊多受磷限制，磷输入是富营养化的关键触发因素。藻类大量繁殖使水体透明度下降、沉水植物死亡；夜间呼吸与死亡分解耗氧，形成缺氧区甚至死区。FRQ 常给出湖泊总磷浓度与溶解氧数据，要求判断富营养化程度、解释缺氧机制并提出治理措施。</p>
+<p>易混点是「富营养化」与「自然老化」：前者由人为营养盐输入加速，后者是湖泊自然演替的缓慢过程。答题应把营养盐输入、藻华、耗氧、缺氧与生物多样性下降串成因果链。FRQ 常要求由总磷与溶解氧数据判断富营养化程度，解释缺氧形成机制，并提出控源与生态修复方案。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>限制因子：淡水多为磷；海洋多为氮</code></div>
+<div>· <code>藻华 → 遮光 → 分解耗氧 → 缺氧死鱼</code></div>
+<div>· <code>防治：控源、污水除磷脱氮、缓冲带</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-6">
+<header><span class="tno">TOPIC 8.6</span><h3>Thermal Pollution <span class="cn">/ 热污染</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释热污染的来源与生态效应，说明冷却技术与缓解措施。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>热污染指人类活动使水体温度异常升高，主要来自电厂与工业冷却水排放。</li>
+<li>水温升高降低溶解氧饱和度，加快生物代谢与耗氧，使水生生物缺氧。</li>
+<li>温度冲击可使鱼类与无脊椎动物死亡，并改变物种组成与繁殖周期。</li>
+<li>缓解措施包括冷却塔、冷却池、闭式循环冷却与生态缓冲带。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>气体溶解度随温度升高而下降，因此热水溶氧更少；同时温度升高使鱼类代谢加快、需氧更多，形成双重压力。热排放还会使温水物种取代冷水性物种，改变群落结构。FRQ 常给出排放口上下游水温与溶解氧数据，要求判断热污染影响并提出冷却方案。</p>
+<p>易混点是「热污染」与「全球变暖导致的水温升高」：前者是局部、点源的温排水，后者是全球性长期趋势。答题应把温度、溶氧、代谢与群落变化连成因果链。答题应结合气体溶解度随温度下降的规律，解释热污染造成的双重缺氧压力，并提出冷却塔等缓解技术。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>水温升高 → 溶解氧下降＋代谢耗氧上升 → 缺氧</code></div>
+<div>· <code>来源：电厂与工业温排水</code></div>
+<div>· <code>缓解：冷却塔、冷却池、闭式循环</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-7">
+<header><span class="tno">TOPIC 8.7</span><h3>Persistent Organic Pollutants (POPs) <span class="cn">/ 持久性有机污染物</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义持久性有机污染物，解释其环境行为与生物累积风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>持久性有机污染物是难降解、脂溶性强、可长距离迁移并在生物体内累积的有机污染物。</li>
+<li>典型物质包括 DDT、多氯联苯、二噁英与氯丹，多具毒性、致癌性与内分泌干扰作用。</li>
+<li>半衰期长，可在土壤与沉积物中存留数十年，并通过食物链放大。</li>
+<li>《斯德哥尔摩公约》旨在全球范围内淘汰或限制持久性有机污染物。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>持久性源于稳定的化学结构（如碳氯键），脂溶性使其难以排出、易储存在脂肪组织，半衰期常以年计。它们可随大气与洋流迁移到偏远地区，在极地生物体内检出。FRQ 常给出某污染物在环境与生物体的浓度数据，要求判断其是否符合POPs特征并解释生物放大。</p>
+<p>易混点是「持久性」与「生物累积性」：前者指环境降解慢，后者指生物体内浓度升高，二者常并存但概念不同。答题应说明持久、脂溶、有毒、远距离迁移四特性。FRQ 常要求依据环境浓度判断是否符合持久性有机污染物四特性，并计算生物放大倍数与顶级捕食者风险。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>四特性：持久、脂溶、有毒、可远距离迁移</code></div>
+<div>· <code>半衰期常以年计；典型：DDT、多氯联苯、二噁英</code></div>
+<div>· <code>斯德哥尔摩公约 → 全球淘汰持久性有机污染物</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-8">
+<header><span class="tno">TOPIC 8.8</span><h3>Bioaccumulation and Biomagnification <span class="cn">/ 生物累积与生物放大</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分生物累积与生物放大，解释其机制并用 10% 定律分析污染物浓度。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>生物累积指单个生物体内污染物浓度随时间升高，当摄入速率大于排出速率时发生。</li>
+<li>生物放大指污染物浓度沿食物链逐级升高，顶级捕食者体内浓度最高。</li>
+<li>脂溶性、难降解污染物（如 DDT、汞、多氯联苯）更易生物放大。</li>
+<li>与能量沿营养级递减相反，难降解污染物浓度沿营养级递增。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>由于能量只有约 10% 进入下一营养级，捕食者需摄食大量猎物，于是把猎物体内的难降解污染物浓缩到自己体内；营养级越高，浓度越高。经典案例是 DDT 使猛禽蛋壳变薄。FRQ 常给出食物网各营养级污染物浓度，要求计算放大倍数并预测顶级捕食者风险。</p>
+<p>易混点是「生物累积」与「生物放大」：前者发生在个体一生中，后者发生在食物链层级间。答题应结合 10% 定律解释二者联系，并说明为何顶级捕食者与食鱼鸟类特别脆弱。答题应结合 10% 定律解释生物放大，比较食物网各营养级浓度，并预测顶级捕食者与食鱼鸟类的风险。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>生物累积：个体内浓度随时间升高（摄入大于排出）</code></div>
+<div>· <code>生物放大：浓度沿食物链逐级升高</code></div>
+<div>· <code>与能量递减相反：营养级越高，难降解污染物浓度越高</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-9">
+<header><span class="tno">TOPIC 8.9</span><h3>Solid Waste Disposal <span class="cn">/ 固体废弃物处置</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较垃圾填埋、焚烧与堆肥等处置方式的优缺点。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>城市固体废弃物来自居民、商业与工业，成分包括有机物、塑料、纸、金属与玻璃。</li>
+<li>卫生填埋需防渗层与渗滤液处理，否则污染地下水；厌氧分解产生甲烷（强温室气体）。</li>
+<li>焚烧可减容并发电，但产生二噁英、重金属与酸性气体，需严格烟气净化。</li>
+<li>堆肥把有机废弃物转为肥料，减少填埋量并改善土壤。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>填埋场中厨余等有机质在厌氧条件下产生以甲烷为主的填埋气，若收集可作能源，否则是重要温室气体来源；渗滤液含高浓度有机物与重金属，需处理。现代焚烧厂通过高温与烟气净化显著减少二噁英排放。FRQ 常给出某城市废弃物组成与处置数据，要求比较方案的环境影响。</p>
+<p>易混点是「填埋气」与「沼气工程」：前者是无控的填埋场产气，后者是有控的厌氧消化。答题应说明各处置方式的减容率、二次污染与资源回收潜力。FRQ 常要求比较填埋、焚烧与堆肥的减容率、二次污染与资源回收潜力，并说明渗滤液与甲烷的管理要点与卫生填埋的防渗要求。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>填埋 → 渗滤液污染地下水＋甲烷；需防渗与集气</code></div>
+<div>· <code>焚烧 → 减容发电，但需控制二噁英与酸性气体</code></div>
+<div>· <code>堆肥 → 有机废弃物资源化，减少填埋</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-10">
+<header><span class="tno">TOPIC 8.10</span><h3>Waste Reduction Methods <span class="cn">/ 废弃物减量方法</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释废弃物减量的 3R 原则与循环经济思路。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>3R 原则按优先级为减量化、再利用与资源化（回收）。</li>
+<li>源头减量最有效，包括精简包装、耐用设计与避免一次性用品。</li>
+<li>回收可节约原料与能源，但需分类收集与再加工，且存在降级回收限制。</li>
+<li>循环经济强调从取—造—弃的线性模式转向闭环，延长产品生命周期。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>生命周期评估显示，减少消费与延长使用寿命通常比回收更能降低环境影响；回收仍有能耗与污染，且塑料等材料的回收次数有限。FRQ 常给出某产品的生命周期数据，要求比较减量、再利用与回收的效果并提出改进。答题应明确减量化优先于再利用与回收，并用生命周期视角说明延长寿命往往比回收更能降低环境影响。</p>
+<p>易混点是「回收」与「降级回收」：后者材料品质下降、用途受限。答题应说明 3R 优先顺序、源头减量的重要性及循环经济的系统思维。FRQ 常给出产品生命周期数据，要求按 3R 优先级评价方案，比较减量、再利用与回收的能耗和污染，并指出降级回收使材料品质下降、用途受限的局限。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>3R 优先级：减量化＞再利用＞回收</code></div>
+<div>· <code>源头减量最有效：精简包装、耐用设计</code></div>
+<div>· <code>循环经济：线性取造弃 → 闭环</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-11">
+<header><span class="tno">TOPIC 8.11</span><h3>Sewage Treatment <span class="cn">/ 污水处理</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>描述污水处理的各级流程及其去除的污染物。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一级处理通过格栅与沉淀去除大颗粒悬浮物与部分有机物。</li>
+<li>二级处理利用微生物（活性污泥法、生物膜法）降解溶解性有机物，需曝气供氧。</li>
+<li>三级处理进一步去除营养盐（氮、磷）、病原体与微量污染物，方法包括过滤、消毒、反渗透与人工湿地。</li>
+<li>污泥经消化、脱水后可作肥料或焚烧，但需控制病原体与重金属。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>二级处理的核心是微生物在有氧条件下把有机物氧化为二氧化碳、水和新细胞；曝气不足会导致厌氧腐败与臭味。消毒常用氯、紫外线或臭氧，氯消毒可能生成消毒副产物。FRQ 常给出处理前后水质指标，要求判断处理级别并解释各流程作用。答题应把一级、二级、三级处理各自去除的对象与生化需氧量、溶解氧等指标对应，说明曝气的关键作用。</p>
+<p>易混点是「生化需氧量」与「溶解氧」：前者越高表示可降解有机物越多、耗氧潜力越大。答题应把各级流程、去除对象与水质指标对应。FRQ 常要求依据处理前后水质指标判断处理级别，解释微生物有氧降解与氯消毒副产物之间的权衡，并评估污泥作肥料或焚烧时的病原体与重金属风险。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>一级：格栅＋沉淀去悬浮物；二级：微生物降解有机物</code></div>
+<div>· <code>三级：除氮磷、消毒、过滤等高级处理</code></div>
+<div>· <code>生化需氧量（BOD）＝微生物分解有机物所需氧量；越高污染越重</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-12">
+<header><span class="tno">TOPIC 8.12</span><h3>Lethal Dose 50% (LD <span class="cn">/ 半数致死剂量（LD50）</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义 LD50，解释其测定方法与毒理学意义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>LD50 是在特定实验条件下使 50% 受试实验动物死亡的剂量，常以 mg/kg 体重表示。</li>
+<li>LD50 越低表示物质毒性越强，是急性毒性的常用指标。</li>
+<li>测定通常通过剂量—反应实验，统计不同剂量组死亡率并用内插法求得。</li>
+<li>局限包括物种差异、伦理争议与无法反映慢性、亚致死效应。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>LD50 提供急性毒性的量化比较，例如据此判断农药对非靶标生物的毒性等级，或对化学品进行危险分类。但把动物数据外推到人类存在不确定性，且现代毒理学倾向使用体外方法与基准剂量等替代指标。FRQ 常给出不同物质的 LD50 数据，要求比较毒性并讨论局限。</p>
+<p>易混点是「LD50」与「剂量—反应曲线」：前者是一个具体数值，后者是描述剂量与效应关系的完整曲线。答题应说明 LD50 的定义、单位、比较意义与伦理局限。FRQ 常要求比较不同物质 LD50 判断相对毒性，并讨论物种差异、伦理争议与慢性效应缺失等局限。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>LD50＝使 50% 受试动物死亡的剂量（mg/kg）</code></div>
+<div>· <code>LD50 越低 → 毒性越强</code></div>
+<div>· <code>局限：物种差异、伦理问题、不反映慢性效应</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-13">
+<header><span class="tno">TOPIC 8.13</span><h3>Dose Response Curve <span class="cn">/ 剂量—反应曲线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解读剂量—反应曲线，解释阈值、ED50 与 S 形关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>剂量—反应曲线描述暴露剂量与生物效应（或反应个体比例）之间的关系，常呈 S 形。</li>
+<li>随剂量增加，反应比例从接近 0 上升到接近 100%；ED50 是使 50% 个体产生特定效应的剂量。</li>
+<li>阈值是低于某剂量时观察不到效应的水平；非致癌物通常有阈值，致癌物常按无阈值线性模型处理。</li>
+<li>曲线可用于比较不同物质的效力与危险性，并推导安全暴露限值。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>S 形曲线反映个体敏感性差异：群体中少数个体对低剂量即敏感，多数在中剂量反应，少数需高剂量。把横坐标取对数常使曲线线性化，便于比较。FRQ 常给出两种物质的剂量—反应曲线，要求比较效力（曲线位置）与最大效应（曲线高度），并判断是否存在阈值。</p>
+<p>易混点是「效力」与「效能」：效力由达到同等效应所需剂量决定（曲线左右位置），效能是最大可达效应（曲线高度）。答题应说明 S 形关系、阈值概念与环境规制意义。答题应比较曲线的左右位置与高度区分效力和效能，说明阈值对致癌物与非致癌物的不同假设意义。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>剂量—反应曲线常呈 S 形；ED50＝50% 个体产生效应的剂量</code></div>
+<div>· <code>阈值：低于此剂量无可观察效应</code></div>
+<div>· <code>效力看曲线左右位置；效能看曲线高度</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-14">
+<header><span class="tno">TOPIC 8.14</span><h3>Pollution and Human Health <span class="cn">/ 污染与人类健康</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析主要环境污染物对人体健康的影响途径与风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人类通过吸入、摄入与皮肤接触暴露于空气、水、土壤与食物中的污染物。</li>
+<li>重金属（铅、汞、镉）可损害神经、肾脏与骨骼；细颗粒物与臭氧危害呼吸与心血管系统。</li>
+<li>持久性污染物与内分泌干扰物可影响生殖、发育与增加癌症风险。</li>
+<li>风险取决于暴露剂量、持续时间、个体易感性与污染物毒性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>铅可影响儿童智力发育，汞（尤其甲基汞）经食物链进入人体损害神经系统，镉损害肾脏与骨骼。污染物暴露常具有环境正义维度——低收入社区往往承受更高污染负荷。FRQ 常给出某社区污染物浓度与健康数据，要求识别主要风险、解释暴露途径并提出减缓措施。</p>
+<p>易混点是「危害」与「风险」：危害是物质固有毒性，风险是特定暴露条件下产生不良效应的可能性。答题应把污染源、暴露途径、剂量、健康效应与脆弱人群联系起来。FRQ 常要求识别污染物与暴露途径，计算风险，并指出儿童、老人等脆弱人群及环境正义问题。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>暴露途径：吸入、摄入、皮肤接触</code></div>
+<div>· <code>典型危害：铅（神经）、汞（神经）、镉（肾骨）、细颗粒物（心肺）</code></div>
+<div>· <code>风险＝危害×暴露；儿童与老人更脆弱</code></div>
+</div>
+</div></article>
+<article class="topic" id="t8-8-15">
+<header><span class="tno">TOPIC 8.15</span><h3>Pathogens and Infectious Diseases <span class="cn">/ 病原体与传染病</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释环境变化如何影响病原体传播与传染病风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>病原体包括细菌、病毒、寄生虫与真菌，可通过水、空气、土壤与媒介生物传播。</li>
+<li>水传播疾病（如霍乱、伤寒）与受污染饮用水和污水处理不足密切相关。</li>
+<li>气候变化、城市化、森林砍伐与野生动物贸易可改变媒介分布、增加人畜共患病溢出风险。</li>
+<li>安全饮水、卫生设施、疫苗接种与病媒控制是重要预防手段。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>媒介传播疾病（如疟疾、登革热、莱姆病）对温度与湿度敏感，气候变暖使媒介向高纬与高海拔扩展、延长传播季节。森林砍伐增加人类与野生动物接触，促进病原体溢出。FRQ 常给出某地区温度与疾病发病率数据，要求解释环境变化如何影响传播并提出公共卫生对策。</p>
+<p>易混点是「传染源」与「传播途径」：前者是病原体来源（人、动物、环境），后者是传播方式（水、空气、媒介）。答题应把环境变化、媒介生态、暴露与疾病发生连成因果链。答题应区分传染源与传播途径，并解释气候变暖使媒介北移、延长传播季的机制，提出公共卫生对策。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>传播途径：水、空气、土壤、媒介生物</code></div>
+<div>· <code>气候变暖 → 媒介分布北移、传播季延长</code></div>
+<div>· <code>预防：安全饮水、卫生、疫苗、病媒控制</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 8 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>point source pollution</b></td><td>点源污染</td><td>来自明确集中排污口的污染，易监测与管制。</td></tr>
+<tr><td class="en"><b>nonpoint source pollution</b></td><td>面源污染</td><td>来自分散源的污染，如农田径流与城市雨水。</td></tr>
+<tr><td class="en"><b>endocrine disruptor</b></td><td>内分泌干扰物</td><td>干扰激素信号的外源物质，如双酚 A、多氯联苯。</td></tr>
+<tr><td class="en"><b>eutrophication</b></td><td>富营养化</td><td>营养盐过量输入导致藻华、缺氧与鱼类死亡。</td></tr>
+<tr><td class="en"><b>thermal pollution</b></td><td>热污染</td><td>温排水使水温升高、溶氧下降并危害水生生物。</td></tr>
+<tr><td class="en"><b>persistent organic pollutant</b></td><td>持久性有机污染物</td><td>难降解、脂溶、可长距离迁移并生物累积的污染物。</td></tr>
+<tr><td class="en"><b>bioaccumulation</b></td><td>生物累积</td><td>个体内污染物浓度随时间升高，摄入大于排出。</td></tr>
+<tr><td class="en"><b>biomagnification</b></td><td>生物放大</td><td>污染物浓度沿食物链逐级升高，顶级捕食者最高。</td></tr>
+<tr><td class="en"><b>leachate</b></td><td>渗滤液</td><td>填埋场中水渗透垃圾形成的高浓度污染液体。</td></tr>
+<tr><td class="en"><b>LD50</b></td><td>半数致死剂量</td><td>使 50% 受试实验动物死亡的剂量，越低毒性越强。</td></tr>
+<tr><td class="en"><b>dose-response curve</b></td><td>剂量—反应曲线</td><td>描述暴露剂量与生物效应关系的 S 形曲线。</td></tr>
+<tr><td class="en"><b>pathogen</b></td><td>病原体</td><td>引起疾病的微生物，如细菌、病毒、寄生虫。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u9">
+<div class="unit-head"><span class="unit-tag">UNIT 9 · 15–20%</span>
+<h2>Global Change<span class="cn">全球变化</span></h2>
+<p class="unit-meta">建议课时 ~16 课时 · 官方选择题权重 15–20% · 共 10 个 Topic</p>
+<p class="unit-intro">本单元作为全课程收束，聚焦全球尺度环境变化：先讲平流层臭氧消耗的化学机制与国际合作，再系统阐释温室效应、温室气体增长、全球气候变化、海洋变暖与海洋酸化；最后以入侵物种、濒危物种与人类对生物多样性的影响探讨生物圈的未来。本单元考试权重最高（15%–20%），Big Idea 由前七节的 STB（可持续性）与后三节的 EIN（物种与环境的相互作用）构成。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>所属 Big Idea</th></tr></thead><tbody>
+<tr><td><a href="#t9-9-1">9.1</a></td><td class="en">Stratospheric Ozone Depletion</td><td>平流层臭氧消耗</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-2">9.2</a></td><td class="en">Reducing Ozone Depletion</td><td>减少臭氧消耗</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-3">9.3</a></td><td class="en">The Greenhouse Effect</td><td>温室效应</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-4">9.4</a></td><td class="en">Increases in the Greenhouse Gases</td><td>温室气体增加</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-5">9.5</a></td><td class="en">Global Climate Change</td><td>全球气候变化</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-6">9.6</a></td><td class="en">Ocean Warming</td><td>海洋变暖</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-7">9.7</a></td><td class="en">Ocean Acidification</td><td>海洋酸化</td><td><code>STB</code></td></tr>
+<tr><td><a href="#t9-9-8">9.8</a></td><td class="en">Invasive Species</td><td>入侵物种</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t9-9-9">9.9</a></td><td class="en">Endangered Species</td><td>濒危物种</td><td><code>EIN</code></td></tr>
+<tr><td><a href="#t9-9-10">9.10</a></td><td class="en">Human Impacts on Biodiversity</td><td>人类对生物多样性的影响</td><td><code>EIN</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t9-9-1">
+<header><span class="tno">TOPIC 9.1</span><h3>Stratospheric Ozone Depletion <span class="cn">/ 平流层臭氧消耗</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释平流层臭氧的生成与消耗机制，说明臭氧洞的成因与季节特征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>平流层臭氧由氧气在紫外线作用下光解生成，并能吸收有害紫外线（UV-B）。</li>
+<li>氯氟烃与哈龙在平流层受紫外线分解释放氯、溴自由基，催化臭氧分解。</li>
+<li>一个氯原子可破坏数万个臭氧分子，形成催化循环。</li>
+<li>南极臭氧洞在春季（9–10 月）最显著，与极地平流层云和低温有关。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>氯氟烃曾广泛用作制冷剂与气溶胶推进剂，因性质稳定可长期滞留并上升到平流层。在极地冬季，极地平流层云表面促进氯的活化；春季阳光回归，氯自由基大量破坏臭氧形成臭氧洞。FRQ 常给出臭氧浓度随高度或季节变化数据，要求解释机制并说明为何南极更严重。</p>
+<p>易混点是平流层「臭氧层」与「对流层臭氧」：前者吸收紫外线、有益；后者是污染物与温室气体。答题应把氯氟烃光解、自由基催化、极地云与季节变化串成因果链。FRQ 常给出臭氧浓度剖面，要求解释极地春季臭氧洞的成因，并区分平流层与对流层臭氧的不同作用。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>臭氧生成：氧气＋紫外线 → 氧原子；氧原子＋氧气 → 臭氧</code></div>
+<div>· <code>氯氟烃光解释放氯自由基 → 催化破坏臭氧</code></div>
+<div>· <code>南极春季最严重：低温＋极地平流层云＋阳光</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-2">
+<header><span class="tno">TOPIC 9.2</span><h3>Reducing Ozone Depletion <span class="cn">/ 减少臭氧消耗</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明国际协议与技术替代如何减少臭氧消耗物质。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>《蒙特利尔议定书》（1987）逐步淘汰氯氟烃与哈龙，是全球环境合作的典范。</li>
+<li>替代品包括氢氯氟烃与氢氟烃，对臭氧破坏潜能较低，但氢氟烃是强温室气体。</li>
+<li>《基加利修正案》进一步逐步削减氢氟烃。</li>
+<li>监测显示平流层臭氧已出现恢复迹象，但完全恢复需数十年。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>蒙特利尔议定书通过科学评估、多边基金与贸易措施实现普遍参与，证明全球环境治理可以成功。替代品选择需在臭氧破坏潜能与全球增温潜势之间权衡——氢氯氟烃与氢氟烃降低了对臭氧的破坏，但部分氢氟烃增温潜势很高。FRQ 常给出不同制冷剂的 ODP 与 GWP 数据，要求比较并选择权衡方案。</p>
+<p>易混点是「臭氧破坏潜能」与「全球增温潜势」：前者衡量对臭氧的破坏，后者衡量温室效应强度。答题应说明协议机制、替代技术权衡与恢复时间尺度，并指出成功经验对气候治理的启示。FRQ 常要求比较替代品 ODP 与 GWP，分析蒙特利尔议定书的成功要素，并说明合作机制对气候治理的启示。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>蒙特利尔议定书（1987）逐步淘汰氯氟烃与哈龙</code></div>
+<div>· <code>ODP＝臭氧破坏潜能；GWP＝全球增温潜势</code></div>
+<div>· <code>基加利修正案削减氢氟烃；臭氧预计数十年恢复</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-3">
+<header><span class="tno">TOPIC 9.3</span><h3>The Greenhouse Effect <span class="cn">/ 温室效应</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释温室效应的物理机制与主要温室气体，说明其与臭氧层破坏的区别。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>温室效应指大气中的温室气体吸收地表发射的长波红外辐射，并向各方向再辐射，使地表升温。</li>
+<li>主要温室气体包括水汽、二氧化碳、甲烷、氧化亚氮与氟化气体。</li>
+<li>氮气与氧气几乎不吸收红外线，不是温室气体。</li>
+<li>自然温室效应使地球平均温度约 15 摄氏度，没有它地球将冰冻。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>太阳短波辐射可穿过大气加热地表，地表再以长波红外辐射散热；温室气体吸收部分红外并向下再辐射，形成保温。不同气体增温潜势与大气寿命差异大，如甲烷增温强但寿命约 12 年，二氧化碳较弱但可存留数百年。FRQ 常给出某气体浓度与辐射强迫数据，要求解释增温机制并比较贡献。</p>
+<p>易混点是把温室效应与臭氧层破坏混为一谈：前者是红外吸收与保温，后者是紫外线吸收与臭氧化学。答题应说明短波与长波辐射的区别、温室气体种类以及自然与增强温室效应的差异。答题应说明短波与长波辐射差异、水汽与二氧化碳的不同寿命，并区分自然与增强温室效应及其影响。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>短波太阳辐射进入；长波红外被温室气体吸收并再辐射</code></div>
+<div>· <code>主要气体：水汽、二氧化碳、甲烷、氧化亚氮、氟化气体</code></div>
+<div>· <code>自然温室效应使地表均温约 15 摄氏度</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-4">
+<header><span class="tno">TOPIC 9.4</span><h3>Increases in the Greenhouse Gases <span class="cn">/ 温室气体增加</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>分析主要温室气体浓度上升的人为来源及其相对贡献。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>二氧化碳主要来自化石燃料燃烧、毁林与水泥生产，是增温贡献最大的长寿命气体。</li>
+<li>甲烷来自反刍动物、稻田、天然气泄漏、垃圾填埋与湿地，增温潜势高但寿命较短。</li>
+<li>氧化亚氮来自化肥使用与工业过程；氟化气体来自制冷剂与半导体制造。</li>
+<li>大气二氧化碳浓度已从工业革命前约 280 ppm 升到逾 420 ppm。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>二氧化碳因排放量大、寿命长，是长期增温的主导因素；甲烷虽浓度低但单位质量增温潜势约为二氧化碳的数十倍，是短期增温的重要贡献者。土地利用变化既释放碳又削弱碳汇。FRQ 常给出各气体浓度变化与增温潜势数据，要求计算二氧化碳当量并比较不同源的贡献。</p>
+<p>易混点是「浓度」与「排放量」：浓度是大气存量，排放量是每年流量；排放持续增加使浓度累积上升。答题应把来源、寿命、增温潜势与二氧化碳当量联系起来。FRQ 常要求计算二氧化碳当量，比较不同气体与源的贡献，并解释浓度累积上升与年排放量的关系。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>二氧化碳当量＝排放量×全球增温潜势</code></div>
+<div>· <code>二氧化碳：约 280 ppm → 逾 420 ppm</code></div>
+<div>· <code>甲烷增温潜势高但大气寿命约 12 年；二氧化碳存留数百年</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-5">
+<header><span class="tno">TOPIC 9.5</span><h3>Global Climate Change <span class="cn">/ 全球气候变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明全球气候变化的证据、成因与主要影响，并介绍缓解与适应策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>全球平均气温自工业革命以来已上升约 1 摄氏度以上，主要由人为温室气体排放驱动。</li>
+<li>证据包括气温记录、冰川退缩、海平面上升、极端天气频发与物候变化。</li>
+<li>影响包括海平面上升威胁沿海城市、农业减产、水资源压力、生态系统迁移与健康风险。</li>
+<li>缓解措施包括减排与增汇；适应措施包括海堤、抗旱作物与水资源管理。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>气候变化的归因基于辐射强迫与气候模型：自然因素（太阳活动、火山）无法解释近百年快速升温，人为温室气体是主因。气候反馈（如冰雪反照率、水汽反馈）可放大升温，存在临界点风险。FRQ 常给出气温与二氧化碳浓度时间序列，要求判断相关性、解释因果机制并区分缓解与适应。</p>
+<p>易混点是「缓解」与「适应」：前者减少致因（减排），后者应对后果（防护）。答题应说明证据链、辐射强迫、反馈机制与策略分类。FRQ 常给出气温与二氧化碳浓度时间序列，要求判断二者相关性、用辐射强迫解释因果、说明冰雪反照率等反馈的放大作用，并明确区分缓解（减排增汇）与适应（海堤、抗旱作物）两类策略及具体措施。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>全球均温较工业化前上升逾 1 摄氏度</code></div>
+<div>· <code>证据：气温、冰川、海平面、物候、极端天气</code></div>
+<div>· <code>缓解＝减排增汇；适应＝应对已发生影响</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-6">
+<header><span class="tno">TOPIC 9.6</span><h3>Ocean Warming <span class="cn">/ 海洋变暖</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释海洋吸收热量的机制及其对生态系统与海平面的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>海洋吸收了气候系统中绝大部分多余热量，表层水温上升并出现海洋热浪。</li>
+<li>海水受热膨胀是海平面上升的重要原因之一，与陆地冰融化共同推高海平面。</li>
+<li>海洋变暖导致珊瑚白化、物种分布向两极或深水迁移、溶解氧下降。</li>
+<li>温跃层加强、层化加剧，使深层营养盐更难上涌，影响渔业生产力。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>海水比热大，吸收大量热量而温度变化较缓，但热量已向深层传递；海洋层化因表层变暖而加强，阻碍上下混合与氧气输送，形成低氧区。珊瑚因高温胁迫排出共生藻而白化。FRQ 常给出海温距平与珊瑚白化数据，要求解释机制并预测生态后果。</p>
+<p>易混点是「海洋变暖」与「海洋酸化」：前者是温度升高，后者是酸碱度下降，均由二氧化碳增加引起但机制不同。答题应把吸热、热膨胀、层化、缺氧与生态影响连成因果链。FRQ 常要求解释海洋吸热与层化加强导致缺氧的机制，并区分海洋变暖与酸化的不同驱动与后果。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>海洋吸收气候系统绝大部分多余热量</code></div>
+<div>· <code>热膨胀＋冰融化 → 海平面上升</code></div>
+<div>· <code>变暖 → 层化加强、缺氧、珊瑚白化、物种迁移</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-7">
+<header><span class="tno">TOPIC 9.7</span><h3>Ocean Acidification <span class="cn">/ 海洋酸化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>STB</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释海洋酸化的化学机制及其对海洋生物的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>海洋吸收大气二氧化碳后生成碳酸，使海水酸碱度下降，称为海洋酸化。</li>
+<li>化学链为二氧化碳＋水生成碳酸，进而解离出氢离子与碳酸氢根；氢离子增加减少碳酸根。</li>
+<li>碳酸根减少使珊瑚、贝类、浮足类等钙化生物难以形成碳酸钙外壳与骨骼。</li>
+<li>自工业革命以来表层海水酸碱度已下降约 0.1 个单位（酸度约增加 30%）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>二氧化碳溶入海水形成碳酸并解离，氢离子与碳酸根结合生成碳酸氢根，导致碳酸根浓度下降，钙化生物建造碳酸钙结构更困难、能耗更高。酸化还可能影响鱼类感官与行为。FRQ 常给出不同二氧化碳情景下的酸碱度与碳酸根数据，要求解释化学机制并预测对钙化生物的影响。</p>
+<p>易混点是「海洋酸化」与「酸雨」：前者由二氧化碳溶解引起、海水仍呈弱碱性，后者由硫氮氧化物引起。答题应写出化学平衡、酸碱度变化与钙化影响的因果链。答题应写出二氧化碳溶水生成碳酸并解离的平衡式，说明氢离子增加如何消耗碳酸根，进而解释珊瑚与贝类钙化困难及高温白化的叠加影响。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>二氧化碳＋水 ⇌ 碳酸 ⇌ 氢离子＋碳酸氢根</code></div>
+<div>· <code>氢离子增加 → 碳酸根减少 → 钙化困难</code></div>
+<div>· <code>表层海水酸碱度已降约 0.1（酸度约增 30%）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-8">
+<header><span class="tno">TOPIC 9.8</span><h3>Invasive Species <span class="cn">/ 入侵物种</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释外来入侵物种的成功特征、影响与管理策略。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>入侵物种是被引入新分布区后快速扩张并对本地生态、经济或健康造成危害的物种。</li>
+<li>成功入侵者常具高繁殖力、广食性、强适应力、缺乏天敌与传播能力强等特征。</li>
+<li>影响包括排挤本地种、改变食物网与物质循环、破坏栖息地、造成农业与基础设施损失。</li>
+<li>管理包括预防（检疫）、早期预警、物理与化学与生物防治以及恢复本地群落。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>岛屿生态系统因本地物种缺乏防御而特别脆弱，外来捕食者（如猫、鼠）与竞争者常导致本地物种灭绝。经典的 r 选择性状（高繁殖力、广适性）有利于入侵。FRQ 常给出某入侵种种群增长数据与本地种变化，要求解释成功原因并提出管理方案。</p>
+<p>易混点是「外来种」与「入侵种」：外来种只是非本地，只有造成危害才称入侵种。答题应把引入途径、成功性状、生态影响与管理阶段（预防、控制、恢复）对应。FRQ 常给出入侵种与本地种种群数据，要求联系 r 选择性状解释成功原因，并按预防、控制、恢复三阶段提出管理。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>入侵成功性状：高繁殖力、广食性、强适应、天敌缺失</code></div>
+<div>· <code>影响：排挤本地种、改变食物网与循环、经济损失</code></div>
+<div>· <code>管理：检疫预防 → 早期控制 → 生物防治与恢复</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-9">
+<header><span class="tno">TOPIC 9.9</span><h3>Endangered Species <span class="cn">/ 濒危物种</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解释物种濒危的原因与保护策略，说明保护等级与灭绝风险。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>濒危物种指面临较高灭绝风险的物种；保护等级从易危、濒危到极危、野外灭绝与灭绝。</li>
+<li>主要原因包括栖息地丧失与破碎化、过度开发、污染、外来种与气候变化。</li>
+<li>小种群面临近交衰退、遗传多样性丧失与随机事件风险，形成灭绝漩涡。</li>
+<li>保护策略包括就地保护（保护区、廊道）、迁地保护（动物园、种子库）与法律保护。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>种群越小，遗传漂变与近交越严重，适应力下降，进一步缩小种群，形成自我强化的灭绝漩涡。旗舰种与伞护种保护可带动整个生态系统保护。FRQ 常给出某物种种群数量与遗传多样性数据，要求判断濒危等级、解释风险机制并提出保护措施。FRQ 常要求依据种群数量与遗传数据判断濒危等级，解释小种群灭绝漩涡机制，并提出就地与迁地保护方案。</p>
+<p>易混点是「濒危」与「易危」等等级差异，以及「就地」与「迁地」保护的区别。答题应把威胁因素、小种群风险与保护策略对应，并说明保护区设计与廊道的重要性。答题应区分濒危与易危等等级、就地与迁地保护，并说明保护区廊道设计对维持基因交流的重要性。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>保护等级：易危 → 濒危 → 极危 → 野外灭绝 → 灭绝</code></div>
+<div>· <code>小种群 → 近交衰退＋遗传漂变 → 灭绝漩涡</code></div>
+<div>· <code>就地保护（保护区／廊道）＋迁地保护（种子库／动物园）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t9-9-10">
+<header><span class="tno">TOPIC 9.10</span><h3>Human Impacts on Biodiversity <span class="cn">/ 人类对生物多样性的影响</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方 Big Idea / EK</span>Big Idea <code>EIN</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>综合评估人类活动对生物多样性的影响并提出可持续应对。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>人类通过土地利用变化、污染、过度开发、外来种引入与气候变化导致生物多样性快速丧失。</li>
+<li>当前灭绝速率远高于地质背景速率，被称为第六次大灭绝。</li>
+<li>生物多样性丧失削弱生态系统服务、降低稳定性与恢复力，威胁人类福祉。</li>
+<li>应对包括保护地网络、可持续利用、生态恢复、遗传资源保存与国际合作。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>五大驱动因素相互叠加：栖息地丧失常与污染、过度开发协同作用，气候变化又放大其他压力。保护生物学强调优先保护热点地区与关键种，同时兼顾生态系统服务与社区生计。FRQ 常给出某区域物种数变化与土地利用数据，要求识别主要驱动、解释多样性丧失后果并提出综合保护策略。</p>
+<p>易混点是「物种丰富度下降」与「遗传多样性丧失」：后者可在物种尚未灭绝时发生，削弱长期适应力。答题应把驱动因素、后果与服务价值结合，并提出多层次、跨尺度的应对方案。FRQ 常要求识别五大驱动、解释多样性丧失对生态系统服务的后果，并提出跨尺度的综合保护与可持续利用对策。</p>
+</div>
+<div class="figure"><b>关键概念与关系 / Key Concepts</b>
+<div>· <code>五大驱动：栖息地丧失、过度开发、污染、外来种、气候变化</code></div>
+<div>· <code>灭绝速率远高于背景速率（第六次大灭绝）</code></div>
+<div>· <code>应对：保护地、可持续利用、生态恢复、国际合作</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 9 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>stratospheric ozone</b></td><td>平流层臭氧</td><td>位于平流层、能吸收紫外线的臭氧层，对生物有保护作用。</td></tr>
+<tr><td class="en"><b>chlorofluorocarbon</b></td><td>氯氟烃</td><td>曾用作制冷剂与推进剂的稳定化合物，可在平流层释放氯自由基破坏臭氧。</td></tr>
+<tr><td class="en"><b>Montreal Protocol</b></td><td>蒙特利尔议定书</td><td>1987 年逐步淘汰消耗臭氧层物质的国际协议。</td></tr>
+<tr><td class="en"><b>greenhouse effect</b></td><td>温室效应</td><td>温室气体吸收地表长波辐射并再辐射使地表升温的过程。</td></tr>
+<tr><td class="en"><b>greenhouse gas</b></td><td>温室气体</td><td>能吸收红外辐射的气体，如二氧化碳、甲烷、氧化亚氮。</td></tr>
+<tr><td class="en"><b>global warming potential</b></td><td>全球增温潜势</td><td>衡量单位质量温室气体相对二氧化碳增温能力的指标。</td></tr>
+<tr><td class="en"><b>ocean acidification</b></td><td>海洋酸化</td><td>海水吸收二氧化碳生成碳酸导致酸碱度下降的现象。</td></tr>
+<tr><td class="en"><b>coral bleaching</b></td><td>珊瑚白化</td><td>高温胁迫下珊瑚排出共生藻、失去颜色与营养来源的现象。</td></tr>
+<tr><td class="en"><b>invasive species</b></td><td>入侵物种</td><td>被引入新区后快速扩张并造成危害的外来物种。</td></tr>
+<tr><td class="en"><b>endangered species</b></td><td>濒危物种</td><td>面临较高灭绝风险、受法律保护的物种。</td></tr>
+<tr><td class="en"><b>extinction vortex</b></td><td>灭绝漩涡</td><td>小种群因近交与遗传漂变而不断缩小、走向灭绝的恶性循环。</td></tr>
+<tr><td class="en"><b>biodiversity hotspot</b></td><td>生物多样性热点</td><td>物种特有性高且受威胁严重的优先保护区域。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的 9 个单元、99 个 Topic 与官方英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. Big Idea 归属为归纳性标注。</strong>每个 Topic 的 <code>lo</code> 字段填写其所属 Big Idea 代码（ENG／ERT／EIN／STB），依据 CED 的 Spiraling the Big Ideas 表与 Course at a Glance 逐条归纳；官方并未为每个 Topic 指定「唯一」Big Idea，同一主题往往横跨多个观念，此处填写的是主导 Big Idea。<br><br>
+<strong>2. 官方 EK 未逐条中英双列。</strong>「核心知识」与「详解拓展」是依据官方 LO／EK 内容所作的中文教学性归纳与拓展，不是官方逐句翻译；官方 EK 常含 .i／.ii 子项与大量限定条件，本册未逐条照搬，<code>ek</code> 字段按约定留空。<br><br>
+<strong>3. 官方科学实践为 7 项而非旧版 6 项。</strong>本册依 © 2026 V.1 版 CED 原文录入 7 项 Science Practice（含 Text Analysis 与 Scientific Experiments）；任务提示中的 6 项列表为旧版框架，未予采用。<br><br>
+<strong>4. 样题与评分细则未收录。</strong>CED 附带的 Sample Exam Questions、Scoring Guidelines 与 Progress Checks 未纳入；FRQ 三题型名称与分值已按 Exam Overview 原文录入，但具体评分标准未提供。<br><br>
+<strong>5. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的教学性译法，非 College Board 官方中文版本；个别官方标题在源文件中被截断（如 8.12 Lethal Dose 50% (LD），本册按源文件原样保留，请以英文为准。<br><br>
+<strong>6. 环境数据为教学性示例。</strong>文中出现的能量传递效率、种群增长率、剂量阈值、浓度数值、权重百分比等均为用于说明原理的教学性示例或官方给定值，不代表特定地区的实测数据；实际数值应以官方 CED、方程表与权威数据源为准。<br><br>
+<strong>7. 版本差异。</strong>本册依据 © 2026 V.1 版 CED 整理：考试为 2 小时 40 分钟、80 MCQ＋3 FRQ、两部分均允许计算器；与早期版本的考试格式不同，若手头教材基于旧版，请以本 CED 原文为准。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Environmental Science · 依据 College Board《AP® Environmental Science Course and Exam Description》（© 2026，V.1）整理</footer>
+</body>
+</html>

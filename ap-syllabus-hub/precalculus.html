@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>AP 预备微积分逐章详解 · 大维空间</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MKT:#0F9D8C;
+  --CBA:#2F6FED;
+  --PRD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ===== 品牌头 ===== */
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+/* ===== 单元 ===== */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#0F9D8C;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+/* ===== Topic ===== */
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#2F6FED;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#2F6FED;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMKT{background:var(--MKT);} .pCBA{background:var(--CBA);} .pPRD{background:var(--PRD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+code{background:#F1E9D8;padding:1px 5px;border-radius:3px;font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:.93em;color:#3A4A57;}
+.pCHA{background:#C2255C;} .pLIM{background:#2F6FED;} .pFUN{background:#0F9D8C;} .pBC{background:#7B3FE4;}
+.badge-bc{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7B3FE4;padding:2px 9px;border-radius:4px;letter-spacing:.6px;white-space:nowrap;}
+.badge-skill{display:inline-block;font-size:11.5px;color:#6B5F4C;background:#F4EEDF;border:1px solid var(--line);padding:1px 7px;border-radius:3px;margin-right:5px;}
+.excl{background:#FBF3E6;border-left:4px solid #C2255C;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+.note{background:#F2F7F4;border-left:4px solid #4F8A5B;padding:8px 12px;margin:8px 0 0;font-size:13.8px;border-radius:0 6px 6px 0;}
+h4.nt{background:#4F8A5B;}
+.formula td:first-child{white-space:nowrap;font-weight:700;color:#4A4136;}
+.fragnote{color:#9A7B4F;font-size:12px;margin:2px 0 0;line-height:1.5;}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+<svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".5" r="54" stroke="#9A7B4F" stroke-width="1.1"/>
+      <circle cx="60" cy="60" fill="none" opacity=".42" r="34" stroke="#0F9D8C" stroke-width=".9"/>
+      <path d="M18 72 Q60 8 102 72" fill="none" opacity=".55" stroke="#2F6FED" stroke-width="1.1"/>
+      <path d="M18 72 Q60 116 102 72" fill="none" opacity=".5" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 12 L104 88 L16 88 Z" fill="none" opacity=".45" stroke="#9A7B4F" stroke-width=".9"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".38" rx="50" ry="16" stroke="#7B3FE4" stroke-width=".8" transform="rotate(38 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity=".8" r="5.5"/>
+      <circle cx="18" cy="72" fill="#2F6FED" opacity=".7" r="3"/>
+      <circle cx="102" cy="72" fill="#C2255C" opacity=".7" r="3"/>
+      <circle cx="60" cy="12" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Precalculus · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">依据 College Board《AP® Precalculus<br>Course and Exam Description》（Effective Fall 2026，V.1）整理<br>共 4 个单元 · 58 个 Topic · 4 大 Big Idea · 大学预备微积分</div>
+  </div>
+</header>
+<div class="wrap">
+<nav aria-label="目录" class="toc">
+<h4>目录 / CONTENTS</h4>
+<div class="grp"><a href="#lead">导读 · 课程总览</a>
+<a href="#exam">考试结构与权重</a><a href="#practice">科学实践</a></div>
+<div class="grp"><a href="#u1"><b>Unit 1</b> 多项式与有理函数</a>
+<a class="sub" href="#t1-1-1">1.1 协同变化</a>
+<a class="sub" href="#t1-1-2">1.2 变化率</a>
+<a class="sub" href="#t1-1-3">1.3 线性与二次函数的变化率</a>
+<a class="sub" href="#t1-1-4">1.4 多项式函数与变化率</a>
+<a class="sub" href="#t1-1-5">1.5 多项式函数与复数零点</a>
+<a class="sub" href="#t1-1-6">1.6 多项式函数的端点行为</a>
+<a class="sub" href="#t1-1-7">1.7 有理函数的端点行为</a>
+<a class="sub" href="#t1-1-8">1.8 有理函数的零点</a>
+<a class="sub" href="#t1-1-9">1.9 有理函数的垂直渐近线</a>
+<a class="sub" href="#t1-1-10">1.10 有理函数的洞</a>
+<a class="sub" href="#t1-1-11">1.11 多项式与有理表达式的等价表示</a>
+<a class="sub" href="#t1-1-12">1.12 函数变换</a>
+<a class="sub" href="#t1-1-13">1.13 函数模型选择与假设阐明</a>
+<a class="sub" href="#t1-1-14">1.14 函数模型构建与应用</a>
+</div>
+<div class="grp"><a href="#u2"><b>Unit 2</b> 指数与对数函数</a>
+<a class="sub" href="#t2-2-1">2.1 等差与等比数列的变化</a>
+<a class="sub" href="#t2-2-2">2.2 线性与指数函数的变化</a>
+<a class="sub" href="#t2-2-3">2.3 指数函数</a>
+<a class="sub" href="#t2-2-4">2.4 指数函数变形</a>
+<a class="sub" href="#t2-2-5">2.5 指数函数情境与数据建模</a>
+<a class="sub" href="#t2-2-6">2.6 竞争性函数模型验证</a>
+<a class="sub" href="#t2-2-7">2.7 函数复合</a>
+<a class="sub" href="#t2-2-8">2.8 反函数</a>
+<a class="sub" href="#t2-2-9">2.9 对数表达式</a>
+<a class="sub" href="#t2-2-10">2.10 指数函数的反函数</a>
+<a class="sub" href="#t2-2-11">2.11 对数函数</a>
+<a class="sub" href="#t2-2-12">2.12 对数函数变形</a>
+<a class="sub" href="#t2-2-13">2.13 指数与对数方程和不等式</a>
+<a class="sub" href="#t2-2-14">2.14 对数函数情境与数据建模</a>
+<a class="sub" href="#t2-2-15">2.15 半对数图</a>
+</div>
+<div class="grp"><a href="#u3"><b>Unit 3</b> 三角与极坐标函数</a>
+<a class="sub" href="#t3-3-1">3.1 周期现象</a>
+<a class="sub" href="#t3-3-2">3.2 正弦、余弦与正切</a>
+<a class="sub" href="#t3-3-3">3.3 正弦与余弦函数值</a>
+<a class="sub" href="#t3-3-4">3.4 正弦与余弦函数图像</a>
+<a class="sub" href="#t3-3-5">3.5 正弦型函数</a>
+<a class="sub" href="#t3-3-6">3.6 正弦型函数变换</a>
+<a class="sub" href="#t3-3-7">3.7 正弦型函数情境与数据建模</a>
+<a class="sub" href="#t3-3-8">3.8 正切函数</a>
+<a class="sub" href="#t3-3-9">3.9 反三角函数</a>
+<a class="sub" href="#t3-3-10">3.10 三角方程与不等式</a>
+<a class="sub" href="#t3-3-11">3.11 正割、余割与余切函数</a>
+<a class="sub" href="#t3-3-12">3.12 三角函数的等价表示</a>
+<a class="sub" href="#t3-3-13">3.13 三角学与极坐标</a>
+<a class="sub" href="#t3-3-14">3.14 极坐标函数图像</a>
+<a class="sub" href="#t3-3-15">3.15 极坐标函数的变化率</a>
+</div>
+<div class="grp"><a href="#u4"><b>Unit 4</b> 含参数、向量与矩阵的函数</a>
+<a class="sub" href="#t4-4-1">4.1 参数函数</a>
+<a class="sub" href="#t4-4-2">4.2 参数函数建模平面运动</a>
+<a class="sub" href="#t4-4-3">4.3 参数函数与变化率</a>
+<a class="sub" href="#t4-4-4">4.4 参数定义的圆与直线</a>
+<a class="sub" href="#t4-4-5">4.5 隐函数</a>
+<a class="sub" href="#t4-4-6">4.6 圆锥曲线</a>
+<a class="sub" href="#t4-4-7">4.7 隐函数的参数化</a>
+<a class="sub" href="#t4-4-8">4.8 向量</a>
+<a class="sub" href="#t4-4-9">4.9 向量值函数</a>
+<a class="sub" href="#t4-4-10">4.10 矩阵</a>
+<a class="sub" href="#t4-4-11">4.11 矩阵的逆与行列式</a>
+<a class="sub" href="#t4-4-12">4.12 线性变换与矩阵</a>
+<a class="sub" href="#t4-4-13">4.13 作为函数的矩阵</a>
+<a class="sub" href="#t4-4-14">4.14 矩阵建模情境</a>
+</div>
+<div class="grp"><a href="#gaps">范围说明与缺口</a></div>
+</nav>
+<main>
+<h2 class="sec" id="lead">一、导读 · 课程总览</h2>
+<div class="card">
+<strong>AP Precalculus（AP 预备微积分）</strong>相当于美国大学第一学期的预备微积分课程，覆盖大学代数、三角学与若干衔接高等数学的专题。全课程以「函数」为主线，依次研究多项式与有理函数、指数与对数函数、三角与极坐标函数，并在 Unit 4 拓展到参数函数、向量值函数、隐函数、圆锥曲线与矩阵。每一种函数都从图像、数值、解析与文字四种表征入手，强调在真实情境中建模与解释。<br><br>
+课程框架由三层构成：<strong>3 大 Mathematical Practices（数学实践）</strong>——程序与符号运算熟练度（Procedural and Symbolic Fluency）、多重表征（Multiple Representations）、沟通与推理（Communication and Reasoning），下设 8 项具体技能；其上是由单元与 Topic 组织的学习目标（LO）与必备知识（EK）。本册按官方 4 个单元、58 个 Topic 逐条展开，给出官方英文标题、从 CED 原文核出的真实 LO/EK 编号、中文要点、两段详解与关键公式；EK 仅按区间列出，未逐条翻译。<br><br>
+<strong>关于考试：</strong>考试时长 2 小时 55 分钟，含 42 道选择题（Part A 无计算器 29 题、Part B 需图形计算器 13 题）与 4 道 6 分自由反应题（Part A 需计算器 2 题、Part B 无计算器 2 题）。<strong>Unit 4 不纳入 AP 考试</strong>（由学校与教师按本地要求自定是否讲授），但仍是完整课程内容，本册照常全部收录。成绩为 1–5 分制。<br><br>
+<strong>阅读建议：</strong>先看导读与「各单元官方考试权重」建立骨架，再读单元导语与 Topic 总览表，最后逐 Topic 精读核心知识与详解拓展；单元末术语表可用于考前速查。全册强调协变与建模的直观，大量使用「平均变化率／差商」为微积分铺垫，但<strong>不要求导数、积分的严格定义</strong>；所有中文详解为教学性拓展，公式与编号以官方 CED 为准。
+</div>
+<h2 class="sec" id="exam">二、考试结构与单元权重</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>项目 / Item</th><th>说明 / Description</th></tr></thead><tbody>
+<tr><td>考试时长 / Total Time</td><td>官方原文：考试为 <strong>2 小时 55 分钟</strong>，含 42 道选择题与 4 道 6 分自由反应题，每题权重相等。考试只覆盖 Unit 1–3，Unit 4 不纳入。</td></tr>
+<tr><td>Section I · 选择题</td><td>42 道单选题。<strong>Part A：29 题、无计算器、65 分钟，占 43.75%</strong>；<strong>Part B：13 题、需图形计算器、40 分钟，占 18.75%</strong>。计算器应置于弧度模式，官方注明 Part B 并非每题都必须使用计算器。</td></tr>
+<tr><td>Section II · 自由反应题</td><td>4 道 6 分 FRQ，每题权重相等、按分析性量表评分。<strong>Part A：2 题、需图形计算器、35 分钟</strong>；<strong>Part B：2 题、无计算器、35 分钟</strong>。官方固定题型依次为 Question 1 Function Concepts、Question 2 Modeling a Non-Periodic Context、Question 3 Modeling a Periodic Context、Question 4 Symbolic Manipulations。</td></tr>
+<tr><td>计算器 / Calculator</td><td>图形计算器是课程与考试的组成部分：选择题最后 13 题与 FRQ 前 2 题明确要求使用，其余部分不得使用。官方列出必备功能：数值计算、作图与分析图像、生成数值表、求实零点、求交点、求最值、求一元方程的数值解。</td></tr>
+<tr><td>4 大核心观念 / Big Ideas</td><td>本版 CED 未设编号的 Big Ideas 章节；课程围绕四大核心观念展开：变化与协变（Change and Covariation）、函数（Functions）、建模（Modeling）、多重表征（Multiple Representations）。它们贯穿三条数学实践，详见「范围说明与缺口」。</td></tr>
+<tr><td>数学实践权重 / Practices</td><td>Practice 1 程序与符号运算熟练度占 35–50%；Practice 2 多重表征占 20–30%；Practice 3 沟通与推理占 30–40%。三项实践共含 8 项技能。</td></tr>
+<tr><td>数学要求 / Math</td><td>代数运算、函数图像与表征转换、平均变化率与差商、建模与回归；<strong>不要求导数、积分的严格定义</strong>。涉及变化率处一律用区间平均变化率，仅作微积分铺垫。</td></tr>
+<tr><td>成绩等级 / Scoring</td><td>AP 1–5 分制；5 分通常对应约 60% 以上的卷面得分（每年切线略有浮动），多数大学对 4/5 分授予学分。</td></tr>
+</tbody></table></div>
+<h3 class="subsec">各单元官方考试权重 / Exam Weighting by Unit</h3>
+<div class="tbl-scroll"><table><thead><tr><th>单元 Unit</th><th>英文名称</th><th>中文名称</th><th>选择题权重</th><th>建议课时</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td class="en">Polynomial and Rational Functions</td><td><b>多项式与有理函数</b></td><td>30–40%</td><td>~18 课时</td></tr>
+<tr><td>Unit 2</td><td class="en">Exponential and Logarithmic Functions</td><td><b>指数与对数函数</b></td><td>25–40%</td><td>~20 课时</td></tr>
+<tr><td>Unit 3</td><td class="en">Trigonometric and Polar Functions</td><td><b>三角与极坐标函数</b></td><td>30–35%</td><td>~20 课时</td></tr>
+<tr><td>Unit 4</td><td class="en">Functions Involving Parameters, Vectors, and Matrices</td><td><b>含参数、向量与矩阵的函数</b></td><td>不考（Not assessed）</td><td>~12 课时</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="practice">三、科学实践 / Science Practices</h2>
+<div class="card"><div class="tbl-scroll"><table><thead><tr><th>实践（中）</th><th>Practice (EN)</th><th>能力要求</th></tr></thead><tbody>
+<tr><td><b>程序与符号运算熟练度</b></td><td class="en">Procedural and Symbolic Fluency</td><td>代数操控函数、方程与表达式。技能 1.A 用解析方法（可用或不可用技术）解方程与不等式；1.B 把函数、方程或表达式化为对给定情境有用的等价形式；1.C 通过变换、复合、反函数或回归构造新函数，以用于建模情境、标准或数据。</td></tr>
+<tr><td><b>多重表征</b></td><td class="en">Multiple Representations</td><td>在表征之间翻译数学信息。技能 2.A 从图像、数值、解析与文字表征中识别信息，以答题或构建模型；2.B 构造等价的图像、数值、解析与文字表征，使之适用于给定的数学或应用情境。</td></tr>
+<tr><td><b>沟通与推理</b></td><td class="en">Communication and Reasoning</td><td>用精确语言沟通并为结论提供合理论据。技能 3.A 随函数表征与可用工具的不同，以不同精度描述函数特征；3.B 在具体数学或应用情境中运用数值结果；3.C 用逻辑理由或恰当数据支持结论或选择。</td></tr>
+</tbody></table></div></div>
+<h2 class="sec" id="units">四、逐单元逐 Topic 详解</h2>
+<section class="unit" id="u1">
+<div class="unit-head"><span class="unit-tag">UNIT 1 · 30–40%</span>
+<h2>Polynomial and Rational Functions<span class="cn">多项式与有理函数</span></h2>
+<p class="unit-meta">建议课时 ~18 课时 · 官方选择题权重 30–40% · 共 14 个 Topic</p>
+<p class="unit-intro">本单元是全课程权重最高的板块，以「变化率」为主线贯穿多项式与有理函数。先从协同变化与平均变化率入手，逐步建立差商概念，再研究多项式的次数、复根与端点行为，以及有理函数的渐近线、洞与零点，最后落到函数变换与数据建模。全单元只用区间平均变化率刻画变化快慢，不引入导数，却处处为微积分铺垫：次数每求一次变化率降一阶、主导项决定端点行为，都是后续极限与导数的直观原型。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t1-1-1">1.1</a></td><td class="en">Change in Tandem</td><td>协同变化</td><td><code>1.1.A, 1.1.B</code></td></tr>
+<tr><td><a href="#t1-1-2">1.2</a></td><td class="en">Rates of Change</td><td>变化率</td><td><code>1.2.A, 1.2.B</code></td></tr>
+<tr><td><a href="#t1-1-3">1.3</a></td><td class="en">Rates of Change in Linear and Quadratic Functions</td><td>线性与二次函数的变化率</td><td><code>1.3.A, 1.3.B</code></td></tr>
+<tr><td><a href="#t1-1-4">1.4</a></td><td class="en">Polynomial Functions and Rates of Change</td><td>多项式函数与变化率</td><td><code>1.4.A</code></td></tr>
+<tr><td><a href="#t1-1-5">1.5</a></td><td class="en">Polynomial Functions and Complex Zeros</td><td>多项式函数与复数零点</td><td><code>1.5.A, 1.5.B</code></td></tr>
+<tr><td><a href="#t1-1-6">1.6</a></td><td class="en">Polynomial Functions and End Behavior</td><td>多项式函数的端点行为</td><td><code>1.6.A</code></td></tr>
+<tr><td><a href="#t1-1-7">1.7</a></td><td class="en">Rational Functions and End Behavior</td><td>有理函数的端点行为</td><td><code>1.7.A</code></td></tr>
+<tr><td><a href="#t1-1-8">1.8</a></td><td class="en">Rational Functions and Zeros</td><td>有理函数的零点</td><td><code>1.8.A</code></td></tr>
+<tr><td><a href="#t1-1-9">1.9</a></td><td class="en">Rational Functions and Vertical Asymptotes</td><td>有理函数的垂直渐近线</td><td><code>1.9.A</code></td></tr>
+<tr><td><a href="#t1-1-10">1.10</a></td><td class="en">Rational Functions and Holes</td><td>有理函数的洞</td><td><code>1.10.A</code></td></tr>
+<tr><td><a href="#t1-1-11">1.11</a></td><td class="en">Equivalent Representations of Polynomial and Rational Expressions</td><td>多项式与有理表达式的等价表示</td><td><code>1.11.A, 1.11.B, 1.11.C</code></td></tr>
+<tr><td><a href="#t1-1-12">1.12</a></td><td class="en">Transformations of Functions</td><td>函数变换</td><td><code>1.12.A</code></td></tr>
+<tr><td><a href="#t1-1-13">1.13</a></td><td class="en">Function Model Selection and Assumption Articulation</td><td>函数模型选择与假设阐明</td><td><code>1.13.A, 1.13.B</code></td></tr>
+<tr><td><a href="#t1-1-14">1.14</a></td><td class="en">Function Model Construction and Application</td><td>函数模型构建与应用</td><td><code>1.14.A, 1.14.B, 1.14.C</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t1-1-1">
+<header><span class="tno">TOPIC 1.1</span><h3>Change in Tandem <span class="cn">/ 协同变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.1.A, 1.1.B</code> · EK <code>1.1.A.1–1.1.B.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用协同变化（covariation）的观点描述两个量如何同时变化，区分自变量与因变量并计算平均变化率。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>协同变化指一个量的变化与另一个量的变化相互关联：给定输入（自变量）的变化，观察输出（因变量）如何响应，这是预备微积分的核心视角。</li>
+<li>函数把定义域中的每个输入唯一映射到值域中的输出；图像、表格、解析式与文字描述是同一关系的四种表征。</li>
+<li>平均变化率 = 输出的改变量除以输入的改变量，即 Δy/Δx；它刻画区间上「平均每单位输入引起多少输出变化」。</li>
+<li>线性函数中 Δy/Δx 恒定；非线性函数中它随所选区间而变，因此谈变化率必须指明区间。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>协同变化不是「随时间先后发生」，而是「两个量成对变化」。例如半径 r 增大时周长 C = 2πr 按固定倍数增大，我们把 r 视为输入、C 视为输出，用 C(r) 刻画这种依存关系。图像上任一点 (x, f(x)) 的横坐标是输入、纵坐标是输出；从左向右读图即观察输出随输入的变化。学习时应养成「先定自变量、再看变化方向、最后量化变化快慢」的习惯；本阶段只要求区间上的平均变化，不使用导数。</p>
+<p>常见题型给出情境文字或数据表，要求判断哪个量是自变量、输出是否随输入单调变化，并估算平均变化率。易错点有三：其一，把「变化量」与「变化率」混为一谈，前者是 Δy、后者是 Δy/Δx；其二，忽略单位，变化率的单位是「输出单位每输入单位」；其三，在非线性关系中误以为任取两点算出的比值都相同。解题时先写出 Δx 与 Δy 的具体数值，再相除并带上单位，最后结合图像判断符号与合理性。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>平均变化率 = (f(x₂) − f(x₁)) / (x₂ − x₁) = Δy / Δx</code></div>
+<div>· <code>线性：Δy/Δx = m（常数）</code></div>
+<div>· <code>y = f(x)：x 为输入，y 为输出</code></div>
+</div>
+<div class="note"><b>要点提示：</b>预备微积分只研究区间上的平均变化率，不要求导数的严格定义；把变化率理解为「差商」即可。</div>
+</div></article>
+<article class="topic" id="t1-1-2">
+<header><span class="tno">TOPIC 1.2</span><h3>Rates of Change <span class="cn">/ 变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.2.A, 1.2.B</code> · EK <code>1.2.A.1–1.2.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算并解释函数在区间上的平均变化率，理解其几何意义（割线斜率）与单位。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>平均变化率是区间 [a, b] 上输出的净变化除以输入的净变化，即 (f(b)−f(a))/(b−a)，几何上等于连接两点 (a, f(a))、(b, f(b)) 的割线斜率。</li>
+<li>变化率有符号：正表示输出随输入增加而增加，负表示减少，零表示两端输出相等（不保证区间内恒定）。</li>
+<li>同一函数在不同区间上的平均变化率一般不同；区间越窄，平均变化率越接近该点附近的瞬时变化趋势（仅作直观，不定义导数）。</li>
+<li>单位是「输出单位每输入单位」，如速度是米每秒；解释实际问题时必须结合情境说明含义。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>差商 (f(b)−f(a))/(b−a) 是本节唯一的核心运算。它把「一段时间内总共变了多少」归一化成「每单位输入平均变多少」，因此可比较不同长度区间上的变化快慢。几何上，分子是两点的纵坐标之差、分母是横坐标之差，比值正是割线的斜率：割线越陡，平均变化率越大。做题时应先明确区间端点 a、b（注意 a ≠ b），代入求 f(a)、f(b)，再按公式相除；若给的是表格，直接取对应两行数据。</p>
+<p>典型题型包括在情境中解释变化率的实际意义、比较两段区间的变化快慢、由割线斜率反求未知参数。易错点：把 (f(b)−f(a))/(b−a) 写成 (f(a)−f(b))/(b−a) 导致符号相反；把「平均变化率」误当作区间内每一点的变化率；忽略 b = a 时分母为零无意义。特别提醒：若 f(a) = f(b)，平均变化率为零只说明两端等高，函数在区间内仍可能先增后减，不可据此断定函数恒定。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>平均变化率 = (f(b) − f(a)) / (b − a)，a ≠ b</code></div>
+<div>· <code>割线斜率 m_sec = Δy / Δx</code></div>
+</div>
+<div class="note"><b>要点提示：</b>「瞬时变化率」在本课程只作直观描述，不要求用极限或导数严格定义。</div>
+</div></article>
+<article class="topic" id="t1-1-3">
+<header><span class="tno">TOPIC 1.3</span><h3>Rates of Change in Linear and Quadratic Functions <span class="cn">/ 线性与二次函数的变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.3.A, 1.3.B</code> · EK <code>1.3.A.1–1.3.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较线性函数恒定变化率与二次函数变化率随位置变化的规律，掌握二次差商的计算。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>线性函数 f(x)=mx+b 在任意区间的平均变化率都等于 m，图像是一条直线，斜率恒定。</li>
+<li>二次函数 f(x)=ax²+bx+c 在区间 [p, q] 上的平均变化率为 a(p+q)+b，它随区间端点之和线性变化。</li>
+<li>当 p+q 固定时（如关于对称轴对称的区间），二次函数的平均变化率相同；这解释了抛物线对称区间割线平行的现象。</li>
+<li>在顶点两侧，二次函数的平均变化率符号相反；顶点处瞬时变化趋势为零（仅作直观，不要求导数）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把差商公式代入 f(x)=ax²+bx+c 并因式分解：f(q)−f(p)=a(q²−p²)+b(q−p)=(q−p)[a(p+q)+b]，再除以 (q−p) 得平均变化率 = a(p+q)+b。这表明二次函数的割线斜率只依赖两端横坐标之和，与区间长度无关。例如 [0,2] 与 [1,1] 的端点和均为 2，故变化率由同一式给出。借此可看到「变化率本身也在变化」，为理解非线性铺垫。</p>
+<p>典型题型：求给定区间的平均变化率、比较若干区间割线斜率大小、由变化率条件反求参数。易错点：忘记因式分解直接展开导致计算冗长；把平均变化率当作二次函数上任意点的「斜率」；误认为对称轴上差商为零。还需注意，当区间跨过顶点时，平均变化率的符号由 a(p+q)+b 决定，与端点各自位置无关；若题目给的是图像，可先用对称性判断 p+q，再代入公式，往往比纯代数更快。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>线性：f(x) = mx + b，变化率 = m</code></div>
+<div>· <code>二次：f(x) = ax² + bx + c，区间 [p,q] 变化率 = a(p+q) + b</code></div>
+<div>· <code>二次差分：Δ²f = 2a（等步长）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-4">
+<header><span class="tno">TOPIC 1.4</span><h3>Polynomial Functions and Rates of Change <span class="cn">/ 多项式函数与变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.4.A</code> · EK <code>1.4.A.1–1.4.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解多项式次数与平均变化率（差商）次数的关系，用有限差分分析多项式的增减。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>若 f 是 n 次多项式，则其在任意区间的差商（作为端点函数）关于端点为 n−1 次多项式；差商次数总比原函数低一次。</li>
+<li>对等间距自变量取值，n 次多项式的 n 阶有限差分为常数，n+1 阶差分为零；这是从数据识别多项式次数的方法。</li>
+<li>多项式的首项系数决定差商的最高次项系数；当 n ≥ 2 时，平均变化率随区间位置改变。</li>
+<li>通过比较若干区间的平均变化率符号，可以判断多项式的增减区间与局部极值的大致位置（不要求导数）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>设 f(x)=aₙxⁿ+…+a₀，考察 g(p)=(f(p+h)−f(p))/h（h 固定）。最高次项给出 aₙ[(p+h)ⁿ−pⁿ]/h，其最高次项为 n aₙ pⁿ⁻¹，故 g 是 n−1 次多项式，首项系数 n aₙ。这把「次数每求一次变化率降一阶」直观化：线性（n=1）的差商为常数，二次（n=2）的差商线性，三次的差商二次。有限差分表是其离散版本：对等间距数据逐阶作差，阶数等于次数时差分恒定。</p>
+<p>典型题型：由差分表判断数据能否由 n 次多项式拟合、比较多项式在不同区间的平均变化率、由差商最高次项反推首项系数。易错点：把「差商次数 n−1」误记为 n；在非等间距数据上套用有限差分结论；忽略常数项与低次项对低阶差分的影响。要特别注意，平均变化率只是在所选区间上的整体平均，不能替代对函数局部形态的判断；若要精确定位极值，需借助图像或计算器，本阶段不引入导数求根。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>差商次数：deg f = n 时，deg(差商) = n − 1</code></div>
+<div>· <code>g(p) = (f(p+h) − f(p)) / h</code></div>
+<div>· <code>n 阶有限差分为常数（等步长）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-5">
+<header><span class="tno">TOPIC 1.5</span><h3>Polynomial Functions and Complex Zeros <span class="cn">/ 多项式函数与复数零点</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.5.A, 1.5.B</code> · EK <code>1.5.A.1–1.5.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用代数基本定理、因式定理与共轭复根定理分析多项式的零点与因式分解。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>代数基本定理：n 次多项式在复数域内恰有 n 个根（计重数），因此总可分解为 a(x−r₁)(x−r₂)…(x−rₙ)。</li>
+<li>实系数多项式的非实复根成共轭对出现：若 a+bi 是根，则 a−bi 也是根；故非实复根的个数必为偶数。</li>
+<li>因式定理：c 是 f 的根当且仅当 (x−c) 是 f 的因式；根的重数影响图像在 x 轴处的行为。</li>
+<li>判别式 b²−4ac 决定二次因式的实根个数：大于零两实根、等于零重根、小于零共轭复根。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>复数根来自解 x²+1=0 这类在实数域无解的方程，引入虚数单位 i（i²=−1）后，根为 ±i。实系数多项式若有复根 a+bi，则代入共轭 a−bi 必同样成立，因为共轭运算与实系数乘法可交换；这保证复根成对。做题时常用策略：先用有理根定理找出实根，再用多项式除法降次，最后对剩余二次因式用求根公式得到复根。例如 f(x)=x³−x²+x−1=(x−1)(x²+1)，根为 1、i、−i。</p>
+<p>图像上，实根对应 x 轴截距，复根不产生截距，但会影响图像形状（使曲线在实轴上方或下方「拱起」而不穿过）。典型题型：已知一根求其余根、由根构造多项式、判断实根个数。易错点：漏掉共轭根导致根数不足 n；把重根当作两个不同的截距；分解后忘记还原首项系数 a。还需注意，题目若要求「实系数」，则必须把共轭复根一并写入；若允许复系数则结论不同，读题时务必看清。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x) = a(x − r₁)(x − r₂)…(x − rₙ)</code></div>
+<div>· <code>x² + 1 = 0 ⟹ x = ±i</code></div>
+<div>· <code>判别式 D = b² − 4ac</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-6">
+<header><span class="tno">TOPIC 1.6</span><h3>Polynomial Functions and End Behavior <span class="cn">/ 多项式函数的端点行为</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.6.A</code> · EK <code>1.6.A.1–1.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>根据次数奇偶与首项系数符号描述多项式在 x 趋于正负无穷时的走向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>多项式在 |x| 很大时由最高次项 aₙxⁿ 主导，低次项相对可忽略，故端点行为只由次数 n 与首项系数 aₙ 决定。</li>
+<li>n 为偶数时两端同向：aₙ>0 两端均上升，aₙ 小于 0 两端均下降。</li>
+<li>n 为奇数时两端反向：aₙ>0 左端下降、右端上升；aₙ 小于 0 左端上升、右端下降。</li>
+<li>端点行为用符号描述为 x→+∞ 时 f(x)→+∞ 或 −∞；x→−∞ 时同理，这是为微积分极限铺垫的直观记号。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把 f(x)=aₙxⁿ+…+a₀ 写成 aₙxⁿ[1+(aₙ₋₁/aₙ)/x+…]，当 |x| 增大时方括号趋于 1，因此 f(x) 与 aₙxⁿ 同号且量级相同。由此得到四条口诀：偶次正系数两端向上（如 y=x²），偶次负系数两端向下（如 y=−x²），奇次正系数左下右上（如 y=x³），奇次负系数左上右下（如 y=−x³）。这一「主导项」思想也适用于有理函数与指数函数的渐近分析。</p>
+<p>典型题型：由解析式判断端点行为、由图像端点行为反推次数奇偶与首项系数符号、比较大 x 值时两个多项式的大小。易错点：把「次数为偶数」与「有偶数个实根」混淆；忽略首项系数为负导致方向反转；用中心附近的图像推断远端点行为。需强调，端点行为描述的是 |x| 很大时的趋势，与中间是否有多个拐弯无关；若题目给出的是一般式而非因式分解式，只需看最高次项即可，无需展开全部。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>n 偶、aₙ > 0：x→±∞ 时 f(x)→+∞</code></div>
+<div>· <code>n 偶、aₙ 小于 0：x→±∞ 时 f(x)→−∞</code></div>
+<div>· <code>n 奇、aₙ > 0：x→−∞ 时 f(x)→−∞，x→+∞ 时 f(x)→+∞</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-7">
+<header><span class="tno">TOPIC 1.7</span><h3>Rational Functions and End Behavior <span class="cn">/ 有理函数的端点行为</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.7.A</code> · EK <code>1.7.A.1–1.7.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>通过比较分子分母次数确定有理函数的水平或斜渐近线与端点行为。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>设 f(x)=p(x)/q(x)，当 |x| 很大时由 p、q 的最高次项之比主导，即 f(x) ≈ (a xᵐ)/(b xⁿ) = (a/b)xᵐ⁻ⁿ。</li>
+<li>若 m 小于 n，则 f(x)→0，水平渐近线为 y=0；若 m=n，则 f(x)→a/b，水平渐近线为 y=a/b；若 m>n，无水平渐近线。</li>
+<li>当 m=n+1 时，多项式长除给出斜渐近线（一次多项式）；m>n+1 时端点行为类似幂函数 xᵐ⁻ⁿ。</li>
+<li>垂直方向与水平方向要分开讨论：水平渐近线描述 |x|→∞ 的行为，不排除图像与渐近线在有限处相交。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>核心方法是「主导项比」：把分子分母都只保留最高次项，得到 (a/b)x^(m−n)。当 m 小于 n，指数为负，|x| 增大时分母增长更快，比值趋于 0；当 m=n，指数为零，比值趋于常数 a/b；当 m>n，指数为正，比值无界增长。若 m=n+1，用长除把 f(x) 写成 (一次式) + 余式/q(x)，余式部分趋于 0，故斜渐近线就是商的一次式。这比死记规则更能应对变形题。</p>
+<p>典型题型：求水平或斜渐近线、判断端点行为、由渐近线反推次数关系。易错点：约分前比较次数导致错误（必须先约去公因式）；把水平渐近线当作图像不能跨越的「墙」（实际上可以相交甚至穿过）；m=n 时忘记用首项系数之比而只写 y=1。特别注意，若约分后分子分母次数改变，必须以约简后的最简分式判断渐近线；洞不影响端点的水平渐近线。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x) = p(x)/q(x) ≈ (a/b)·x^(m−n)（|x| 很大）</code></div>
+<div>· <code>m = n：水平渐近线 y = a/b</code></div>
+<div>· <code>m = n + 1：斜渐近线为长除的商</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-8">
+<header><span class="tno">TOPIC 1.8</span><h3>Rational Functions and Zeros <span class="cn">/ 有理函数的零点</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.8.A</code> · EK <code>1.8.A.1–1.8.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>求有理函数的零点与横截距，理解分子零点与定义域限制的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>f(x)=p(x)/q(x) 的零点满足 p(x)=0 且 q(x)≠0；若某点使分子分母同时为零，则是洞而非零点。</li>
+<li>零点的重数决定图像在 x 轴处的行为：奇数重穿过 x 轴，偶数重与 x 轴相切。</li>
+<li>有理函数的横截距就是零点的横坐标 (r, 0)；定义域中排除的点不产生截距。</li>
+<li>求解时应先因式分解分子分母，约去公因式后再令分子为零，并逐一检验分母不为零。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>有理函数的零点与多项式的零点看似相同，实则多了一道「分母非零」的约束。正确流程是：①把分子分母因式分解；②约去公因式（同时记录被约去的点，它们可能是洞）；③令最简分子为零解出候选值；④代回最简分母检验。若某候选值使分母为零，则该点是垂直渐近线或洞，不是零点。例如 f(x)=(x²−1)/(x−1)=x+1（x≠1），在 x=1 处是洞，唯一零点是 x=−1。</p>
+<p>典型题型：求零点与截距、由零点构造有理函数、分析重数对图像的影响。易错点：直接令原分子为零而忽略公因式，把洞误报为零点；只写横坐标不写坐标点；忘记检验分母。还需注意，分子为常数（如 f(x)=1/(x−2)）时函数无零点，图像永远不与 x 轴相交，这与水平渐近线 y=0 一致。若题目要求所有实数零点，务必结合定义域逐项核对。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x) = p(x)/q(x) = 0 ⟺ p(x)=0 且 q(x)≠0</code></div>
+<div>· <code>偶数重零点：图像与 x 轴相切</code></div>
+<div>· <code>奇数重零点：图像穿过 x 轴</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-9">
+<header><span class="tno">TOPIC 1.9</span><h3>Rational Functions and Vertical Asymptotes <span class="cn">/ 有理函数的垂直渐近线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.9.A</code> · EK <code>1.9.A.1–1.9.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定位有理函数的垂直渐近线并判断其两侧的趋势方向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>在约去公因式后的最简分式中，使分母为零的点 x=a 对应垂直渐近线；此处函数无定义且 |f(x)| 趋于无穷。</li>
+<li>若 (x−a) 在分母中的重数为奇数，两侧趋于相反的无穷（一侧正无穷、一侧负无穷）；重数为偶数则两侧趋于同号无穷。</li>
+<li>判断两侧符号的方法：取 a 左右邻近的点代入最简式，看分子分母符号的组合。</li>
+<li>垂直渐近线是 x=a 这样的竖直直线，描述 x 趋近 a 时函数无界；它与水平渐近线互补。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>求垂直渐近线的第一步永远是「先约分、后找分母零点」。若直接看未约分的分母，会把洞误判为渐近线。设最简式为 p(x)/q(x)，q(a)=0 而 p(a)≠0，则 x→a 时分母趋于零而分子趋于非零，比值无界。重数决定两侧是否同号：例如 1/(x−a)² 在 a 两侧均趋于正无穷，而 1/(x−a) 左负右正。实际判断时，取 a−ε 与 a+ε 代入最简式，比较所得符号即可。</p>
+<p>典型题型：求所有垂直渐近线、描述 x 趋近渐近线时的单侧趋势、由渐近线结构反推函数表达式。易错点：未约分就下结论；把洞当成垂直渐近线；只写 x=a 而不说明两侧方向。特别提醒：当分子在 a 处也为零但约不掉更高次幂时会出现更复杂情形，此时以最简式分母的零点为准。结合图像理解会更直观——垂直渐近线处图像「断开并冲向无穷」，而洞只是「挖去一个点」，两者截然不同。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>最简式 p(x)/q(x) 中 q(a)=0、p(a)≠0 时，垂直渐近线为 x=a</code></div>
+<div>· <code>奇数重因子：两侧趋于异号无穷</code></div>
+<div>· <code>偶数重因子：两侧趋于同号无穷</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-10">
+<header><span class="tno">TOPIC 1.10</span><h3>Rational Functions and Holes <span class="cn">/ 有理函数的洞</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.10.A</code> · EK <code>1.10.A.1–1.10.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别有理函数的可去间断点（洞），求其坐标并与垂直渐近线区分。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>当分子分母含有相同因式 (x−a) 且约分后分母在 a 处不为零时，x=a 处出现洞（可去间断点）。</li>
+<li>洞的坐标是 (a, 最简式在 x=a 处的值)；求纵坐标必须先约分再代入，直接代入原式会得到 0/0。</li>
+<li>洞在图像上表现为空心点，函数在该点无定义，但左右极限存在且相等。</li>
+<li>洞不影响端点行为与水平渐近线，但会影响定义域与零点判定。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>洞的本质是「分子分母同时为零，但零因子可以约掉」。例如 f(x)=(x²−4)/(x−2)=(x−2)(x+2)/(x−2)=x+2（x≠2），在 x=2 处原式无定义，但约简后趋于 4，故洞为 (2, 4)。求洞坐标的标准步骤：①因式分解并找出公因式；②令公因式为零得洞的横坐标 a；③约分得到最简式；④把 a 代入最简式得纵坐标。注意 0/0 不是数值，不能直接代入原式求纵坐标。</p>
+<p>典型题型：求洞的坐标、区分洞与垂直渐近线、由洞反推函数表达式。易错点：把洞当作垂直渐近线（关键看约分后分母是否仍为零）；纵坐标用原式代入导致 0/0；漏掉多个公因式产生的多个洞。若分子分母含 (x−a)ᵏ 与 (x−a)ᵐ，约去较小次幂后：若分母仍含该因子则为垂直渐近线，否则为洞。理解上可记住：洞是「可以补上的一个点」，垂直渐近线是「无法逾越的断裂」。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>约去 (x−a) 后分母在 a 处非零时，出现洞</code></div>
+<div>· <code>洞坐标：(a, f_simplified(a))</code></div>
+<div>· <code>原式代入得 0/0，需约分后再代入</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-11">
+<header><span class="tno">TOPIC 1.11</span><h3>Equivalent Representations of Polynomial and Rational Expressions <span class="cn">/ 多项式与有理表达式的等价表示</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.11.A, 1.11.B, 1.11.C</code> · EK <code>1.11.A.1–1.11.C.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在展开、因式分解、长除与部分分式之间转换，理解等价变形对定义域的影响。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>同一函数可用多种解析式表示：展开式便于看次数与首项系数，因式分解式便于看零点与渐近线。</li>
+<li>有理函数经长除可写成「多项式 + 真分式」的形式，便于分析端点行为与斜渐近线。</li>
+<li>部分分式分解把复杂有理式拆成简单分式之和，常用于化简（本册不要求积分）。</li>
+<li>约分虽不改变表达式在公共定义域上的值，但会扩大定义域；约分前后定义域不同，须单独标注被排除的点。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>等价变形的目标是让想看的性质显现。因式分解 x²−5x+6=(x−2)(x−3) 立刻暴露零点；展开便于看出首项系数与次数；长除把 (2x³+…)/(x−1) 化为 2x²+…+余数/(x−1)，端点行为一目了然。部分分式如 (3x+1)/[(x−1)(x+2)] = A/(x−1)+B/(x+2)，通过令 x=1、x=−2 解出 A、B。掌握这些工具，才能在图像、解析式与情境之间灵活切换。</p>
+<p>典型题型：选择最便于解题的表示形式、部分分式分解、判断两表达式是否等价。易错点：约分后忘记原定义域的限制（(x²−1)/(x−1) 与 x+1 在 x=1 处不同）；部分分式待定系数列错方程；长除时漏项。需特别强调：两个解析式「代数等价」不等于「表示同一函数」，定义域必须一致才行。考试常设陷阱：问两图像是否相同，答案常是「除洞所在点外相同」。养成化简后补写定义域的习惯，可避免大量失分。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>长除：p/q = 商 + 余数/q</code></div>
+<div>· <code>部分分式：(3x+1)/[(x−1)(x+2)] = A/(x−1) + B/(x+2)</code></div>
+<div>· <code>约分前后定义域不同，需标注被排除的点</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-12">
+<header><span class="tno">TOPIC 1.12</span><h3>Transformations of Functions <span class="cn">/ 函数变换</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.12.A</code> · EK <code>1.12.A.1–1.12.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 a·f(b(x−h))+k 描述图像的平移、伸缩与反射，并写出坐标映射规则。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>一般形式 g(x)=a·f(b(x−h))+k：h 控制水平平移，k 控制垂直平移，a 控制垂直伸缩与 x 轴反射，b 控制水平伸缩与 y 轴反射。</li>
+<li>水平变换作用于括号内的 x：f(x−h) 右移 h，f(bx) 水平压缩为原来的 1/|b|；符号与直觉常相反，是易错点。</li>
+<li>图像上点 (x, y) 变为 (x/b + h, a y + k)；先用此映射逐点作图最稳妥。</li>
+<li>变换顺序影响结果：先处理括号内的水平变换，再处理外部的垂直变换，可避免混淆。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>理解变换的关键是区分「对自变量做什么」与「对函数值做什么」。f(x−h) 把图像右移 h：因为要让新函数在 x 处取到旧函数在 x−h 处的值，故整体向右挪。f(bx) 当 b>1 时水平压缩：输入被放大，函数更快走完同样的变化。外部的 a 直接乘函数值，a>1 纵向拉伸、0 小于 a 小于 1 纵向压缩、a 小于 0 再加关于 x 轴反射。用坐标映射 (x, y)→(x/b+h, a y+k) 一次性处理，比逐条记忆口诀更可靠。</p>
+<p>典型题型：由原图作出变换后的图、由变换后的解析式反推 a、b、h、k、比较两函数图像关系。易错点：把 f(x−h) 误认为左移 h；把 f(bx) 的水平压缩因子写成 b 而非 1/b；忽略 a 为负时的反射；对 sin、cos 等函数混淆相位变换与周期变换。特别提醒，当 b 为负时会附加关于 y 轴的反射，可先用 |b| 处理伸缩再单独处理反射。建议在原图上标出几个关键点，用映射算出新位置后连线，图像自然准确。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>g(x) = a·f(b(x − h)) + k</code></div>
+<div>· <code>坐标映射：(x, y) → (x/b + h, a y + k)</code></div>
+<div>· <code>a 小于 0 关于 x 轴反射；b 小于 0 关于 y 轴反射</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-13">
+<header><span class="tno">TOPIC 1.13</span><h3>Function Model Selection and Assumption Articulation <span class="cn">/ 函数模型选择与假设阐明</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.13.A, 1.13.B</code> · EK <code>1.13.A.1–1.13.B.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>根据散点图与情境选择合适的函数模型，并说明模型的假设与局限。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>常见候选模型：线性（恒定加法变化）、二次（变化率线性变化）、指数（恒定乘法变化）、对数与正弦型（周期）。</li>
+<li>选择模型的依据包括散点图形态、变化率特征、残差分布与情境含义；不能只看单个拟合指标。</li>
+<li>残差 = 实际值 − 预测值；残差图若呈随机散布则模型合适，若呈系统性弯曲则模型不当。</li>
+<li>每个模型都基于假设（如「增长率恒定」），须明确说明并评估其局限；外推比内插风险更大。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>模型选择是「用数学描述现实」的关键步骤。拿到数据先画散点图：若点大致沿直线分布，考虑线性；若先增后减呈抛物线，考虑二次；若增长越来越快且比值近似恒定，考虑指数；若呈周期性起伏，考虑正弦型。进一步可检查差分或比值：等间距数据的一阶差分近似恒定支持线性，二阶差分近似恒定支持二次，相邻比值近似恒定支持指数。选定后再看残差图，残差应无明显模式。</p>
+<p>典型题型：为给定数据选择最佳模型、解释残差图、指出模型假设与外推风险。易错点：只凭 R² 大小下结论（高次多项式总能提高 R² 却可能过拟合）；把内插结论随意外推；忽略情境对模型的约束（如人口增长不会永远指数增长）。阐明假设是得分要点：例如用指数模型描述人口，需假设增长率保持不变，而现实中的资源限制会使该假设失效。答题时把「模型、参数含义、假设、局限、适用范围」写全，才能拿到完整分数。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>残差 = y − ŷ</code></div>
+<div>· <code>R² = 1 − (残差平方和)/(总平方和)</code></div>
+<div>· <code>内插：在数据范围内预测；外推：超出数据范围预测</code></div>
+</div>
+</div></article>
+<article class="topic" id="t1-1-14">
+<header><span class="tno">TOPIC 1.14</span><h3>Function Model Construction and Application <span class="cn">/ 函数模型构建与应用</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>1.14.A, 1.14.B, 1.14.C</code> · EK <code>1.14.A.1–1.14.C.1</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>从数据或情境构建函数模型，解释参数并在实际问题中求解与验证。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>建模流程：理解情境、定义变量、选择模型类型、用回归或关键点确定参数、求解问题、检验合理性。</li>
+<li>回归可得到线性、二次、三次、四次、指数、对数与正弦型模型；参数需结合单位与实际意义解释。</li>
+<li>与实际数据拟合时，应报告模型适用范围，并用残差与情境常识双重检验。</li>
+<li>构建模型后常用于求值、求极值或求交点；结果必须回译到原情境并判断合理性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>建模是本章的落脚点。以「某城市月平均气温」为例：先画散点图发现周期性，选正弦型 T(t)=A sin(B(t−C))+D；由最高最低温求 A=(max−min)/2、D=(max+min)/2，由周期 12 个月求 B=2π/12，由峰值月份定相位 C。再用回归精调参数，最后用模型预测某月气温并判断是否在合理区间。整个过程体现「数学建模 + 假设检验」的完整链条，也是 FRQ 的高频形式。</p>
+<p>典型题型：用给定数据建立回归模型、解释参数含义、用模型求解并评估。易错点：变量单位混乱导致参数解释错误；忽略定义域（如时间 t 从某年起算）；把模型输出当作绝对真理而不检验；在计算器上选错回归类型。需强调，AP 考试允许使用图形计算器完成回归，但考生必须写清模型形式、参数含义与假设，并对结果作合理性说明。答题步骤要完整：设变量、写模型、求参数、求解、解释与检验，缺一不可。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>正弦型建模：A = (max − min)/2，D = (max + min)/2，B = 2π/周期</code></div>
+<div>· <code>指数建模：y = a·b^x，b = 1 + r</code></div>
+<div>· <code>模型检验：残差 + 情境合理性</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 1 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>covariation</b></td><td>协变</td><td>两个量同时变化、相互依存的关系；预备微积分的核心视角。</td></tr>
+<tr><td class="en"><b>average rate of change</b></td><td>平均变化率</td><td>区间上输出的改变量除以输入的改变量，几何上为割线斜率。</td></tr>
+<tr><td class="en"><b>polynomial function</b></td><td>多项式函数</td><td>形如 aₙxⁿ+…+a₀ 的函数；次数与首项系数决定端点行为。</td></tr>
+<tr><td class="en"><b>rational function</b></td><td>有理函数</td><td>两个多项式的商 p(x)/q(x)，其中 q(x)≠0。</td></tr>
+<tr><td class="en"><b>zero / root</b></td><td>零点／根</td><td>使函数值为零的自变量；对应图像与 x 轴的交点。</td></tr>
+<tr><td class="en"><b>complex conjugate</b></td><td>共轭复数</td><td>a+bi 与 a−bi 互为共轭；实系数多项式的非实根成共轭对。</td></tr>
+<tr><td class="en"><b>end behavior</b></td><td>端点行为</td><td>|x| 很大时函数值的走向，由主导项决定。</td></tr>
+<tr><td class="en"><b>asymptote</b></td><td>渐近线</td><td>图像在无穷远或某点附近趋近的直线，分水平、垂直、斜三种。</td></tr>
+<tr><td class="en"><b>hole</b></td><td>洞</td><td>分子分母同因式约去产生的可去间断点，图像上为空心点。</td></tr>
+<tr><td class="en"><b>transformation</b></td><td>函数变换</td><td>平移、伸缩与反射，通式 a·f(b(x−h))+k。</td></tr>
+<tr><td class="en"><b>residual</b></td><td>残差</td><td>实际值与模型预测值之差；用于判断模型是否合适。</td></tr>
+<tr><td class="en"><b>regression</b></td><td>回归</td><td>用数据拟合出模型参数的方法；考试允许用图形计算器完成。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u2">
+<div class="unit-head"><span class="unit-tag">UNIT 2 · 25–40%</span>
+<h2>Exponential and Logarithmic Functions<span class="cn">指数与对数函数</span></h2>
+<p class="unit-meta">建议课时 ~20 课时 · 官方选择题权重 25–40% · 共 15 个 Topic</p>
+<p class="unit-intro">指数与对数函数是描述「乘法变化」的语言，也是把跨越多个数量级的数据压缩到可管理尺度的工具。本单元从等差/等比数列的加法与乘法变化对比出发，建立指数函数与对数函数的定义、图像与性质，讲清二者的互逆关系以及指数法则与对数法则；再通过对数建模与半对数图，把指数数据线性化以识别模型并估计参数。复合函数与反函数作为贯穿工具在本单元集中训练。全单元强调增长率、半衰期等真实情境中的参数解释，变化率依旧用差商与比值描述，不涉及导数。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t2-2-1">2.1</a></td><td class="en">Change in Arithmetic and Geometric Sequences</td><td>等差与等比数列的变化</td><td><code>2.1.A, 2.1.B</code></td></tr>
+<tr><td><a href="#t2-2-2">2.2</a></td><td class="en">Change in Linear and Exponential Functions</td><td>线性与指数函数的变化</td><td><code>2.2.A, 2.2.B</code></td></tr>
+<tr><td><a href="#t2-2-3">2.3</a></td><td class="en">Exponential Functions</td><td>指数函数</td><td><code>2.3.A</code></td></tr>
+<tr><td><a href="#t2-2-4">2.4</a></td><td class="en">Exponential Function Manipulation</td><td>指数函数变形</td><td><code>2.4.A</code></td></tr>
+<tr><td><a href="#t2-2-5">2.5</a></td><td class="en">Exponential Function Context and Data Modeling</td><td>指数函数情境与数据建模</td><td><code>2.5.A, 2.5.B</code></td></tr>
+<tr><td><a href="#t2-2-6">2.6</a></td><td class="en">Competing Function Model Validation</td><td>竞争性函数模型验证</td><td><code>2.6.A, 2.6.B</code></td></tr>
+<tr><td><a href="#t2-2-7">2.7</a></td><td class="en">Composition of Functions</td><td>函数复合</td><td><code>2.7.A, 2.7.B, 2.7.C</code></td></tr>
+<tr><td><a href="#t2-2-8">2.8</a></td><td class="en">Inverse Functions</td><td>反函数</td><td><code>2.8.A, 2.8.B</code></td></tr>
+<tr><td><a href="#t2-2-9">2.9</a></td><td class="en">Logarithmic Expressions</td><td>对数表达式</td><td><code>2.9.A</code></td></tr>
+<tr><td><a href="#t2-2-10">2.10</a></td><td class="en">Inverses of Exponential Functions</td><td>指数函数的反函数</td><td><code>2.10.A</code></td></tr>
+<tr><td><a href="#t2-2-11">2.11</a></td><td class="en">Logarithmic Functions</td><td>对数函数</td><td><code>2.11.A</code></td></tr>
+<tr><td><a href="#t2-2-12">2.12</a></td><td class="en">Logarithmic Function Manipulation</td><td>对数函数变形</td><td><code>2.12.A</code></td></tr>
+<tr><td><a href="#t2-2-13">2.13</a></td><td class="en">Exponential and Logarithmic Equations and Inequalities</td><td>指数与对数方程和不等式</td><td><code>2.13.A, 2.13.B</code></td></tr>
+<tr><td><a href="#t2-2-14">2.14</a></td><td class="en">Logarithmic Function Context and Data Modeling</td><td>对数函数情境与数据建模</td><td><code>2.14.A</code></td></tr>
+<tr><td><a href="#t2-2-15">2.15</a></td><td class="en">Semi-log Plots</td><td>半对数图</td><td><code>2.15.A, 2.15.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t2-2-1">
+<header><span class="tno">TOPIC 2.1</span><h3>Change in Arithmetic and Geometric Sequences <span class="cn">/ 等差与等比数列的变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.1.A, 2.1.B</code> · EK <code>2.1.A.1–2.1.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>区分等差数列的加法变化与等比数列的乘法变化，写出递推式与显式公式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>等差数列相邻两项之差为常数 d（公差），递推式 aₙ = aₙ₋₁ + d，显式公式 aₙ = a₁ + (n−1)d。</li>
+<li>等比数列相邻两项之比为常数 r（公比），递推式 aₙ = r·aₙ₋₁，显式公式 aₙ = a₁·r^(n−1)。</li>
+<li>等差数列对应线性函数（恒定加法变化），等比数列对应指数函数（恒定乘法变化／百分比变化）。</li>
+<li>公比 r 为负时数列项正负交替；|r| 小于 1 时等比数列趋于零；这些特征对应指数模型中的衰减与振荡。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>数列是定义域为正整数的函数，是研究变化规律的最小模型。等差的核心是「加同一个数」，故把 n 视为连续变量时图像落在直线上；等比的核心是「乘同一个数」，故对应指数曲线。判断数列类型时不要只看前两项，应至少检验连续三对的差或比是否一致。显式公式让我们直接求第 n 项，递推式描述生成过程，两者互补。例如 3, 6, 12, 24 是公比 2 的等比数列，第 10 项为 3·2⁹。</p>
+<p>典型题型：由若干项判断数列类型并求通项、由通项求特定项或项数、在情境中识别等差或等比。易错点：把「差值恒定」与「比值恒定」混淆；项数索引从 0 还是从 1 开始搞错（显式公式 a₁·r^(n−1) 对应首项为第 1 项）；公比为负时误认为数列单调。特别提醒，等比数列各项通常不为零；若某项为零则后续全为零，此时比值定义失效，应单独处理。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>等差：aₙ = a₁ + (n−1)d</code></div>
+<div>· <code>等比：aₙ = a₁·r^(n−1)</code></div>
+<div>· <code>递推：aₙ = aₙ₋₁ + d 或 aₙ = r·aₙ₋₁</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-2">
+<header><span class="tno">TOPIC 2.2</span><h3>Change in Linear and Exponential Functions <span class="cn">/ 线性与指数函数的变化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.2.A, 2.2.B</code> · EK <code>2.2.A.1–2.2.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>比较线性函数的恒定加法变化率与指数函数的恒定乘法变化率，解释增长率与增长因子。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>线性函数 f(x)=mx+b 每增加 1 个单位输入，输出恒定增加 m；变化量为常数。</li>
+<li>指数函数 g(x)=a·b^x 每增加 1 个单位输入，输出乘以 b；相对变化率（百分比）恒定。</li>
+<li>指数函数的增长因子 b=1+r，其中 r 为增长率（r>0 增长，r 小于 0 衰减）；线性函数无百分比概念。</li>
+<li>长期来看，任何 b>1 的指数函数最终超过任何线性函数；短期则取决于参数与区间。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>区分线性与指数的试金石是「看差还是看比」。对等间距输入，若函数值的差近似恒定，倾向线性；若比值近似恒定，倾向指数。例如某投资每年固定增加 100 元是线性，每年增长 5% 则是指数（乘以 1.05）。指数函数的恒定百分比变化使它在建模复利、人口、放射性衰变时自然出现。注意底数 b 必须为正且不等于 1；b=1 是常数函数。</p>
+<p>典型题型：由表格或图像判断函数类型、比较线性与指数模型的长期表现、解释增长因子与增长率。易错点：把「增长更快」理解为「增长量更大」（短期可能相反）；把增长率 r=0.05 直接写成 b=0.05（应为 1.05）；忽略初始值 a 的作用。还需注意，指数函数 g(x)=a·b^x 恒过点 (0, a)，而线性函数过 (0, b)，截距含义不同。半对数图可把指数关系化为直线，是后段的重要工具。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>线性：f(x) = mx + b，Δf = m（恒定）</code></div>
+<div>· <code>指数：g(x) = a·b^x，g(x+1)/g(x) = b（恒定）</code></div>
+<div>· <code>增长因子 b = 1 + r</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-3">
+<header><span class="tno">TOPIC 2.3</span><h3>Exponential Functions <span class="cn">/ 指数函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.3.A</code> · EK <code>2.3.A.1–2.3.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握指数函数 f(x)=a·b^x 的定义、图像、定义域值域与端点行为。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>指数函数形如 f(x)=a·b^x，其中 b>0 且 b≠1、a≠0；b 称为底数。</li>
+<li>b>1 时函数递增，0 小于 b 小于 1 时递减；图像恒过点 (0, a)，因为 b⁰=1。</li>
+<li>定义域为全体实数，值域：a>0 时为 (0, +∞)，a 小于 0 时为 (−∞, 0)；水平渐近线为 y=0。</li>
+<li>a 控制纵向伸缩与反射，b 控制增长或衰减的快慢；b 越大增长越陡。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>指数函数 y=b^x 与多项式有本质区别：变量在指数位置。当 x 每增加 1，函数值乘以 b；这种乘法累积使增长越往后越陡。图像特征：a>0 时始终在 x 轴上方，过 (0,1)，左端无限接近 x 轴（水平渐近线 y=0），右端迅速上升。若 0 小于 b 小于 1，则图像左右翻转，呈衰减形态。a 小于 0 时图像关于 x 轴反射，值域为负。</p>
+<p>典型题型：由图像或解析式确定 a、b，判断增减，求渐近线，比较两指数函数。易错点：认为指数函数能与 x 轴相交（不能，渐近线是 y=0）；把底数 b 与增长率混淆；忽略 a 为负时值域在负半轴。特别提醒，若题目给 (1/2)^x 形式的衰减，可改写成 2^(−x) 以便比较。指数函数与对数函数互为反函数，这为 2.8–2.10 埋下伏笔。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x) = a·b^x（b>0，b≠1）</code></div>
+<div>· <code>过点 (0, a)；水平渐近线 y = 0</code></div>
+<div>· <code>值域：a>0 时 y>0；a 小于 0 时 y 小于 0</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-4">
+<header><span class="tno">TOPIC 2.4</span><h3>Exponential Function Manipulation <span class="cn">/ 指数函数变形</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.4.A</code> · EK <code>2.4.A.1–2.4.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>运用指数法则把指数函数化为等价形式，包括底数 e 的转换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>指数法则：b^(m+n)=b^m·b^n，b^(mn)=(b^m)^n，(ab)^n=a^n·b^n，b^(−n)=1/b^n。</li>
+<li>任意正底数可写成 e 的幂：b^x = e^(x·ln b)，因此 a·b^x = a·e^(kx)，其中 k=ln b。</li>
+<li>换底与等价形式便于比较增长率、为导数作铺垫（本册不要求导数）与计算器输入。</li>
+<li>根式与分数指数互通：b^(1/n) 为 n 次根，b^(m/n)=(b^(1/n))^m。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>指数法则的本质是把「指数的加减」对应到「幂的乘除」。熟练变形能让我们把不同底数的指数函数化为同底，从而比较增长快慢。例如 2^x 与 3^x 都写成 e^(kx) 后，指数系数 ln2 小于 ln3，立即看出 3^x 增长更快。把 a·b^x 写成 a·e^(kx) 的形式在建模中很常用，k 就是连续增长率。</p>
+<p>典型题型：化简指数表达式、把函数改写为指定底数、求参数 k 或 b。易错点：(b^m)^n=b^(mn) 与 b^m·b^n=b^(m+n) 记混；把 (a+b)^n 错误展开为 a^n+b^n；负指数与分数指数处理失误。特别提醒，底数必须为正才能取任意实数指数；若出现 (−2)^x 这类表达式，其定义域不连续，不在本课程讨论范围。变形后要检验等价性。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>b^(m+n) = b^m·b^n；(b^m)^n = b^(mn)</code></div>
+<div>· <code>b^x = e^(x·ln b)</code></div>
+<div>· <code>a·b^x = a·e^(kx)，k = ln b</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-5">
+<header><span class="tno">TOPIC 2.5</span><h3>Exponential Function Context and Data Modeling <span class="cn">/ 指数函数情境与数据建模</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.5.A, 2.5.B</code> · EK <code>2.5.A.1–2.5.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在复利、人口、半衰期等情境中建立指数模型并解释参数。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>指数模型 y=a·b^x 中，a 是初始值（x=0 时的量），b 是每单位 x 的增长因子。</li>
+<li>复利公式 A=P(1+r)^t，其中 P 为本金、r 为每期利率、t 为期数。</li>
+<li>衰减模型 A=A₀·(1/2)^(t/h)，h 为半衰期；也可写成 A=A₀·e^(−kt)。</li>
+<li>建模后须检查参数符号与情境合理性，并明确模型的适用范围。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>指数建模的关键是识别恒定百分比变化。若题目说「每年增长 3%」，则增长因子 b=1.03；若说「每年衰减 10%」，则 b=0.90。初始值 a 由 x=0 时的数据给出。复利是典型场景：本金 P 每期乘以 (1+r)，t 期后为 P(1+r)^t。半衰期模型用 (1/2)^(t/h)，每经过 h 时间减半。把这些情境翻译成 a·b^x 后，就能用统一方法求值、求解时间 t。</p>
+<p>典型题型：由情境或数据建立指数模型、求增长率或半衰期、预测未来值。易错点：把「增长 3%」写成 b=3 或 b=0.03（应为 1.03）；时间单位与利率周期不匹配（年利率配月数需换算）；忽略模型的现实边界（资源限制使人口不会永远指数增长）。用回归求指数模型时，计算器常给出 y=a·b^x 形式；若给的是 e^(kx)，记得 k=ln b。答题务必写清变量含义与单位。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>复利：A = P(1 + r)^t</code></div>
+<div>· <code>半衰期：A = A₀·(1/2)^(t/h)</code></div>
+<div>· <code>连续模型：A = A₀·e^(kt)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-6">
+<header><span class="tno">TOPIC 2.6</span><h3>Competing Function Model Validation <span class="cn">/ 竞争性函数模型验证</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.6.A, 2.6.B</code> · EK <code>2.6.A.1–2.6.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用残差与半对数图比较线性、指数等竞争模型，验证模型的合理性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>候选模型可包括线性、二次、指数、对数与幂函数；需依据散点形态与变化特征筛选。</li>
+<li>残差图呈随机散布说明模型合适；呈系统性弯曲说明模型遗漏了结构。</li>
+<li>半对数图把指数数据线性化；双对数图把幂函数数据线性化。</li>
+<li>验证模型要结合 R²、残差与情境合理性，不可只依赖单一指标。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>当数据既可能线性又可能指数时，需要系统验证。方法有三：看散点图整体形态；看差分或比值是否恒定；看残差图是否随机。指数模型在普通坐标下呈 J 形曲线，取对数后（半对数图）变成直线，斜率为 ln b、截距为 ln a。若半对数图上的点明显呈直线，则指数模型合适。类似地，幂函数 y=a·x^p 在双对数图上呈直线，斜率为 p。</p>
+<p>典型题型：比较线性与指数模型的优劣、解释残差图、用线性化判断函数类型。易错点：把半对数图与双对数图混用；只看 R² 高就断定模型正确（高次多项式可能过拟合）；忽略数据范围对结论的影响。特别提醒，线性化后的回归应在变换后的变量上进行再还原参数：对 ln y = ln a + x ln b 回归得斜率 m、截距 c 后，b=e^m、a=e^c。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>半对数线性化：ln y = ln a + x·ln b</code></div>
+<div>· <code>双对数线性化：ln y = ln a + p·ln x</code></div>
+<div>· <code>还原参数：b = e^斜率，a = e^截距</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-7">
+<header><span class="tno">TOPIC 2.7</span><h3>Composition of Functions <span class="cn">/ 函数复合</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.7.A, 2.7.B, 2.7.C</code> · EK <code>2.7.A.1–2.7.C.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算函数的复合，确定复合函数的定义域，并把复杂函数分解为简单函数的复合。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>(f∘g)(x)=f(g(x))：先算 g(x)，再把结果作为 f 的输入；顺序不可交换。</li>
+<li>复合函数的定义域：x 必须在 g 的定义域内，且 g(x) 必须在 f 的定义域内。</li>
+<li>复杂函数可分解为基本函数的复合，如 (x+1)² 是 g(x)=x+1 与 f(u)=u² 的复合。</li>
+<li>复合用于建模「一个量先经一步变换再经另一步」的多阶段过程。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>复合函数像流水线：输入先经过内层 g，输出再喂给外层 f。例如 f(u)=√u、g(x)=x−1，则 (f∘g)(x)=√(x−1)，定义域要求 x−1≥0 即 x≥1。求复合时务必先算内层；求定义域时要同时满足两层限制。复合不满足交换律：f(g(x)) 一般不等于 g(f(x))，可用具体函数验证。</p>
+<p>典型题型：求复合函数表达式与定义域、分解复合函数、在情境中建立复合模型。易错点：把 f(g(x)) 写成 g(f(x))；求定义域时只看外层或只看内层；分解时层次颠倒。特别提醒，若 f 与 g 互为反函数，则 f(g(x))=x（在定义域内），这是 2.8 反函数的铺垫。复合在指数对数中也很常见，如 e^(2x) 是「乘 2」与指数的复合。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>(f∘g)(x) = f(g(x))</code></div>
+<div>· <code>定义域：x ∈ dom(g) 且 g(x) ∈ dom(f)</code></div>
+<div>· <code>分解：(x+1)² = f(g(x))，g(x)=x+1，f(u)=u²</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-8">
+<header><span class="tno">TOPIC 2.8</span><h3>Inverse Functions <span class="cn">/ 反函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.8.A, 2.8.B</code> · EK <code>2.8.A.1–2.8.B.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>判断函数是否可逆，求反函数并理解其图像关于 y=x 对称的性质。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>函数有反函数当且仅当它是一一映射（每个输出对应唯一输入）；水平线检验可判断一一性。</li>
+<li>反函数 f⁻¹ 互换原函数的输入与输出：若 f(a)=b，则 f⁻¹(b)=a；定义域与值域互换。</li>
+<li>求反函数步骤：把 y=f(x) 写成 x 关于 y 的式子，再交换 x、y，必要时限制定义域。</li>
+<li>f 与 f⁻¹ 的图像关于直线 y=x 对称；f(f⁻¹(x))=x 且 f⁻¹(f(x))=x。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>反函数就是把映射倒着走。并非所有函数都有反函数：如 y=x² 在全体实数上不是一一的（正负输入给同一输出），需限制到 x≥0 才可逆。水平线检验：任意水平线与图像至多交一次，则函数可逆。求反函数的操作是代数地把 y=f(x) 解成 x=…，再互换 x 与 y。例如 y=2x+3 得 x=(y−3)/2，互换得 f⁻¹(x)=(x−3)/2。</p>
+<p>典型题型：判断可逆性、求反函数及其定义域、利用图像对称性、验证互为反函数。易错点：把 f⁻¹(x) 误认为 1/f(x)（上标 −1 表示反函数而非倒数）；忘记限制定义域导致「反函数」不是函数；求反函数时未交换变量。特别提醒，严格递增或严格递减的函数必可逆，这是三角函数需限制值域才有反函数的根本原因（见 3.9）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(f⁻¹(x)) = x；f⁻¹(f(x)) = x</code></div>
+<div>· <code>f(a) = b ⟺ f⁻¹(b) = a</code></div>
+<div>· <code>f 与 f⁻¹ 的图像关于直线 y = x 对称</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-9">
+<header><span class="tno">TOPIC 2.9</span><h3>Logarithmic Expressions <span class="cn">/ 对数表达式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.9.A</code> · EK <code>2.9.A.1–2.9.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用对数定义与性质改写对数表达式，掌握换底公式与常用对数、自然对数。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对数定义：log_b x = y 当且仅当 b^y = x，其中 b>0、b≠1、x>0。</li>
+<li>常用对数 log x 以 10 为底，自然对数 ln x 以 e 为底；两者都可通过计算器求值。</li>
+<li>对数性质：log_b(xy)=log_b x + log_b y，log_b(x/y)=log_b x − log_b y，log_b(x^p)=p·log_b x。</li>
+<li>换底公式：log_b x = ln x / ln b，便于把任意底数化为自然对数。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对数是指数的逆运算：log_b x 回答「b 的多少次方等于 x」。例如 log₂ 8 = 3，因为 2³=8。定义要求底数正且不为 1、真数为正。对数把乘除变成加减、把幂变成乘法，这是它化简威力的来源。自然对数 ln x 以 e≈2.71828 为底，在连续增长模型中自然出现。换底公式让我们用计算器的 ln 或 log 键求任意底的对数。</p>
+<p>典型题型：对数与指数式互化、用性质展开或合并对数、求值、换底。易错点：log_b(x+y) 不能拆成 log_b x + log_b y；真数必须为正，解对数方程后要检验；(log_b x)^p 与 log_b(x^p) 不同。特别提醒，log_b 1 = 0（因为 b⁰=1）、log_b b = 1，这些基本值是化简的常用工具。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>log_b x = y ⟺ b^y = x</code></div>
+<div>· <code>log_b(xy) = log_b x + log_b y；log_b(x^p) = p·log_b x</code></div>
+<div>· <code>换底：log_b x = ln x / ln b</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-10">
+<header><span class="tno">TOPIC 2.10</span><h3>Inverses of Exponential Functions <span class="cn">/ 指数函数的反函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.10.A</code> · EK <code>2.10.A.1–2.10.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>说明指数函数的反函数是对数函数，并在两者之间相互转换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>指数函数 y=b^x 的反函数是 y=log_b x；两者互为逆映射。</li>
+<li>由 y=b^x 解出 x=log_b y，再交换变量得 y=log_b x。</li>
+<li>指数函数的值域 (0, +∞) 成为对数函数的定义域；指数函数的定义域成为对数函数的值域。</li>
+<li>两函数图像关于 y=x 对称；指数过 (0,1) 对应对数过 (1,0)。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把 y=b^x 中的 x 解出来：两边取以 b 为底的对数得 x=log_b y，交换 x、y 即得 y=log_b x。这揭示指数与对数是一对互逆函数：一个把输入放大为幂，另一个把幂还原为指数。定义域与值域恰好互换，图像关于 y=x 镜像对称。例如 y=2^x 过 (3,8)，其反函数 y=log₂ x 必过 (8,3)。</p>
+<p>典型题型：由指数函数写出反函数、比较两图像关系、利用互逆关系化简表达式（如 b^(log_b x)=x）。易错点：求反函数时忘记交换变量；混淆底数在两函数中的角色；忽略对数函数要求真数为正。特别提醒，b^(log_b x)=x（x>0）与 log_b(b^x)=x 是两条极有用的恒等式，源于互逆关系，在解方程时反复使用。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>y = b^x ⟺ x = log_b y</code></div>
+<div>· <code>反函数：y = log_b x</code></div>
+<div>· <code>恒等式：b^(log_b x) = x；log_b(b^x) = x</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-11">
+<header><span class="tno">TOPIC 2.11</span><h3>Logarithmic Functions <span class="cn">/ 对数函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.11.A</code> · EK <code>2.11.A.1–2.11.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握对数函数 f(x)=a·log_b(x−h)+k 的图像、定义域、垂直渐近线与单调性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对数函数 f(x)=log_b x 定义域为 x>0，值域为全体实数，过 (1,0)，垂直渐近线为 x=0。</li>
+<li>b>1 时递增且上凹（增长越来越慢），0 小于 b 小于 1 时递减；与指数函数的快速增长形成对照。</li>
+<li>一般式 a·log_b(x−h)+k：h 控制水平平移（渐近线 x=h），k 控制垂直平移，a 控制伸缩与反射。</li>
+<li>对数增长远慢于任何正幂函数与指数函数，|x| 很大时尤其明显。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对数函数 y=log_b x 是指数函数的镜像：它从 x=0+ 处的负无穷爬升，过 (1,0)，然后缓慢增大。定义域 x>0 是因为只有正数才有实对数；x=0 是垂直渐近线。当 b>1，x 每乘一个固定倍数，y 增加固定量，这解释了为什么对数能把大范围数据压缩。一般式中的水平平移把渐近线移到 x=h，平移与伸缩规则与 1.12 一致。</p>
+<p>典型题型：求定义域与渐近线、判断单调性、作对数函数图像、由图像求参数。易错点：把定义域写成全体实数；忽略 x−h>0 的限制；把垂直渐近线误认为水平渐近线。特别提醒，对数函数与指数函数互为反函数，图像关于 y=x 对称；若 a 小于 0，对数图像关于 x 轴反射，单调性反转。作图抓三点：渐近线、与 x 轴交点 (h+1, k)、x=h+b 处函数值为 k+1。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x) = a·log_b(x − h) + k</code></div>
+<div>· <code>定义域：x > h；垂直渐近线：x = h</code></div>
+<div>· <code>过点 (h+1, k)；b>1 时递增</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-12">
+<header><span class="tno">TOPIC 2.12</span><h3>Logarithmic Function Manipulation <span class="cn">/ 对数函数变形</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.12.A</code> · EK <code>2.12.A.1–2.12.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用对数性质化简对数表达式与函数，包括合并、展开与等价变形。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>积商幂法则可把复杂对数式展开为简单对数之和差，或把和差合并为单一对数。</li>
+<li>同底对数相加减对应真数相乘除：log_b M + log_b N = log_b(MN)。</li>
+<li>系数可移为真数的幂：p·log_b M = log_b(M^p)。</li>
+<li>变形后须检查真数范围，确保等价变形不引入无意义表达式。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对数化简的目标是把乘除幂转化为加减乘。例如 log₂ 3 + log₂ 5 = log₂ 15；2·ln x = ln(x²)。反向的合并常用于解对数方程：把若干对数项合并成一个 log_b(表达式)，再利用单调性脱去对数。换底公式在化简中也常用，尤其当底数不同时先统一为自然对数。</p>
+<p>典型题型：展开或合并对数式、化简含对数的函数、判断两表达式是否等价。易错点：log_b(M+N) 不能合并；真数必须为正，展开时若 M 或 N 可能为负会出问题；(ln x)² 与 ln(x²) 不同。特别提醒，等价变形常伴随定义域变化：ln(x²)=2ln|x| 在 x≠0 时成立，而 2ln x 只在 x>0 时成立，做题要留意定义域是否一致。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>log_b M + log_b N = log_b(MN)</code></div>
+<div>· <code>p·log_b M = log_b(M^p)</code></div>
+<div>· <code>ln(x²) = 2 ln|x|（x ≠ 0）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-13">
+<header><span class="tno">TOPIC 2.13</span><h3>Exponential and Logarithmic Equations and Inequalities <span class="cn">/ 指数与对数方程和不等式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.13.A, 2.13.B</code> · EK <code>2.13.A.1–2.13.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>解指数与对数方程及不等式，掌握同底法、取对数法与增根检验。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>同底法：若两边可写成同底幂（或同底对数），利用单调性令指数（或真数）相等。</li>
+<li>取对数法：对 a·b^x=c 两边取对数，得 x=log_b(c/a)。</li>
+<li>换元法：把 b^x 视为新变量，先解关于该变量的方程再回代。</li>
+<li>解对数不等式须先求定义域，再利用对数函数的单调性；解后检验增根。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>解指数方程常先把两边化为同底：如 2^(x+1)=8=2³ 得 x+1=3，故 x=2。若底数不同或右端不是幂，则取对数：3^x=10 得 x=ln10/ln3。对形如 4^x − 3·2^x + 2 = 0 的方程，令 u=2^x 化为 u²−3u+2=0，解出 u 后再回代。对数方程如 log₂(x+1)=3 先化为 x+1=2³=8，得 x=7。</p>
+<p>典型题型：解各类指数对数方程与不等式、判断解的个数、检验增根。易错点：对数方程忽略真数大于零导致增根；不等式两边取对数时未考虑底数 b>1 还是 0 小于 b 小于 1（后者不等号反向）；换元后忘记 u>0 的限制。特别提醒，解完必须代回原方程检验，尤其是对数方程。含参数的方程要分类讨论底数范围，这是 FRQ 常见难点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>b^u = b^v ⟹ u = v（b>0 且 b≠1）</code></div>
+<div>· <code>a·b^x = c ⟹ x = log_b(c/a)</code></div>
+<div>· <code>log_b u = log_b v ⟹ u = v；注意 u>0、v>0</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-14">
+<header><span class="tno">TOPIC 2.14</span><h3>Logarithmic Function Context and Data Modeling <span class="cn">/ 对数函数情境与数据建模</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.14.A</code> · EK <code>2.14.A.1–2.14.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在 pH、里氏震级、分贝等情境中建立对数模型并解释参数。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对数模型用于压缩跨越多个数量级的数据，如 pH=−log[H⁺]、里氏震级 M=log(I/I₀)、分贝 L=10log(I/I₀)。</li>
+<li>对数尺度上每增加 1 单位对应真数乘以固定倍数（如 pH 每降 1，氢离子浓度增 10 倍）。</li>
+<li>由数据建立对数模型可用回归 y=a+b·ln x，也可先线性化再还原。</li>
+<li>解释参数时须结合具体量的单位与尺度含义，并说明模型适用范围。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对数模型天然适合描述跨越数量级的量。pH 值定义为氢离子浓度的负常用对数，pH 每减少 1，浓度增大 10 倍；里氏震级每升 1 级，振幅约增 10 倍；分贝每增 10 dB，声强增 10 倍。这些例子的共性是：对数的线性变化对应原始量的乘法变化。建模时若散点在对数变换后呈直线，可用 y=a+b·ln x 拟合。</p>
+<p>典型题型：由情境解释对数尺度的含义、建立对数回归模型、在尺度上比较大小。易错点：把对数尺度的「差 1」理解为原始量「差 1」（实则差一个倍数）；忽略负号（如 pH 的负对数）；把模型外推到不合理范围。特别提醒，答题要写明「每增加 1 单位意味着原始量乘以 10 的多少次方」，这是对数情境题的标准得分点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>pH = −log₁₀[H⁺]</code></div>
+<div>· <code>里氏震级 M = log₁₀(I/I₀)</code></div>
+<div>· <code>分贝 L = 10·log₁₀(I/I₀)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t2-2-15">
+<header><span class="tno">TOPIC 2.15</span><h3>Semi-log Plots <span class="cn">/ 半对数图</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>2.15.A, 2.15.B</code> · EK <code>2.15.A.1–2.15.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用半对数图把指数关系线性化，判断指数模型并估计参数。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>半对数图纵轴为对数刻度、横轴为普通刻度；指数函数 y=a·b^x 在此图上呈直线。</li>
+<li>线性化关系为 ln y = ln a + x·ln b，其中斜率 m=ln b、截距 c=ln a。</li>
+<li>由直线斜率与截距还原参数：b=e^m、a=e^c；斜率正负反映增长或衰减。</li>
+<li>若数据在半对数图上呈直线，则支持指数模型；否则考虑其他模型。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>半对数图是识别与拟合指数模型的利器。对 y=a·b^x 两边取自然对数得 ln y = ln a + x·ln b，这是关于 x 的直线。把数据点 (x, ln y) 画在普通坐标纸上（等价于画在半对数纸上），若近似共线就说明数据服从指数规律。直线斜率给出 ln b、截距给出 ln a，从而还原出 a 与 b。</p>
+<p>典型题型：由半对数图判断模型、由直线求 a 与 b、比较不同数据集的增长率。易错点：混淆半对数（仅纵轴取对数）与双对数（两轴都取对数）；取对数后忘记还原参数；把斜率直接当作增长因子 b（应为 b=e^斜率）。特别提醒，若用常用对数线性化，则 lg y = lg a + x·lg b，此时 b=10^斜率；两种底数都可，只要前后一致。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>ln y = ln a + x·ln b</code></div>
+<div>· <code>b = e^(斜率)；a = e^(截距)</code></div>
+<div>· <code>或用常用对数：lg y = lg a + x·lg b，b = 10^(斜率)</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 2 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>arithmetic sequence</b></td><td>等差数列</td><td>相邻项差为常数的数列；对应线性变化。</td></tr>
+<tr><td class="en"><b>geometric sequence</b></td><td>等比数列</td><td>相邻项比为常数的数列；对应指数变化。</td></tr>
+<tr><td class="en"><b>exponential function</b></td><td>指数函数</td><td>f(x)=a·b^x，b>0 且 b≠1；恒定百分比变化。</td></tr>
+<tr><td class="en"><b>base</b></td><td>底数</td><td>指数函数中的 b；b>1 增长，0 小于 b 小于 1 衰减。</td></tr>
+<tr><td class="en"><b>logarithm</b></td><td>对数</td><td>log_b x = y 当且仅当 b^y = x；指数函数的反函数。</td></tr>
+<tr><td class="en"><b>natural logarithm</b></td><td>自然对数</td><td>以 e 为底的对数 ln x；e≈2.71828。</td></tr>
+<tr><td class="en"><b>inverse function</b></td><td>反函数</td><td>互换输入与输出的函数；图像关于 y=x 对称。</td></tr>
+<tr><td class="en"><b>composition</b></td><td>复合函数</td><td>(f∘g)(x)=f(g(x))；一般不可交换次序。</td></tr>
+<tr><td class="en"><b>change of base</b></td><td>换底公式</td><td>log_b x = ln x / ln b；便于用计算器求值。</td></tr>
+<tr><td class="en"><b>half-life</b></td><td>半衰期</td><td>数量衰减到一半所需时间；指数衰减模型参数。</td></tr>
+<tr><td class="en"><b>semi-log plot</b></td><td>半对数图</td><td>纵轴取对数的坐标图；指数数据呈直线。</td></tr>
+<tr><td class="en"><b>growth factor</b></td><td>增长因子</td><td>指数模型中的 b=1+r；r 为增长率。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u3">
+<div class="unit-head"><span class="unit-tag">UNIT 3 · 30–35%</span>
+<h2>Trigonometric and Polar Functions<span class="cn">三角与极坐标函数</span></h2>
+<p class="unit-meta">建议课时 ~20 课时 · 官方选择题权重 30–35% · 共 15 个 Topic</p>
+<p class="unit-intro">本单元覆盖考试中占比最高的函数类型，从现实中的周期现象切入，用单位圆建立正弦、余弦与正切的定义与特殊值，进而研究正弦型函数的图像、变换与数据建模，再拓展到正切、反三角函数、余割／正割／余切与三角恒等式。最后进入极坐标：用 (r, θ) 表示平面点，绘制玫瑰线、心形线等极坐标曲线，并用 r 随 θ 的平均变化率描述其形状趋势。弧度制贯穿始终，计算器须置于弧度模式。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t3-3-1">3.1</a></td><td class="en">Periodic Phenomena</td><td>周期现象</td><td><code>3.1.A, 3.1.B</code></td></tr>
+<tr><td><a href="#t3-3-2">3.2</a></td><td class="en">Sine, Cosine, and Tangent</td><td>正弦、余弦与正切</td><td><code>3.2.A</code></td></tr>
+<tr><td><a href="#t3-3-3">3.3</a></td><td class="en">Sine and Cosine Function Values</td><td>正弦与余弦函数值</td><td><code>3.3.A</code></td></tr>
+<tr><td><a href="#t3-3-4">3.4</a></td><td class="en">Sine and Cosine Function Graphs</td><td>正弦与余弦函数图像</td><td><code>3.4.A</code></td></tr>
+<tr><td><a href="#t3-3-5">3.5</a></td><td class="en">Sinusoidal Functions</td><td>正弦型函数</td><td><code>3.5.A</code></td></tr>
+<tr><td><a href="#t3-3-6">3.6</a></td><td class="en">Sinusoidal Function Transformations</td><td>正弦型函数变换</td><td><code>3.6.A</code></td></tr>
+<tr><td><a href="#t3-3-7">3.7</a></td><td class="en">Sinusoidal Function Context and Data Modeling</td><td>正弦型函数情境与数据建模</td><td><code>3.7.A</code></td></tr>
+<tr><td><a href="#t3-3-8">3.8</a></td><td class="en">The Tangent Function</td><td>正切函数</td><td><code>3.8.A, 3.8.B, 3.8.C</code></td></tr>
+<tr><td><a href="#t3-3-9">3.9</a></td><td class="en">Inverse Trigonometric Functions</td><td>反三角函数</td><td><code>3.9.A</code></td></tr>
+<tr><td><a href="#t3-3-10">3.10</a></td><td class="en">Trigonometric Equations and Inequalities</td><td>三角方程与不等式</td><td><code>3.10.A</code></td></tr>
+<tr><td><a href="#t3-3-11">3.11</a></td><td class="en">The Secant, Cosecant, and Cotangent Functions</td><td>正割、余割与余切函数</td><td><code>3.11.A</code></td></tr>
+<tr><td><a href="#t3-3-12">3.12</a></td><td class="en">Equivalent Representations of Trigonometric Functions</td><td>三角函数的等价表示</td><td><code>3.12.A, 3.12.B, 3.12.C</code></td></tr>
+<tr><td><a href="#t3-3-13">3.13</a></td><td class="en">Trigonometry and Polar Coordinates</td><td>三角学与极坐标</td><td><code>3.13.A</code></td></tr>
+<tr><td><a href="#t3-3-14">3.14</a></td><td class="en">Polar Function Graphs</td><td>极坐标函数图像</td><td><code>3.14.A</code></td></tr>
+<tr><td><a href="#t3-3-15">3.15</a></td><td class="en">Rates of Change in Polar Functions</td><td>极坐标函数的变化率</td><td><code>3.15.A</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t3-3-1">
+<header><span class="tno">TOPIC 3.1</span><h3>Periodic Phenomena <span class="cn">/ 周期现象</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.1.A, 3.1.B</code> · EK <code>3.1.A.1–3.1.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解周期函数的定义、周期、振幅与中线，认识现实中的周期现象。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>周期函数满足存在正数 T 使 f(x+T)=f(x) 对定义域内所有 x 成立；最小正周期称为基本周期。</li>
+<li>周期现象广泛存在：昼夜温度、潮汐、钟摆、交流电；正弦型函数是刻画它们的数学模型。</li>
+<li>振幅是最大值与最小值差的一半，中线是最大值与最小值的平均值，周期是重复一次的水平长度。</li>
+<li>弧度制把角与实数对应，使三角函数成为定义在实数上的函数；整圆为 2π 弧度。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>周期性的本质是重复：函数值每隔固定间隔 T 就重复一次。研究周期函数时，只需搞清一个周期内的形态，便可推知整体。正弦与余弦是最基本的周期函数，基本周期为 2π；正切为 π。现实中的周期现象（如一年中的气温）可用正弦型函数 A sin(B(x−C))+D 描述，其中各参数分别对应振幅、周期、相位与中线。弧度制让角成为实数，使三角函数能像其他函数一样作图与分析。</p>
+<p>典型题型：判断函数周期性、求周期或振幅中线、由情境识别周期长度。易错点：把周期误认为频率（周期是完成一次循环的长度，频率是单位长度内的循环次数，互为倒数）；使用角度制而非弧度制导致参数 B 出错；忽略真实情境中的基线漂移（长期趋势叠加周期）。特别提醒，AP 考试计算器须置于弧度模式；题目中的 B 若由周期 T 求得，应为 B=2π/T。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>f(x+T) = f(x)（T>0 为周期）</code></div>
+<div>· <code>正弦、余弦基本周期 2π；正切基本周期 π</code></div>
+<div>· <code>振幅 = (max − min)/2；中线 = (max + min)/2</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-2">
+<header><span class="tno">TOPIC 3.2</span><h3>Sine, Cosine, and Tangent <span class="cn">/ 正弦、余弦与正切</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.2.A</code> · EK <code>3.2.A.1–3.2.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用单位圆定义正弦、余弦与正切，求特殊角的值并判断象限符号。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>单位圆（半径 1、圆心原点）上，角 θ 终边与圆交于点 (cos θ, sin θ)。</li>
+<li>tan θ = sin θ / cos θ，在 cos θ 为零处无定义（如 θ=π/2 + kπ）。</li>
+<li>特殊角 0、π/6、π/4、π/3、π/2 的正弦余弦值须熟记，可由 30-60-90 与 45-45-90 三角形推出。</li>
+<li>象限符号：正弦在一、二象限为正，余弦在一、四象限为正，正切在一、三象限为正。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>单位圆把三角函数与坐标绑定：从正 x 轴出发逆时针转 θ 角，终点坐标的横、纵坐标分别是 cos θ 与 sin θ。这样定义使三角函数成为实数到实数的函数，且自动具有 2π 周期性。特殊角值来自几何：cos 0=1、sin 0=0；θ=π/4 时坐标为 (√2/2, √2/2)；θ=π/6 为 (√3/2, 1/2)；θ=π/3 为 (1/2, √3/2)。正切是 sin/cos，在 cos 为零时趋于无穷，对应垂直渐近线。</p>
+<p>典型题型：求任意角的正弦余弦正切值、判断符号、由单位圆上的点确定角。易错点：角度制与弧度制混用；忽略象限符号（如 sin(5π/6)=1/2 而非负值）；把 tan θ 的分母零点搞错。特别提醒，计算器求三角值前确认弧度模式；对于非特殊角，可用计算器求值后再结合象限判断符号。掌握单位圆与特殊角，是后续图像与恒等式的基础。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>点 (cos θ, sin θ) 在单位圆上</code></div>
+<div>· <code>tan θ = sin θ / cos θ</code></div>
+<div>· <code>sin²θ + cos²θ = 1</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-3">
+<header><span class="tno">TOPIC 3.3</span><h3>Sine and Cosine Function Values <span class="cn">/ 正弦与余弦函数值</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.3.A</code> · EK <code>3.3.A.1–3.3.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用单位圆、参考角与周期性求任意角的正弦与余弦值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>参考角是终边与 x 轴夹成的锐角，可把任意角的三角值化到第一象限再按象限定符号。</li>
+<li>周期性：sin(θ+2πk)=sin θ、cos(θ+2πk)=cos θ，k 为整数。</li>
+<li>诱导公式：sin(−θ)=−sin θ、cos(−θ)=cos θ；sin(π−θ)=sin θ、cos(π−θ)=−cos θ。</li>
+<li>特殊角值与参考角结合，可求出任意象限的三角值而不依赖计算器。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>求任意角三角值的标准流程：①把角化为 [0, 2π) 内的同终边角（加减 2π 的整数倍）；②确定所在象限，从而定符号；③求参考角（终边与 x 轴的锐角夹角）；④取特殊角的绝对值并按符号加正负号。例如 7π/6 在第三象限，参考角 π/6，故 sin(7π/6)=−1/2、cos(7π/6)=−√3/2。这套方法把问题化归为熟记的几个特殊角。</p>
+<p>典型题型：求任意角的正弦余弦值、比较两个三角值的大小、由条件求其他三角值。易错点：参考角取错（应始终取与 x 轴的锐角，而非与 y 轴）；符号判断错误；周期化简时加减 2π 而非 π。特别提醒，诱导公式众多，建议以单位圆对称性理解而非死记：关于 x 轴对称改变正弦符号，关于 y 轴对称改变余弦符号，关于原点对称两者都变。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>sin(θ + 2πk) = sin θ；cos(θ + 2πk) = cos θ</code></div>
+<div>· <code>参考角：化到第一象限后按象限定符号</code></div>
+<div>· <code>sin(−θ) = −sin θ；cos(−θ) = cos θ</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-4">
+<header><span class="tno">TOPIC 3.4</span><h3>Sine and Cosine Function Graphs <span class="cn">/ 正弦与余弦函数图像</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.4.A</code> · EK <code>3.4.A.1–3.4.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>作出并分析 y=sin x 与 y=cos x 的图像，理解二者的相位关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>y=sin x 过原点 (0,0)，在 x=π/2 达最大 1，x=3π/2 达最小 −1，周期 2π。</li>
+<li>y=cos x 过 (0,1)，相当于 sin x 向左平移 π/2：cos x = sin(x+π/2)。</li>
+<li>两函数值域均为 [−1, 1]，振幅 1，中线 y=0；用五点法可快速作图。</li>
+<li>正弦是奇函数（关于原点对称），余弦是偶函数（关于 y 轴对称）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>作正弦曲线的五点法：在一个周期 [0, 2π] 内取 x=0、π/2、π、3π/2、2π，对应 y=0、1、0、−1、0，光滑连接即得一个完整波形，再向两边平移 2π 延拓。余弦曲线类似，取同样的五个 x 值得 y=1、0、−1、0、1。两图像形状相同，仅水平错开 π/2：余弦领先正弦 π/2。理解这一相位关系，对后续正弦型函数的相位参数很有帮助。</p>
+<p>典型题型：由图像求解析式、比较 sin 与 cos 图像、由函数值反推角。易错点：五点取错导致波形变形；忽略周期性只画一个周期；把 sin 与 cos 的起止点记混。特别提醒，正弦与余弦的图像可通过平移互相得到，这意味着它们本质上是同一类正弦型函数；在建模时选 sin 还是 cos 只是相位差，不影响模型本质。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>y = sin x：过 (0,0)，值域 [−1, 1]，周期 2π</code></div>
+<div>· <code>y = cos x = sin(x + π/2)</code></div>
+<div>· <code>五点：0, π/2, π, 3π/2, 2π</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-5">
+<header><span class="tno">TOPIC 3.5</span><h3>Sinusoidal Functions <span class="cn">/ 正弦型函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.5.A</code> · EK <code>3.5.A.1–3.5.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握正弦型函数 y=A sin(B(x−C))+D 的振幅、周期、相位与中线。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>正弦型函数通式 y=A sin(B(x−C))+D（或余弦形式），A 控制振幅 |A|，D 为中线。</li>
+<li>周期 T=2π/|B|；B 越大周期越短、振荡越快；C 为相位平移（水平位移）。</li>
+<li>最大值 D+|A|，最小值 D−|A|；值域 [D−|A|, D+|A|]。</li>
+<li>A 为负时图像关于中线反射（等价于相位改变 π）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>正弦型函数是正弦曲线的一般化，四个参数各有明确几何意义：A 决定波高，D 决定波的中心位置，B 决定横向疏密，C 决定波的左右位置。例如 y=3 sin(2(x−π/4))+1 的振幅为 3、周期为 π、相位右移 π/4、中线 y=1，值域 [−2, 4]。分析时建议先写标准形式，再逐项读出参数；若给的是 y=a sin(bx)+c 形式，需先提取 b 并注意括号内的 x−C 写法。</p>
+<p>典型题型：由解析式求振幅周期相位中线、由图像写解析式、比较两个正弦型函数。易错点：把周期算成 2π/B 而忽略绝对值；相位平移方向搞反（x−C 是右移 C）；A 为负时忘记反射。特别提醒，同一正弦型函数可用 sin 或 cos 表示，两者相差 π/2 的相位；题目若指定用 sin 形式，需要通过相位调整转换。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>y = A sin(B(x − C)) + D</code></div>
+<div>· <code>振幅 = |A|；周期 T = 2π/|B|；中线 y = D</code></div>
+<div>· <code>最大值 D + |A|；最小值 D − |A|</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-6">
+<header><span class="tno">TOPIC 3.6</span><h3>Sinusoidal Function Transformations <span class="cn">/ 正弦型函数变换</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.6.A</code> · EK <code>3.6.A.1–3.6.A.6</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用变换观点分析正弦型函数的振幅、周期、相位与垂直平移。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>正弦型函数是 1.12 函数变换在三角函数上的应用：纵向伸缩 |A|、水平压缩 1/|B|、水平平移 C、垂直平移 D。</li>
+<li>从图像读参数：中线 D=(max+min)/2，振幅 A=(max−min)/2，由相邻峰值间距得周期 T 进而求 B。</li>
+<li>相位 C 由峰值对应的 x 值确定；用余弦形式往往使峰值出现在 x=C 处，便于读取。</li>
+<li>区间上的增减可由图像或差商判断，不要求导数。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把 y=sin x 通过变换得到 y=A sin(B(x−C))+D：先竖直伸缩 |A| 倍，再水平压缩为 1/|B|，接着右移 C，最后上移 D。逆向由图像求式时，先找中线与振幅（从最大最小值），再由周期定 B，最后用某个特征点（如峰值或中线穿过点）定相位 C。选余弦形式作起点常更方便，因为 cos 在 x=0 处取最大值，峰值位置直接给出相位。</p>
+<p>典型题型：图像与解析式互化、描述变换过程、判断给定区间的增减与最值。易错点：相位方向搞反；从周期求 B 时忘记 2π/T；用 sin 形式却把峰值当零点处理。特别提醒，A 为负可转化为相位加 π（或改用 −A 与 C±π/B），结果等价；答题时保持一种约定即可，但要前后一致。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>y = A sin(B(x − C)) + D</code></div>
+<div>· <code>由 max/min 求：D = (max+min)/2，A = (max−min)/2</code></div>
+<div>· <code>由周期求：B = 2π/T</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-7">
+<header><span class="tno">TOPIC 3.7</span><h3>Sinusoidal Function Context and Data Modeling <span class="cn">/ 正弦型函数情境与数据建模</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.7.A</code> · EK <code>3.7.A.1–3.7.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>为周期数据建立正弦型模型，确定四个参数并解释其情境含义。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>周期数据（月气温、潮汐高度、昼夜长度等）可用正弦型函数建模。</li>
+<li>参数含义：中线 D 为平均水平，振幅 |A| 为波动幅度，周期 T 为重复时间，相位 C 由峰值时刻确定。</li>
+<li>建模步骤：画散点图确认周期性、求 max/min 定 A 与 D、由周期定 B、由峰值定 C、用回归精调。</li>
+<li>须说明模型假设（周期恒定、无长期趋势）与适用范围。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>以月平均气温建模为例：若最热月均温 30℃、最冷月 −10℃，则 D=(30−10)/2=10℃，A=(30−(−10))/2=20℃；周期 12 个月得 B=2π/12；若峰值在 7 月，则用余弦形式令 C=7，得 T(m)=20 cos[2π(m−7)/12]+10。再用全部数据做正弦回归精调参数。建模后应检查预测值与实际值的残差，并说明模型假设气候模式年际稳定。</p>
+<p>典型题型：由数据或情境建立正弦型模型、解释参数含义、用模型预测与评估。易错点：把月份索引搞错（1 月对应哪个 t 值要声明）；用 sin 形式时峰值位置需额外换算；忽略长期趋势导致外推失真。特别提醒，AP 考试允许用计算器做正弦回归（SinReg），但考生必须会手工从 max/min 与周期估计参数，并写清变量定义与模型假设，这是 FRQ 的常见得分点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>T(t) = A sin(B(t − C)) + D</code></div>
+<div>· <code>A = (max − min)/2，D = (max + min)/2</code></div>
+<div>· <code>B = 2π/周期，C 由峰值时刻确定</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-8">
+<header><span class="tno">TOPIC 3.8</span><h3>The Tangent Function <span class="cn">/ 正切函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.8.A, 3.8.B, 3.8.C</code> · EK <code>3.8.A.1–3.8.C.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>掌握正切函数的图像、周期、渐近线与单调性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>y=tan x = sin x / cos x，周期 π（而非 2π），是奇函数。</li>
+<li>在 cos x 为零处（x=π/2 + kπ）有垂直渐近线；在每个周期区间 (−π/2, π/2) 内严格递增。</li>
+<li>值域为全体实数；过原点，x=π/4 处 tan=1。</li>
+<li>正切图像不像正弦那样有界，随着接近渐近线趋于正负无穷。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>正切函数由正弦除以余弦得到，因此每当余弦为零（x=π/2 + kπ）便出现垂直渐近线；每当正弦为零（x=kπ）便有零点。由于 sin 与 cos 的周期均为 2π，但 tan(x+π)=tan x（因 sin、cos 同时变号，比值不变），故基本周期为 π。在 (−π/2, π/2) 内，tan 从负无穷单调增到正无穷，过 (0,0) 与 (π/4,1)，这是作图的基本区间，再以 π 为周期平移。</p>
+<p>典型题型：求 tan 的定义域与渐近线、作图像、解简单正切方程。易错点：把周期写成 2π；渐近线位置记错（应为 π/2+kπ 而非 kπ）；认为正切有最大值。特别提醒，正切在接近渐近线时无界增长，这与正弦、余弦的有界性形成鲜明对比；在建模中正切常用于描述角度与斜率的关系（坡比即倾角正切）。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>y = tan x = sin x / cos x</code></div>
+<div>· <code>周期 π；垂直渐近线 x = π/2 + kπ</code></div>
+<div>· <code>在每个 (−π/2 + kπ, π/2 + kπ) 内递增</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-9">
+<header><span class="tno">TOPIC 3.9</span><h3>Inverse Trigonometric Functions <span class="cn">/ 反三角函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.9.A</code> · EK <code>3.9.A.1–3.9.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解反正弦、反余弦、反正切的定义域与值域限制，求反三角函数值。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>三角函数不一一，需限制定义域才有反函数：arcsin 定义域 [−1,1]、值域 [−π/2, π/2]；arccos 定义域 [−1,1]、值域 [0, π]；arctan 定义域全体实数、值域 (−π/2, π/2)。</li>
+<li>arcsin(sin x)=x 仅当 x 在 arcsin 的值域内成立；否则需先化归。</li>
+<li>反三角函数图像是原函数限制段关于 y=x 的镜像。</li>
+<li>记号 arcsin 也写作 sin⁻¹，此处上标 −1 表示反函数而非倒数。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>为构造反函数，必须把原三角函数限制在单调区间：sin 限制到 [−π/2, π/2]（严格递增），cos 限制到 [0, π]（严格递减），tan 限制到 (−π/2, π/2]（严格递增）。在这些区间上函数一一，可逆。于是 arcsin x 返回 [−π/2, π/2] 中正弦为 x 的角，arccos x 返回 [0, π] 中余弦为 x 的角。例如 arcsin(1/2)=π/6，而 arccos(−1/2)=2π/3。</p>
+<p>典型题型：求反三角函数值、解含反三角函数的方程、判断复合式何时等于 x。易错点：忽略值域限制（arcsin(sin(5π/6)) 不等于 5π/6，因 5π/6 超出值域，应为 π/6）；把 sin⁻¹ 当成 1/sin；混淆 arcsin 与 arccos 的值域。特别提醒，处理 arcsin(sin x) 时先把 x 化归到 [−π/2, π/2] 内（利用周期与对称性），再应用恒等式，这是易错高频点。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>arcsin: [−1,1] → [−π/2, π/2]</code></div>
+<div>· <code>arccos: [−1,1] → [0, π]</code></div>
+<div>· <code>arctan: ℝ → (−π/2, π/2)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-10">
+<header><span class="tno">TOPIC 3.10</span><h3>Trigonometric Equations and Inequalities <span class="cn">/ 三角方程与不等式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.10.A</code> · EK <code>3.10.A.1–3.10.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>求三角方程在区间内的解与通解，解简单的三角不等式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>三角方程常有多个解；先求一个周期内的解，再用周期加上 2πk（正弦余弦）或 πk（正切）写成通解。</li>
+<li>sin x = a 的通解：x = arcsin a + 2πk 或 x = π − arcsin a + 2πk（|a|≤1）。</li>
+<li>可用换元（如令 u=sin x）把方程化为代数方程，再回代求角。</li>
+<li>解三角不等式宜用单位圆或图像，注意区间限制与周期性。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>解 sin x = a（|a|≤1）时，先用反正弦求出参考解 α=arcsin a（主值在 [−π/2, π/2]），则一个周期内解为 α 与 π−α（按象限调整到 [0, 2π)），再加 2πk 得通解。cos x = a 类似，解为 ±arccos a + 2πk。对 tan x = a，通解为 arctan a + πk。若方程含倍角（如 sin 2x = 1/2），先解出 2x 再除以 2，并注意周期相应变化。</p>
+<p>典型题型：求给定区间内的解、写通解、解三角不等式、含参数讨论。易错点：漏解（只写一个象限的解）；通解周期写错（正切应为 π 而非 2π）；换元后未检验 u 的范围（如 |sin x|≤1）。特别提醒，若题目限定 x 在某区间（如 [0, 2π]），必须逐一筛选落在区间内的解，不能只写通解。用单位圆数解的个数是最直观的检验方法。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>sin x = a：x = arcsin a + 2πk 或 x = π − arcsin a + 2πk</code></div>
+<div>· <code>cos x = a：x = ±arccos a + 2πk</code></div>
+<div>· <code>tan x = a：x = arctan a + πk</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-11">
+<header><span class="tno">TOPIC 3.11</span><h3>The Secant, Cosecant, and Cotangent Functions <span class="cn">/ 正割、余割与余切函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.11.A</code> · EK <code>3.11.A.1–3.11.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>定义正割、余割、余切函数，分析其图像、周期与渐近线。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>sec x = 1/cos x，csc x = 1/sin x，cot x = 1/tan x = cos x/sin x。</li>
+<li>sec 与 cos 同周期 2π，渐近线在 cos x 为零处；csc 与 sin 同周期 2π，渐近线在 sin x 为零处。</li>
+<li>cot 周期 π，渐近线在 sin x 为零处；sec、csc 的值域为 |y|≥1，cot 值域为全体实数。</li>
+<li>sec 图像在 cos 的峰值处取局部极值，形状为开口向外的 U 形分支。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>sec 与 csc 是余弦与正弦的倒数，因此在原函数为零处出现垂直渐近线：sec 在 x=π/2+kπ 处有渐近线，csc 在 x=kπ 处有渐近线。由于 |cos x|≤1，故 |sec x|≥1，图像分布在 y≥1 与 y≤−1 两个区域；csc 同理。cot 是 tan 的倒数，周期同为 π，在 sin x 为零（即 x=kπ）处有渐近线，在 cos x 为零处有零点。作这些图像时，可先画原函数，再取倒数得到形状。</p>
+<p>典型题型：求 sec、csc、cot 的定义域、值域、渐近线、作图像。易错点：把 sec 的渐近线写成 sin 的零点；误认为 sec、csc 有界（实际 |y|≥1）；cot 的周期写成 2π。特别提醒，这些函数是三角恒等式与后续微积分中常见的函数，掌握它们与原函数的关系（倒数）比死记图像更高效。在计算器上可用 1/cos、1/sin、1/tan 输入。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>sec x = 1/cos x；csc x = 1/sin x</code></div>
+<div>· <code>cot x = cos x/sin x</code></div>
+<div>· <code>|sec x| ≥ 1，|csc x| ≥ 1；cot 周期 π</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-12">
+<header><span class="tno">TOPIC 3.12</span><h3>Equivalent Representations of Trigonometric Functions <span class="cn">/ 三角函数的等价表示</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.12.A, 3.12.B, 3.12.C</code> · EK <code>3.12.A.1–3.12.C.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用三角恒等式把三角表达式化为等价形式并验证恒等式。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>勾股恒等式：sin²θ + cos²θ = 1；由此得 1+tan²θ=sec²θ、1+cot²θ=csc²θ。</li>
+<li>和差与二倍角：sin(A±B)、cos(A±B)、sin 2θ=2sinθcosθ、cos 2θ=cos²θ−sin²θ。</li>
+<li>等价表示可用于化简、解方程与建模，如 asin x + bcos x 可化为单一正弦型 R sin(x+φ)。</li>
+<li>验证恒等式时从较复杂一边出发，逐步化为另一边。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>三角恒等式的核心是 sin²θ+cos²θ=1，两边除以 cos²θ 或 sin²θ 即得含 tan、sec 或 cot、csc 的变体。和差公式展开角度的组合，二倍角公式是和差的特例。一个非常有用的技巧是：任意线性组合 a sin x + b cos x 可写成 R sin(x+φ)，其中 R=√(a²+b²)、tan φ=b/a。这把两个同频三角项合并为一个正弦型，便于求振幅与相位。</p>
+<p>典型题型：化简三角式、验证恒等式、把组合式化为单一正弦型、解三角方程。易错点：sin(A+B) 展开符号记错；cos 2θ 的三种形式混用；忽略恒等式的定义域（含 tan、sec 时需排除相应点）。特别提醒，验证恒等式建议只从一边推导，不要两边同时变形再汇合；用数值代入（如 θ=π/6）检验中间步骤是发现符号错误的好习惯。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>sin²θ + cos²θ = 1</code></div>
+<div>· <code>sin 2θ = 2 sinθ cosθ；cos 2θ = cos²θ − sin²θ</code></div>
+<div>· <code>a sin x + b cos x = R sin(x + φ)，R = √(a²+b²)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-13">
+<header><span class="tno">TOPIC 3.13</span><h3>Trigonometry and Polar Coordinates <span class="cn">/ 三角学与极坐标</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.13.A</code> · EK <code>3.13.A.1–3.13.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>在直角坐标与极坐标之间转换，理解极坐标表示的不唯一性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>极坐标用 (r, θ) 表示点：r 是到原点的距离，θ 是从极轴（正 x 轴）逆时针转的角。</li>
+<li>转换公式：x = r cos θ，y = r sin θ；r² = x²+y²，tan θ = y/x。</li>
+<li>极坐标表示不唯一：(r, θ)、(r, θ+2πk)、(−r, θ+π) 表示同一点。</li>
+<li>r 可为负：负半径表示沿相反方向延伸；原点处 r 为零、角度任意。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>极坐标以距离加方向定位点，与直角坐标的横向加纵向不同。由 (r, θ) 求直角坐标用 x=r cos θ、y=r sin θ；反求时 r=√(x²+y²)，θ 由象限与 tan θ=y/x 确定。极坐标表示不唯一：角度加 2π 不变，取负半径并把角加 π 也指向同一点。这种灵活性在画极坐标曲线时既是便利也是易错源。</p>
+<p>典型题型：极坐标与直角坐标互化、判断两点是否相同、求点的多种极坐标表示。易错点：求 θ 时只用 arctan(y/x) 而忽略象限（应结合 x、y 符号）；忘记 r 可为负；认为同一点只有一种表示。特别提醒，把直角坐标方程化为极坐标方程时，代入 x=r cos θ、y=r sin θ 后常可用三角恒等式化简；例如 x²+y²=25 化为 r=5。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>x = r cos θ，y = r sin θ</code></div>
+<div>· <code>r² = x² + y²；tan θ = y/x</code></div>
+<div>· <code>(r, θ) = (r, θ+2πk) = (−r, θ+π)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-14">
+<header><span class="tno">TOPIC 3.14</span><h3>Polar Function Graphs <span class="cn">/ 极坐标函数图像</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.14.A</code> · EK <code>3.14.A.1–3.14.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>作出并分析极坐标曲线 r=f(θ)，识别圆、玫瑰线与心形线。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>极坐标曲线由 r=f(θ) 定义：对每个 θ 计算 r，再按 (r cos θ, r sin θ) 描点。</li>
+<li>常见曲线：圆 r=a cos θ 或 r=a sin θ；玫瑰线 r=a cos(nθ)（n 奇有 n 瓣，n 偶有 2n 瓣）；心形线 r=a(1+cos θ)。</li>
+<li>对称性：关于极轴、垂直轴或原点的对称可通过代入 −θ、π−θ、−r 检验。</li>
+<li>描点作图须注意 r 为负时点落在反向延长线上。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>画极坐标曲线的基本方法是列表、描点、连线：选一系列 θ 值（常取特殊角），算出 r=f(θ)，再换算为直角坐标描点。由于 θ 与 r 的关系可能复杂，曲线形状往往出人意料。玫瑰线 r=a cos(nθ) 的花瓣数由 n 决定：n 为奇数时 n 瓣，n 为偶数时 2n 瓣；心形线 r=a(1+cos θ) 关于极轴对称，在 θ=π 处 r 为零形成尖点。识别对称性可减少描点工作量。</p>
+<p>典型题型：由方程画草图、判断对称性、求曲线与极轴的交点或 r 的极值。易错点：忽略 r 为负时点的位置（会导致多画或少画瓣）；对称性检验代入错误；玫瑰线花瓣数记错。特别提醒，极坐标曲线可能自交或重复描绘，同一曲线有多种方程表示；作图时建议先找 r 为零的角（尖点或过原点）与 |r| 的最大值（最远点），以勾勒整体轮廓。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>圆：r = a cos θ 或 r = a sin θ</code></div>
+<div>· <code>玫瑰线：r = a cos(nθ)</code></div>
+<div>· <code>心形线：r = a(1 + cos θ)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t3-3-15">
+<header><span class="tno">TOPIC 3.15</span><h3>Rates of Change in Polar Functions <span class="cn">/ 极坐标函数的变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>3.15.A</code> · EK <code>3.15.A.1–3.15.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用 r 随 θ 的平均变化率分析极坐标曲线的形状趋势与增减。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>对极坐标曲线 r=f(θ)，可用差商 Δr/Δθ 描述 r 随 θ 的平均变化率（不要求导数）。</li>
+<li>r 随 θ 增大而增大的区间对应点远离原点，r 减小区间对应点靠近原点。</li>
+<li>r 为零处对应曲线过原点或形成尖点；|r| 的局部最大对应离原点最远的点。</li>
+<li>把极坐标曲线看作参数曲线 (r(θ)cos θ, r(θ)sin θ)，可用参数形式的差商分析走势。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>极坐标曲线的变化率可从两个角度看：一是 r 随 θ 的变化率 Δr/Δθ，它告诉我们半径增长快慢；二是曲线上点的位置随 θ 的移动。当 r 随 θ 增大而增大，点螺旋式远离原点；当 r 减小，点向原点收拢。例如心形线 r=a(1+cos θ) 在 θ 从 0 增至 π 时 r 从 2a 减到零，曲线从最远点收拢到原点的尖点。用差商近似这种趋势，正是为微积分中的导数铺垫。</p>
+<p>典型题型：判断 r 的增减区间、求 r 为零或 |r| 最大的位置、由变化率草绘曲线。易错点：把 r 的增减与曲线在平面上的上升下降混淆（极坐标中没有简单的 y 随 x 单调概念）；忽略 r 为负时方向反转；把 Δr/Δθ 当作曲线斜率（它不是 dy/dx）。特别提醒，本课程只用平均变化率作定性分析，不要求 dr/dθ 的严格导数；但理解变化率决定形状的思想，将为大学微积分中的极坐标导数与面积公式打下直觉基础。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>平均变化率 = Δr/Δθ</code></div>
+<div>· <code>参数形式：x = r(θ)cos θ，y = r(θ)sin θ</code></div>
+<div>· <code>r = 0 对应过原点或尖点</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 3 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>radian</b></td><td>弧度</td><td>以半径为单位度量角的单位；整圆为 2π 弧度。</td></tr>
+<tr><td class="en"><b>unit circle</b></td><td>单位圆</td><td>半径为 1、圆心在原点的圆；正弦余弦值由此定义。</td></tr>
+<tr><td class="en"><b>periodic function</b></td><td>周期函数</td><td>存在 T 使 f(x+T)=f(x)；T 为周期。</td></tr>
+<tr><td class="en"><b>sinusoidal function</b></td><td>正弦型函数</td><td>y=A sin(B(x−C))+D，含振幅、周期、相位与中线。</td></tr>
+<tr><td class="en"><b>amplitude</b></td><td>振幅</td><td>正弦型函数中偏离中线的最大距离 |A|。</td></tr>
+<tr><td class="en"><b>period</b></td><td>周期</td><td>函数图像重复的最小水平长度，正弦型为 2π/|B|。</td></tr>
+<tr><td class="en"><b>phase shift</b></td><td>相位平移</td><td>正弦型函数中的水平位移 C。</td></tr>
+<tr><td class="en"><b>tangent</b></td><td>正切函数</td><td>tan x = sin x/cos x；周期 π，有垂直渐近线。</td></tr>
+<tr><td class="en"><b>inverse trigonometric function</b></td><td>反三角函数</td><td>arcsin、arccos、arctan；通过限制原函数值域得到。</td></tr>
+<tr><td class="en"><b>trigonometric identity</b></td><td>三角恒等式</td><td>如 sin²θ+cos²θ=1，用于等价变形。</td></tr>
+<tr><td class="en"><b>polar coordinates</b></td><td>极坐标</td><td>用 (r, θ) 表示平面点；x=r cosθ，y=r sinθ。</td></tr>
+<tr><td class="en"><b>polar curve</b></td><td>极坐标曲线</td><td>由 r=f(θ) 描出的曲线，如玫瑰线、心形线。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="unit" id="u4">
+<div class="unit-head"><span class="unit-tag">UNIT 4 · 不考（Not assessed）</span>
+<h2>Functions Involving Parameters, Vectors, and Matrices<span class="cn">含参数、向量与矩阵的函数</span></h2>
+<p class="unit-meta">建议课时 ~12 课时 · 官方选择题权重 不考（Not assessed） · 共 14 个 Topic</p>
+<p class="unit-intro">本单元是课程中唯一不纳入 AP 考试的部分，由学校与教师按本地要求决定是否讲授，但作为预备微积分的完整收束，它把「函数」的概念推广到更广阔的对象：参数方程用第三个变量 t 描述平面运动，向量值函数把分量整合为向量，隐函数与圆锥曲线刻画不能写成单一显式关系的对象，矩阵则作为平面到平面的线性变换函数。本单元大量使用差商刻画参数与极坐标的变化率，仍不涉及导数的严格定义，却把「函数—变化—建模」的思想推向多元与结构化。</p></div>
+<div class="unit-body">
+<details class="glance" open><summary>本单元 Topic 总览 / Topics at a Glance（点击折叠）</summary>
+<div class="tbl-scroll"><table><thead><tr><th>编号</th><th>官方英文标题</th><th>中文标题</th><th>官方 LO / EK</th></tr></thead><tbody>
+<tr><td><a href="#t4-4-1">4.1</a></td><td class="en">Parametric Functions</td><td>参数函数</td><td><code>4.1.A</code></td></tr>
+<tr><td><a href="#t4-4-2">4.2</a></td><td class="en">Parametric Functions Modeling Planar Motion</td><td>参数函数建模平面运动</td><td><code>4.2.A</code></td></tr>
+<tr><td><a href="#t4-4-3">4.3</a></td><td class="en">Parametric Functions and Rates of Change</td><td>参数函数与变化率</td><td><code>4.3.A</code></td></tr>
+<tr><td><a href="#t4-4-4">4.4</a></td><td class="en">Parametrically Defined Circles and Lines</td><td>参数定义的圆与直线</td><td><code>4.4.A</code></td></tr>
+<tr><td><a href="#t4-4-5">4.5</a></td><td class="en">Implicitly Defined Functions</td><td>隐函数</td><td><code>4.5.A, 4.5.B</code></td></tr>
+<tr><td><a href="#t4-4-6">4.6</a></td><td class="en">Conic Sections</td><td>圆锥曲线</td><td><code>4.6.A</code></td></tr>
+<tr><td><a href="#t4-4-7">4.7</a></td><td class="en">Parametrization of Implicitly Defined Functions</td><td>隐函数的参数化</td><td><code>4.7.A, 4.7.B</code></td></tr>
+<tr><td><a href="#t4-4-8">4.8</a></td><td class="en">Vectors</td><td>向量</td><td><code>4.8.A, 4.8.B, 4.8.C, 4.8.D</code></td></tr>
+<tr><td><a href="#t4-4-9">4.9</a></td><td class="en">Vector-Valued Functions</td><td>向量值函数</td><td><code>4.9.A</code></td></tr>
+<tr><td><a href="#t4-4-10">4.10</a></td><td class="en">Matrices</td><td>矩阵</td><td><code>4.10.A</code></td></tr>
+<tr><td><a href="#t4-4-11">4.11</a></td><td class="en">The Inverse and Determinant of a Matrix</td><td>矩阵的逆与行列式</td><td><code>4.11.A, 4.11.B</code></td></tr>
+<tr><td><a href="#t4-4-12">4.12</a></td><td class="en">Linear Transformations and Matrices</td><td>线性变换与矩阵</td><td><code>4.12.A</code></td></tr>
+<tr><td><a href="#t4-4-13">4.13</a></td><td class="en">Matrices as Functions</td><td>作为函数的矩阵</td><td><code>4.13.A, 4.13.B, 4.13.C</code></td></tr>
+<tr><td><a href="#t4-4-14">4.14</a></td><td class="en">Matrices Modeling Contexts</td><td>矩阵建模情境</td><td><code>4.14.A, 4.14.B</code></td></tr>
+</tbody></table></div></details>
+<article class="topic" id="t4-4-1">
+<header><span class="tno">TOPIC 4.1</span><h3>Parametric Functions <span class="cn">/ 参数函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.1.A</code> · EK <code>4.1.A.1–4.1.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用参数方程 x=f(t)、y=g(t) 描述平面曲线，消去参数并判断描画方向。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>参数方程用第三个变量 t 分别定义 x=f(t)、y=g(t)，点 (x(t), y(t)) 随 t 变化描出轨迹。</li>
+<li>t 称为参数，不一定是时间；同一曲线可用不同参数方程表示。</li>
+<li>消去参数可得直角坐标方程，但可能丢失方向或定义域信息。</li>
+<li>参数方程能描述不能用单一函数 y=f(x) 表示的曲线（如圆、自交曲线）。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>参数方程把平面上的点写成 (x(t), y(t))，t 在某个区间内变化。与显式函数 y=f(x) 相比，参数形式更灵活：它能表示圆（x=cos t, y=sin t）、摆线等无法写成单一 y=f(x) 的曲线，还能记录描画的方向与快慢。例如 x=t、y=t² 消去 t 得 y=x²，但参数形式额外给出了从左向右描画的信息。作图时取一系列 t 值，算出对应点并连线，用箭头标明 t 增大的方向。</p>
+<p>典型题型：由参数方程描点作图、消去参数求直角坐标方程、判断方向、比较不同参数方程。易错点：消参时引入额外分支（如 x=t²、y=t 得 x=y²，但 x≥0 自动满足）；忽略参数范围导致曲线只画了一部分；把 t 误认为恒等于时间。特别提醒，消参后要检查定义域与值域是否与原参数范围一致，必要时附加限制条件，否则会多画曲线。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>x = f(t)，y = g(t)，t ∈ [a, b]</code></div>
+<div>· <code>点 (x(t), y(t)) 随 t 变化描出轨迹</code></div>
+<div>· <code>消参：由 x = f(t) 解出 t 代入 y = g(t)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-2">
+<header><span class="tno">TOPIC 4.2</span><h3>Parametric Functions Modeling Planar Motion <span class="cn">/ 参数函数建模平面运动</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.2.A</code> · EK <code>4.2.A.1–4.2.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用参数方程建模平面运动，解释位置、路径与参数 t 的关系。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>平面运动可用位置向量 (x(t), y(t)) 描述，t 通常表示时间。</li>
+<li>路径是点 (x(t), y(t)) 在平面上的轨迹；消去 t 得路径方程，但丢失时间信息。</li>
+<li>参数方程能描述曲线路径上的往返、停顿与自交，这是显式函数无法表达的。</li>
+<li>两个质点路径相同但参数化不同，则运动方式不同。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>用参数方程建模运动的核心是把水平与竖直位置都写成时间的函数：x(t)、y(t)。例如抛体运动（无阻力）x=v₀cosθ·t、y=y₀+v₀sinθ·t−(1/2)gt²，消去 t 得抛物线路径，但参数形式还告诉我们任意时刻的位置。两个物体若沿同一路径但速度不同，可用不同参数化描述：如 (cos t, sin t) 与 (cos 2t, sin 2t) 都描出单位圆，后者速度快一倍。</p>
+<p>典型题型：由运动情境写参数方程、比较不同参数化的运动、求某时刻位置或某位置的时刻。易错点：把路径方程当作运动全程（忽略往返与方向）；混淆「何时到达某点」与「路径经过某点」；忽略时间范围限制。特别提醒，AP 考试中不要求对参数方程求导（导数非严格定义），但要求用差商或表格分析位置随 t 的变化，这是为微积分中的速度向量铺垫。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>位置：(x(t), y(t))，t 为时间</code></div>
+<div>· <code>抛体：x = v₀cosθ·t，y = y₀ + v₀sinθ·t − ½gt²</code></div>
+<div>· <code>同路径不同参数化：(cos t, sin t) 与 (cos 2t, sin 2t)</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-3">
+<header><span class="tno">TOPIC 4.3</span><h3>Parametric Functions and Rates of Change <span class="cn">/ 参数函数与变化率</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.3.A</code> · EK <code>4.3.A.1–4.3.A.4</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用差商之比分析参数曲线的变化率与切线斜率趋势。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>参数曲线的 y 关于 x 的变化率可用 (Δy/Δt)/(Δx/Δt) 近似（不要求导数 dy/dx）。</li>
+<li>当 Δx/Δt 为零（x 不随 t 变化）时斜率无定义，对应竖直切线。</li>
+<li>Δy/Δt 与 Δx/Δt 的符号组合决定曲线的增减方向。</li>
+<li>这种差商之比的思想为微积分中的参数方程导数铺垫。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>对参数曲线，若想知道 y 随 x 的变化快慢，可比较在小区间 Δt 内 y 与 x 各自的改变量：斜率近似为 (Δy/Δt)/(Δx/Δt)。例如 x=t²、y=t³ 在 t=1 附近，Δx/Δt 约为 2t=2、Δy/Δt 约为 3t²=3，故斜率约 3/2。当 x 不随 t 变化（Δx/Δt 为零）而 y 变化时，曲线出现竖直切线，斜率无定义。用差商表格可定性判断曲线在各段的陡峭与方向。</p>
+<p>典型题型：由参数方程估算某点附近的斜率、判断竖直或水平切线、分析增减。易错点：把 dy/dx 误解为 dy/dt 与 dx/dt 的差而非比；在 Δx/Δt 为零时强行计算；忽略参数范围。特别提醒，本课程不要求严格的导数定义，所有变化率都用小区间上的差商近似；但「斜率是 y 与 x 各自对 t 变化率之比」这一结论，正是大学微积分中参数导数公式的直观版本。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>斜率 ≈ (Δy/Δt) / (Δx/Δt)</code></div>
+<div>· <code>Δx/Δt = 0 时斜率无定义（竖直切线）</code></div>
+<div>· <code>Δy/Δt = 0 时斜率为零（水平切线）</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-4">
+<header><span class="tno">TOPIC 4.4</span><h3>Parametrically Defined Circles and Lines <span class="cn">/ 参数定义的圆与直线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.4.A</code> · EK <code>4.4.A.1–4.4.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>写出圆与直线的参数方程，理解参数对方向与位置的编码。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>圆心 (h,k)、半径 r 的参数方程：x = h + r cos t，y = k + r sin t，t ∈ [0, 2π)。</li>
+<li>过 (x₀,y₀)、方向向量 (a,b) 的直线参数方程：x = x₀ + a t，y = y₀ + b t，t ∈ ℝ。</li>
+<li>改变 t 的系数正负可反转描画方向；改变起始相位可改变起点。</li>
+<li>参数方程能自然表达线段（限制 t 区间）与射线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>圆的参数方程来自单位圆 (cos t, sin t) 的平移与伸缩：x=h+r cos t、y=k+r sin t。当 t 从 0 增到 2π，点逆时针绕圆一周。若把 t 换成 −t，则变为顺时针；若用 x=h+r cos(2t)、y=k+r sin(2t)，则绕行速度加倍。直线参数方程 x=x₀+at、y=y₀+bt 中，(a,b) 是方向向量，t 控制沿直线移动；限制 t 的范围即得线段或射线。</p>
+<p>典型题型：由圆心半径写参数方程、由参数方程识别圆或直线、判断方向与起点、参数化线段。易错点：把圆的参数方程半径写错（漏乘 r）；直线参数方程的方向向量与点的位置混淆；忽略 t 范围导致画出整条直线而非线段。特别提醒，同一圆可有无穷多种参数化（相位不同、方向不同、速度不同），答题时只需给出一种正确的即可；但题目要求「从某点出发逆时针」时，必须正确设置起点相位。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>圆：x = h + r cos t，y = k + r sin t</code></div>
+<div>· <code>直线：x = x₀ + a t，y = y₀ + b t</code></div>
+<div>· <code>方向向量 (a,b) 控制直线走向</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-5">
+<header><span class="tno">TOPIC 4.5</span><h3>Implicitly Defined Functions <span class="cn">/ 隐函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.5.A, 4.5.B</code> · EK <code>4.5.A.1–4.5.B.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解隐函数 F(x,y)=0 的概念，判断能否显式解出 y 并分析其图像。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>隐函数由方程 F(x,y)=0 定义，y 未显式写成 x 的函数，如 x²+y²=25。</li>
+<li>一个隐式方程可能定义多个函数分支（如圆的上下半圆），需限制范围才是函数。</li>
+<li>隐函数求导可用差商或代数方法（不要求严格导数）：对 F(x,y)=0 两边关于 x 求导，解出 dy/dx。</li>
+<li>常见隐函数包括圆、椭圆、双曲线与笛卡尔叶形线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>隐函数由 F(x,y)=0 给出，不直接解出 y。例如 x²+y²=25 定义圆，解出 y=±√(25−x²) 得上、下两个函数分支。判断隐式方程是否定义 y 关于 x 的函数，可用竖直线检验：若每条竖直线与曲线至多交一次，则是函数；否则只需限制到某个分支。隐函数求导的思想是对方程两边同时关于 x 求导（把 y 视为 x 的函数），再解出 dy/dx；本课程只用差商或代数变形，不要求严格导数。</p>
+<p>典型题型：判断隐式关系是否定义函数、求显式分支、用差商分析斜率、求切线。易错点：忘记圆等方程定义的是两个分支；求导时漏掉 y 对 x 的导数因子；把隐函数与参数函数混淆。特别提醒，有些隐式方程（如 x³+y³=6xy，笛卡尔叶形线）无法显式解出 y，但仍是合法的曲线；分析时可借助图像或数值方法。隐函数是圆锥曲线的自然表示，为 4.6、4.7 铺垫。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>F(x, y) = 0（隐式关系）</code></div>
+<div>· <code>圆：x² + y² = r² ⟹ y = ±√(r² − x²)</code></div>
+<div>· <code>隐函数求导：对两边关于 x 求导后解出 dy/dx</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-6">
+<header><span class="tno">TOPIC 4.6</span><h3>Conic Sections <span class="cn">/ 圆锥曲线</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.6.A</code> · EK <code>4.6.A.1–4.6.A.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>识别圆、椭圆、抛物线与双曲线的标准方程与几何特征。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>圆锥曲线是平面截圆锥所得曲线，包括圆、椭圆、抛物线、双曲线（含退化情形）。</li>
+<li>标准方程：圆 (x−h)²+(y−k)²=r²；椭圆 (x−h)²/a²+(y−k)²/b²=1；双曲线 x²/a²−y²/b²=1；抛物线 y²=4px。</li>
+<li>焦点—准线定义：到焦点距离与到准线距离之比为常数 e（离心率）；e 小于 1 椭圆、e=1 抛物线、e>1 双曲线。</li>
+<li>二次型 Ax²+Bxy+Cy²+Dx+Ey+F=0 的判别式 B²−4AC 判定类型：小于零为椭圆含圆、等于零为抛物线、大于零为双曲线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>圆锥曲线可用统一定义描述：平面内到定点（焦点）距离与到定直线（准线）距离之比为常数 e 的点的轨迹。e 小于 1 为椭圆（圆是 e=0 的特例），e 等于 1 为抛物线，e 大于 1 为双曲线。标准方程通过配方得到：如 x²+y²−4x+6y−3=0 配方为 (x−2)²+(y+3)²=16，是以 (2,−3) 为圆心、半径 4 的圆。判别式 B²−4AC 可快速判定一般二次方程的类型。</p>
+<p>典型题型：由一般方程识别圆锥曲线并化为标准式、求中心顶点焦点、由几何条件求方程。易错点：配方时漏项或符号错误；把椭圆长轴方向判断错误（看 a、b 谁大）；判别式记错（应为 B²−4AC）。特别提醒，AP Precalculus 的 Unit 4 不考，但圆锥曲线是大学预备微积分的重要内容；掌握配方法把一般式化为标准式，是分析图像特征的关键。抛物线的焦点 (p,0)、准线 x=−p 关系也要熟悉。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>圆：(x−h)² + (y−k)² = r²</code></div>
+<div>· <code>椭圆：(x−h)²/a² + (y−k)²/b² = 1；双曲线：x²/a² − y²/b² = 1</code></div>
+<div>· <code>判别式 B² − 4AC 判定圆锥曲线类型</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-7">
+<header><span class="tno">TOPIC 4.7</span><h3>Parametrization of Implicitly Defined Functions <span class="cn">/ 隐函数的参数化</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.7.A, 4.7.B</code> · EK <code>4.7.A.1–4.7.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>为隐函数与圆锥曲线选择合适的参数化，并验证参数方程的正确性。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>参数化是用参数 t 表示曲线上点 (x(t), y(t)) 的过程；同一曲线可有多种参数化。</li>
+<li>圆的标准参数化：x = h + r cos t、y = k + r sin t；椭圆：x = h + a cos t、y = k + b sin t。</li>
+<li>把参数方程代入原隐式方程若恒成立，则参数化正确。</li>
+<li>双曲线可用 x = a sec t、y = b tan t 或有理参数化；抛物线可用 x = at²、y = 2at。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>参数化是用变量 t 遍历曲线上所有点。圆的 (h+r cos t, k+r sin t) 利用三角恒等式 cos²t+sin²t=1 保证点恒在圆上；椭圆只需把两个方向的半径换成 a、b。把参数式代回隐式方程检验：如 (a cos t)²/a²+(b sin t)²/b²=cos²t+sin²t=1，恒成立，故参数化正确。抛物线 y²=4px 可取 x=pt²、y=2pt，代入验证 (2pt)²=4p(pt²) 成立。</p>
+<p>典型题型：为给定隐式曲线写出参数化、验证参数化、选择覆盖整条曲线的参数范围。易错点：参数范围不足导致只描出曲线一部分（如椭圆用 t 在 0 到 π 只得上半）；参数化未覆盖所有点（如双曲线的 sec/tan 参数化需分段）；代入验证时符号出错。参数化不唯一，选择标准是简单且覆盖完整；对双曲线 x=a sec t、y=b tan t，t 的范围要避开使 sec 无定义的点，并注意它只覆盖右支，左支需另加负号。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>椭圆：x = h + a cos t，y = k + b sin t</code></div>
+<div>· <code>抛物线 y² = 4px：x = pt²，y = 2pt</code></div>
+<div>· <code>验证：把参数式代入 F(x,y)=0 应恒成立</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-8">
+<header><span class="tno">TOPIC 4.8</span><h3>Vectors <span class="cn">/ 向量</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.8.A, 4.8.B, 4.8.C, 4.8.D</code> · EK <code>4.8.A.1–4.8.D.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解向量的分量表示、模、方向、加减与数乘运算。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>向量有大小与方向，可用分量 ⟨a, b⟩ 或箭头表示；位置向量从原点指向点 (a,b)。</li>
+<li>模（长度）|v| = √(a²+b²)；方向由与正 x 轴夹角 θ 确定，tan θ = b/a。</li>
+<li>向量加减按分量进行：⟨a,b⟩+⟨c,d⟩=⟨a+c, b+d⟩；数乘 k⟨a,b⟩=⟨ka, kb⟩。</li>
+<li>单位向量 v/|v| 长度为 1、仅指示方向；向量相等当且仅当对应分量相等。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>向量是既有大小又有方向的量，与只有大小的标量相对。把向量起点放在原点，终点坐标 (a,b) 即为分量 ⟨a,b⟩；其长度由勾股定理 |v|=√(a²+b²) 给出，方向由 tan θ=b/a 结合象限确定。向量加减遵循平行四边形或分量法则：对应分量相加减。数乘 k v 把长度变为 |k| 倍，k 为负时方向反转。单位向量 v/|v| 在只关心方向时非常有用。</p>
+<p>典型题型：向量的分量与几何表示互化、求模与方向、进行加减与数乘、判断平行与相等。易错点：把向量 ⟨a,b⟩ 与点 (a,b) 混为一谈（向量可平移，点固定）；求方向时忽略象限；认为向量有固定位置。特别提醒，两个向量相等只需分量相同，与起点无关；平行向量互为数乘。向量是向量值函数与矩阵变换的基础，掌握分量运算至关重要。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>v = ⟨a, b⟩；|v| = √(a² + b²)</code></div>
+<div>· <code>u + v = ⟨a+c, b+d⟩；k·v = ⟨ka, kb⟩</code></div>
+<div>· <code>单位向量：v̂ = v / |v|</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-9">
+<header><span class="tno">TOPIC 4.9</span><h3>Vector-Valued Functions <span class="cn">/ 向量值函数</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.9.A</code> · EK <code>4.9.A.1–4.9.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用向量值函数描述位置随参数的变化，并与参数方程相互转换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>向量值函数 r(t)=⟨x(t), y(t)⟩ 把参数 t 映射到向量；分量即参数方程 x(t)、y(t)。</li>
+<li>r(t) 可表示质点在时刻 t 的位置向量；路径由终点轨迹给出。</li>
+<li>速度向量可用差商 [r(t+h)−r(t)]/h 近似（不要求严格导数）。</li>
+<li>向量值函数是参数方程的向量写法，二者描述同一平面曲线。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>向量值函数 r(t)=⟨x(t), y(t)⟩ 把每个 t 对应到一个向量，其终点恰好是参数曲线上的点 (x(t), y(t))。因此向量值函数与参数方程是同一对象的两种写法。把 r(t) 看作位置向量，就能自然引入速度的概念：在小区间 h 内，位置变化 [r(t+h)−r(t)]/h 近似为速度向量，其分量分别是 x、y 各自的变化率。本课程只用差商近似，不要求导数。</p>
+<p>典型题型：在参数方程与向量值函数间转换、求某时刻位置向量、用差商估算速度、分析运动方向。易错点：把 r(t) 当作定点而非随 t 变化的向量；求速度差商时分量运算出错；忽略参数范围。特别提醒，向量值函数把位置、速度、加速度统一为向量语言，是大学多元微积分的入门；理解向量函数的差商仍是向量、按分量计算这一原则，就能顺利过渡到后续的导数学习。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>r(t) = ⟨x(t), y(t)⟩</code></div>
+<div>· <code>速度向量 ≈ [r(t+h) − r(t)] / h</code></div>
+<div>· <code>分量：v(t) = ⟨Δx/Δt, Δy/Δt⟩</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-10">
+<header><span class="tno">TOPIC 4.10</span><h3>Matrices <span class="cn">/ 矩阵</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.10.A</code> · EK <code>4.10.A.1–4.10.A.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>理解矩阵的表示、维度与基本运算（加法、数乘、矩阵乘向量）。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>矩阵是按行、列排列的数的矩形阵列；m×n 矩阵有 m 行 n 列。</li>
+<li>同维度矩阵可相加（对应元素相加）；矩阵可数乘（每个元素乘常数）。</li>
+<li>2×2 矩阵乘向量：[[a,b],[c,d]]·⟨x,y⟩ = ⟨ax+by, cx+dy⟩。</li>
+<li>矩阵可表示线性变换、数据与方程组，是函数的推广。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>矩阵是组织数字与表达线性关系的工具。m×n 矩阵有 m 行 n 列，元素 aᵢⱼ 位于第 i 行第 j 列。矩阵加法要求维度相同、对应元素相加；数乘把每个元素乘以常数。最重要的是矩阵与向量的乘法：2×2 矩阵 A=[[a,b],[c,d]] 作用在向量 ⟨x,y⟩ 上得到 ⟨ax+by, cx+dy⟩，这实际上定义了一个把平面向量映射到平面向量的函数。</p>
+<p>典型题型：矩阵的加法与数乘、矩阵乘向量、由变换写矩阵、解释矩阵元素含义。易错点：维度不匹配仍尝试相加或相乘；矩阵乘法顺序颠倒（矩阵乘法一般不可交换，但矩阵乘向量次序固定）；把矩阵当作普通数运算。特别提醒，矩阵乘法的行—列对应规则是核心：结果第 i 个分量由矩阵第 i 行与向量的点积得到。熟练掌握这一规则，才能理解 4.12 的线性变换。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>A = [[a, b], [c, d]]（2×2 矩阵）</code></div>
+<div>· <code>A·⟨x,y⟩ = ⟨ax + by, cx + dy⟩</code></div>
+<div>· <code>加法与数乘按元素进行</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-11">
+<header><span class="tno">TOPIC 4.11</span><h3>The Inverse and Determinant of a Matrix <span class="cn">/ 矩阵的逆与行列式</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.11.A, 4.11.B</code> · EK <code>4.11.A.1–4.11.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>计算 2×2 矩阵的行列式与逆矩阵，判断矩阵是否可逆。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>2×2 矩阵 A=[[a,b],[c,d]] 的行列式 det(A)=ad−bc。</li>
+<li>当 det(A) 不为零时 A 可逆，逆矩阵 A⁻¹=1/(ad−bc)·[[d,−b],[−c,a]]。</li>
+<li>det(A) 为零时矩阵奇异（不可逆），对应线性变换把平面压扁到直线或点。</li>
+<li>逆矩阵满足 A·A⁻¹=A⁻¹·A=I（单位矩阵）；可逆矩阵对应一一的线性变换。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>行列式 det(A)=ad−bc 是一个数，承载了矩阵的伸缩因子信息：|det(A)| 是线性变换对面积的缩放倍数，符号表示是否翻转定向。当 det(A) 不为零，变换不塌陷、可逆，逆矩阵由公式 A⁻¹=1/(ad−bc)[[d,−b],[−c,a]] 给出；可以验证 A·A⁻¹=I。当 det(A) 为零，变换把整个平面压到一条直线或原点，信息丢失，无法还原，故不可逆。</p>
+<p>典型题型：求行列式与逆矩阵、判断是否可逆、用逆矩阵解简单方程、解释行列式几何意义。易错点：逆矩阵公式中元素位置或符号记错；忘记 det 为零时无逆；把 det(A−B) 误认为 det(A)−det(B)。特别提醒，可逆性等同于变换是一一对应，这与 2.8 函数可逆的判定思想一致；det 不为零是矩阵可逆的充要条件。计算后可用 A·A⁻¹=I 快速验证结果。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>det([[a,b],[c,d]]) = ad − bc</code></div>
+<div>· <code>A⁻¹ = 1/(ad−bc)·[[d, −b], [−c, a]]（ad−bc ≠ 0）</code></div>
+<div>· <code>A·A⁻¹ = I</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-12">
+<header><span class="tno">TOPIC 4.12</span><h3>Linear Transformations and Matrices <span class="cn">/ 线性变换与矩阵</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.12.A</code> · EK <code>4.12.A.1–4.12.A.5</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用矩阵表示旋转、缩放、反射与剪切等线性变换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>线性变换 T 满足 T(u+v)=T(u)+T(v) 与 T(cu)=cT(u)，可用矩阵表示：T(v)=A·v。</li>
+<li>标准基 e₁=⟨1,0⟩、e₂=⟨0,1⟩ 的像 T(e₁)、T(e₂) 构成矩阵的两列。</li>
+<li>常见变换矩阵：缩放 [[k,0],[0,1]]、旋转 [[cosθ,−sinθ],[sinθ,cosθ]]、关于 x 轴反射 [[1,0],[0,−1]]、剪切 [[1,k],[0,1]]。</li>
+<li>矩阵列给出基向量去哪了，这是从几何到代数的桥梁。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>线性变换保持向量加法与数乘，因此只要知道两个基向量 e₁=⟨1,0⟩、e₂=⟨0,1⟩ 的像，即可确定变换：把它们作为列拼成矩阵 A，则 v=x e₁+y e₂ 的像为 T(v)=x T(e₁)+y T(e₂)=A·v。看基向量去向使构造变换矩阵更直接。例如旋转角 θ 把 e₁ 转到 (cosθ, sinθ)、e₂ 转到 (−sinθ, cosθ)，故旋转矩阵为 [[cosθ,−sinθ],[sinθ,cosθ]]。</p>
+<p>典型题型：由几何描述写变换矩阵、由矩阵判断变换类型、求变换后点的坐标、复合变换。易错点：把基向量的像写成行而非列；旋转矩阵符号记错（负号位置）；复合变换的顺序与矩阵乘法顺序对应错误（先做的变换对应右侧矩阵）。特别提醒，矩阵的第 j 列就是 eⱼ 的像，这是读取与构造变换矩阵的关键；验证时把 e₁ 代入矩阵，结果应等于第一列。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>T(v) = A·v；矩阵列 = 基向量的像</code></div>
+<div>· <code>旋转：[[cosθ, −sinθ], [sinθ, cosθ]]</code></div>
+<div>· <code>反射（x 轴）：[[1, 0], [0, −1]]；剪切：[[1, k], [0, 1]]</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-13">
+<header><span class="tno">TOPIC 4.13</span><h3>Matrices as Functions <span class="cn">/ 作为函数的矩阵</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.13.A, 4.13.B, 4.13.C</code> · EK <code>4.13.A.1–4.13.C.2</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>把矩阵视为平面到平面的函数，理解复合、恒等与逆变换。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>2×2 矩阵 A 定义函数 T(v)=A·v，把平面向量映射到平面向量。</li>
+<li>矩阵乘法对应变换复合：先做 B 再做 A 等于 A·B（顺序不可交换）。</li>
+<li>单位矩阵 I=[[1,0],[0,1]] 是恒等变换；逆矩阵 A⁻¹ 对应逆变换。</li>
+<li>可逆矩阵对应一一且满的变换（双射），奇异矩阵对应塌陷变换。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>把矩阵看作函数，就可用函数的语言讨论它：定义域与值域都是平面向量，T(v)=A·v。两个变换的复合对应矩阵乘法：先施加 B 再施加 A，结果是 (A·B)·v=A·(B·v)。由于矩阵乘法不可交换，变换顺序至关重要——先旋转后缩放与先缩放后旋转通常不同。单位矩阵 I 作用后向量不变，是恒等变换；若 A 可逆，则 A⁻¹ 对应逆变换，满足 T⁻¹(T(v))=v。</p>
+<p>典型题型：求两个变换的复合矩阵、判断变换是否可逆、求逆变换、解释矩阵乘法的几何意义。易错点：复合时矩阵乘法顺序颠倒；认为矩阵乘法可交换；把奇异矩阵也当作有逆变换。特别提醒，矩阵作为函数与前面学过的函数共享核心思想：一一性对应可逆性、复合对应函数嵌套、恒等对应单位元。把矩阵放进函数框架理解，能把抽象代数与直观几何统一起来。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>T(v) = A·v（矩阵作为函数）</code></div>
+<div>· <code>复合：先 B 后 A 对应 A·B</code></div>
+<div>· <code>I = [[1,0],[0,1]]；A⁻¹ 对应逆变换</code></div>
+</div>
+</div></article>
+<article class="topic" id="t4-4-14">
+<header><span class="tno">TOPIC 4.14</span><h3>Matrices Modeling Contexts <span class="cn">/ 矩阵建模情境</span></h3></header>
+<div class="tbody">
+<div class="row2">
+<div><span class="kLab">官方编号 / OFFICIAL CODE</span>LO <code>4.14.A, 4.14.B</code> · EK <code>4.14.A.1–4.14.B.3</code></div>
+<div><span class="kLab">学习目标 / LEARNING OBJECTIVE</span>用矩阵建模现实中的变换、数据与关系情境，并解释结果。</div>
+</div>
+<div class="blk"><h4 class="lo">核心知识 / Essential Knowledge</h4>
+<ul class="tight">
+<li>矩阵可建模平面几何变换的组合、图像处理、网络关系与数据表格。</li>
+<li>建模时明确向量代表什么（位置、状态、量），矩阵代表什么变换或关系。</li>
+<li>复合变换用矩阵乘法，求逆用逆矩阵，解题后把结果回译到原情境。</li>
+<li>须检验模型合理性：行列式、可逆性与结果的实际意义。</li>
+</ul></div>
+<div class="blk"><h4 class="dp">详解拓展 / Expanded Explanation</h4>
+<p>矩阵建模的常见场景包括：图形变换（旋转、缩放、反射的组合用于计算机图形学）、状态转移（如人口在地区间的流动）、数据组织（表格的行列表示不同维度）。建模时先明确向量代表什么（如点的坐标、各地区的人口），矩阵代表什么（变换矩阵或转移矩阵）。例如用旋转矩阵把图形旋转一定角度，用缩放矩阵调整大小，复合变换用矩阵乘法一次完成。</p>
+<p>典型题型：用矩阵建模几何变换序列、解释矩阵元素的实际含义、判断系统是否可达、用逆矩阵反推初始状态。易错点：变量与矩阵维度不匹配；混淆变换施加顺序；忽略结果的实际范围（如人口不能为负）。特别提醒，虽然 Unit 4 不纳入 AP 考试，但矩阵建模是大学线性代数的核心应用；把向量、矩阵、变换、复合、逆这条链走通，能为后续学习打下坚实基础。答题要写清建模假设与结果解释。</p>
+</div>
+<div class="figure"><b>关键公式与关系 / Key Equations</b>
+<div>· <code>变换序列：v_final = A_n·…·A₂·A₁·v</code></div>
+<div>· <code>逆推初始：v = A⁻¹·v_final</code></div>
+<div>· <code>检验：det(A) 不为零保证可逆</code></div>
+</div>
+</div></article>
+<div class="terms"><h3 class="subsec">Unit 4 核心术语中英对照 / Key Terms</h3>
+<div class="tbl-scroll"><table><thead><tr><th>English</th><th>中文</th><th>释义与要点</th></tr></thead><tbody>
+<tr><td class="en"><b>parametric function</b></td><td>参数函数</td><td>x=f(t)、y=g(t)；t 为参数，共同确定平面轨迹。</td></tr>
+<tr><td class="en"><b>parameter</b></td><td>参数</td><td>独立变量 t，本身不一定是时间。</td></tr>
+<tr><td class="en"><b>vector-valued function</b></td><td>向量值函数</td><td>r(t)=⟨x(t),y(t)⟩；把分量合成位置向量。</td></tr>
+<tr><td class="en"><b>implicit function</b></td><td>隐函数</td><td>由 F(x,y)=0 定义，未显式解出 y。</td></tr>
+<tr><td class="en"><b>conic section</b></td><td>圆锥曲线</td><td>圆、椭圆、抛物线、双曲线；平面截圆锥所得。</td></tr>
+<tr><td class="en"><b>parametrization</b></td><td>参数化</td><td>用参数表示曲线上的点，如圆 (h+r cos t, k+r sin t)。</td></tr>
+<tr><td class="en"><b>vector</b></td><td>向量</td><td>有大小与方向的量；分量表示 ⟨a,b⟩。</td></tr>
+<tr><td class="en"><b>magnitude</b></td><td>向量的模</td><td>向量长度 √(a²+b²)。</td></tr>
+<tr><td class="en"><b>matrix</b></td><td>矩阵</td><td>按行列排列的数阵；可表示线性变换。</td></tr>
+<tr><td class="en"><b>determinant</b></td><td>行列式</td><td>2×2 矩阵 ad−bc；非零则矩阵可逆。</td></tr>
+<tr><td class="en"><b>inverse matrix</b></td><td>逆矩阵</td><td>A⁻¹ 满足 A·A⁻¹=I；det 非零时存在。</td></tr>
+<tr><td class="en"><b>linear transformation</b></td><td>线性变换</td><td>满足 T(u+v)=T(u)+T(v) 与 T(cu)=cT(u) 的映射，可用矩阵表示。</td></tr>
+</tbody></table></div></div>
+</div></section>
+<h2 class="sec" id="gaps">五、范围说明与待审查缺口</h2>
+<div class="card">
+本册严格按官方 CED 的单元、Topic 编号与英文标题组织，但以下内容属于<strong>主动标记的缺口</strong>，供审查时逐项核对，未作臆造补全：<br><br>
+<strong>1. EK 未逐条中英双列。</strong>「核心知识」与「详解拓展」是依据官方 LO/EK 内容所作的中文教学性归纳与拓展，编号栏仅给出该 Topic 的 EK 起止区间（如 1.1.A.1–1.1.B.5），未逐条照搬官方 EK 的 .i/.ii 子项与限定条件。<br><br>
+<strong>2. Unit 4 不考但已完整收录。</strong>官方明确考试只覆盖 Unit 1–3；Unit 4 由学校与教师按本地要求自定是否讲授。本册仍按课程框架将其 14 个 Topic 全部撰写，以满足课程内容完整的要求。<br><br>
+<strong>3. 样题与评分细则未收录。</strong>CED 附带的 Sample Exam Questions、答案与 Scoring Guidelines 未纳入；FRQ 四种题型名称、题量与计时按 Exam Overview 原文录入，但具体评分标准未提供。<br><br>
+<strong>4. 中文译名为教学性译法。</strong>所有 Topic 与术语的中文名称均为便于中文读者理解的译法，非 College Board 官方中文版本；英文原名已逐条并列，请以英文为准。<br><br>
+<strong>5. LO/EK 编号由 PDF 正则提取。</strong>编号从 precalc.txt 中以正则模式提取并按 Topic 汇总，共得 90 个 LO、303 个不同 EK；个别编号可能因 PDF 文本提取的断行或字符问题而不完整，区间仅取每个 LO 下出现的最小与最大 EK 序号，中间可能不连续。<br><br>
+<strong>6. 关于 Big Ideas。</strong>本版 CED 未设置编号的「Big Ideas」章节（不同于部分其他 AP 学科），课程框架以 3 条 Mathematical Practices 与建模、协变的视角组织。导读与考试表中所称「4 大核心观念」为对课程主线的教学性概括，非官方编号条目。<br><br>
+<strong>7. 版本与来源。</strong>本册依据 College Board《AP® Precalculus Course and Exam Description》（Effective Fall 2026，V.1）整理；正文公式一律采用 Unicode 线性写法，数学内容强调变化率的直观而非导数与积分的严格理论。
+</div>
+</main>
+</div>
+<div class="hidden-dl"><a href="#" onclick="window.print();return false;">可 下 载</a></div>
+<footer class="foot">大维空间 Higher-Dimensional Space · AP Precalculus · 依据 College Board《AP® Precalculus Course and Exam Description》（Effective Fall 2026，V.1）整理</footer>
+</body>
+</html>

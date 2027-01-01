@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AP 宏观经济学 2026 · 逐章详解与核心术语中英对照</title>
+<style>
+:root{
+  --bg:#F7F3E9;
+  --card:#FFFDF7;
+  --ink:#23272D;
+  --muted:#5F6670;
+  --line:#E4DBCA;
+  --MEA:#0F9D8C;
+  --MKT:#2F6FED;
+  --MOD:#7B3FE4;
+  --POL:#C2255C;
+  --gold:#9A7B4F;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(rgba(154,123,79,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%;
+}
+a{color:#2F6FED;text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+header.brand{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F1EADA 100%);
+  border-bottom:1px solid var(--line);padding:22px 18px 18px;
+}
+.brand-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.logo{width:56px;height:56px;flex:0 0 56px;}
+.brand-text h1{margin:0;font-size:22px;letter-spacing:2px;}
+.brand-text .en{font-size:12px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;}
+.brand-text .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.brand-spacer{flex:1;}
+.brand-meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.6;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px;display:flex;gap:26px;align-items:flex-start;}
+nav.toc{
+  position:sticky;top:16px;width:236px;flex:0 0 236px;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:14px 12px;max-height:calc(100vh - 40px);overflow:auto;
+}
+nav.toc h4{margin:4px 0 10px;font-size:13px;color:var(--gold);letter-spacing:1.5px;}
+nav.toc a{display:block;padding:6px 8px;border-radius:5px;font-size:13.5px;color:var(--muted);line-height:1.5;}
+nav.toc a:hover{background:#F1E9D8;color:var(--ink);text-decoration:none;}
+nav.toc a.sub{padding-left:20px;font-size:12.5px;color:#7B7266;}
+nav.toc .grp{margin-bottom:8px;}
+main{flex:1;min-width:0;}
+
+h2.sec{font-size:20px;margin:34px 0 12px;padding-left:12px;border-left:5px solid var(--gold);letter-spacing:1px;}
+h3.subsec{font-size:16.5px;margin:20px 0 8px;color:#7B3FE4;}
+p{margin:8px 0;}
+.en{color:#3A4A57;}
+.small{font-size:13px;color:var(--muted);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:18px 0;}
+
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:#F1E9D8;font-weight:700;color:#4A4136;}
+tr:nth-child(even) td{background:#FBF8F1;}
+.tbl-scroll{overflow-x:auto;}
+
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:26px 0;overflow:hidden;}
+.unit-head{background:linear-gradient(135deg,#EFE6D3 0%,#F7F1E4 100%);padding:20px 22px;border-bottom:1px solid var(--line);}
+.unit-tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;background:#7B3FE4;padding:3px 12px;border-radius:20px;}
+.unit-head h2{font-size:21px;margin:10px 0 4px;line-height:1.45;}
+.unit-head h2 .cn{display:block;font-size:16px;color:var(--POL);font-weight:700;margin-top:2px;}
+.unit-meta{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.unit-intro{margin:12px 0 0;font-size:14.5px;color:#4A4136;}
+.unit-body{padding:6px 22px 22px;}
+
+.topic{border:1px solid var(--line);border-radius:9px;margin:16px 0;background:#FEFDF9;overflow:hidden;}
+.topic > header{background:#F7F1E3;padding:11px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.tno{font-size:12.5px;font-weight:700;color:#fff;background:var(--gold);padding:2px 9px;border-radius:4px;letter-spacing:1px;white-space:nowrap;}
+.topic > header h3{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;}
+.topic > header h3 .cn{color:var(--POL);}
+.tbody{padding:12px 16px 16px;}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.row2 > div{flex:1 1 300px;background:#FBF7EC;border:1px dashed var(--line);border-radius:7px;padding:8px 12px;}
+.kLab{display:block;font-size:12px;letter-spacing:1.2px;color:var(--gold);font-weight:700;margin-bottom:3px;}
+.blk{margin:10px 0 0;}
+.blk > h4{font-size:13.5px;margin:0 0 6px;color:#fff;display:inline-block;padding:2px 10px;border-radius:4px;letter-spacing:.8px;}
+h4.lo{background:#7B3FE4;}
+h4.ek{background:#4F8A5B;}
+h4.gp{background:#B8860B;}
+h4.dp{background:var(--gold);}
+.kcwrap{margin:6px 0 8px;padding-left:12px;border-left:3px solid #D9CDB2;}
+.kcid{font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:.5px;}
+.enline{color:#33424C;}
+.cnline{color:#5A4A3A;}
+ul.tight{margin:4px 0 0;padding-left:20px;}
+ul.tight li{margin:3px 0;font-size:14.2px;}
+ul.ex li{font-size:13.6px;color:#4A4136;}
+details.glance{margin:14px 0 4px;background:#FBF7EC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;}
+details.glance summary{cursor:pointer;font-weight:700;font-size:14px;color:#7B3FE4;}
+details.glance[open] summary{margin-bottom:8px;}
+.terms{margin:22px 0 6px;}
+.terms table{font-size:13.5px;}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);background:#F4EEDF;color:#6B5F4C;margin-right:6px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:20px;padding:4px 12px;white-space:nowrap;}
+.pMEA{background:var(--MEA);} .pMKT{background:var(--MKT);} .pMOD{background:var(--MOD);} .pPOL{background:var(--POL);}
+.figure{background:#FFFDF7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;}
+.figure b{color:var(--POL);}
+
+.hidden-dl{margin:60px auto 0;max-width:1180px;padding:0 18px 40px;text-align:center;}
+.hidden-dl a{
+  display:inline-block;opacity:.06;transition:opacity .45s ease;font-size:13px;color:var(--ink);
+  border:1px solid var(--line);background:#FBF7EC;padding:8px 22px;border-radius:24px;letter-spacing:2px;
+}
+.hidden-dl a:hover,.hidden-dl a:focus{opacity:1;text-decoration:none;box-shadow:0 2px 10px rgba(154,123,79,.18);}
+footer.foot{border-top:1px solid var(--line);padding:16px 18px 30px;font-size:12.5px;color:var(--muted);text-align:center;}
+
+@media (max-width:900px){
+  .wrap{flex-direction:column;padding:0 12px 70px;}
+  nav.toc{position:static;width:100%;flex:1 1 auto;max-height:none;margin:14px 0;}
+  .unit-head h2{font-size:18.5px;}
+  body{font-size:15.5px;}
+  .unit-body{padding:6px 14px 18px;}
+  .unit-head{padding:16px 14px;}
+  .brand-meta{text-align:left;}
+  .topic > header{padding:10px 12px;}
+  .tbody{padding:10px 12px 14px;}
+  table{font-size:13px;}
+  th,td{padding:6px 7px;}
+}
+@media print{nav.toc,.hidden-dl{display:none;}body{background:#fff;}}
+
+:root{--bg:#FFFFFF;}
+body{background:#FFFFFF;background-image:none;}
+header.brand{background:#FFFFFF;}
+@media (max-width:900px){
+  .wrap{align-items:stretch;}
+  main{width:100%;min-width:0;}
+}
+</style>
+</head>
+<body>
+
+<header class="brand">
+  <div class="brand-inner">
+    <svg aria-label="大维空间 logo" class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" fill="none" opacity=".55" r="56" stroke="#9A7B4F" stroke-width="1.2"/>
+      <circle cx="60" cy="60" fill="none" opacity=".4" r="42" stroke="#7B3FE4" stroke-width="0.9"/>
+      <path d="M60 18 L96 78 L60 102 L24 78 Z" fill="none" opacity=".6" stroke="#C2255C" stroke-width="1.1"/>
+      <path d="M60 18 L96 78 M60 18 L24 78 M24 78 L96 78" opacity=".45" stroke="#9A7B4F" stroke-width="0.7"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".45" rx="46" ry="18" stroke="#2F6FED" stroke-width="0.9" transform="rotate(-24 60 60)"/>
+      <ellipse cx="60" cy="60" fill="none" opacity=".3" rx="46" ry="18" stroke="#2F6FED" stroke-width="0.9" transform="rotate(32 60 60)"/>
+      <circle cx="60" cy="60" fill="#9A7B4F" opacity r="6"/>
+      <circle cx="60" cy="18" fill="#C2255C" opacity=".75" r="3.2"/>
+      <circle cx="96" cy="78" fill="#0F9D8C" opacity=".7" r="2.6"/>
+      <circle cx="24" cy="78" fill="#0F9D8C" opacity=".7" r="2.6"/>
+    </svg>
+    <div class="brand-text">
+      <h1>大维空间</h1>
+      <div class="en">Higher-Dimensional Space</div>
+      <div class="sub">AP Macroeconomics 2026 · 逐章详解与核心术语中英对照手册</div>
+    </div>
+    <div class="brand-spacer"></div>
+    <div class="brand-meta">
+      依据 College Board《AP® Macroeconomics<br>Course and Exam Description》V.1（© 2026）整理<br>共 6 个单元 · 41 个 Topic
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <h4>目 录</h4>
+  <div class="grp"><a href="#intro">导读 · 课程与考试结构</a>
+    <a class="sub" href="#format">考试形式与分值</a>
+    <a class="sub" href="#bigideas">四大 Big Ideas</a>
+    <a class="sub" href="#skills">四大技能类别</a>
+    <a class="sub" href="#unitmap">六单元权重地图</a>
+    <a class="sub" href="#logic">单元逻辑脉络</a>
+    <a class="sub" href="#frq">FRQ 任务类型</a>
+    <a class="sub" href="#skilldiff">宏微观技能权重对照</a>
+  </div>
+  <div class="grp">
+    <a href="#u1">Unit 1 · 基础经济概念</a>
+    <a href="#u2">Unit 2 · 经济指标与商业周期</a>
+    <a href="#u3">Unit 3 · 国民收入与价格决定</a>
+    <a href="#u4">Unit 4 · 金融部门</a>
+    <a href="#u5">Unit 5 · 稳定政策的长期后果</a>
+    <a href="#u6">Unit 6 · 开放经济</a>
+  </div>
+  <div class="grp"><a href="#appendix">附录 · 使用方法与缺口说明</a></div>
+</nav>
+
+<main>
+
+<h2 class="sec" id="intro">导读 · 课程与考试结构</h2>
+<div class="card">
+<p>AP 宏观经济学（<span class="en">AP Macroeconomics</span>）研究<strong>整体经济</strong>：总产出、失业、物价水平、以及财政与货币政策如何调节它们。与微观研究"个体决策"相对，宏观研究"总量与政策"。宏观与微观<strong>考试形式完全一致</strong>（同为 60 道 MC ＋ 3 道 FRQ），但知识骨架与技能权重明显不同。</p>
+
+<h3 class="subsec" id="format">一、考试形式与整体占比</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:26%">项目</th><th>内容</th></tr></thead><tbody>
+<tr><td>考试总时长</td><td>2 小时 10 分钟</td></tr>
+<tr><td>Section I 单选题</td><td>60 题 · 占 <strong>66.65%</strong> · 70 分钟</td></tr>
+<tr><td>Section II 自由作答</td><td>3 题 · 占 <strong>33.35%</strong> · 60 分钟（含 10 分钟阅读时段）</td></tr>
+<tr><td>FRQ 构成</td><td>第 1 题长答题（Long，10 分）；第 2、3 题短答题（Short，各 5 分）</td></tr>
+<tr><td>计算器政策</td><td>自 2022–23 学年起（2023 春季考试），<strong>四则运算计算器（four-function）</strong>在两部分均允许使用</td></tr>
+<tr><td>评分方式</td><td>标准参照（criterion-referenced），非曲线排名；原始分换算为 1–5 分</td></tr>
+</tbody></table></div>
+<p class="small">说明：宏观与微观考试形式完全一致，但知识骨架不同。宏观贯穿 4 个 Big Ideas 与 4 类经济学技能，内容分布于 6 个单元。</p>
+
+<h3 class="subsec" id="bigideas">二、四大 Big Ideas（课程大概念，全程螺旋贯穿）</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:64px">缩写</th><th style="width:22%">English</th><th style="width:20%">中文</th><th>要点</th></tr></thead><tbody>
+<tr><td><span class="pill pMEA">MEA</span></td><td class="en">Economic Measurement</td><td>经济测量</td><td>经济学家构建指标监测经济状态、评估其表现。政府、企业、个人据此制定政策与决策。</td></tr>
+<tr><td><span class="pill pMKT">MKT</span></td><td class="en">Markets</td><td>市场</td><td>竞争性市场让买卖双方为互利交换商品与服务；简单的供需模型可套用于不同市场情境。</td></tr>
+<tr><td><span class="pill pMOD">MOD</span></td><td class="en">Macroeconomic Models</td><td>宏观经济模型</td><td>宏观模型是简化的关系表征，用于预测并解释经济冲击如何影响这些基本关系。</td></tr>
+<tr><td><span class="pill pPOL">POL</span></td><td class="en">Macroeconomic Policies</td><td>宏观经济政策</td><td>政府的财政（税收／支出）与央行的货币政策，会影响产出、价格水平与就业（短期与长期）。</td></tr>
+</tbody></table></div>
+<p class="small"><strong>贯穿方式：</strong>MEA 主导 U2（指标）并散布于 U4/U5/U6；MKT 主导 U1（供需）并在 U4（货币市场）、U6（外汇市场）再现；MOD 主导 U3（AD–AS 中枢模型）；POL 主导 U3（财政）、U4（货币）、U5（政策长期后果）。</p>
+
+<h3 class="subsec" id="skills">三、四大技能类别（Skill Categories）及考查权重</h3>
+<p>与微观共用同一套技能定义，但<strong>权重区间有明显差异</strong>（见第七节对照）。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:16%">技能类别</th><th>核心能力（子项）</th><th style="width:12%">单选题占比</th><th style="width:12%">自由作答占比</th></tr></thead><tbody>
+<tr><td><strong>1. 原理与模型</strong><br><span class="en small">Principles &amp; Models</span></td><td>1.A 描述概念／原理／模型；1.B 识别实例中的概念；1.C 用量化数据／计算识别；1.D 描述相似、差异与局限</td><td>30–40%</td><td>—</td></tr>
+<tr><td><strong>2. 解释</strong><br><span class="en small">Interpretation</span></td><td>2.A 解释某结果如何／为何发生；2.B 多变量下解释结果；2.C 用量化数据解释结果</td><td>25–32%</td><td>—</td></tr>
+<tr><td><strong>3. 推演</strong><br><span class="en small">Manipulation</span></td><td>3.A 判定某情境的结果；3.B 判定变化对其他市场的影响；3.C 用量化数据／计算判定变化的影响</td><td>30–40%</td><td>—</td></tr>
+<tr><td><strong>4. 作图与可视化</strong><br><span class="en small">Graphing &amp; Visuals</span></td><td>4.A 画准确标注的图；4.B 在图上展示对某情境的理解；4.C 在图上展示变化的影响</td><td>不在 MC 考查</td><td>30–50%</td></tr>
+</tbody></table></div>
+<p class="small"><strong>关键提示：</strong>宏观把近三分之一以上的单选题压在「<strong>推演（Manipulation）</strong>」上——即"某冲击发生后，利率、投资、产出、价格、汇率等变量会如何变动"。这要求把 AD–AS、货币市场、外汇市场等模型练成条件反射。</p>
+
+<h3 class="subsec" id="unitmap">四、六大单元权重地图</h3>
+<p class="small">下表为各单元在<strong>单选题部分</strong>的考查权重与建议课时（45 分钟/节、每周 5 天、约 70 个教学日的一学期计）。权重为区间值；括号内标号（如 <span class="badge">MEA 2.1</span>）前段为所属 Big Idea。</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:9%">单元</th><th style="width:26%">主题</th><th style="width:13%">单选题权重</th><th style="width:12%">建议课时</th><th>核心 Big Idea</th></tr></thead><tbody>
+<tr><td>Unit 1</td><td>基础经济概念 Basic Economic Concepts</td><td>5–10%</td><td>~8–10 节</td><td><span class="pill pMOD">MOD</span> <span class="pill pMKT">MKT</span></td></tr>
+<tr><td>Unit 2</td><td>经济指标与商业周期 Economic Indicators &amp; Business Cycle</td><td>12–17%</td><td>~9–11 节</td><td><span class="pill pMEA">MEA</span></td></tr>
+<tr><td>Unit 3</td><td>国民收入与价格决定 National Income &amp; Price Determination</td><td>17–27%</td><td>~10–12 节</td><td><span class="pill pMOD">MOD</span> <span class="pill pPOL">POL</span></td></tr>
+<tr><td>Unit 4</td><td>金融部门 Financial Sector</td><td>18–23%</td><td>~11–13 节</td><td><span class="pill pMEA">MEA</span> <span class="pill pMKT">MKT</span> <span class="pill pPOL">POL</span></td></tr>
+<tr><td>Unit 5</td><td>稳定政策的长期后果 Long-Run Consequences of Stabilization Policies</td><td>20–30%</td><td>~8–10 节</td><td><span class="pill pPOL">POL</span> <span class="pill pMEA">MEA</span></td></tr>
+<tr><td>Unit 6</td><td>开放经济——国际贸易与金融 Open Economy: Int'l Trade &amp; Finance</td><td>10–13%</td><td>~5–7 节</td><td><span class="pill pMEA">MEA</span> <span class="pill pMKT">MKT</span></td></tr>
+</tbody></table></div>
+
+<h3 class="subsec" id="frq">五、自由作答题（Section II，60 分钟，33.35%）</h3>
+<p>共 3 题：1 道长答题（10 分）＋ 2 道短答题（各 5 分），含 10 分钟阅读时段。四类任务及其在 FRQ 总分中的占比（与微观一致的结构）：</p>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:20%">任务类型</th><th style="width:14%">考查技能</th><th style="width:14%">FRQ 分值占比</th><th>说明</th></tr></thead><tbody>
+<tr><td>提出主张 Make assertions</td><td>1, 2, 3</td><td>10–20%</td><td>对经济概念、模型、结果或影响做出判断性陈述</td></tr>
+<tr><td>解释概念 Explain</td><td>1, 2, 3</td><td>25–35%</td><td>用证据／推理解释关系、模式、结果如何或为何发生</td></tr>
+<tr><td>数值分析 Numerical analysis</td><td>1, 2, 3</td><td>10–25%</td><td>进行计算或做需数值分析的主张（须展示过程）</td></tr>
+<tr><td>作图／可视化 Create graphs</td><td>4</td><td>30–50%</td><td>画准确标注的图，并在图上展示情境与变化（占大头）</td></tr>
+</tbody></table></div>
+<p class="small"><strong>常用指令动词：</strong><span class="badge">Identify</span>指出，无需展开；<span class="badge">Explain</span>解释如何／为何；<span class="badge">Calculate</span>计算，须展示步骤；<span class="badge">Draw a correctly labeled</span>画图并标注；<span class="badge">Show / Label / Plot / Indicate</span>在图上标明轴、曲线与方向变化。</p>
+
+<h3 class="subsec" id="skilldiff">六、宏观 vs. 微观：技能权重对照</h3>
+<div class="tbl-scroll"><table>
+<thead><tr><th style="width:26%">对比项</th><th style="width:18%">宏观 Macro</th><th style="width:18%">微观 Micro</th><th>差异含义</th></tr></thead><tbody>
+<tr><td>技能 1 原理与模型</td><td>30–40%</td><td>30–42%</td><td>相近</td></tr>
+<tr><td>技能 2 解释</td><td>25–32%</td><td>37–47%</td><td>宏观更低</td></tr>
+<tr><td><strong>技能 3 推演（变化的影响）</strong></td><td><strong>30–40%</strong></td><td><strong>16–25%</strong></td><td><strong>宏观显著更高</strong></td></tr>
+<tr><td>技能 4 作图（FRQ）</td><td>30–50%</td><td>30–50%</td><td>相同且都很高</td></tr>
+<tr><td>FRQ 数值分析占比</td><td>10–25%</td><td>15–30%</td><td>宏观略低</td></tr>
+</tbody></table></div>
+</div>
+
+<!--UNIT1-->
+<section class="unit" id="u1">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 1</span>
+    <h2>Basic Economic Concepts<span class="cn">基础经济概念</span></h2>
+    <p class="unit-meta">单选题权重：<strong>5–10%</strong>｜建议课时：<strong>~8–10 节</strong>｜核心 Big Idea：<span class="pill pMOD">MOD</span> <span class="pill pMKT">MKT</span></p>
+    <p class="unit-intro">宏观的 Unit 1 是一段"快速补课"：它假定学生尚未系统学过微观，于是在最短时间内补完后续所有宏观模型需要的前置词汇——<strong>稀缺、机会成本、PPC、比较优势、需求、供给、市场均衡</strong>。因为属基础层，权重最低（5–10%），但它是 U3 的 AD–AS、U4 的货币市场、U6 的外汇市场共同的语言地基。跳过它，后面几乎无法下笔。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>1.1 稀缺性</td><td><span class="pill pMOD">MOD</span></td><td>稀缺、机会成本、生产要素、边际推理</td></tr>
+  <tr><td>1.2 机会成本与 PPC</td><td><span class="pill pMOD">MOD</span></td><td>PPC 建模、递增／恒定的机会成本、增长与技术变革</td></tr>
+  <tr><td>1.3 比较优势与贸易利得</td><td><span class="pill pMKT">MKT</span></td><td>绝对优势 vs 比较优势、贸易条件、专业化</td></tr>
+  <tr><td>1.4 需求</td><td><span class="pill pMKT">MKT</span></td><td>需求定律、需求曲线、移动 vs 沿线移动</td></tr>
+  <tr><td>1.5 供给</td><td><span class="pill pMKT">MKT</span></td><td>供给定律、投入品价格与技术等决定因素</td></tr>
+  <tr><td>1.6 市场均衡、失衡与均衡变动</td><td><span class="pill pMKT">MKT</span></td><td>均衡、过剩／短缺、价格机制与曲线移动</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t1-1">
+    <header><span class="tno">Topic 1.1</span><h3>Scarcity<span class="cn">稀缺性</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济模型（MOD）</strong>与<strong>市场（MKT）</strong>：稀缺是宏观建模的起点。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述概念；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline">Explain how scarcity influences economic choices and the need for macroeconomic models.</p>
+        <p class="cnline">解释稀缺性如何影响经济选择，以及为何需要宏观经济模型。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.1.1</p><p class="cnline"><strong>稀缺性（scarcity）</strong>：资源有限而人类欲望无限，故所有社会都必须做出选择并承担机会成本。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.1.2</p><p class="cnline"><strong>生产要素（factors of production）</strong>：土地、劳动、资本、企业家才能。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.1.3</p><p class="cnline"><strong>机会成本（opportunity cost）</strong>：所放弃的<strong>次优</strong>替代方案的价值。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>宏观的稀缺性含义：</strong>一个经济体无法同时拥有无限的消费品、资本品与闲暇，因此才需要在<strong>当期消费与未来增长</strong>之间权衡——这正是 Unit 5「经济增长」的根。</li>
+          <li><strong>考试陷阱：</strong>把"稀缺"与"短缺（shortage）"混为一谈。稀缺是<strong>永恒的</strong>条件；短缺是价格低于均衡时的暂时状态。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-2">
+    <header><span class="tno">Topic 1.2</span><h3>Opportunity Cost and the Production Possibilities Curve<span class="cn">机会成本与生产可能性曲线</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how opportunity cost and the PPC illustrate trade-offs, efficiency, and economic growth.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.2.1</p><p class="cnline">PPC 表示在<strong>固定资源与技术</strong>下，一个经济体能够生产的两种物品的各种组合。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.2</p><p class="cnline">曲线<strong>上</strong>＝生产效率；曲线<strong>内</strong>＝资源未充分利用；曲线<strong>外</strong>＝当前不可达。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.3</p><p class="cnline"><strong>递增</strong>的机会成本 → PPC <strong>向外弯曲（bowed-out）</strong>；<strong>恒定</strong>的机会成本 → PPC 为<strong>直线</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.4</p><p class="cnline"><strong>经济增长</strong>＝PPC 整体向外移动；单一部门的技术进步＝PPC 沿该轴方向单侧外移。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.2.5</p><p class="cnline"><strong>消费品 vs. 资本品</strong>的取舍决定未来 PPC 的位置：当期多投资本品 → 未来 PPC 外移更多。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>为什么 PPC 通常外凸：</strong>资源专用性——先转移的是最适合的，代价低；后转移的是不适合的，代价高。</li>
+          <li><strong>失业的点在曲线内：</strong>经济衰退时资源闲置，产出位于 PPC 内部，而非 PPC 向内移动（那是资源或技术退步）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-3">
+    <header><span class="tno">Topic 1.3</span><h3>Comparative Advantage and Gains from Trade<span class="cn">比较优势与贸易利得</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how specialization and trade according to comparative advantage create gains from trade.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.3.1</p><p class="cnline"><strong>绝对优势（absolute advantage）</strong>：单位投入产出更多。<strong>比较优势（comparative advantage）</strong>：机会成本更低。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.3.2</p><p class="cnline">即使一方在两种物品上都不具备绝对优势，只要机会成本不同，双方仍可各自在一种物品上拥有比较优势并同时获益。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.3.3</p><p class="cnline"><strong>贸易条件（terms of trade）</strong>位于双方机会成本之间时，双方消费组合均优于自给自足。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 6 的关系：</strong>比较优势是理解国际收支、汇率与净出口的理论基础。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-4">
+    <header><span class="tno">Topic 1.4</span><h3>Demand<span class="cn">需求</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how changes in the determinants of demand affect demand and quantity demanded.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.4.1</p><p class="cnline"><strong>需求定律（law of demand）</strong>：其他条件不变，价格与需求量反向变动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.4.2</p><p class="cnline">需求曲线向右下倾斜，源于边际收益递减导致的支付意愿下降。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.4.3</p><p class="cnline">需求决定因素：<strong>收入、相关商品价格、偏好、预期、买者数量</strong>；仅<strong>自身价格</strong>变动造成沿曲线移动。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>宏观视角的补充：</strong>总需求（AD）不是微观需求的简单加总，它还包括利率—投资—净出口的传导链条，这部分在 Unit 3 展开。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-5">
+    <header><span class="tno">Topic 1.5</span><h3>Supply<span class="cn">供给</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how changes in the determinants of supply affect supply and quantity supplied.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.5.1</p><p class="cnline"><strong>供给定律（law of supply）</strong>：其他条件不变，价格与供给量同向变动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.5.2</p><p class="cnline">供给决定因素：<strong>投入品价格、技术、预期、卖者数量、相关商品价格</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>宏观与微观的衔接点：</strong>微观的供给曲线来自企业边际成本（Unit 3）；宏观的<strong>短期总供给 SRAS</strong>则来自全社会的成本结构与价格黏性（Unit 3.3）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t1-6">
+    <header><span class="tno">Topic 1.6</span><h3>Market Equilibrium, Disequilibrium, and Changes in Equilibrium<span class="cn">市场均衡、失衡与均衡变动</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the interaction of supply and demand determines equilibrium, how markets respond to disequilibrium, and how equilibrium changes.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 1.6.1</p><p class="cnline"><strong>市场均衡</strong>：需求量＝供给量；<strong>均衡价格</strong>与<strong>均衡数量</strong>共同确定。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.6.2</p><p class="cnline"><strong>过剩（surplus）</strong>：价格高于均衡 → 卖方降价压力；<strong>短缺（shortage）</strong>：价格低于均衡 → 买方竞价压力。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 1.6.3</p><p class="cnline">曲线移动：需求增加 → P↑、Q↑；供给增加 → P↓、Q↑。双线同向移动则数量确定、价格不确定；反向移动则价格确定、数量不确定。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>宏观考试中的应用：</strong>Unit 3 的 AD–AS 模型本质上就是"总需求＋总供给"的均衡分析，逻辑与此处完全一致。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 1 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:30%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">scarcity</td><td>稀缺性</td><td>资源有限而欲望无限；宏观建模的根本前提。</td></tr>
+    <tr><td class="en">factors of production</td><td>生产要素</td><td>土地、劳动、资本、企业家才能。</td></tr>
+    <tr><td class="en">opportunity cost</td><td>机会成本</td><td>放弃的次优方案的价值。</td></tr>
+    <tr><td class="en">trade-off</td><td>权衡</td><td>在互斥目标之间的取舍。</td></tr>
+    <tr><td class="en">marginal analysis</td><td>边际分析</td><td>比较额外一单位的收益与成本。</td></tr>
+    <tr><td class="en">production possibilities curve (PPC)</td><td>生产可能性曲线</td><td>宏观第一个模型，体现稀缺与机会成本。</td></tr>
+    <tr><td class="en">economic growth</td><td>经济增长</td><td>PPC 向外移动；长期产出能力提升。</td></tr>
+    <tr><td class="en">demand / supply</td><td>需求／供给</td><td>宏观与微观共用的基础工具。</td></tr>
+    <tr><td class="en">market equilibrium</td><td>市场均衡</td><td>AD–AS、货币市场、外汇市场分析的基础逻辑。</td></tr>
+    <tr><td class="en">absolute / comparative advantage</td><td>绝对／比较优势</td><td>国际贸易理论的出发点。</td></tr>
+    <tr><td class="en">gains from trade</td><td>贸易利得</td><td>专业化与交换带来的总福利增加。</td></tr>
+    <tr><td class="en">circular flow</td><td>循环流向</td><td>连接家庭、企业、政府与国外部门。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT2-->
+<section class="unit" id="u2">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 2</span>
+    <h2>Economic Indicators and the Business Cycle<span class="cn">经济指标与商业周期</span></h2>
+    <p class="unit-meta">单选题权重：<strong>12–17%</strong>｜建议课时：<strong>~9–11 节</strong>｜核心 Big Idea：<span class="pill pMEA">MEA</span></p>
+    <p class="unit-intro">这是<strong>宏观独有、微观完全没有</strong>的「测量」单元。要管理经济，先得给经济量体温：产出用什么衡量（<strong>GDP</strong>）、就业用什么衡量（<strong>失业率</strong>）、物价用什么衡量（<strong>价格指数与通胀率</strong>），以及这些指标如何随时间波动（<strong>商业周期</strong>）。本单元还特别强调<strong>名义值与实际值的区分</strong>——这是贯穿后续所有单元的技术基本功。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>2.1 循环流与 GDP</td><td><span class="pill pMEA">MEA</span></td><td>循环流向、GDP 的支出法与收入法、四个支出部门</td></tr>
+  <tr><td>2.2 GDP 的局限</td><td><span class="pill pMEA">MEA</span></td><td>非市场交易、地下经济、闲暇与分配、环境代价</td></tr>
+  <tr><td>2.3 失业</td><td><span class="pill pMEA">MEA</span></td><td>劳动力定义、三种失业类型、自然失业率</td></tr>
+  <tr><td>2.4 价格指数与通胀</td><td><span class="pill pMEA">MEA</span></td><td>CPI、GDP 平减指数、通胀／通缩／反通胀</td></tr>
+  <tr><td>2.5 通胀的成本</td><td><span class="pill pMEA">MEA</span></td><td>菜单成本、皮鞋成本、名义／实际利率、未预期再分配</td></tr>
+  <tr><td>2.6 实际 vs 名义 GDP</td><td><span class="pill pMEA">MEA</span></td><td>名义→实际换算、GDP 平减指数</td></tr>
+  <tr><td>2.7 商业周期</td><td><span class="pill pMEA">MEA</span></td><td>扩张、峰值、收缩、谷底；潜在产出与产出缺口</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t2-1">
+    <header><span class="tno">Topic 2.1</span><h3>The Circular Flow and GDP<span class="cn">循环流向与 GDP</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>经济测量（MEA）</strong>：用 GDP 衡量一国总产出。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述；1.C 计算。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the circular flow model and gross domestic product measure economic activity.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.1.1</p><p class="cnline"><strong>循环流向模型（circular flow model）</strong>：家庭提供要素换取收入，企业用收入支付要素成本；家庭支出购买产品，企业获得收益。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.2</p><p class="cnline"><strong>国内生产总值（GDP）</strong>＝一定时期内一国境内生产的全部最终物品与服务的市场价值。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.3</p><p class="cnline">支出法：<strong>GDP = C + I + G + NX</strong>（消费＋投资＋政府购买＋净出口）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.4</p><p class="cnline">收入法：GDP ＝ 工资＋租金＋利息＋利润＋间接税与折旧调整项。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.1.5</p><p class="cnline">GDP 只计入<strong>最终品</strong>（避免重复计算）与<strong>当期生产</strong>（二手车、股票交易不计入）。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>四个部门的记忆：</strong>家庭（Households）、企业（Firms）、政府（Government）、国外部门（Rest of the World）。</li>
+          <li><strong>常见不算入 GDP 的项目：</strong>二手货交易、纯金融资产买卖、政府转移支付（失业救济、社保）、家务劳动、非法／地下经济、中间品。</li>
+          <li><strong>考试陷阱：</strong>"政府支出" ≠ 全部计入 GDP，只有<strong>政府购买（G）</strong>计入，转移支付不计入。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-2">
+    <header><span class="tno">Topic 2.2</span><h3>Limitations of GDP<span class="cn">GDP 的局限</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain why GDP is an incomplete measure of economic well-being.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.2.1</p><p class="cnline">GDP 排除<strong>非市场交易</strong>（家务、义工）与<strong>地下经济</strong>（未申报收入、非法交易）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.2.2</p><p class="cnline">GDP 不反映<strong>收入分配</strong>、<strong>闲暇价值</strong>、<strong>环境质量</strong>与<strong>生活品质</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.2.3</p><p class="cnline">GDP 计入"坏的"（如污染治理支出）却不扣除"坏的"（污染本身）。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试常用论述：</strong>"GDP 增长 ≠ 福利改善"——需举出分配不公、环境恶化、闲暇减少等具体理由。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-3">
+    <header><span class="tno">Topic 2.3</span><h3>Unemployment<span class="cn">失业</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how unemployment is measured and interpret different types of unemployment.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.3.1</p><p class="cnline"><strong>劳动力（labor force）</strong>＝就业者＋失业者；<strong>失业率</strong>＝失业者 ÷ 劳动力 × 100%。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.2</p><p class="cnline"><strong>摩擦性失业（frictional unemployment）</strong>：求职者与岗位匹配过程中的短期失业。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.3</p><p class="cnline"><strong>结构性失业（structural unemployment）</strong>：技能或地域不匹配造成的长期失业。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.4</p><p class="cnline"><strong>周期性失业（cyclical unemployment）</strong>：经济衰退导致的失业。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.3.5</p><p class="cnline"><strong>自然失业率（natural rate of unemployment）</strong>＝摩擦性＋结构性失业，对应<strong>充分就业</strong>产出。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>区分三类失业的关键判据：</strong>摩擦性＝"在找但还没对上"；结构性＝"对不上，需要换技能/换地方"；周期性＝"没岗位，因为总需求不足"。</li>
+          <li><strong>与 Unit 5 的关系：</strong>充分就业产出是长期自我调整的终点，也是财政／货币政策讨论的锚。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-4">
+    <header><span class="tno">Topic 2.4</span><h3>Price Indices and Inflation<span class="cn">价格指数与通胀</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how price indices are constructed and used to measure inflation.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.4.1</p><p class="cnline"><strong>价格指数（price index）</strong>＝（当期一篮子物品成本 ÷ 基期同篮子成本）× 100。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.4.2</p><p class="cnline"><strong>消费者价格指数（CPI）</strong>：衡量典型城市家庭消费的一篮子物品与服务的价格变化。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.4.3</p><p class="cnline">通胀率 ＝［（新指数 − 旧指数）÷ 旧指数］× 100%。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.4.4</p><p class="cnline"><strong>通胀（inflation）</strong>＝物价总水平持续上升；<strong>通缩（deflation）</strong>＝持续下降；<strong>反通胀（disinflation）</strong>＝通胀率下降但仍为正。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.4.5</p><p class="cnline"><strong>GDP 平减指数（GDP deflator）＝（名义 GDP ÷ 实际 GDP）× 100</strong>；它反映当期生产的所有最终品价格，因而与 CPI（固定篮子）不同。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>CPI vs. GDP 平减指数</strong>是 AP 常考的对比点：CPI 用固定篮子（有替代偏误），GDP 平减指数随产出结构自动变化；CPI 含进口品，GDP 平减指数不含。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-5">
+    <header><span class="tno">Topic 2.5</span><h3>Costs of Inflation<span class="cn">通胀的成本</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how inflation imposes costs on individuals, businesses, and the economy.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.5.1</p><p class="cnline"><strong>皮鞋成本（shoe-leather cost）</strong>：通胀高时人们减少持币、频繁跑银行带来的时间与精力损耗。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.5.2</p><p class="cnline"><strong>菜单成本（menu cost）</strong>：企业频繁更换标价产生的印刷、系统与沟通成本。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.5.3</p><p class="cnline"><strong>名义利率 vs 实际利率</strong>：实际利率 ＝ 名义利率 − 通胀率。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.5.4</p><p class="cnline"><strong>未预期通胀的再分配效应</strong>：债务人受益、债权人受损；固定收入者受损；持有现金者受损。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试常用公式：</strong>实际利率 ≈ 名义利率 − 通胀率。若名义利率 7%、通胀 3%，实际利率约 4%。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-6">
+    <header><span class="tno">Topic 2.6</span><h3>Real vs. Nominal GDP<span class="cn">实际 GDP vs 名义 GDP</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the distinction between real and nominal GDP and convert between them.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.6.1</p><p class="cnline"><strong>名义 GDP（nominal GDP）</strong>＝按<strong>当期价格</strong>计算的产出价值。<strong>实际 GDP（real GDP）</strong>＝按<strong>基期价格</strong>计算的产出价值，剔除了物价变动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.6.2</p><p class="cnline">实际 GDP ＝（名义 GDP ÷ GDP 平减指数）× 100。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.6.3</p><p class="cnline">只有<strong>实际 GDP</strong> 的增长才代表经济真实产出增加，因此跨年度比较须用实际值。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试陷阱：</strong>题目给出名义 GDP 大幅上升，问"经济是否真的增长了"——必须先扣除通胀。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t2-7">
+    <header><span class="tno">Topic 2.7</span><h3>Business Cycle<span class="cn">商业周期</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the phases of the business cycle and the concepts of potential output and the output gap.</p>
+      </div>
+    <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 2.7.1</p><p class="cnline">商业周期的四个阶段：<strong>扩张（expansion）、峰值（peak）、收缩（contraction／recession）、谷底（trough）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.7.2</p><p class="cnline"><strong>潜在产出（potential output）</strong>＝经济在充分就业（自然失业率）时的产出水平。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 2.7.3</p><p class="cnline"><strong>产出缺口（output gap）</strong>＝实际产出 − 潜在产出。正缺口（通胀缺口）→ 物价上涨压力；负缺口（衰退缺口）→ 失业上升。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 3.7 的衔接：</strong>长期自我调整机制就是让负／正产出缺口逐步归零。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 2 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">circular flow model</td><td>循环流向模型</td><td>展示家庭、企业、政府与国外部门间的收支与要素流动。</td></tr>
+    <tr><td class="en">gross domestic product (GDP)</td><td>国内生产总值</td><td>一国境内一定时期内全部最终品与服务的市场价值。</td></tr>
+    <tr><td class="en">expenditure approach (C + I + G + NX)</td><td>支出法</td><td>消费＋投资＋政府购买＋净出口。</td></tr>
+    <tr><td class="en">income approach</td><td>收入法</td><td>工资＋租金＋利息＋利润＋调整项。</td></tr>
+    <tr><td class="en">intermediate goods / final goods</td><td>中间品／最终品</td><td>仅最终品计入 GDP，避免重复计算。</td></tr>
+    <tr><td class="en">real GDP / nominal GDP</td><td>实际／名义 GDP</td><td>实际剔除物价变动；是跨期比较的正确口径。</td></tr>
+    <tr><td class="en">GDP deflator</td><td>GDP 平减指数</td><td>（名义 GDP ÷ 实际 GDP）× 100。</td></tr>
+    <tr><td class="en">consumer price index (CPI)</td><td>消费者价格指数</td><td>衡量固定消费篮子价格变化。</td></tr>
+    <tr><td class="en">inflation / deflation / disinflation</td><td>通胀／通缩／反通胀</td><td>物价持续上升／下降／通胀率下降。</td></tr>
+    <tr><td class="en">unemployment rate</td><td>失业率</td><td>失业者 ÷ 劳动力 × 100%。</td></tr>
+    <tr><td class="en">frictional / structural / cyclical unemployment</td><td>摩擦性／结构性／周期性失业</td><td>匹配过程／技能地域不匹配／总需求不足。</td></tr>
+    <tr><td class="en">natural rate of unemployment</td><td>自然失业率</td><td>摩擦性＋结构性；对应充分就业。</td></tr>
+    <tr><td class="en">labor force / labor force participation rate</td><td>劳动力／劳动参与率</td><td>就业＋失业；参与率＝劳动力÷适龄人口。</td></tr>
+    <tr><td class="en">business cycle</td><td>商业周期</td><td>扩张—峰值—收缩—谷底的循环波动。</td></tr>
+    <tr><td class="en">potential output / output gap</td><td>潜在产出／产出缺口</td><td>充分就业产出；实际与潜在之差。</td></tr>
+    <tr><td class="en">recession</td><td>衰退</td><td>持续的经济收缩期。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<h2 class="sec" id="logic">七、六大单元的内在逻辑脉络</h2>
+<div class="card">
+<p>CED 对单元顺序做了精心编排，呈现一条「<strong>打语言基础 → 量体温（测量） → 建中枢模型（AD–AS） → 接通金融管道（货币） → 看长期后果 → 对外开放</strong>」的递进路线，而 4 个 Big Idea 像经线一样贯穿全程。</p>
+
+<div class="figure">
+<b>结构图（自上而下）：</b>
+<ul class="tight ex">
+<li><span class="pill pMEA">MEA</span> <span class="pill pMKT">MKT</span> <span class="pill pMOD">MOD</span> <span class="pill pPOL">POL</span> 四大 Big Idea 螺旋贯穿全程</li>
+<li><strong>U1 基础概念</strong>：稀缺 · 机会成本 · PPC · 比较优势 · 供需 · 均衡</li>
+<li><strong>U2 指标与周期</strong>：GDP · 失业 · 通胀 · 商业周期</li>
+<li><strong>U3 AD–AS 中枢</strong>：AD / 乘数 / SRAS / LRAS / 财政政策 / 自动稳定器</li>
+<li><strong>U4 金融部门</strong>：金融资产 · 名义 vs 实际利率 · 货币 · 银行与货币创造 · 货币市场 · 货币政策</li>
+<li><strong>U5 长期后果</strong>：菲利普斯曲线 · 货币增长与通胀 · 赤字与国债 · 挤出效应 · 经济增长</li>
+<li><strong>U6 开放经济</strong>：国际收支 · 汇率 · 外汇市场 · 资本流动</li>
+</ul>
+</div>
+
+<h3 class="subsec">逐层递进关系（为什么是这个顺序）</h3>
+<ul class="tight">
+<li><strong>U1 是「共同语言」：</strong>宏观在此快速补完微观 prerequisite（稀缺、机会成本、PPC、比较优势、供需、均衡）。权重最低（5–10%），却是后续所有模型（AD、货币市场、外汇市场）的词汇地基。</li>
+<li><strong>U2 给经济「量体温」：</strong>建立宏观专属的度量体系——循环流与 GDP、失业、通胀、实际／名义区别、商业周期。这是微观完全没有的「测量」单元，定义了我们关心哪些宏观变量（产出、就业、物价）。</li>
+<li><strong>U3 是「中枢模型」AD–AS：</strong>用 AD、SRAS、LRAS 解释总产出与价格水平如何决定、冲击如何传导、长期如何自我调整回自然率；并引入第一类稳定工具——<strong>财政政策</strong>（含自动稳定器）。</li>
+<li><strong>U4 接通「金融管道」：</strong>解释货币、名义／实际利率、银行货币创造，以及央行如何通过<strong>货币市场</strong>实施第二类工具——<strong>货币政策</strong>。利率是关键枢纽——它一边连着 U3 的 AD（影响投资），一边连着 U5 的通胀与 U6 的资本流动。</li>
+<li><strong>U5 从短期跨到「长期后果」：</strong>把 U3 财政与 U4 货币放到长期框架下审视——菲利普斯曲线（通胀—失业权衡）、货币中性、赤字与国债、挤出效应、增长。权重上限最高（可达 30%）。</li>
+<li><strong>U6 把模型「对外开放」：</strong>用国际收支、汇率、外汇市场、资本流动把国内 AD–AS 模型与国际接轨，形成开放经济闭环。</li>
+</ul>
+
+<h3 class="subsec">贯穿全程的两条暗线</h3>
+<ul class="tight">
+<li><strong>模型递进暗线（纵向主线）：</strong>U1 的微观供需 → U3 的 AD–AS（宏观总供需）→ U4 的货币市场（利率决定）→ U6 的外汇市场，是一套「从局部市场到总体、从封闭到开放」的模型家族；菲利普斯曲线可视为 AD–AS 在短期通胀—失业维度上的投影。</li>
+<li><strong>政策与变量推演暗线（横向穿插）：</strong>4 类技能从 U1 起嵌入每个单元，而宏观把最大权重（30–40%）压在「推演（Manipulation）」——即"冲击 → 变量连锁变动"。考试本质考的是「在多个联动模型间追踪冲击传导路径」的动态思维，作图（Skill 4）是其可视化落点。</li>
+</ul>
+</div>
+
+<!--UNIT3-->
+<section class="unit" id="u3">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 3</span>
+    <h2>National Income and Price Determination<span class="cn">国民收入与价格决定</span></h2>
+    <p class="unit-meta">单选题权重：<strong>17–27%</strong>｜建议课时：<strong>~10–12 节</strong>｜核心 Big Idea：<span class="pill pMOD">MOD</span> <span class="pill pPOL">POL</span></p>
+    <p class="unit-intro">这是 AP 宏观的<strong>分析引擎</strong>。Unit 2 告诉你"量什么"，Unit 3 回答"它由什么决定"。核心模型是 <strong>AD–AS（总需求—总供给）模型</strong>：由 AD（消费＋投资＋政府购买＋净出口）与 SRAS、LRAS 共同决定短期与长期的<strong>总产出与价格水平</strong>；经济冲击经由<strong>乘数效应</strong>放大；长期则通过<strong>名义工资调整</strong>自我回归充分就业产出。第一大类稳定工具——<strong>财政政策</strong>——也在此登场。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>3.1 总需求</td><td><span class="pill pMOD">MOD</span></td><td>AD 构成、四大决定因素、斜率成因（财富/利率/汇率效应）</td></tr>
+  <tr><td>3.2 乘数</td><td><span class="pill pMOD">MOD</span></td><td>MPC、MPS、支出乘数、税收乘数</td></tr>
+  <tr><td>3.3 短期总供给</td><td><span class="pill pMOD">MOD</span></td><td>SRAS 斜率、价格黏性、与 LRAS 关系</td></tr>
+  <tr><td>3.4 长期总供给</td><td><span class="pill pMOD">MOD</span></td><td>LRAS 垂直、潜在产出、长期增长来源</td></tr>
+  <tr><td>3.5 AD–AS 模型均衡</td><td><span class="pill pMOD">MOD</span></td><td>短期均衡、产出缺口</td></tr>
+  <tr><td>3.6 AD–AS 短期变动</td><td><span class="pill pMOD">MOD</span></td><td>需求拉动与成本推动、滞胀</td></tr>
+  <tr><td>3.7 长期自我调整</td><td><span class="pill pMOD">MOD</span></td><td>名义工资变动、SRAS 移动、回到 LRAS</td></tr>
+  <tr><td>3.8 财政政策</td><td><span class="pill pPOL">POL</span></td><td>政府支出与税收、扩张性／紧缩性、乘数</td></tr>
+  <tr><td>3.9 自动稳定器</td><td><span class="pill pPOL">POL</span></td><td>累进税与转移支付、无时滞</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t3-1">
+    <header><span class="tno">Topic 3.1</span><h3>Aggregate Demand<span class="cn">总需求</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济模型（MOD）</strong>：用 AD 刻画总支出与物价的关系。</p></div>
+      <div><span class="kLab">建议技能</span><p>4.A 作图；1.D 描述差异与局限。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the aggregate demand curve represents the relationship between the price level and aggregate output.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.1.1</p><p class="cnline"><strong>总需求（aggregate demand, AD）</strong>＝一定时期内各部门愿意且能够购买的最终物品与服务总量，由 <strong>C + I + G + NX</strong> 构成。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.2</p><p class="cnline">AD 曲线向右下倾斜，原因在于三大效应：<strong>财富效应（wealth effect）</strong>——物价下降提高实际购买力；<strong>利率效应（interest rate effect）</strong>——物价下降压低利率、刺激投资；<strong>汇率效应（exchange rate effect）</strong>——物价下降使本币贬值、净出口增加。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.3</p><p class="cnline">AD 移动的决定因素：<strong>消费（C）</strong>、<strong>投资（I）</strong>、<strong>政府支出（G）</strong>、<strong>净出口（NX）</strong> 任一要素变化都会使整条 AD 曲线移动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.1.4</p><p class="cnline">区分「沿 AD 曲线移动」（由物价水平变化引起）与「AD 曲线移动」（由 C、I、G、NX 变化引起）。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>AD 曲线</strong>：横轴＝实际 GDP（总产出），纵轴＝价格水平，向右下倾斜。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>AD 向下倾斜的三个效应必须能分别说出</strong>，这是 FRQ 常考的解释型题目。</li>
+          <li><strong>考试陷阱：</strong>把"物价水平变化"当成 AD 移动的原因。物价变化只造成沿线移动，不构成移动。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-2">
+    <header><span class="tno">Topic 3.2</span><h3>Multipliers<span class="cn">乘数</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how changes in spending affect aggregate demand and real output through the multiplier effect.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.2.1</p><p class="cnline"><strong>边际消费倾向 MPC</strong>＝新增收入中用于消费的比例；<strong>边际储蓄倾向 MPS</strong>＝新增收入中用于储蓄的比例；<strong>MPC + MPS = 1</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.2</p><p class="cnline">支出乘数 ＝ <strong>1 ÷ MPS</strong>（或 1 ÷ (1 − MPC)）；税收乘数 ＝ <strong>−MPC ÷ MPS</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.3</p><p class="cnline">乘数为正：自主支出增加使均衡产出成倍增加；反过来，自主支出减少也使产出成倍收缩。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.2.4</p><p class="cnline">MPC 越大 → MPS 越小 → 乘数越大 → 财政政策效果越显著。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>计算模板：</strong>先由题目算出 MPC 或 MPS；再套用 1/MPS 得乘数；最后乘上自主支出变动额得到产出变动。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-3">
+    <header><span class="tno">Topic 3.3</span><h3>Short-Run Aggregate Supply<span class="cn">短期总供给</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the short-run aggregate supply curve represents the relationship between the price level and aggregate output.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.3.1</p><p class="cnline"><strong>短期总供给（short-run aggregate supply, SRAS）</strong>向右上方倾斜：物价水平上升时，企业愿意增加产出。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.2</p><p class="cnline">成因在于<strong>名义工资黏性（sticky wages）</strong>等价格黏性：物价上升快于名义工资，实际工资下降，企业增加雇佣与产出。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.3.3</p><p class="cnline">SRAS 移动的决定因素：<strong>投入品价格、生产率、法律与制度环境、预期</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 2.7 商业周期联动：</strong>负产出缺口对应 SRAS 与 AD 交点位于 LRAS 左侧；长期自我调整会把 SRAS 推回 LRAS。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-4">
+    <header><span class="tno">Topic 3.4</span><h3>Long-Run Aggregate Supply<span class="cn">长期总供给</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the long-run aggregate supply curve represents the relationship between the price level and aggregate output in the long run.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.4.1</p><p class="cnline"><strong>长期总供给（long-run aggregate supply, LRAS）</strong>是<strong>垂直</strong>的：长期中产出由资源与技术决定，与物价水平无关。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.4.2</p><p class="cnline">长期产出水平即<strong>潜在产出（potential output）</strong>／充分就业产出，对应<strong>自然失业率</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.4.3</p><p class="cnline">LRAS 右移＝<strong>长期经济增长</strong>，来源包括资源数量与质量提升、技术进步与制度改善（详见 Unit 5.6）。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试核心：</strong>能区分「沿 SRAS 移动」（物价变化）与「SRAS 移动」（成本/生产率变化），并画出长期调整过程。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-5">
+    <header><span class="tno">Topic 3.5</span><h3>Equilibrium in the AD–AS Model<span class="cn">AD–AS 模型中的均衡</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the AD–AS model determines equilibrium in the short run and the long run.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.5.1</p><p class="cnline">短期均衡由 <strong>AD 与 SRAS 的交点</strong>决定，对应短期均衡价格水平与实际产出。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.5.2</p><p class="cnline">若短期产出<strong>高于</strong>潜在产出 → <strong>通胀缺口（inflationary gap）</strong>；低于 → <strong>衰退缺口（recessionary gap）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.5.3</p><p class="cnline">长期均衡位于 <strong>AD、SRAS、LRAS 三线交点</strong>，此时产出＝潜在产出。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>FRQ 作图规范：</strong>三条曲线必须全部画出，并标出短期均衡点、潜在产出位置（LRAS）与缺口方向。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-6">
+    <header><span class="tno">Topic 3.6</span><h3>Short-Run Changes in AD–AS<span class="cn">AD–AS 的短期变动</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how shifts in aggregate demand or short-run aggregate supply affect output and the price level in the short run.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.6.1</p><p class="cnline"><strong>AD 右移</strong>（需求拉动通胀）：产出↑、价格水平↑。<strong>AD 左移</strong>：产出↓、价格水平↓。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.2</p><p class="cnline"><strong>SRAS 左移</strong>（成本推动通胀）：产出↓、价格水平↑，即<strong>滞胀（stagflation）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.6.3</p><p class="cnline">滞胀不能用常规的需求管理同时解决——这是 AD–AS 模型最有名的政策含义。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试陷阱：</strong>把"AD 左移"与"SRAS 左移"混为一谈，前者价格下降，后者价格上升。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-7">
+    <header><span class="tno">Topic 3.7</span><h3>Long-Run Self-Adjustment<span class="cn">长期自我调整</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the economy self-adjusts in the long run after a short-run shock.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.7.1</p><p class="cnline">长期中<strong>名义工资可变</strong>，这是与短期的关键区别。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.7.2</p><p class="cnline"><strong>衰退缺口</strong>下失业高企 → 名义工资下跌 → <strong>SRAS 右移</strong> → 产出回到潜在水平、价格水平下降。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.7.3</p><p class="cnline"><strong>通胀缺口</strong>下劳动力紧张 → 名义工资上涨 → <strong>SRAS 左移</strong> → 产出回到潜在水平、价格水平上升。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>自我调整图</strong>：AD 与 SRAS 交于 LRAS 左侧（或右侧），随后 SRAS 移动回到 LRAS。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>核心观念：</strong>长期中产出回到潜在水平，变化的是<strong>价格水平</strong>而非产出——这就是"货币中性"与"古典二分法"的直观体现。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-8">
+    <header><span class="tno">Topic 3.8</span><h3>Fiscal Policy<span class="cn">财政政策</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how fiscal policy affects aggregate demand, employment, and the price level.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.8.1</p><p class="cnline"><strong>财政政策（fiscal policy）</strong>＝政府运用<strong>税收</strong>与<strong>政府支出</strong>影响宏观经济。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.8.2</p><p class="cnline"><strong>扩张性财政政策</strong>：增加政府支出或减税 → AD 右移 → 产出↑、价格水平↑；<strong>紧缩性财政政策</strong>方向相反。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.8.3</p><p class="cnline">财政政策的<strong>时滞</strong>（认识时滞、决策时滞、执行时滞）是其效果受限的主要原因之一。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.8.4</p><p class="cnline">政府支出与税收的乘数效应不同：税收先经过 MPC 的"漏出"，故<strong>税收乘数绝对值小于支出乘数</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试高频：</strong>"同样的 100 亿，政府购买与减税哪个对产出影响更大？"——答案：政府购买，因为减税的一部分会被储蓄。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t3-9">
+    <header><span class="tno">Topic 3.9</span><h3>Automatic Stabilizers<span class="cn">自动稳定器</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how automatic stabilizers affect the business cycle without new legislation.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 3.9.1</p><p class="cnline"><strong>自动稳定器（automatic stabilizers）</strong>是无需新的立法即可自动平抑经济波动的财政机制，主要包括<strong>累进所得税</strong>与<strong>转移支付（失业救济等）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.9.2</p><p class="cnline">衰退时：收入下降 → 落入更低税档、税收自动减少，失业救济自动增加 → 可支配收入与总需求得到支撑。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.9.3</p><p class="cnline">扩张时：机制反向运作，抑制需求过热。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 3.9.4</p><p class="cnline">与<strong>相机抉择的财政政策（discretionary fiscal policy）</strong>对比：自动稳定器<strong>无时滞</strong>，但只能减缓波动、无法替代主动调节。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>论述要点：</strong>自动稳定器是"内置减震器"——它不改变经济的基本方向，但让波动幅度更小、恢复更快。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 3 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">aggregate demand (AD)</td><td>总需求</td><td>各部门在给定物价水平下愿意购买的总产出。</td></tr>
+    <tr><td class="en">short-run aggregate supply (SRAS)</td><td>短期总供给</td><td>短期内物价与总产出的正向关系。</td></tr>
+    <tr><td class="en">long-run aggregate supply (LRAS)</td><td>长期总供给</td><td>长期中垂直，产出由资源与技术决定。</td></tr>
+    <tr><td class="en">potential output / full-employment output</td><td>潜在产出／充分就业产出</td><td>自然失业率下的产出水平。</td></tr>
+    <tr><td class="en">output gap</td><td>产出缺口</td><td>实际产出与潜在产出之差（通胀/衰退缺口）。</td></tr>
+    <tr><td class="en">multiplier / spending multiplier</td><td>乘数／支出乘数</td><td>自主支出变动引起的产出成倍变动，＝1/MPS。</td></tr>
+    <tr><td class="en">marginal propensity to consume (MPC)</td><td>边际消费倾向</td><td>新增收入中用于消费的比例。</td></tr>
+    <tr><td class="en">marginal propensity to save (MPS)</td><td>边际储蓄倾向</td><td>新增收入中用于储蓄的比例，＝1−MPC。</td></tr>
+    <tr><td class="en">tax multiplier</td><td>税收乘数</td><td>税收变动的产出效应，绝对值小于支出乘数。</td></tr>
+    <tr><td class="en">AD–AS model</td><td>总需求—总供给模型</td><td>宏观的中枢模型。</td></tr>
+    <tr><td class="en">short-run equilibrium / long-run equilibrium</td><td>短期／长期均衡</td><td>AD 与 SRAS 交点／三线交点。</td></tr>
+    <tr><td class="en">demand-pull inflation</td><td>需求拉动型通胀</td><td>AD 右移推高物价。</td></tr>
+    <tr><td class="en">cost-push inflation</td><td>成本推动型通胀</td><td>SRAS 左移推高物价。</td></tr>
+    <tr><td class="en">stagflation</td><td>滞胀</td><td>高失业与高通胀并存。</td></tr>
+    <tr><td class="en">fiscal policy</td><td>财政政策</td><td>政府通过税收与支出调节经济。</td></tr>
+    <tr><td class="en">expansionary / contractionary fiscal policy</td><td>扩张性／紧缩性财政政策</td><td>增加支出／减税；减少支出／增税。</td></tr>
+    <tr><td class="en">automatic stabilizer</td><td>自动稳定器</td><td>累进税与转移支付等自动平抑波动的机制。</td></tr>
+    <tr><td class="en">discretionary fiscal policy</td><td>相机抉择的财政政策</td><td>需经立法程序主动出台的财政措施。</td></tr>
+    <tr><td class="en">progressive tax</td><td>累进所得税</td><td>税率随收入上升而提高。</td></tr>
+    <tr><td class="en">multiplier effect</td><td>乘数效应</td><td>支出变动被反复支出而放大。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT4-->
+<section class="unit" id="u4">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 4</span>
+    <h2>Financial Sector<span class="cn">金融部门</span></h2>
+    <p class="unit-meta">单选题权重：<strong>18–23%</strong>｜建议课时：<strong>~11–13 节</strong>｜核心 Big Idea：<span class="pill pMEA">MEA</span> <span class="pill pMKT">MKT</span> <span class="pill pPOL">POL</span></p>
+    <p class="unit-intro">宏观的「金融管道」单元。如果说 Unit 3 解释了总产出与物价如何决定，Unit 4 就解释了<strong>利率从何而来、银行如何创造货币、央行如何动用货币政策</strong>。核心链条：<strong>货币供给／需求 → 货币市场均衡 → 名义利率 → 投资 → AD → 产出与物价</strong>。利率是连接 U3 与 U5、U6 的关键枢纽。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>4.1 金融资产</td><td><span class="pill pMEA">MEA</span></td><td>风险、流动性、收益的权衡</td></tr>
+  <tr><td>4.2 名义 vs 实际利率</td><td><span class="pill pMEA">MEA</span></td><td>名义利率 − 通胀＝实际利率</td></tr>
+  <tr><td>4.3 货币的定义、度量与职能</td><td><span class="pill pMEA">MEA</span></td><td>交换媒介、计价单位、价值储藏；M1／M2</td></tr>
+  <tr><td>4.4 银行与货币供给扩张</td><td><span class="pill pPOL">POL</span></td><td>准备金、货币乘数、贷款创造存款</td></tr>
+  <tr><td>4.5 货币市场</td><td><span class="pill pMKT">MKT</span></td><td>货币需求曲线、央行供给、均衡利率</td></tr>
+  <tr><td>4.6 货币政策</td><td><span class="pill pPOL">POL</span></td><td>公开市场操作、贴现率、准备金率</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t4-1">
+    <header><span class="tno">Topic 4.1</span><h3>Financial Assets<span class="cn">金融资产</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>经济测量（MEA）</strong>：金融资产的三重权衡。</p></div>
+      <div><span class="kLab">建议技能</span><p>1.A 描述；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the risk, liquidity, and return of financial assets are related.</p>
+      </div>
+      <div><p class="cnline">解释金融资产的风险、流动性与收益之间的关系。</p></div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.1.1</p><p class="cnline">金融资产的核心属性是<strong>风险（risk）、流动性（liquidity）与收益（return）</strong>，三者之间存在权衡。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>流动性与收益通常反向：</strong>现金流动性最高但无名义收益；长期债券或股票收益较高但流动性或确定性较差。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-2">
+    <header><span class="tno">Topic 4.2</span><h3>Nominal vs. Real Interest Rates<span class="cn">名义利率 vs 实际利率</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the difference between nominal and real interest rates and their role in economic decisions.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.2.1</p><p class="cnline"><strong>名义利率（nominal interest rate）</strong>＝借贷契约上标示的利率；<strong>实际利率（real interest rate）</strong>＝剔除通胀后的利率。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.2.2</p><p class="cnline">近似公式：<strong>实际利率 ≈ 名义利率 − 预期通胀率</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>为什么实际利率才是决策变量：</strong>借款人与投资者关心的是购买力，而非名义数字。通胀上升若未被名义利率跟上，实际利率下降 → 借贷成本降低 → 刺激投资与消费。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-3">
+    <header><span class="tno">Topic 4.3</span><h3>Definition, Measurement, and Functions of Money<span class="cn">货币的定义、度量与职能</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain the functions of money and measures of the money supply.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.3.1</p><p class="cnline">货币的三大职能：<strong>交换媒介（medium of exchange）、计价单位（unit of account）、价值储藏（store of value）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.3.2</p><p class="cnline">货币供给度量：<strong>M1</strong>（现金、活期存款等最流动性资产）与<strong>M2</strong>（M1＋储蓄存款、小额定期存款等）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.3.3</p><p class="cnline">现代货币主要是<strong>法定货币（fiat money）</strong>，其价值来自政府宣告与普遍接受，而非商品背书。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试角度：</strong>常给一组资产（现金、支票存款、储蓄存款、股票、房产、定期存单），要求判断属于 M1 还是 M2，或说明哪些不属于货币。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-4">
+    <header><span class="tno">Topic 4.4</span><h3>Banking and the Expansion of the Money Supply<span class="cn">银行与货币供给扩张</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how banks create money through the lending process and how the money multiplier works.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.4.1</p><p class="cnline">银行吸收存款后必须持有一定比例的<strong>准备金（reserves）</strong>，其余可用于放贷。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.2</p><p class="cnline">放贷过程创造了新的存款，因而<strong>扩张了货币供给</strong>——这就是"贷款创造存款"。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.3</p><p class="cnline"><strong>货币乘数（money multiplier）＝ 1 ÷ 准备金率（required reserve ratio）</strong>；准备金率越高，货币创造能力越弱。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.4.4</p><p class="cnline">美联储（央行）通过<strong>公开市场操作、贴现率与准备金率</strong>三大工具调控货币供给与利率（详见 Topic 4.6）。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>计算模板：</strong>货币乘数 ＝ 1 ÷ rr；最大可创造的活期存款 ＝ 初始准备金 ÷ rr；最大新增贷款 ＝ 最大存款 − 初始准备金。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-5">
+    <header><span class="tno">Topic 4.5</span><h3>The Money Market<span class="cn">货币市场</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场（MKT）</strong>：货币的"价格"即利率。</p></div>
+      <div><span class="kLab">建议技能</span><p>4.A／4.C 作图与变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how the money market determines the equilibrium nominal interest rate.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.5.1</p><p class="cnline">货币需求向下倾斜：利率是持有货币（而非生息资产）的<strong>机会成本</strong>，利率越高，人们愿意持有的货币越少。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.2</p><p class="cnline"><strong>货币供给曲线</strong>由央行决定，因此在图形上是<strong>垂直线</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.5.3</p><p class="cnline">货币市场均衡：货币供给与货币需求的交点决定<strong>均衡名义利率</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>货币市场图</strong>：纵轴＝名义利率，横轴＝货币数量；货币供给垂直、货币需求向下倾斜。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t4-6">
+    <header><span class="tno">Topic 4.6</span><h3>Monetary Policy<span class="cn">货币政策</span></h3></header>
+    <div class="tbody">
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+          <p class="enline">Explain how a central bank uses monetary policy tools to influence the money supply, interest rates, and macroeconomic outcomes.</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 4.6.1</p><p class="cnline">中央银行通过<strong>公开市场操作（open market operations）</strong>、<strong>贴现率（discount rate）</strong>与<strong>准备金率（reserve requirement）</strong>改变货币供给。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.6.2</p><p class="cnline">扩张性货币政策：买入债券 → 准备金↑ → 货币供给↑ → 名义利率↓ → 投资↑ → AD↑ → 产出↑、价格水平↑。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.6.3</p><p class="cnline">紧缩性货币政策方向相反，用来抑制通胀。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 4.6.4</p><p class="cnline">名义利率变动通过投资与利率敏感型消费影响 AD，这就是<strong>货币政策传导机制</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试必练的完整链条：</strong>央行买债 → 货币供给右移 → 名义利率下降 → 投资增加 → AD 右移 → 实际产出与价格水平上升。要求能口头推演并作图。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 4 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:22%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">financial asset</td><td>金融资产</td><td>代表对未来收益索取权的资产。</td></tr>
+    <tr><td class="en">risk / liquidity / return</td><td>风险／流动性／收益</td><td>金融资产的三个核心权衡维度。</td></tr>
+    <tr><td class="en">nominal interest rate</td><td>名义利率</td><td>契约上标示的利率。</td></tr>
+    <tr><td class="en">real interest rate</td><td>实际利率</td><td>剔除通胀后的真实借贷成本。</td></tr>
+    <tr><td class="en">money</td><td>货币</td><td>被广泛接受用于支付与计价的东西。</td></tr>
+    <tr><td class="en">medium of exchange</td><td>交换媒介</td><td>货币的第一职能。</td></tr>
+    <tr><td class="en">unit of account</td><td>计价单位</td><td>衡量价值的共同尺度。</td></tr>
+    <tr><td class="en">store of value</td><td>价值储藏</td><td>把购买力从现在转移到未来。</td></tr>
+    <tr><td class="en">fiat money</td><td>法定货币</td><td>凭政府宣告与普遍接受而具有价值。</td></tr>
+    <tr><td class="en">M1 / M2</td><td>M1／M2</td><td>货币供给的狭义与广义度量。</td></tr>
+    <tr><td class="en">reserves / required reserve ratio</td><td>准备金／法定准备金率</td><td>银行体系创造货币的基础约束。</td></tr>
+    <tr><td class="en">money multiplier</td><td>货币乘数</td><td>＝1 ÷ 准备金率。</td></tr>
+    <tr><td class="en">money market</td><td>货币市场</td><td>决定均衡名义利率的模型。</td></tr>
+    <tr><td class="en">monetary policy</td><td>货币政策</td><td>央行调控货币供给与利率的行动。</td></tr>
+    <tr><td class="en">open market operations</td><td>公开市场操作</td><td>央行买卖政府债券以调节准备金。</td></tr>
+    <tr><td class="en">discount rate</td><td>贴现率</td><td>央行向商业银行放贷的利率。</td></tr>
+    <tr><td class="en">reserve requirement</td><td>准备金率要求</td><td>银行必须持有的存款比例。</td></tr>
+    <tr><td class="en">expansionary / contractionary monetary policy</td><td>扩张性／紧缩性货币政策</td><td>增加／减少货币供给、压低／抬高利率。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+<!--UNIT5-->
+<section class="unit" id="u5">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 5</span>
+    <h2>Long-Run Consequences of Stabilization Policies<span class="cn">稳定政策的长期后果</span></h2>
+    <p class="unit-meta">单选题权重：<strong>20–30%</strong>（全课程上限最高）｜建议课时：<strong>~8–10 节</strong>｜核心 Big Idea：<span class="pill pPOL">POL</span> <span class="pill pMEA">MEA</span></p>
+    <p class="unit-intro">Unit 3 与 Unit 4 分别给出了两类短期稳定工具（财政、货币）。Unit 5 把它们放到<strong>长期框架</strong>下审视后果：<strong>菲利普斯曲线</strong>刻画通胀与失业的短期权衡，以及这一权衡在长期为何失效（长期菲利普斯曲线垂直）；<strong>货币增长与通胀</strong>说明货币中性；<strong>赤字与国债</strong>、<strong>挤出效应</strong>揭示财政扩张的代价；最后落到<strong>经济增长</strong>及其政策工具。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>5.1 短期中的财政与货币政策行动</td><td><span class="pill pPOL">POL</span></td><td>财政与货币工具如何弥合产出缺口</td></tr>
+  <tr><td>5.2 菲利普斯曲线</td><td><span class="pill pMEA">MEA</span></td><td>通胀与失业的短期权衡与长期失效</td></tr>
+  <tr><td>5.3 货币增长与通胀</td><td><span class="pill pPOL">POL</span></td><td>货币数量论、货币中性</td></tr>
+  <tr><td>5.4 政府赤字与国债</td><td><span class="pill pPOL">POL</span></td><td>流量与存量的区别、债务负担衡量</td></tr>
+  <tr><td>5.5 挤出效应</td><td><span class="pill pPOL">POL</span></td><td>政府借贷推高利率、挤出私人投资</td></tr>
+  <tr><td>5.6 经济增长</td><td><span class="pill pMEA">MEA</span></td><td>实际 GDP、人均实际 GDP、PPC 外移</td></tr>
+  <tr><td>5.7 公共政策与经济增长</td><td><span class="pill pPOL">POL</span></td><td>基础设施、教育、研发、制度建设</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t5-1">
+    <header><span class="tno">Topic 5.1</span><h3>Fiscal and Monetary Policy Actions in the Short Run<span class="cn">短期中的财政与货币政策行动</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点 Thematic Focus</span><p><strong>宏观经济政策（POL）</strong>：政府与央行如何在短期内弥合产出缺口。</p></div>
+        <div><span class="kLab">建议技能 Suggested Skill</span><p>1.A 描述原理与模型；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how fiscal and monetary policy actions can be used to close output gaps in the short run.</p>
+        <p class="cnline">解释财政与货币政策行动如何能在短期内弥合产出缺口。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.1.1</p><p class="cnline"><strong>财政政策（fiscal policy）</strong>＝政府运用<strong>政府支出</strong>与<strong>税收</strong>影响总需求。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.1.2</p><p class="cnline"><strong>扩张性财政政策</strong>：增加政府购买或减税 → AD 右移 → 产出↑、价格水平↑；<strong>紧缩性财政政策</strong>方向相反。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.1.3</p><p class="cnline"><strong>扩张性货币政策</strong>：央行买入债券 → 准备金↑ → 货币供给↑ → 名义利率↓ → 投资↑ → AD 右移。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.1.4</p><p class="cnline"><strong>时滞差异：</strong>财政政策需经立法程序，存在<strong>立法时滞</strong>；货币政策决策更快，但存在<strong>传导时滞</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形 Key Graph</h4>
+        <ul class="tight ex">
+          <li><strong>AD–AS 缺口图</strong>：显示短期均衡产出与潜在产出（LRAS）的差距方向。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>完整传导链（FRQ 必练）：</strong>央行买债 → 货币供给右移 → 名义利率下降 → 投资增加 → AD 右移 → 实际产出与价格水平上升。</li>
+          <li><strong>注意：</strong>扩张性财政政策可能抬高利率并挤出私人投资，这会削弱最终效果。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-2">
+    <header><span class="tno">Topic 5.2</span><h3>The Phillips Curve<span class="cn">菲利普斯曲线</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>经济测量（MEA）</strong>：以通胀率与失业率的关系刻画经济状态。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A／4.C 作图与展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain the short-run and long-run relationship between inflation and unemployment.</p>
+        <p class="cnline">解释通胀与失业之间在短期与长期的关系。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.2.1</p><p class="cnline"><strong>短期菲利普斯曲线（SRPC）</strong>向右下倾斜：通胀率与失业率之间存在短期替代关系。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.2.2</p><p class="cnline"><strong>长期菲利普斯曲线（LRPC）</strong>是垂直的，位于<strong>自然失业率</strong>处：长期不存在通胀与失业的权衡。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.2.3</p><p class="cnline"><strong>预期的作用：</strong>通胀预期上升会使短期菲利普斯曲线整体上移。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.2.4</p><p class="cnline">失业率低于自然失业率时，通胀趋于上升；反通胀（通胀率下降）往往伴随失业率暂时高于自然率。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>菲利普斯曲线图</strong>：纵轴＝通胀率，横轴＝失业率；SRPC 向下倾斜，LRPC 垂直位于自然失业率处。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>核心结论：</strong>政策在短期内可以「买」到更低的失业，但代价是更高的通胀；长期只有通胀变化，失业回到自然率。</li>
+          <li><strong>考试陷阱：</strong>不要把 SRPC 的<em>移动</em>与<em>沿 SRPC 的移动</em>混淆——预期变化导致整条曲线移动。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-3">
+    <header><span class="tno">Topic 5.3</span><h3>Money Growth and Inflation<span class="cn">货币增长与通胀</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济政策（POL）</strong>：货币供给的长期效应。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述原理；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain the relationship between growth in the money supply and inflation.</p>
+        <p class="cnline">解释货币供给增长与通胀之间的关系。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.3.1</p><p class="cnline"><strong>货币数量论（quantity theory of money）</strong>：<em>M × V = P × Y</em>，其中 M＝货币供给，V＝货币流通速度，P＝价格水平，Y＝实际产出。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.3.2</p><p class="cnline">若 V 与 Y 大致稳定，则货币供给增长速度≈通胀率，即<strong>货币增长与通胀同向</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.3.3</p><p class="cnline"><strong>货币中性（money neutrality）</strong>：长期中货币供给变动只影响<strong>名义变量</strong>（物价、名义工资），不影响<strong>实际变量</strong>（实际产出、就业）。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>AD–AS 长期调整图</strong>：货币供给增加最终只使价格水平上升，长期产出不变。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>论述要点：</strong>把「货币增长 → 名义利率 → 投资 → AD → 物价」链条写完整，并指出长期产出不变。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-4">
+    <header><span class="tno">Topic 5.4</span><h3>Government Deficits and the National Debt<span class="cn">政府赤字与国债</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济政策（POL）</strong>：赤字是流量，国债是存量。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain the difference between a government budget deficit and the national debt.</p>
+        <p class="cnline">解释政府预算赤字与国债之间的区别。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.4.1</p><p class="cnline"><strong>预算赤字（budget deficit）</strong>：某一年度政府支出超过税收的差额（<strong>流量</strong>）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.4.2</p><p class="cnline"><strong>国债（national debt）</strong>：历年赤字累积（扣除盈余）形成的<strong>存量</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.4.3</p><p class="cnline">衡量债务负担的常用方式之一是<strong>债务占 GDP 的比重</strong>，因为它把债务规模与经济体量联系起来。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试陷阱：</strong>把「赤字」与「债务」混用——赤字是流量（一年），债务是存量（累计）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-5">
+    <header><span class="tno">Topic 5.5</span><h3>Crowding Out<span class="cn">挤出效应</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济政策（POL）</strong>：政府借贷与私人投资的竞争。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A 判定结果；3.C 量化分析。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how government borrowing can reduce private investment.</p>
+        <p class="cnline">解释政府借贷如何会减少私人投资。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.5.1</p><p class="cnline">政府为赤字融资而<strong>借贷</strong>，会增加<strong>可贷资金市场</strong>的需求。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.5.2</p><p class="cnline">实际利率上升会使<strong>私人投资减少</strong>——即<strong>挤出效应（crowding out）</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.5.3</p><p class="cnline">挤出效应会<strong>削弱财政乘数</strong>，使扩张性财政政策对产出的最终效果小于简单乘数预测。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>可贷资金市场图</strong>：政府需求右移抬高均衡实际利率，私人投资量下降。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>论述要点：</strong>把「政府借贷 → 利率↑ → 私人投资↓ → 长期资本积累放缓」这一链条写完整，即可拿到 FRQ 的分析分。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-6">
+    <header><span class="tno">Topic 5.6</span><h3>Economic Growth<span class="cn">经济增长</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>经济测量（MEA）</strong>：以实际 GDP 与人均指标度量增长。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.C 计算；4.C 展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how economic growth is measured and what determines it.</p>
+        <p class="cnline">解释经济增长如何度量，以及由什么决定。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.6.1</p><p class="cnline">经济增长指<strong>实际产出持续增加</strong>，通常以<strong>实际 GDP</strong> 或<strong>人均实际 GDP</strong> 的变动来衡量。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.6.2</p><p class="cnline">长期增长的根本来源：资源数量与质量的提升（劳动力、资本、自然资源），以及<strong>技术进步与生产率提高</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>AD–AS 模型中的经济增长</strong>＝<strong>LRAS 曲线右移</strong>。</li>
+          <li><strong>PPC 图中的经济增长</strong>＝<strong>PPC 整体向外移动</strong>。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 Unit 3.4 的关系：</strong>长期增长在 AD–AS 模型中表现为 LRAS 右移，在 Unit 1.2 的 PPC 模型中表现为 PPC 外移——两种图形表述同一件事。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t5-7">
+    <header><span class="tno">Topic 5.7</span><h3>Public Policy and Economic Growth<span class="cn">公共政策与经济增长</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>宏观经济政策（POL）</strong>：政策如何提升长期增长能力。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A 判定结果；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how public policies can promote long-run economic growth.</p>
+        <p class="cnline">解释公共政策如何能促进长期经济增长。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 5.7.1</p><p class="cnline">促进增长的政策抓手：基础设施与<strong>物质资本投资</strong>、教育与<strong>人力资本</strong>、<strong>研发与技术创新</strong>、<strong>产权与法治</strong>等制度建设。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 5.7.2</p><p class="cnline">政策往往需要在<strong>当前消费</strong>与<strong>未来增长</strong>之间取舍，因为投资资源来自当期储蓄。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试常见问法：</strong>「为什么增加投资会提高未来的 PPC，但会降低当期消费？」——需用资本品与消费品的取舍作答。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 5 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:28%">English</th><th style="width:20%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">short-run Phillips curve (SRPC)</td><td>短期菲利普斯曲线</td><td>通胀与失业的短期替代关系。</td></tr>
+    <tr><td class="en">long-run Phillips curve (LRPC)</td><td>长期菲利普斯曲线</td><td>位于自然失业率处的垂直线。</td></tr>
+    <tr><td class="en">inflationary expectations</td><td>通胀预期</td><td>上移短期菲利普斯曲线的关键变量。</td></tr>
+    <tr><td class="en">quantity theory of money (MV = PY)</td><td>货币数量论</td><td>把货币供给与物价水平联系起来的恒等式。</td></tr>
+    <tr><td class="en">money neutrality</td><td>货币中性</td><td>长期中货币只影响名义变量。</td></tr>
+    <tr><td class="en">government budget deficit</td><td>政府预算赤字</td><td>某年支出大于税收的差额（流量）。</td></tr>
+    <tr><td class="en">national debt</td><td>国债</td><td>历年赤字的累积存量。</td></tr>
+    <tr><td class="en">debt-to-GDP ratio</td><td>债务占 GDP 比重</td><td>衡量债务负担相对经济体量的指标。</td></tr>
+    <tr><td class="en">crowding out</td><td>挤出效应</td><td>政府借贷推高利率、挤出私人投资。</td></tr>
+    <tr><td class="en">loanable funds market</td><td>可贷资金市场</td><td>连接储蓄与投资、决定实际利率的市场。</td></tr>
+    <tr><td class="en">economic growth</td><td>经济增长</td><td>实际产出的持续增加。</td></tr>
+    <tr><td class="en">per capita real GDP</td><td>人均实际 GDP</td><td>剔除人口规模后的产出水平。</td></tr>
+    <tr><td class="en">productivity</td><td>生产率</td><td>单位投入的产出，增长的核心。</td></tr>
+    <tr><td class="en">human capital</td><td>人力资本</td><td>劳动者通过教育与培训积累的技能。</td></tr>
+    <tr><td class="en">inflationary / recessionary gap</td><td>通胀／衰退缺口</td><td>实际产出高于／低于潜在产出的差额。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+
+<!--UNIT6-->
+<section class="unit" id="u6">
+  <div class="unit-head">
+    <span class="unit-tag">UNIT 6</span>
+    <h2>Open Economy: International Trade and Finance<span class="cn">开放经济——国际贸易与金融</span></h2>
+    <p class="unit-meta">单选题权重：<strong>10–13%</strong>｜建议课时：<strong>~5–7 节</strong>（全课程最短）｜核心 Big Idea：<span class="pill pMEA">MEA</span> <span class="pill pMKT">MKT</span></p>
+    <p class="unit-intro">收官单元把国内宏观模型「对外开放」：它解释<strong>国际收支账户如何记录跨国交易、汇率如何由外汇市场供求决定、政策与经济条件变化如何移动外汇市场、汇率变动如何回扣净出口，以及实际利率如何驱动国际资本流动</strong>。这里的每一个概念都与 U3（AD 中的 NX）和 U4（货币市场决定的实际利率）直接联动，形成开放经济闭环。课时最少，重在联动。</p>
+  </div>
+  <div class="unit-body">
+
+  <details class="glance"><summary>单元总览表 Unit at a Glance</summary>
+  <div class="tbl-scroll"><table>
+  <thead><tr><th style="width:80px">Topic</th><th style="width:8%">Big Idea</th><th>核心内容</th></tr></thead>
+  <tbody>
+  <tr><td>6.1 国际收支账户</td><td><span class="pill pMEA">MEA</span></td><td>经常账户、资本与金融账户、记账恒等式</td></tr>
+  <tr><td>6.2 汇率</td><td><span class="pill pMKT">MKT</span></td><td>名义汇率、升值／贬值、标价方式</td></tr>
+  <tr><td>6.3 外汇市场</td><td><span class="pill pMKT">MKT</span></td><td>本币供给／需求曲线、均衡汇率</td></tr>
+  <tr><td>6.4 政策与经济条件变动对外汇市场的影响</td><td><span class="pill pMKT">MKT</span></td><td>利率、通胀、增长、贸易政策如何移动曲线</td></tr>
+  <tr><td>6.5 外汇市场变动与净出口</td><td><span class="pill pMKT">MKT</span></td><td>本币贬值→NX↑，升值→NX↓</td></tr>
+  <tr><td>6.6 实际利率与国际资本流动</td><td><span class="pill pMEA">MEA</span></td><td>资本流向高实际利率、对汇率与投资的影响</td></tr>
+  </tbody></table></div></details>
+
+  <article class="topic" id="t6-1">
+    <header><span class="tno">Topic 6.1</span><h3>Balance of Payments Accounts<span class="cn">国际收支账户</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点 Thematic Focus</span><p><strong>经济测量（MEA）</strong>：系统记录一国与世界其他地区的交易。</p></div>
+        <div><span class="kLab">建议技能 Suggested Skill</span><p>1.A 描述；2.A 解释。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain the components of the balance of payments accounts.</p>
+        <p class="cnline">解释国际收支账户的构成。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点 Essential Knowledge</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.1.1</p><p class="cnline"><strong>国际收支账户（balance of payments accounts）</strong>记录一国居民与外国居民之间的全部经济交易。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.1.2</p><p class="cnline"><strong>经常账户（current account）</strong>：商品与服务贸易、投资收益、单边转移。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.1.3</p><p class="cnline"><strong>资本与金融账户（capital and financial account）</strong>：资产所有权跨国转移与资本流动。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.1.4</p><p class="cnline">记账恒等式：<strong>经常账户余额 ＋ 资本与金融账户余额 ＝ 0</strong>（忽略统计误差）。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>理解关键：</strong>经常账户逆差必然对应资本与金融账户顺差——即「进口超过出口」意味着「资本净流入」。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-2">
+    <header><span class="tno">Topic 6.2</span><h3>Exchange Rates<span class="cn">汇率</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场（MKT）</strong>：汇率是货币之间的相对价格。</p></div>
+        <div><span class="kLab">建议技能</span><p>1.A 描述；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how exchange rates are determined and the effects of currency appreciation and depreciation.</p>
+        <p class="cnline">解释汇率如何决定，以及货币升值／贬值的影响。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.2.1</p><p class="cnline"><strong>名义汇率（nominal exchange rate）</strong>是一国货币兑换另一国货币的比率。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.2</p><p class="cnline"><strong>升值（appreciation）</strong>：本币变贵，能换更多外币；<strong>贬值（depreciation）</strong>：本币变便宜。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.2.3</p><p class="cnline">标价方式：先确定「1 单位外币＝多少本币」还是相反；做题时务必先看清标价方向。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>考试陷阱：</strong>混淆「升值」与「升值幅度变小」——前者是本币变得更贵，后者只是变贵速度放缓（仍可能在升值）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-3">
+    <header><span class="tno">Topic 6.3</span><h3>The Foreign Exchange Market<span class="cn">外汇市场</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场（MKT）</strong>：外汇市场决定均衡汇率。</p></div>
+        <div><span class="kLab">建议技能</span><p>4.A／4.C 作图与展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how the foreign exchange market determines the equilibrium exchange rate.</p>
+        <p class="cnline">解释外汇市场如何决定均衡汇率。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.3.1</p><p class="cnline">外汇市场上，某种货币的<strong>需求</strong>来自想购买该国商品、服务与资产的外国人。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.2</p><p class="cnline">某种货币的<strong>供给</strong>来自本国居民购买外国商品、服务与资产时换出的本币。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.3</p><p class="cnline">货币<strong>需求曲线向下倾斜</strong>（本币贬值→该国商品更便宜→需求增加）；<strong>供给曲线向上倾斜</strong>；交点决定均衡汇率。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.3.4</p><p class="cnline">浮动汇率下由市场决定；固定或管理浮动汇率下由央行干预维持。</p></div>
+      </div>
+      <div class="blk"><h4 class="gp">关键图形</h4>
+        <ul class="tight ex">
+          <li><strong>外汇市场图</strong>：纵轴＝汇率（本币/外币），横轴＝该货币数量；需求向下倾斜、供给向上倾斜。</li>
+        </ul>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与微观看法的呼应：</strong>微观讲关税与贸易壁垒（Unit 2.9），宏观讲汇率与资本流动——二者构成本课程的两条国际贸易主线。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-4">
+    <header><span class="tno">Topic 6.4</span><h3>Effects of Changes in Policies and Economic Conditions on the Foreign Exchange Market<span class="cn">政策与经济条件变动对外汇市场的影响</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场（MKT）</strong>：政策与实际变量如何移动曲线。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A 判定结果；4.C 展示变化。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how changes in policies and economic conditions affect the foreign exchange market.</p>
+        <p class="cnline">解释政策与经济条件的变化如何影响外汇市场。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.4.1</p><p class="cnline">实际利率上升 → 本国资产回报更高 → 本币需求增加 → 本币<strong>升值</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.4.2</p><p class="cnline">本国通胀率相对上升 → 本国商品竞争力下降 → 本币需求减少 → 本币<strong>贬值</strong>。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.4.3</p><p class="cnline">贸易政策（关税、配额）减少进口 → 本币供给减少 → 本币<strong>升值</strong>（短期）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.4.4</p><p class="cnline">本国经济增长相对加快 → 进口需求增加 → 本币供给增加 → 本币<strong>贬值</strong>。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>答题顺序建议：</strong>先判定是<em>需求曲线</em>还是<em>供给曲线</em>移动，再判定移动方向，最后导出汇率与净出口的变化。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-5">
+    <header><span class="tno">Topic 6.5</span><h3>Changes in the Foreign Exchange Market and Net Exports<span class="cn">外汇市场变动与净出口</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>市场（MKT）</strong>：汇率变动回扣 AD 的 NX 分量。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.B 判定对其他市场的影响；3.A 判定结果。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how changes in the foreign exchange market affect net exports.</p>
+        <p class="cnline">解释外汇市场的变动如何影响净出口。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.5.1</p><p class="cnline">本币<strong>贬值</strong> → 出口变便宜、进口变贵 → <strong>净出口（NX）增加</strong> → AD 右移。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.5.2</p><p class="cnline">本币<strong>升值</strong> → 出口变贵、进口变便宜 → <strong>净出口减少</strong> → AD 左移。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>与 U3 的闭环：</strong>汇率 → NX → AD → 产出与价格水平。这是把 U6 接回 U3 的标准路径。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="t6-6">
+    <header><span class="tno">Topic 6.6</span><h3>Real Interest Rates and International Capital Flows<span class="cn">实际利率与国际资本流动</span></h3></header>
+    <div class="tbody">
+      <div class="row2">
+        <div><span class="kLab">主题焦点</span><p><strong>经济测量（MEA）</strong>：实际利率决定资本的跨国配置。</p></div>
+        <div><span class="kLab">建议技能</span><p>3.A／3.B 推演；4.C 作图。</p></div>
+      </div>
+      <div class="blk"><h4 class="lo">学习目标 Learning Objective</h4>
+        <p class="enline en">Explain how real interest rates affect international capital flows and exchange rates.</p>
+        <p class="cnline">解释实际利率如何影响国际资本流动与汇率。</p>
+      </div>
+      <div class="blk"><h4 class="ek">核心知识点</h4>
+        <div class="kcwrap"><p class="kcid">EK 6.6.1</p><p class="cnline">资本倾向于流向<strong>实际利率更高</strong>的国家，以获得更高的实际回报。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.6.2</p><p class="cnline">资本流入增加 → 本币需求增加 → 本币<strong>升值</strong>；资本外流则相反（本币贬值）。</p></div>
+        <div class="kcwrap"><p class="kcid">EK 6.6.3</p><p class="cnline">本币升值压制净出口，形成「高实际利率 → 资本流入 → 升值 → 净出口减少」的联动结构。</p></div>
+      </div>
+      <div class="blk"><h4 class="dp">详解与拓展</h4>
+        <ul class="tight">
+          <li><strong>FRQ 推演模板：</strong>实际利率↑ → 资本流入↑ → 本币需求↑ → 本币升值 → 出口↓、进口↑ → 净出口↓ → AD 左移 → 产出与价格水平下降。</li>
+          <li><strong>与 U4 的连接点：</strong>货币市场决定<em>名义</em>利率；减去通胀得到<em>实际</em>利率，才是驱动资本跨国流动的变量。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <div class="terms">
+    <h3 class="subsec">Unit 6 核心术语中英对照</h3>
+    <div class="tbl-scroll"><table>
+    <thead><tr><th style="width:26%">English</th><th style="width:20%">中文</th><th>释义 / 考试语境</th></tr></thead>
+    <tbody>
+    <tr><td class="en">balance of payments</td><td>国际收支</td><td>系统记录一国对外全部经济交易的账户体系。</td></tr>
+    <tr><td class="en">current account</td><td>经常账户</td><td>商品与服务贸易、投资收益与单边转移。</td></tr>
+    <tr><td class="en">capital and financial account</td><td>资本与金融账户</td><td>资产所有权跨国转移与资本流动的记录。</td></tr>
+    <tr><td class="en">trade deficit / surplus</td><td>贸易逆差／顺差</td><td>进口与出口的差额方向。</td></tr>
+    <tr><td class="en">nominal exchange rate</td><td>名义汇率</td><td>两国货币之间的兑换比率。</td></tr>
+    <tr><td class="en">real exchange rate</td><td>实际汇率</td><td>经两国价格水平调整后的相对购买力。</td></tr>
+    <tr><td class="en">appreciation / depreciation</td><td>升值／贬值</td><td>浮动汇率下本币价值的变化。</td></tr>
+    <tr><td class="en">foreign exchange market</td><td>外汇市场</td><td>决定均衡汇率的供求模型。</td></tr>
+    <tr><td class="en">net exports (NX)</td><td>净出口</td><td>出口减进口，AD 的四大构成之一。</td></tr>
+    <tr><td class="en">capital inflow / outflow</td><td>资本流入／外流</td><td>与实际利率差异和投资收益预期相关。</td></tr>
+    <tr><td class="en">capital flight</td><td>资本外逃</td><td>因风险或信心危机导致的大规模资本流出。</td></tr>
+    <tr><td class="en">foreign direct investment (FDI)</td><td>外国直接投资</td><td>以获得持久控制权为目的的跨国投资。</td></tr>
+    <tr><td class="en">foreign portfolio investment (FPI)</td><td>外国证券投资</td><td>不谋求控制权的跨国金融投资。</td></tr>
+    <tr><td class="en">exchange rate regime</td><td>汇率制度</td><td>浮动／固定／管理浮动的制度安排。</td></tr>
+    <tr><td class="en">currency peg / crawling peg</td><td>盯住汇率／爬行盯住</td><td>将本币按固定或渐进方式绑定外币。</td></tr>
+    </tbody></table></div>
+  </div>
+
+  </div>
+</section>
+
+
+<h2 class="sec" id="appendix">附录 · 使用方法与缺口说明</h2>
+<div class="card">
+<h3 class="subsec">如何使用本手册</h3>
+<ul class="tight">
+<li><strong>三层推进：</strong>学习目标（可考行为动词）→ 核心知识点（须点出的要素）→ 详解与拓展（机制、因果链、易错点）。</li>
+<li><strong>图形必须手绘练熟：</strong>宏观 FRQ 的核心图形——<strong>AD–AS 图、货币市场图、菲利普斯曲线、外汇市场图</strong>（轴、曲线、均衡点、方向变化全部标注）。</li>
+<li><strong>抓住枢纽变量「利率」：</strong>利率由货币市场决定 → 传导至 AD（投资） → 被货币政策移动 → 影响汇率与国际资本流动。它是串起 U3–U4–U6 的钥匙。</li>
+<li><strong>跨单元连线：</strong>循环流与 GDP（U2）→ 财政政策（U3）→ 货币与银行（U4）→ 通胀与菲利普斯曲线（U5）→ 汇率与资本流动（U6）。</li>
+</ul>
+
+<h3 class="subsec">⚠ 缺口与不确定项（供审查）</h3>
+<ul class="tight">
+<li><strong>来源页不含逐 Topic 的学习目标与知识点原文。</strong>您提供的两份资料库文档是「大纲总览／解析」层级的产出，未收录 CED 中每个 Topic 的 Learning Objective 与 Essential Knowledge 原文。因此本手册中每个 Topic 下的「学习目标」「核心知识点」「详解与拓展」为<strong>基于官方 CED 框架的通识性整理，而非逐字摘录</strong>；如需逐字核对，请提供《AP宏观经济学 2026.pdf》源文件。</li>
+<li><strong>单元格编号中的"关键概念编号（KC）"在 AP 经济学 CED 中的确切编号体系</strong>为便于检索而按「EK＜单元＞.＜主题＞.＜序号＞」格式编排，与 College Board 原始编号的对应关系未逐条校验。</li>
+<li><strong>权重均为区间值</strong>（如 Unit 5：20–30%），体现命题的灵活平衡，非精确分布。</li>
+<li><strong>「锦途远景留学 · 申学大全」系列署名</strong>沿用自原页面，若本轮产出不需该署名，请告知以便调整。</li>
+</ul>
+</div>
+
+</main>
+</div>
+
+<div class="hidden-dl">
+  <a download href="#" onclick="return false;">可 下 载</a>
+</div>
+
+<footer class="foot">
+大维空间 Higher-Dimensional Space · 本页为基于 College Board 官方大纲的结构化解读，具体考题分布以当年真题为准
+</footer>
+
+</body>
+</html>
