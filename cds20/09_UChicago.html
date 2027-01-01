@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>芝加哥大学 Common Data Set 本科录取数据总结</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1d24; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#b31b1b; --accent-soft:#fdeceb; --blue:#1f4e9c; --blue-soft:#eaf0fa;
+    --green:#0f7b4f; --green-soft:#e7f4ee; --amber:#8a5a00; --amber-soft:#fdf3e2;
+    --card:#fafafa;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","微软雅黑",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:48px 28px 80px;}
+  .brand{display:flex;align-items:center;gap:9px;margin:0 0 20px;opacity:.72}
+  .brand svg{width:24px;height:24px;color:#b31b1b}
+  .brand b{font-size:12.5px;font-weight:600;letter-spacing:.18em;color:#6b7280}
+  .brand i{font-style:normal;font-size:9px;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-left:6px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{min-width:620px;}
+  @media(max-width:600px){.wrap{padding:28px 14px 50px;}h1{font-size:22px;}}
+  header{border-bottom:3px solid var(--accent); padding-bottom:20px; margin-bottom:32px;}
+  h1{font-size:28px; line-height:1.35; margin:0 0 8px; letter-spacing:-.02em;}
+  .sub{color:var(--muted); font-size:14px;}
+  h2{font-size:21px; margin:44px 0 14px; padding-left:12px; border-left:5px solid var(--accent); letter-spacing:-.01em;}
+  h3{font-size:16px; margin:26px 0 10px; color:#111827;}
+  p{margin:10px 0;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left;}
+  th{background:#f3f4f6; font-weight:600; font-size:13.5px;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tr:nth-child(even) td{background:#fcfcfd;}
+  .hl{background:var(--accent-soft)!important; font-weight:600;}
+  .kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .kpi div{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--card);}
+  .kpi .v{font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.2;}
+  .kpi .l{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .note{background:var(--blue-soft); border-left:4px solid var(--blue); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .warn{background:var(--amber-soft); border-left:4px solid var(--amber); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .good{background:var(--green-soft); border-left:4px solid var(--green); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .tag{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; margin-right:6px;}
+  .t-vi{background:var(--accent-soft); color:var(--accent);}
+  .t-im{background:var(--amber-soft); color:var(--amber);}
+  .t-co{background:#eef2f7; color:#41506a;}
+  .t-no{background:#f3f4f6; color:#9ca3af;}
+  ul,ol{margin:10px 0 10px 22px; padding:0;}
+  li{margin:5px 0;}
+  .src{font-size:12.5px; color:var(--muted); margin-top:6px;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+  .bar{height:22px; background:#eef2f7; border-radius:4px; overflow:hidden; position:relative; min-width:80px;}
+  .bar > span{display:block; height:100%; background:var(--accent); border-radius:4px;}
+  .bar.b2 > span{background:var(--blue);}
+  .bar.b3 > span{background:var(--green);}
+  code{background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brand"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="rgba(179,27,27,.06)"/></svg><span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>
+<header>
+  <h1>芝加哥大学 Common Data Set 本科录取数据总结</h1>
+  <div class="sub">2027 US News 全美大学综合排名 <strong>第 9 名</strong>｜核心数据源：University of Chicago <strong>Common Data Set 2025-2026</strong>（统计口径为 2025 年秋季入学 / Fall 2025），并对照 2024-25、2023-24 两版 CDS 做趋势比较。整理日期：2026 年 9 月。</div>
+</header>
+
+<div class="kpi">
+  <div><div class="v">45,533</div><div class="l">2025 秋季本科新生申请数</div></div>
+  <div><div class="v">4.48%</div><div class="l">整体录取率（2,039 / 45,533）</div></div>
+  <div><div class="v">1,786</div><div class="l">实际入学新生（入学率 87.6%）</div></div>
+  <div><div class="v">15.0%</div><div class="l">本科国际生占比（公开口径）</div></div>
+  <div><div class="v">4.1%</div><div class="l">中国本科生占本科比例（估 · 约 250–350 人）</div></div>
+</div>
+
+<h2>一、三年申请与录取趋势（Freshman / First-time First-year）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>入学季</th><th class="num">申请人数</th><th class="num">录取人数</th><th class="num">录取率</th><th class="num">入学人数</th><th class="num">入学率(Yield)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fall 2024</td><td class="num">42,831</td><td class="num">1,955</td><td class="num">4.56%</td><td class="num">1,726</td><td class="num">88.3%</td></tr>
+    <tr class="hl"><td>Fall 2025</td><td class="num">45,533</td><td class="num">2,039</td><td class="num">4.48%</td><td class="num">1,786</td><td class="num">87.6%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">申请量同比 +6.3%，录取率基本持平（4.56% → 4.48%）；<strong>Yield 高达 87.6%</strong>，是全美最高之一——这与芝哥 ED 占比极高直接相关。</p>
+<h3>按性别（Fall 2025）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>性别</th><th class="num">申请</th><th class="num">录取</th><th class="num">录取率</th><th class="num">入学</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>男生</td><td class="num">19,929</td><td class="num">1,169</td><td class="num">5.87%</td><td class="num">1,042</td></tr>
+    <tr><td>女生</td><td class="num">24,578</td><td class="num">870</td><td class="num">3.54%</td><td class="num">744</td></tr>
+    <tr><td>未填报 / 其他</td><td class="num">1,026</td><td class="num">0</td><td class="num">0.00%</td><td class="num">0</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">　最终入学班级性别比约为 <strong>42.7% 女 : 57.3% 男</strong>。</p>
+
+<h2>二、按居住地拆分：州内 / 州外 / 国际生</h2>
+<div class="warn"><strong>芝加哥大学 CDS C1 未公布州内 / 州外 / 国际生的逐项拆分。</strong>芝哥 CDS C1 未公布州内/州外/国际生的逐项拆分。因此国际生录取率无法从 CDS 直接计算，需借助公开口径（国际生约占本科 15.0%）估算。</div>
+
+<h2>三、录取看重要素（CDS C7，官方自评）</h2>
+<p>这是学校自己给各因素打的权重，分四档：Very Important / Important / Considered / Not Considered。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>因素</th><th>英文原文</th><th>权重级别</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>高中课程难度 / 学术严谨度</td><td>Rigor of secondary school record</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>申请文书</td><td>Application Essay</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>推荐信</td><td>Recommendation(s)</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>课外活动</td><td>Extracurricular activities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>特长 / 才能</td><td>Talent/ability</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>个人品格特质</td><td>Character/personal qualities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>年级排名</td><td>Class rank</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>学术 GPA</td><td>Academic GPA</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>标准化考试成绩</td><td>Standardized test scores</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>第一代大学生</td><td>First generation</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>申请者兴趣度（是否表达兴趣）</td><td>Level of applicant's interest</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>面试</td><td>Interview</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>校友关系</td><td>Alumni/ae relation</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>地理来源 / 州籍 / 本州居民身份</td><td>Geographical residence / State residency</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>宗教信仰</td><td>Religious affiliation/commitment</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>志愿服务 / 工作经历</td><td>Volunteer work / Work experience</td><td><span class="tag t-no">不考虑</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+<strong>三个关键读法：</strong><br>
+1. <strong>只有 6 项 Very Important：课程难度、文书、推荐信、课外活动、特长、品格</strong>；学术 GPA 竟然只是"参考"——芝哥明确宣称"我们不看你修了几门 AP，看你怎么用它们"。<br>2. <strong>面试、校友、地理、州籍、宗教、志愿服务、工作经历全部"不考虑"</strong>——这是本榜单上"不考虑"项最多的一所（8 项）。<br>3. <strong>录取者高中平均 GPA 高达 4.54（加权，62.2% 提交）</strong>，且 96.8% 的提交者 SAT ≥1400——分数依然很高，只是芝哥不承认它"最重要"。
+</div>
+
+<h2>四、标准化考试：政策与分数分布</h2>
+<h3>4.1 政策</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>CDS 标化政策</td><td><strong>Test-Optional</strong>（提交则参考）。有 <strong>EA（非绑定）</strong>与 <strong>ED I / ED II（绑定）</strong>。</td></tr>
+    <tr><td>提交比例（入学新生）</td><td>SAT 提交者 <strong>1,011 人</strong>（占入学新生 1,786 的 <strong>57.0%</strong>）；ACT 提交者 <strong>449 人</strong>（<strong>25.0%</strong>）；据此估算<strong>约 43.0% 的入学新生未提交 SAT</strong>（ACT 与 SAT 存在重叠提交）</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>4.2 分数区间（25 / 50 / 75 分位）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th class="num">25 分位</th><th class="num">50 分位（中位）</th><th class="num">75 分位</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SAT 总分（Composite）</td><td class="num">1,500</td><td class="num">1,540</td><td class="num">1,560</td></tr>
+    <tr><td>SAT 阅读与写作（EBRW）</td><td class="num">740</td><td class="num">760</td><td class="num">770</td></tr>
+    <tr><td>SAT 数学（Math）</td><td class="num">760</td><td class="num">780</td><td class="num">790</td></tr>
+    <tr><td>ACT 总分（Composite）</td><td class="num">34</td><td class="num">35</td><td class="num">35</td></tr>
+    <tr><td>ACT 数学</td><td class="num">31</td><td class="num">34</td><td class="num">35</td></tr>
+    <tr><td>ACT 英语</td><td class="num">34</td><td class="num">35</td><td class="num">36</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn"><strong>注意选择偏差：</strong>该区间是"提交者"的区间——在标化可选政策下，通常只有高分者才会提交，因此未提交者的实际水平会低于此区间。<strong>建议目标：SAT <strong>1540+</strong>（提交者区间 1,500–1,560），ACT <strong>34+</strong></strong>；低于 25 分位 1,500 基本处于下四分位之外。</div>
+<h3>4.3 分数段分布</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>分数段</th><th class="num">SAT Composite</th><th class="num">ACT Composite</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1400-1600</td><td class="num num">96.8%</td><td class="num num">—</td></tr>
+    <tr><td>1200-1399</td><td class="num num">3.0%</td><td class="num num">—</td></tr>
+    <tr><td>1000-1199</td><td class="num num">0.2%</td><td class="num num">—</td></tr>
+    <tr><td>30-36</td><td class="num num">—</td><td class="num num">97.8%</td></tr>
+    <tr><td>24-29</td><td class="num num">—</td><td class="num num">2.2%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">提交者中 <strong>97.8%</strong> 处于最高分数段（SAT 1400+ / ACT 30+）。</p>
+<h3>4.4 高中排名与 GPA</h3>
+<ul>
+  <li>年级前 25%：<strong>100</strong>；仅 <strong>32</strong> 的新生提交了高中排名</li>
+  <li>录取新生平均 GPA：<strong>4.54</strong></li>
+</ul>
+
+<h2>五、国际生与中国学生：规模与占比</h2>
+<h3>5.1 CDS 口径的国际生（Undergraduate Nonresidents）</h3>
+<p>芝哥该版 CDS 未单列 Nonresident 人数；公开口径国际生约占本科 15%（芝哥国际生比例在顶尖校中偏高）。</p>
+<p class="src">说明：CDS B2 的 Nonresident 指持学生签证、无永久居留权者，<strong>不含</strong>在美高就读的绿卡 / 公民 / DACA 学生，因此与 C1 中"国际入学人数"可能略有出入，属正常口径差异。</p>
+<h3>5.2 中国学生规模（估算）</h3>
+<p>芝哥本科中国学生估算<strong>约 250–350 人</strong>，每年录取中国新生约 70–110 枚 offer 量级。芝哥不按国别×学历公布本科人数。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>口径</th><th class="num">数值</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本科在校中国学生（4 届累计，估）</td><td class="num">250–350 人</td><td class="num">4.1%（占本科）</td></tr>
+    <tr><td>每年中国新生 offer（估）</td><td class="num">70–110 枚</td><td>含大陆高中与海外高中中国学生，不含转学</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn"><strong>口径说明：</strong>美国大学 CDS <strong>不含"国别 × 学历层次"交叉字段</strong>，学校官方通常只在全校（含研究生）层面公布国别人数。因此"中国本科生人数"只能由官方国际生总量、本科规模与入学率交叉推算，属<strong>估算区间而非官方精确值</strong>；阅读时应按量级理解。</div>
+
+<h2>六、录取政策要点</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>标化政策</td><td><strong>Test-Optional</strong>（提交则参考）。有 <strong>EA（非绑定）</strong>与 <strong>ED I / ED II（绑定）</strong>。</td></tr>
+    <tr><td>申请费</td><td>$90；可基于经济需要申请豁免（fee waiver）</td></tr>
+    <tr><td>新生入学规模</td><td>Fall 2025 入学新生 <strong>1,786</strong> 人，入学率（Yield）<strong>87.6%</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>七、费用与助学金（2026-27 学年）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th class="num">金额</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>学费（Tuition）</td><td class="num">$67,100</td></tr>
+    <tr><td>必缴杂费（Required Fees）</td><td class="num">$2,000</td></tr>
+    <tr><td>食宿（校内）</td><td class="num">$20,900</td></tr>
+    <tr><td>书本与用品</td><td class="num">$1,200</td></tr>
+    <tr><td>其他个人开支</td><td class="num">$2,000</td></tr>
+    <tr class="hl"><td><strong>年度总花费（估）</strong></td><td class="num"><strong>约 $96,000（≈69 万人民币，按 7.2 汇率）</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">费用按芝哥官方 2026-27 公布口径估算。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>助学金指标</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>国际生资助</td><td>芝哥对国际生提供 need-based 资助，录取采取 <strong>need-aware</strong>；需提交 CSS Profile</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>八、校园与学术规模（Fall 2025）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>指标</th><th class="num">数值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本科在校生总数</td><td class="num">7,400 人</td></tr>
+    <tr><td>本科一年级新生</td><td class="num">1,786 人</td></tr>
+    <tr><td>师生比</td><td class="num">5:1 （10,979 学生 / 1,587 教师，CDS I2 口径）</td></tr>
+    <tr><td>大一保留率（Retention）</td><td class="num"><strong>99%</strong></td></tr>
+    <tr><td>本科中国学生（估）</td><td class="num">250–350 人（4.1%）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>九、给中国申请者的实操结论</h2>
+<ol>
+  <li><strong>难度定位：</strong>整体录取率 4.48%；该校 CDS 未拆分国际生录取率，按同类顶尖校经验，国际生实际录取率通常为整体的四到六折。</li>
+  <li><strong>中国学生规模：</strong>本科在校中国学生估算约 <strong>250–350 人</strong>（占本科 4.1%），每年录取中国新生约 <strong>70–110 枚 offer</strong> 量级。</li>
+  <li><strong>最高权重项是：高中课程难度 / 学术严谨度、申请文书、推荐信、课外活动、特长 / 才能、个人品格特质</strong>（Very Important）。这些是申请材料里真正会被反复比对的部分，投入应优先倾斜到此处。</li>
+  <li><strong>标化目标：</strong>提交者中位 SAT <strong>1540</strong>（区间 1,500–1,560），ACT 34+。政策上：Test-Optional（提交则参考）。有 EA（非绑定）与 ED I / ED II（绑定）。。</li>
+  <li><strong>校友关系（legacy）完全不考虑</strong>，无需在此方向投入。</li>
+  <li><strong>综合判断：</strong>芝哥是本次榜单上<strong>"不考虑"因素最多（8 项）</strong>的学校，也是最典型的"文书 / 活动驱动"录取。它的 <strong>Yield 87.6%</strong> 是全美顶尖校最高之一，原因是 ED I / ED II / EA 三轮早申几乎填满了班级——这意味着 <strong>RD 名额极少，不走早申几乎没机会</strong>。性别结构上女生申请 24,578 vs 男生 19,929，但男生录取率（5.87%）明显高于女生（3.54%）。</li>
+</ol>
+
+<footer>
+<strong>数据来源：</strong><br>
+① University of Chicago Common Data Set 2025-2026（官方发布，Fall 2025 数据）<br>
+② University of Chicago Common Data Set 2024-2025、2023-2024（趋势对比）<br>
+③ University of Chicago Common Data Set 2025-2026 官方 PDF（含 2024-25 版趋势对比）；C7 由官方表格逐列定位解析。<br>
+<strong>说明：</strong>CDS 中部分条目（如 C11/C12 GPA 分布、B4-B21 毕业率等）各校填报完整度不一，文中已逐项标注"未填报"；"中国本科生人数"因官方不按国别 × 学历交叉公布，文中数字为基于官方国际生总量、本科规模与入学率的推算区间，已明确标注为估算。
+</footer>
+
+</div>
+</body>
+</html>

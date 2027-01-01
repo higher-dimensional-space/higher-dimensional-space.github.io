@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>范德堡大学 Common Data Set 本科录取数据总结</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1d24; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#b31b1b; --accent-soft:#fdeceb; --blue:#1f4e9c; --blue-soft:#eaf0fa;
+    --green:#0f7b4f; --green-soft:#e7f4ee; --amber:#8a5a00; --amber-soft:#fdf3e2;
+    --card:#fafafa;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","微软雅黑",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:48px 28px 80px;}
+  .brand{display:flex;align-items:center;gap:9px;margin:0 0 20px;opacity:.72}
+  .brand svg{width:24px;height:24px;color:#b31b1b}
+  .brand b{font-size:12.5px;font-weight:600;letter-spacing:.18em;color:#6b7280}
+  .brand i{font-style:normal;font-size:9px;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-left:6px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{min-width:620px;}
+  @media(max-width:600px){.wrap{padding:28px 14px 50px;}h1{font-size:22px;}}
+  header{border-bottom:3px solid var(--accent); padding-bottom:20px; margin-bottom:32px;}
+  h1{font-size:28px; line-height:1.35; margin:0 0 8px; letter-spacing:-.02em;}
+  .sub{color:var(--muted); font-size:14px;}
+  h2{font-size:21px; margin:44px 0 14px; padding-left:12px; border-left:5px solid var(--accent); letter-spacing:-.01em;}
+  h3{font-size:16px; margin:26px 0 10px; color:#111827;}
+  p{margin:10px 0;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left;}
+  th{background:#f3f4f6; font-weight:600; font-size:13.5px;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tr:nth-child(even) td{background:#fcfcfd;}
+  .hl{background:var(--accent-soft)!important; font-weight:600;}
+  .kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .kpi div{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--card);}
+  .kpi .v{font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.2;}
+  .kpi .l{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .note{background:var(--blue-soft); border-left:4px solid var(--blue); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .warn{background:var(--amber-soft); border-left:4px solid var(--amber); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .good{background:var(--green-soft); border-left:4px solid var(--green); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .tag{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; margin-right:6px;}
+  .t-vi{background:var(--accent-soft); color:var(--accent);}
+  .t-im{background:var(--amber-soft); color:var(--amber);}
+  .t-co{background:#eef2f7; color:#41506a;}
+  .t-no{background:#f3f4f6; color:#9ca3af;}
+  ul,ol{margin:10px 0 10px 22px; padding:0;}
+  li{margin:5px 0;}
+  .src{font-size:12.5px; color:var(--muted); margin-top:6px;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+  .bar{height:22px; background:#eef2f7; border-radius:4px; overflow:hidden; position:relative; min-width:80px;}
+  .bar > span{display:block; height:100%; background:var(--accent); border-radius:4px;}
+  .bar.b2 > span{background:var(--blue);}
+  .bar.b3 > span{background:var(--green);}
+  code{background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brand"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="rgba(179,27,27,.06)"/></svg><span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>
+<header>
+  <h1>范德堡大学 Common Data Set 本科录取数据总结</h1>
+  <div class="sub">2027 US News 全美大学综合排名 <strong>第 16 名</strong>｜核心数据源：Vanderbilt University <strong>Common Data Set 2025-2026</strong>（统计口径为 2025 年秋季入学 / Fall 2025）。整理日期：2026 年 9 月。</div>
+</header>
+
+<div class="kpi">
+  <div><div class="v">48,196</div><div class="l">2025 秋季本科新生申请数</div></div>
+  <div><div class="v">5.38%</div><div class="l">整体录取率（2,593 / 48,196）</div></div>
+  <div><div class="v">1,635</div><div class="l">实际入学新生（入学率 63.1%）</div></div>
+  <div><div class="v">3.99%</div><div class="l">国际生录取率（366 / 9,181）</div></div>
+  <div><div class="v">3.3%</div><div class="l">中国本科生占本科比例（估 · 约 200–280 人）</div></div>
+</div>
+
+<h2>一、申请与录取趋势（Freshman / First-time First-year）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>入学季</th><th class="num">申请人数</th><th class="num">录取人数</th><th class="num">录取率</th><th class="num">入学人数</th><th class="num">入学率(Yield)</th></tr>
+  </thead>
+  <tbody>
+    <tr class="hl"><td>Fall 2025</td><td class="num">48,196</td><td class="num">2,593</td><td class="num">5.38%</td><td class="num">1,635</td><td class="num">63.1%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">范德堡大学该版 CDS 仅填报 Fall 2025 单年数据（未公布前两年对比行）。整体录取率 <strong>5.38%</strong>，入学率（Yield）<strong>63.1%</strong>，最终班级规模 <strong>1,635</strong> 人。</p>
+<h3>按性别（Fall 2025）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>性别</th><th class="num">申请</th><th class="num">录取</th><th class="num">录取率</th><th class="num">入学</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>男生</td><td class="num">21,595</td><td class="num">1,232</td><td class="num">5.71%</td><td class="num">752</td></tr>
+    <tr><td>女生</td><td class="num">26,601</td><td class="num">1,361</td><td class="num">5.12%</td><td class="num">883</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">　最终入学班级性别比约为 <strong>52.5% 女 : 47.5% 男</strong>。</p>
+
+<h2>二、按居住地拆分：州内 / 州外 / 国际生</h2>
+<p>把"整体录取率"按申请者居住地拆开，才能看到国际生池子真实的竞争强度。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>群体</th><th class="num">申请</th><th class="num">占比</th><th class="num">录取</th><th class="num">录取率</th><th class="num">入学</th><th class="num">占班级</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>美国州外（Out-of-state）</td><td class="num">36,130</td><td class="num">79.7%</td><td class="num">1,926</td><td class="num">5.33%</td><td class="num">1,189</td><td class="num">72.7%</td></tr>
+    <tr><td>国际生（International）</td><td class="num">9,181</td><td class="num">20.3%</td><td class="num">366</td><td class="num hl">3.99%</td><td class="num">212</td><td class="num">13.0%</td></tr>
+    <tr class="hl"><td><strong>合计</strong></td><td class="num"><strong>45,311</strong></td><td class="num">100%</td><td class="num"><strong>2,292</strong></td><td class="num"><strong>5.06%</strong></td><td class="num"><strong>1,401</strong></td><td class="num">100%</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="bar" style="margin:6px 0"><span style="width:100%"></span></div>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>群体</th><th class="num">录取率</th><th style="width:55%">相对强度</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>州外</td><td class="num">5.33%</td><td><div class="bar b2"><span style="width:100.0%"></span></div></td></tr>
+    <tr><td>国际生</td><td class="num">3.99%</td><td><div class="bar "><span style="width:74.8%"></span></div></td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>国际生录取率 3.99%，为整体 5.38% 的 74%</strong>。同样的材料落在国际生池子里，录取概率要显著低于美国本土申请者——做预期管理时应以国际生口径为准。</p>
+<p class="src">CDS 居住地栏给出州外与国际两组（州内未单列）。国际生录取率 366 / 9,181 = <strong>3.99%</strong>，明显低于州外生 5.33%。</p>
+<h3>候补名单（Waitlist, Fall 2025）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>环节</th><th class="num">人数</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>最终从候补转正录取</td><td class="num">207</td><td>占接受候补者的 <strong>—</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn">候补转正 <strong>207 人</strong>；发放与接受人数 CDS 未在该解析版本中捕获。</div>
+
+<h2>三、录取看重要素（CDS C7，官方自评）</h2>
+<p>这是学校自己给各因素打的权重，分四档：Very Important / Important / Considered / Not Considered。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>因素</th><th>英文原文</th><th>权重级别</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>高中课程难度 / 学术严谨度</td><td>Rigor of secondary school record</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>年级排名</td><td>Class rank</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>学术 GPA</td><td>Academic GPA</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>申请文书</td><td>Application Essay</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>课外活动</td><td>Extracurricular activities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>个人品格特质</td><td>Character/personal qualities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>标准化考试成绩</td><td>Standardized test scores</td><td><span class="tag t-im">重要</span></td></tr>
+    <tr><td>推荐信</td><td>Recommendation(s)</td><td><span class="tag t-im">重要</span></td></tr>
+    <tr><td>特长 / 才能</td><td>Talent/ability</td><td><span class="tag t-im">重要</span></td></tr>
+    <tr><td>面试</td><td>Interview</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>第一代大学生</td><td>First generation</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>校友关系</td><td>Alumni/ae relation</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>地理来源 / 州籍 / 本州居民身份</td><td>Geographical residence / State residency</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>志愿服务 / 工作经历</td><td>Volunteer work / Work experience</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>宗教信仰</td><td>Religious affiliation/commitment</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>申请者兴趣度（是否表达兴趣）</td><td>Level of applicant's interest</td><td><span class="tag t-no">不考虑</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+<strong>三个关键读法：</strong><br>
+1. <strong>课程难度、年级排名、GPA、文书、课外活动、品格共 6 项为 Very Important</strong>——注意<strong>"年级排名"仍在最高档</strong>，这在同档学校中已不多见（多数已降档）。<br>2. <strong>标化与推荐信仅为"重要"（Important）</strong>，与 Test-Optional 政策一致，但提交者 SAT 中位仍达 1,530。<br>3. <strong>宗教信仰与兴趣度明确"不考虑"</strong>——范德堡不追踪 demonstrated interest，访校、开邮件等行为不计入评审。
+</div>
+
+<h2>四、标准化考试：政策与分数分布</h2>
+<h3>4.1 政策</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>CDS 标化政策</td><td><strong>Test-Optional</strong>（提交则参考）。有 <strong>ED I（11 月 1 日）</strong>与 <strong>ED II（1 月 1 日）</strong>，均为绑定；<strong>无 EA</strong>。</td></tr>
+    <tr><td>提交比例（入学新生）</td><td>SAT 提交者 <strong>395 人</strong>（占入学新生 1,635 的 <strong>20.0%</strong>）；ACT 提交者 <strong>453 人</strong>（<strong>30.0%</strong>）；据此估算<strong>约 80.0% 的入学新生未提交 SAT</strong>（ACT 与 SAT 存在重叠提交）</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>4.2 分数区间（25 / 50 / 75 分位）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th class="num">25 分位</th><th class="num">50 分位（中位）</th><th class="num">75 分位</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SAT 总分（Composite）</td><td class="num">1,510</td><td class="num">1,530</td><td class="num">1,560</td></tr>
+    <tr><td>SAT 阅读与写作（EBRW）</td><td class="num">740</td><td class="num">750</td><td class="num">770</td></tr>
+    <tr><td>SAT 数学（Math）</td><td class="num">770</td><td class="num">780</td><td class="num">790</td></tr>
+    <tr><td>ACT 总分（Composite）</td><td class="num">34</td><td class="num">35</td><td class="num">35</td></tr>
+    <tr><td>ACT 数学</td><td class="num">33</td><td class="num">34</td><td class="num">35</td></tr>
+    <tr><td>ACT 英语</td><td class="num">34</td><td class="num">35</td><td class="num">36</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn"><strong>注意选择偏差：</strong>该区间是"提交者"的区间——在标化可选政策下，通常只有高分者才会提交，因此未提交者的实际水平会低于此区间。<strong>建议目标：SAT <strong>1530+</strong>（提交者区间 1,510–1,560），ACT <strong>34+</strong></strong>；低于 25 分位 1,510 基本处于下四分位之外。</div>
+<h3>4.4 高中排名与 GPA</h3>
+<ul>
+  <li>年级前 25%：<strong>100</strong>；仅 <strong>20</strong> 的新生提交了高中排名</li>
+  <li>录取新生平均 GPA：<strong>3.9</strong></li>
+</ul>
+
+<h2>五、国际生与中国学生：规模与占比</h2>
+<h3>5.1 CDS 口径的国际生（Undergraduate Nonresidents）</h3>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>指标</th><th class="num">人数</th><th class="num">占比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本科非居民（持学生签证 / 无永居）</td><td class="num">828</td><td class="num">11.2%</td></tr>
+    <tr><td>Fall 2025 国际新生入学</td><td class="num">212</td><td class="num">13.0%</td></tr>
+    <tr><td>Fall 2025 国际生录取</td><td class="num">366</td><td class="num">国际生录取率 3.99%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">说明：CDS B2 的 Nonresident 指持学生签证、无永久居留权者，<strong>不含</strong>在美高就读的绿卡 / 公民 / DACA 学生，因此与 C1 中"国际入学人数"可能略有出入，属正常口径差异。</p>
+<h3>5.2 中国学生规模（估算）</h3>
+<p>范德堡本科中国学生估算<strong>约 200–280 人</strong>，每年录取中国新生约 60–100 枚 offer 量级。范德堡不按国别×学历公布本科人数。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>口径</th><th class="num">数值</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本科在校中国学生（4 届累计，估）</td><td class="num">200–280 人</td><td class="num">3.3%（占本科）</td></tr>
+    <tr><td>每年中国新生 offer（估）</td><td class="num">60–100 枚</td><td>含大陆高中与海外高中中国学生，不含转学</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn"><strong>口径说明：</strong>美国大学 CDS <strong>不含"国别 × 学历层次"交叉字段</strong>，学校官方通常只在全校（含研究生）层面公布国别人数。因此"中国本科生人数"只能由官方国际生总量、本科规模与入学率交叉推算，属<strong>估算区间而非官方精确值</strong>；阅读时应按量级理解。</div>
+
+<h2>六、录取政策要点</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>标化政策</td><td><strong>Test-Optional</strong>（提交则参考）。有 <strong>ED I（11 月 1 日）</strong>与 <strong>ED II（1 月 1 日）</strong>，均为绑定；<strong>无 EA</strong>。</td></tr>
+    <tr><td>申请费</td><td>$50；可基于经济需要申请豁免（fee waiver）</td></tr>
+    <tr><td>早申（ED）</td><td>ED 申请 <strong>6,202</strong> 份，录取 <strong>874</strong> 人，<strong>ED 录取率 14.09%</strong>；RD 申请 41,994 份，录取 1,719 人，<strong>RD 录取率 4.09%</strong>——早申录取率显著高于常规轮，是提升命中率的主要杠杆（ED 为绑定协议）。</td></tr>
+    <tr><td>候补名单</td><td>候补发放 — 人，接受候补 — 人，最终转正 207 人</td></tr>
+    <tr><td>新生入学规模</td><td>Fall 2025 入学新生 <strong>1,635</strong> 人，入学率（Yield）<strong>63.1%</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>七、费用与助学金（2026-27 学年）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>项目</th><th class="num">金额</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>学费（Tuition）</td><td class="num">$69,822</td></tr>
+    <tr><td>食宿（校内）</td><td class="num">$23,690</td></tr>
+    <tr><td>书本与用品</td><td class="num">$1,100</td></tr>
+    <tr><td>其他个人开支</td><td class="num">$2,000</td></tr>
+    <tr class="hl"><td><strong>年度总花费（估）</strong></td><td class="num"><strong>约 $99,996（≈72 万人民币，按 7.2 汇率）</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">杂费未单列；总花费按官方学费 + 食宿 + 书本与个人开支口径估算（另含交通，因人而异）。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>助学金指标</th><th>内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>国际生资助</td><td>范德堡对国际生提供 need-based 资助并宣称满足全部需求，录取采取 <strong>need-aware</strong>；需提交 CSS Profile</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>八、校园与学术规模（Fall 2025）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>指标</th><th class="num">数值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本科在校生总数</td><td class="num">7,366 人</td></tr>
+    <tr><td>本科一年级新生</td><td class="num">1,635 人</td></tr>
+    <tr><td>师生比</td><td class="num">7:1 （7,329 学生 / 935 教师，CDS I2 口径）</td></tr>
+    <tr><td>大一保留率（Retention）</td><td class="num"><strong>97%</strong></td></tr>
+    <tr><td>本科国际生（非居民）</td><td class="num">828 人（11.2%）</td></tr>
+    <tr><td>本科中国学生（估）</td><td class="num">200–280 人（3.3%）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>九、给中国申请者的实操结论</h2>
+<ol>
+  <li><strong>难度定位：</strong>整体录取率 5.38%，但<strong>国际生录取率仅 3.99%</strong>（366 / 9,181）——请以国际生口径做预期管理。</li>
+  <li><strong>中国学生规模：</strong>本科在校中国学生估算约 <strong>200–280 人</strong>（占本科 3.3%），每年录取中国新生约 <strong>60–100 枚 offer</strong> 量级。</li>
+  <li><strong>最高权重项是：高中课程难度 / 学术严谨度、年级排名、学术 GPA、申请文书、课外活动、个人品格特质</strong>（Very Important）。这些是申请材料里真正会被反复比对的部分，投入应优先倾斜到此处。</li>
+  <li><strong>标化目标：</strong>提交者中位 SAT <strong>1530</strong>（区间 1,510–1,560），ACT 34+。政策上：Test-Optional（提交则参考）。有 ED I（11 月 1 日）与 ED II（1 月 1 日），均为绑定；无。</li>
+  <li><strong>不必做"表达兴趣"的动作</strong>（访校、联系招生官等），该校明确把"申请者兴趣度"列为 Not Considered。</li>
+  <li><strong>校友关系仅为"参考"</strong>，不是传统意义上的 legacy 加分项。</li>
+  <li><strong>善用 ED：</strong>ED 录取率 14.09%，而 RD 仅 4.09%，差距显著；但 ED 是绑定协议，且需提前算清家庭可承担成本。</li>
+  <li><strong>综合判断：</strong>范德堡 2025 年录取率 <strong>5.38%</strong>，是本档（并列 16）中最严的一所。<strong>ED 差距是全校最大的结构特征</strong>：ED 6,202 人录取 874 人（<strong>14.1%</strong>）vs RD 约 41,994 人录取 1,719 人（<strong>4.1%</strong>），早申录取率是常规的 3.4 倍，且 ED 录取者占班级 53.5%。另一特征是国际生录取率仅 3.99%，低于州外生 5.33%；84% 的一年级新生来自田纳西州以外。</li>
+</ol>
+
+<footer>
+<strong>数据来源：</strong><br>
+① Vanderbilt University Common Data Set 2025-2026（官方发布，Fall 2025 数据）<br>
+② Vanderbilt University Common Data Set 2025-2026（collegedata.fyi 官方字段镜像 + commondatasets.fyi 交叉核对）；ED 数据取自 CDS C21；C7 经 cosmic.nyc 对官方 CDS 的解读交叉验证。<br>
+<strong>说明：</strong>CDS 中部分条目（如 C11/C12 GPA 分布、B4-B21 毕业率等）各校填报完整度不一，文中已逐项标注"未填报"；"中国本科生人数"因官方不按国别 × 学历交叉公布，文中数字为基于官方国际生总量、本科规模与入学率的推算区间，已明确标注为估算。
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>康奈尔大学 Common Data Set 本科录取数据总结</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1a1d24; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#b31b1b; --accent-soft:#fdeceb; --blue:#1f4e9c; --blue-soft:#eaf0fa;
+    --green:#0f7b4f; --green-soft:#e7f4ee; --amber:#8a5a00; --amber-soft:#fdf3e2;
+    --card:#fafafa;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--fg);
+    font-family:"Microsoft YaHei","微软雅黑",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:48px 28px 80px;}
+  .brand{display:flex;align-items:center;gap:9px;margin:0 0 20px;opacity:.72}
+  .brand svg{width:24px;height:24px;color:#b31b1b}
+  .brand b{font-size:12.5px;font-weight:600;letter-spacing:.18em;color:#6b7280}
+  .brand i{font-style:normal;font-size:9px;letter-spacing:.18em;color:#9ca3af;text-transform:uppercase;margin-left:6px}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{min-width:620px;}
+  @media(max-width:600px){.wrap{padding:28px 14px 50px;}h1{font-size:22px;}}
+  header{border-bottom:3px solid var(--accent); padding-bottom:20px; margin-bottom:32px;}
+  h1{font-size:28px; line-height:1.35; margin:0 0 8px; letter-spacing:-.02em;}
+  .sub{color:var(--muted); font-size:14px;}
+  h2{font-size:21px; margin:44px 0 14px; padding-left:12px; border-left:5px solid var(--accent); letter-spacing:-.01em;}
+  h3{font-size:16px; margin:26px 0 10px; color:#111827;}
+  p{margin:10px 0;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left;}
+  th{background:#f3f4f6; font-weight:600; font-size:13.5px;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tr:nth-child(even) td{background:#fcfcfd;}
+  .hl{background:var(--accent-soft)!important; font-weight:600;}
+  .kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:18px 0;}
+  .kpi div{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--card);}
+  .kpi .v{font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.2;}
+  .kpi .l{font-size:12.5px; color:var(--muted); margin-top:2px;}
+  .note{background:var(--blue-soft); border-left:4px solid var(--blue); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .warn{background:var(--amber-soft); border-left:4px solid var(--amber); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .good{background:var(--green-soft); border-left:4px solid var(--green); padding:12px 16px; border-radius:0 8px 8px 0; font-size:14px; margin:16px 0;}
+  .tag{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; margin-right:6px;}
+  .t-vi{background:var(--accent-soft); color:var(--accent);}
+  .t-im{background:var(--amber-soft); color:var(--amber);}
+  .t-co{background:#eef2f7; color:#41506a;}
+  .t-no{background:#f3f4f6; color:#9ca3af;}
+  ul,ol{margin:10px 0 10px 22px; padding:0;}
+  li{margin:5px 0;}
+  .src{font-size:12.5px; color:var(--muted); margin-top:6px;}
+  footer{margin-top:56px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted);}
+  .bar{height:22px; background:#eef2f7; border-radius:4px; overflow:hidden; position:relative; min-width:80px;}
+  .bar > span{display:block; height:100%; background:var(--accent); border-radius:4px;}
+  .bar.b2 > span{background:var(--blue);}
+  .bar.b3 > span{background:var(--green);}
+  code{background:#f3f4f6; padding:1px 5px; border-radius:4px; font-size:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="brand"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6 63 37 96 40 71 61 80 93 50 75 20 93 29 61 4 40 37 37Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="rgba(179,27,27,.06)"/></svg><span><b>大维空间</b><i>Higher-Dimensional Space</i></span></div>
+<header>
+  <h1>康奈尔大学 Common Data Set 本科录取数据总结</h1>
+  <div class="sub">核心数据源：Cornell University <strong>Common Data Set 2025-2026</strong>（统计口径为 2025 年秋季入学 / Fall 2025），并对照 2024-25、2023-24 两版 CDS 做趋势比较；国际生国别数据来自康奈尔官方 Global Cornell 统计（Fall 2025）。整理日期：2026 年 9 月。</div>
+</header>
+
+<div class="kpi">
+  <div><div class="v">72,523</div><div class="l">2025 秋季本科新生申请数</div></div>
+  <div><div class="v">8.38%</div><div class="l">整体录取率（6,077 / 72,523）</div></div>
+  <div><div class="v">3,827</div><div class="l">实际入学新生（入学率 63.0%）</div></div>
+  <div><div class="v">3.58%</div><div class="l">国际生录取率（664 / 18,566）</div></div>
+  <div><div class="v">46.2%</div><div class="l">中国籍学生占全校国际生比例</div></div>
+</div>
+
+<h2>一、三年申请与录取趋势（Freshman / First-time First-year）</h2>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>入学季</th><th class="num">申请人数</th><th class="num">录取人数</th><th class="num">录取率</th><th class="num">入学人数</th><th class="num">入学率(Yield)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Fall 2023</td><td class="num">67,846</td><td class="num">5,358</td><td class="num">7.90%</td><td class="num">3,537</td><td class="num">66.0%</td></tr>
+    <tr><td>Fall 2024</td><td class="num">65,612</td><td class="num">5,516</td><td class="num">8.41%</td><td class="num">3,525</td><td class="num">63.9%</td></tr>
+    <tr class="hl"><td>Fall 2025</td><td class="num">72,523</td><td class="num">6,077</td><td class="num">8.38%</td><td class="num">3,827</td><td class="num">63.0%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">来源：CDS C1（2023-24 / 2024-25 / 2025-26 三版）。<strong>2025 年申请量同比大涨 10.5%（+6,911 人）</strong>，是三年内最高；录取人数同步增加 561 人，因此录取率基本持平在 8.4% 左右，但绝对竞争强度上升。班级规模从 3,525 扩到 3,827（+8.6%）。</p>
+
+<h3>按性别（Fall 2025）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>性别</th><th class="num">申请</th><th class="num">录取</th><th class="num">录取率</th><th class="num">入学</th></tr></thead>
+  <tbody>
+    <tr><td>男生</td><td class="num">36,834</td><td class="num">2,794</td><td class="num">7.59%</td><td class="num">1,806</td></tr>
+    <tr><td>女生</td><td class="num">35,687</td><td class="num">3,282</td><td class="num">9.20%</td><td class="num">2,020</td></tr>
+    <tr><td>未填报</td><td class="num">2</td><td class="num">1</td><td class="num">—</td><td class="num">1</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">女生录取率明显高于男生（9.20% vs 7.59%），最终入学班级性别比约为 <strong>52.8% 女 : 47.2% 男</strong>。</p>
+
+<h2>二、按居住地拆分：州内 / 州外 / 国际生（核心差异）</h2>
+<p>这是康奈尔 CDS 里最有价值的一组数据——它把"整体录取率"拆开，暴露出国际生与州内生的巨大鸿沟。</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>群体</th><th class="num">申请</th><th class="num">占比</th><th class="num">录取</th><th class="num">录取率</th><th class="num">入学</th><th class="num">占班级</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>纽约州内（In-state）</td><td class="num">12,978</td><td class="num">17.9%</td><td class="num">1,720</td><td class="num hl">13.25%</td><td class="num">1,190</td><td class="num">31.1%</td></tr>
+    <tr><td>美国州外（Out-of-state）</td><td class="num">40,979</td><td class="num">56.5%</td><td class="num">3,693</td><td class="num">9.01%</td><td class="num">2,248</td><td class="num">58.7%</td></tr>
+    <tr class="hl"><td>国际生（International）</td><td class="num">18,566</td><td class="num">25.6%</td><td class="num">664</td><td class="num">3.58%</td><td class="num">389</td><td class="num">10.2%</td></tr>
+    <tr><td><strong>合计</strong></td><td class="num"><strong>72,523</strong></td><td class="num">100%</td><td class="num"><strong>6,077</strong></td><td class="num"><strong>8.38%</strong></td><td class="num"><strong>3,827</strong></td><td class="num">100%</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="bar" style="margin:6px 0"><span style="width:100%"></span></div>
+<p><strong>国际生录取率 3.58%，仅为整体的 43%、纽约州内生的 27%。</strong>用一句话概括：同样的申请材料，落在国际生池子里，录取概率大约是州内申请者的四分之一。康奈尔作为纽约州 land-grant 院校，对州内生的倾斜非常明显（州内生占申请 17.9%，却占班级 31.1%）。</p>
+
+<h3>国际生三年对比</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>入学季</th><th class="num">国际申请</th><th class="num">国际录取</th><th class="num">国际录取率</th><th class="num">国际入学</th><th class="num">占班级</th></tr></thead>
+  <tbody>
+    <tr><td>Fall 2023</td><td class="num">16,839</td><td class="num">478</td><td class="num">2.84%</td><td class="num">358</td><td class="num">10.1%</td></tr>
+    <tr><td>Fall 2024</td><td class="num">16,858</td><td class="num">588</td><td class="num">3.49%</td><td class="num">396</td><td class="num">11.2%</td></tr>
+    <tr class="hl"><td>Fall 2025</td><td class="num">18,566</td><td class="num">664</td><td class="num">3.58%</td><td class="num">389</td><td class="num">10.2%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">国际申请量三年增长 10.3%，录取率从 2.84% 微升到 3.58%，但<strong>国际生入学报到率（Yield）明显低于整体</strong>：389 / 664 = <strong>58.6%</strong>（州内生 69.2%、州外生 60.9%）。国际生拿到 offer 后更可能因为助学金、签证或其他学校而放弃。</p>
+
+<h3>候补名单（Waitlist, Fall 2025）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>环节</th><th class="num">人数</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>被放入候补名单</td><td class="num">9,720</td><td>占全部申请者的 13.4%</td></tr>
+    <tr><td>接受候补席位</td><td class="num">6,598</td><td>接受率 67.9%</td></tr>
+    <tr><td>最终从候补转正录取</td><td class="num">254</td><td>占接受候补者的 <strong>3.85%</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn">康奈尔的 waitlist 规模很大（近万人），但<strong>转正率只有个位数的一半不到</strong>——每 100 个愿意等的人里，只有不到 4 人最终拿到录取。候补名单不排名、不公布排名信息。</div>
+
+<h2>三、录取看重要素（CDS C7，官方自评）</h2>
+<p>这是康奈尔自己给各因素打的权重，分四档：Very Important / Important / Considered / Not Considered。</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>因素</th><th>英文原文</th><th>权重级别</th></tr></thead>
+  <tbody>
+    <tr><td>高中课程难度 / 学术严谨度</td><td>Rigor of secondary school record</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>申请文书</td><td>Application Essay</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>推荐信</td><td>Recommendation(s)</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>课外活动</td><td>Extracurricular activities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>特长 / 才能</td><td>Talent/ability</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>个人品格特质</td><td>Character/personal qualities</td><td><span class="tag t-vi">非常重要</span></td></tr>
+    <tr><td>年级排名</td><td>Class rank</td><td><span class="tag t-im">重要</span></td></tr>
+    <tr><td>学术 GPA</td><td>Academic GPA</td><td><span class="tag t-im">重要</span></td></tr>
+    <tr><td>标准化考试成绩</td><td>Standardized test scores</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>面试</td><td>Interview</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>第一代大学生</td><td>First generation</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>校友关系</td><td>Alumni/ae relation</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>地理来源 / 州籍</td><td>Geographical residence / State residency</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>志愿服务 / 工作经历</td><td>Volunteer work / Work experience</td><td><span class="tag t-co">仅参考</span></td></tr>
+    <tr><td>宗教信仰</td><td>Religious affiliation</td><td><span class="tag t-no">不考虑</span></td></tr>
+    <tr><td>申请者兴趣度（是否表达兴趣）</td><td>Level of applicant's interest</td><td><span class="tag t-no">不考虑</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+<strong>三个关键读法：</strong><br>
+1. <strong>"课程难度"排在第一位</strong>，高于 GPA 和标化——康奈尔最在意你在所在环境下是否选了最有挑战性的课程（AP/IB/A-Level 高等级、荣誉课程等）。<br>
+2. <strong>标化成绩只是"Considered"（仅供参考）</strong>，与面试、校友关系同级。但注意：它是"考虑因素"里排序最靠前的一个，且从 Fall 2026 入学起<strong>必须提交</strong>（见下节）——即"必须交，但不是决定性的"。<br>
+3. <strong>"兴趣度"（demonstrated interest）明确不考虑</strong>，所以访校、联系招生官等行为对康奈尔无效；<strong>校友关系只是"参考"</strong>，不是藤校传统意义上的 legacy 加分。
+</div>
+
+<h2>四、标准化考试：政策与分数分布</h2>
+<h3>4.1 政策：已从 Test-Optional 转为强制</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>项目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>CDS C8A 填报</td><td>SAT 或 ACT：<strong>Required to be considered for admission</strong>（必须提交才会被审理）</td></tr>
+    <tr><td>官方政策</td><td><strong>Fall 2026 入学及以后</strong>，所有本科学院的一年级申请者<strong>必须提交 SAT 或 ACT</strong>（可自报，入学时需官方送分核验）</td></tr>
+    <tr><td>分数政策</td><td>SAT 取各场次最高单项分（superscore，参与 Score Choice）；ACT 取 superscore，<strong>不要求 ACT 科学部分</strong></td></tr>
+    <tr><td>送分截止</td><td>1 月 2 日（CDS C8E）</td></tr>
+    <tr><td>转学申请者</td><td>不要求、也不期待提交 SAT/ACT</td></tr>
+    <tr><td>语言要求（国际生）</td><td>TOEFL ≥100（2026 年 1 月前考试）/ 新托福 ≥5.0（推荐 5.5）、IELTS ≥7.5、Duolingo ≥130、剑桥 C1/C2 ≥191；英语为母语或四年教学语言可豁免</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>4.2 实际提交情况与分数区间（Fall 2025 入学新生）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>项目</th><th class="num">25 分位</th><th class="num">50 分位（中位）</th><th class="num">75 分位</th></tr></thead>
+  <tbody>
+    <tr><td>SAT 总分（Composite）</td><td class="num">1,490</td><td class="num">1,530</td><td class="num">1,550</td></tr>
+    <tr><td>SAT 阅读与写作（EBRW）</td><td class="num">730</td><td class="num">750</td><td class="num">770</td></tr>
+    <tr><td>SAT 数学（Math）</td><td class="num">770</td><td class="num">790</td><td class="num">800</td></tr>
+    <tr><td>ACT 总分（Composite）</td><td class="num">33</td><td class="num">34</td><td class="num">35</td></tr>
+    <tr><td>ACT 数学</td><td class="num">32</td><td class="num">34</td><td class="num">35</td></tr>
+    <tr><td>ACT 英语</td><td class="num">34</td><td class="num">35</td><td class="num">36</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>提交比例：</strong>SAT 提交者 <strong>1,639 人</strong>（占入学新生 3,827 的 <strong>42.8%</strong>）；ACT 提交者 <strong>486 人</strong>（<strong>12.7%</strong>）。也就是说 Fall 2025 入学班还有 <strong>约 44.5% 的学生没有提交任何标化</strong>——这是最后一届"标化可选"红利，之后不再存在。</p>
+<div class="warn"><strong>重要提醒：</strong>这个分数区间是"提交者"的区间，存在明显的选择偏差（只有高分者才提交）。<strong>SAT 数学 75 分位就是满分 800</strong>——意味着四分之一以上的提交者数学满分。随着强制标化落地，未来公布的区间会更接近真实水平，预计中位数会小幅下移。</div>
+
+<h3>4.3 分数段分布</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>分数段</th><th class="num">SAT 总分</th><th class="num">SAT 读写</th><th class="num">SAT 数学</th><th class="num">ACT 总分</th></tr></thead>
+  <tbody>
+    <tr><td>1400-1600 / 700-800 / 30-36</td><td class="num hl">93.47%</td><td class="num">91.09%</td><td class="num">92.22%</td><td class="num hl">94.52%</td></tr>
+    <tr><td>1200-1399 / 600-699 / 24-29</td><td class="num">5.78%</td><td class="num">8.10%</td><td class="num">6.86%</td><td class="num">5.14%</td></tr>
+    <tr><td>1000-1199 / 500-599 / 18-23</td><td class="num">0.65%</td><td class="num">0.76%</td><td class="num">0.76%</td><td class="num">0.34%</td></tr>
+    <tr><td>800-999 / 400-499 / 12-17</td><td class="num">0.10%</td><td class="num">0.05%</td><td class="num">0.16%</td><td class="num">0%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">超过 93% 的提交者 SAT 总分在 1400 以上，ACT 30 分以上占 94.5%。</p>
+
+<h3>4.4 高中排名与 GPA</h3>
+<ul>
+  <li><strong>年级前 10%：84.0%</strong>；前 25%：97.0%；前 50%：99.6%</li>
+  <li>仅 <strong>12.17%</strong> 的新生提交了高中排名——绝大多数美高不提供排名，该指标参考价值有限</li>
+  <li>CDS C11/C12 的 <strong>GPA 分布与平均 GPA 康奈尔未填报</strong>（表格留空），因此官方不公布录取新生平均 GPA</li>
+</ul>
+
+<h2>五、国际生与中国学生：规模与占比</h2>
+<h3>5.1 CDS 口径的国际生（Undergraduate Nonresidents）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>指标</th><th class="num">人数</th><th class="num">占比</th></tr></thead>
+  <tbody>
+    <tr><td>本科一年级新生中的非居民（国际生）</td><td class="num">373</td><td class="num">9.75%（占 3,827 新生）</td></tr>
+    <tr><td>本科全体学位生中的非居民</td><td class="num">1,523</td><td class="num">9.53%（占 15,979）</td></tr>
+    <tr><td>本科全体（含非学位）中的非居民</td><td class="num">1,677</td><td class="num">10.39%（占 16,138）</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="src">说明：CDS B2 的 Nonresident 指持学生签证、无永久居留权者；<strong>不含</strong>美高毕业的绿卡/公民/DACA 学生，因此与 C1 中"国际入学 389 人"略有出入（389 vs 373），属正常口径差异。</p>
+
+<h3>5.2 康奈尔官方国别数据（Fall 2025，全校含研究生）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>国家 / 地区</th><th class="num">学生人数</th><th class="num">占国际生比例</th><th class="num">国际教职工</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><strong>中国（China）</strong></td><td class="num">3,111</td><td class="num">46.2%</td><td class="num">368</td></tr>
+    <tr><td>印度（India）</td><td class="num">739</td><td class="num">11.0%</td><td class="num">135</td></tr>
+    <tr><td>加拿大（Canada）</td><td class="num">401</td><td class="num">6.0%</td><td class="num">59</td></tr>
+    <tr><td>韩国（Korea）</td><td class="num">335</td><td class="num">5.0%</td><td class="num">77</td></tr>
+    <tr><td>台湾地区（Taiwan）</td><td class="num">182</td><td class="num">2.7%</td><td class="num">11</td></tr>
+    <tr><td>荷兰 / 泰国 / 哥伦比亚</td><td class="num">123 / 65 / 65</td><td class="num">1.8% / 1.0% / 1.0%</td><td class="num">—</td></tr>
+    <tr><td>英国 / 德国 / 巴西 / 意大利 / 新加坡</td><td class="num">78 / 70 / 63 / 62 / 62</td><td class="num">约 1%</td><td class="num">—</td></tr>
+    <tr><td>香港地区 / 澳门地区</td><td class="num">43 / 9</td><td class="num">0.6% / 0.1%</td><td class="num">26 / 1</td></tr>
+    <tr><td><strong>全校国际生合计</strong></td><td class="num"><strong>6,729</strong></td><td class="num">100%（来自 129 个国家/地区）</td><td class="num">1,350</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+<strong>中国学生是康奈尔最大的国际生源群体，是第二名印度的 4.2 倍。</strong>大中华区合计（3,111 + 182 + 43 + 9 = <strong>3,345 人</strong>）占全校国际生的 49.7%，接近一半。<br>
+趋势：Fall 2024 中国籍学生为 3,286 人（占 43%），Fall 2025 为 <strong>3,111 人</strong>——<strong>同比减少约 175 人</strong>，与全美中国留学生连续两年下滑的大趋势一致（Open Doors 2025：中国留美学生 265,919 人，同比 -4.1%，被印度超越）。
+</div>
+<p><strong>关于"中国本科生"：</strong>康奈尔官方国别表<strong>不区分学历层次</strong>，CDS 也不含国别数据，因此没有官方口径的"中国本科生人数"。可交叉推算的参考：中国籍学生主体是研究生；公开的官方口径历史数据为<strong>本科中国学生约 600 人量级（约 611 人，2022-23 学年官方数据被广泛引用）</strong>。结合 CDS 新生国际生 389 人、国际生约 10% 的班级占比推算，<strong>每年入学的中国本科新生大致在 100–160 人区间，对应发放 offer 约 200–250 枚</strong>（按 58.6% 的国际生入学率倒推）。这一类数字为估算，申请规划时应按"每年大陆录取 200 人上下"这一量级理解，而不是精确值。</p>
+
+<h3>5.3 每年中国新生录取人数（翠录榜 2026 榜交叉校准）</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>口径</th><th class="num">数值</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr class="hl"><td><strong>每年中国新生 offer</strong></td><td class="num"><strong>157–225 枚</strong></td><td>翠录榜 2026 榜（2026 入学季）：已确认案例 157 枚 + 来源未知 68 枚</td></tr>
+    <tr><td>每年中国新生入学</td><td class="num">≈92–132 人</td><td>按国际生入学率（yield）≈ 59% 换算</td></tr>
+    <tr><td>本科在校中国学生（4 届累计）</td><td class="num">≈368–528 人</td><td>入学 × 4 届，不含转学插班</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>CDS 交叉验证：</strong>官方 CDS 国际录取 664 人 × 中国占国际新生比例 α 30–34% ≈ 200–225 枚，与翠录榜（157–225 枚）一致；此前按入学率推算的"每年入学 100–160 人"同样落在换算区间内，三层口径互相印证。</p>
+<div class="warn"><strong>口径说明：</strong>翠录榜为中国留学社群按申请季统计的中国籍学生 offer 数（含大陆高中与海外高中中国学生，不含转学），"已知"为已确认案例、"未知"为来源未上报部分。哈耶普斯麻每年录取中国新生仅十几枚 offer，远小于"本科在校中国学生总数"（4 届累计）——阅读时注意区分两层口径。</div>
+
+<h2>六、录取政策要点</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>项目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>申请费</td><td>$85（线上同价）；可基于经济需要豁免</td></tr>
+    <tr><td>早申（ED）</td><td><strong>有 ED，无 EA</strong>。ED 截止 11 月 1 日，12 月 15 日出结果。CDS 报告的 Fall 2024 入学班：ED 申请 10,057 份，录取 1,889 人（<strong>ED 录取率 18.8%</strong>，占该届录取总数约 34%）</td></tr>
+    <tr><td>常规申请（RD）放榜</td><td>4 月初（Early April）</td></tr>
+    <tr><td>回复录取</td><td>5 月 1 日前，或收到 offer 后两周内</td></tr>
+    <tr><td>延期入学</td><td>允许（Deferred admission），CDS 未填写最长延期年限</td></tr>
+    <tr><td>入学要求</td><td>高中毕业证，等效学历与 GED 均接受；不强制也不推荐特定的高中课程组合</td></tr>
+    <tr><td>转学（Fall 2025）</td><td>申请 7,381 人，录取 864 人（<strong>录取率 11.7%</strong>），入学 625 人——<strong>转学录取率高于新生录取率</strong>，是可考虑的第二路径</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>七、费用与助学金（2026-27 学年）</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>项目</th><th class="num">金额</th></tr></thead>
+  <tbody>
+    <tr><td>学费（Tuition）</td><td class="num">$73,946</td></tr>
+    <tr><td>必缴杂费（Required Fees）</td><td class="num">$1,024</td></tr>
+    <tr><td>食宿（校内，双人房+最大餐计划）</td><td class="num">$21,348</td></tr>
+    <tr><td>书本与用品</td><td class="num">$1,234</td></tr>
+    <tr><td>其他个人开支</td><td class="num">$2,182</td></tr>
+    <tr class="hl"><td><strong>年度总花费（估）</strong></td><td class="num"><strong>约 $98,734（≈71 万人民币，按 7.2 汇率）</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>助学金指标</th><th class="num">数值</th></tr></thead>
+  <tbody>
+    <tr><td>新生中申请 need-based 资助</td><td class="num">2,191 / 3,827（57.3%）</td></tr>
+    <tr><td>被认定有经济需求并获资助</td><td class="num">1,744 人（需求 <strong>100% 被满足</strong>）</td></tr>
+    <tr><td>新生平均资助包</td><td class="num">$68,147（其中助学金/奖学金平均 $63,023）</td></tr>
+    <tr><td><strong>国际生资助</strong></td><td class="num"><strong>318 名非居民本科生获资助，人均 $88,263，总额 $2,806.8 万</strong></td></tr>
+    <tr><td>国际生资助性质</td><td>仅<strong>基于需求的助学金（need-based）</strong>，无 merit-based；需提交 <strong>CSS Profile</strong></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="good">康奈尔对国际生<strong>提供 need-based 资助且宣称 100% 满足需求</strong>，这在藤校中属于友好政策；但名额有限（全校仅 318 名非居民本科生获得资助，人均 $88,263），且康奈尔对国际生采取 <strong>need-aware</strong> 政策——<strong>申请助学金会影响录取决定</strong>，家庭需提前权衡"要资助"与"要录取"之间的取舍。</div>
+
+<h2>八、校园与学术规模（Fall 2025）</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>指标</th><th class="num">数值</th></tr></thead>
+  <tbody>
+    <tr><td>本科在校生总数</td><td class="num">16,138 人（男 7,435 / 女 8,703）</td></tr>
+    <tr><td>本科一年级新生</td><td class="num">3,827 人</td></tr>
+    <tr><td>师生比</td><td class="num">12 : 1（22,155 学生 / 1,829 教师）</td></tr>
+    <tr><td>本科生族裔构成（学位生）</td><td class="num">亚裔 4,440（27.8%）、白人 4,887（30.6%）、西语裔 1,967（12.3%）、非裔 934（5.8%）、混血 988（6.2%）、国际生 1,523（9.5%）、未知 1,195（7.5%）</td></tr>
+    <tr><td>本科班级规模</td><td class="num">2,391 个课堂班：20 人以下占 53%（345 个 2-9 人 + 921 个 10-19 人）；50 人以上大班占 20%（295 个 50-99 人 + 186 个 100+ 人）</td></tr>
+    <tr><td>年度授予学士学位</td><td class="num">4,188 个（2024.7–2025.6）</td></tr>
+    <tr><td>大一保留率（Retention）</td><td class="num"><strong>98%</strong>（Fall 2024 入学 3,525 人中 3,448 人次年仍在读）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>九、给中国申请者的实操结论</h2>
+<ol>
+  <li><strong>中国新生规模（2026 翠录榜）：</strong>每年中国学生 offer 约 <strong>157–225 枚</strong>（已知 157 枚 + 来源未知 68 枚），每年入学约 92–132 人；4 届在校累计约 368–528 人（不含转学）。</li>
+  <li><strong>难度定位：国际生池子的录取率约 3.6%，不要按 8.4% 的整体数字做预期管理。</strong>康奈尔是常春藤中录取中国学生最多的学校（每年约 200 枚 offer 量级），但"最多"是相对藤校而言，绝对难度仍然极高。</li>
+  <li><strong>标化必须交了。</strong>Fall 2026 起所有学院强制 SAT/ACT。参照现有提交者水平：<strong>SAT 1530+ 才算在中间位置，数学尽量冲 790-800</strong>；ACT 34+。低于 SAT 1500 / ACT 33 基本处于下四分位之外。</li>
+  <li><strong>课程难度是第一权重。</strong>在 C7 里"Rigor"是唯一的排头项，高于 GPA 和标化。AP/IB/A-Level 的高阶课程数量与成绩，比 GPA 小数点后两位更重要。</li>
+  <li><strong>文书、推荐信、课外活动、特长、品格都是"非常重要"</strong>，五项和课程难度并列第一梯队——这是典型的 holistic review，单靠分数不够。</li>
+  <li><strong>不用做"表达兴趣"的动作</strong>（访校、套磁对康奈尔无效），校友关系也只有轻微参考价值。</li>
+  <li><strong>ED 是显著的效率提升</strong>：ED 录取率约 18.8%，是国际生整体 3.6% 的数倍；但 ED 是绑定协议，且国际生申请助学金会与录取决定挂钩，需提前算清家庭可承担成本。</li>
+  <li><strong>考虑学院差异。</strong>CDS 不拆分学院数据，但康奈尔是分学院录取，各学院难度差异很大（如工程学院长期显著低于平均、酒店管理/建筑/ILR 各有特点），选院策略对结果影响不亚于分数。</li>
+  <li><strong>转学是可行备选</strong>：转学录取率 11.7%，高于新生录取率 8.4%，可作为"曲线进入"的路径。</li>
+</ol>
+
+<footer>
+<strong>数据来源：</strong><br>
+① Cornell University Common Data Set 2025-2026（irp.cornell.edu，Fall 2025 数据，2026 年 9 月发布）<br>
+② Cornell University Common Data Set 2024-2025、2023-2024（趋势对比）<br>
+③ Global Cornell — International Students and Employees by Country of Citizenship（Fall 2025，共 6,729 名国际学生 / 1,350 名国际教职工）<br>
+④ Cornell Undergraduate Admissions — Standardized Testing Policy（标化与英语语言要求）<br><br>
+<strong>说明：</strong>CDS 中 C11/C12（GPA 分布与均值）、B4-B21（毕业率）等条目康奈尔未填报；"中国本科生人数"因官方不按国别×学历交叉公布，文中数字为基于官方总量与入学率的推算区间，已明确标注。
+</footer>
+
+</div>
+</body>
+</html>
